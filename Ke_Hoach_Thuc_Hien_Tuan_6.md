@@ -61,7 +61,7 @@ flowchart TD
 | **Nguyễn Duy Khang** *(Kỹ sư Dữ liệu & Tăng cường ảnh)* | `26410055` | **`[K3]`**: Đóng gói tập kiểm thử thời tiết phức tạp độc lập (`test_weather/`), phân tích các ca khó. | Không bị phụ thuộc (dataset thật và pipeline augment đã hoàn thành ở Tuần 5). | **`[K3]` mở khóa** tập ảnh thử thách để Trung đánh giá độ bền vững của mô hình. | 🟡 **Khởi động Tuần 6** |
 | **Phạm Thành Trung** *(Kỹ sư AI — Huấn luyện & Benchmark)* | `26410141` | **`[T5]`**: Chốt checkpoint tốt nhất, xuất sạch trọng số (`best.pt`, `SavedModel`, `ONNX`). | **`[T6]`**: Chờ mô hình đã lượng tử hóa từ `[S5]` và tập `test_weather` từ `[K3]`. | **`[T5]` mở khóa** file weights thật cho Sơn lượng tử hóa TinyML. | 🟡 **Khởi động Tuần 6** |
 | **Hoàng Cao Sơn** *(Kỹ sư Tối ưu hóa TinyML)* | `25730061` | Chuẩn bị script `quantize_real_model.py` và môi trường Colab Linux. | **`[S5]`**: Chờ weights thật từ `[T5]`.<br>**`[S6]`**: Chờ kết quả đánh giá mAP đối chứng. | **`[S5]` mở khóa** file header `traffic_sign_model_int8.h` cho Duy nạp lên bo mạch thật. | 🟡 **Khởi động Tuần 6** |
-| **Vũ Văn Duy** *(Kỹ sư Nhúng & Thực nghiệm)* | `26410031` | **`[D5]`**: Smoke test bo `ESP32-S3-CAM N16R8`, kiểm tra camera OV2640/OV3660, quét I2C OLED `0x3C`. | **`[D6]`**: Chờ file header model thật từ `[S5]`. | **`[D6]` chốt hạ** toàn bộ số liệu đo đạc thực tế (FPS, mA) cho Báo cáo tiến độ Tuần 2. | 🟡 **Khởi động Tuần 6** |
+| **Vũ Văn Duy** *(Kỹ sư Nhúng & Thực nghiệm)* | `26410031` | **`[D5]`**: Smoke test bo `ESP32-S3-CAM N16R8`, kiểm tra camera OV2640/OV3660, quét I2C OLED `0x3C`. | **`[D6]`**: Chờ file header model thật từ `[S5]`. | **`[D6]` chốt hạ** toàn bộ số liệu đo đạc thực tế (FPS, mA) cho Báo cáo tiến độ Tuần 2. | 🟢 **`[D5]` xong phần bo + camera + OLED (28/11)**: Flash 16 MB, PSRAM 8 MB, OV3660, OLED `0x3C`, ~5,6 FPS với model giả ([kết quả](./05_firmware_esp32s3/mock_inference_test/results/smoke_2026-11-28.md)). Còn lắp còi/LED/nút/tụ.<br>🟡 **`[D6]`** chờ `traffic_sign_model_int8.h` từ `[S5]`. |
 
 ---
 
@@ -135,7 +135,7 @@ flowchart TD
 ## V. CHECKLIST ĐỊNH NGHĨA HOÀN THÀNH (`DEFINITION OF DONE` — DOD TUẦN 6)
 
 - [ ] **1. Phần cứng thật & Đo đạc thực nghiệm (`[D5]`, `[D6]`):**
-  - [ ] Bo mạch `ESP32-S3-CAM N16R8` cắm breadboard khởi động an toàn, nhận diện đúng Flash 16 MB, PSRAM 8 MB, camera OV2640/OV3660 và OLED `0x3C`.
+  - [x] Bo mạch `ESP32-S3-CAM N16R8` cắm breadboard khởi động an toàn, nhận diện đúng Flash 16 MB, PSRAM 8 MB, camera OV2640/OV3660 và OLED `0x3C`. *(Duy, 28/11: camera OV3660, OLED hiện màn hình chờ và màn hình "camera bị che"; sửa lỗi camera khi đổi độ phân giải QVGA/VGA.)*
   - [ ] Nạp thành công mô hình thật `traffic_sign_model_int8.h`, hệ thống tự động nhận diện đúng layout và chạy suy luận thời gian thực.
   - [ ] Đạt tốc độ suy luận $\ge 5 - 10\text{ FPS}$ (Pipeline ROI góc trên-phải).
   - [ ] Chạy liên tục (soak test) 30 phút ổn định không tràn RAM, không reset chip; ghi nhận chính xác dòng điện tiêu thụ (mA) qua USB tester.
