@@ -50,6 +50,8 @@ from google.colab import drive; drive.mount('/content/drive')
 > ⚠️ **v2 — `P.111` cần nhóm xác nhận:** biển "Cấm xe hai và ba bánh" của `vn_dashcam` đang ánh xạ vào lớp 4 `cam_xe_mo_to` theo ý nghĩa → 465/549 biển lớp 4 là hình `P.111`, chỉ 84 biển hình `P.104`. Muốn lớp 4 chỉ gồm hình `P.104` thì đổi `"P.111"` thành `drop` trong `sources.yaml` và chạy lại.
 >
 > ⚠️ **v2 — biển rất nhỏ:** ảnh dashcam 960×540 / 1920×1080 nên bề rộng bbox trung vị chỉ ~2–8 px ở `imgsz 160` (xem `dataset_summary.md`). Kết quả mAP @160 giữa v1 và v2 không so sánh trực tiếp được.
+>
+> ⚠️ **Đồng bộ `data.yaml`:** `01_dataset/data.yaml` hiện trỏ mặc định sang `/content/ce340_v2`; nếu đang tiếp tục train bản `v1` trên Colab thì truyền `--data /content/ce340_v1/data.yaml` (file kèm sẵn trong `ce340_dataset_v1.zip`).
 
 ### Cách chia chống rò rỉ
 
@@ -76,6 +78,6 @@ python 01_dataset/tools/speed_tracks.py apply --out 01_dataset/overrides/p127 --
 >
 > ⚠️ Đã kiểm tra và **không dùng** (trùng ảnh với Roboflow VN v6): `manha123a/vietnam-traffic-sign-detection-2i2j8-t8ohs` (bản sao 1:1) và `giang-yp9g1/vietnam-traffic-sign-altsi` (v6 nhân 3 bằng augment, không có biển mới ở các lớp hiếm).
 >
-> Nguồn YOLO không có `data.yaml` (bố cục phẳng `images/` + `labels/` + `classes.txt` kiểu LabelImg/Kaggle) → khai báo `data_yaml: classes.txt` trong `sources.yaml`.
+> Nguồn YOLO không có `data.yaml` (bố cục phẳng `images/` + `labels/` + `classes.txt` kiểu LabelImg/Kaggle) → khai báo `data_yaml: classes.txt` trong `sources.yaml` (khi `images/` nằm trực tiếp ở gốc, script tự bỏ qua các thư mục lồng như `split_dataset/`).
 >
 > ⚠️ Zalo AI 2020 chỉ có 7 lớp gộp (VD "No turning" gồm cả rẽ trái/phải/quay đầu, "Max Speed" gồm mọi tốc độ) nên chỉ ánh xạ thẳng được lớp *Cấm đi ngược chiều*. Cần nguồn chi tiết theo mã QCVN (Roboflow Universe) hoặc tách lớp thủ công cho các lớp còn lại.

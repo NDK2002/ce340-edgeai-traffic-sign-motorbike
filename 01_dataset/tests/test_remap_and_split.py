@@ -265,11 +265,21 @@ def test_label_overrides_rename_boxes_and_detect_mismatch(workspace: Path) -> No
 def test_yolo_source_reads_names_from_classes_txt(tmp_path: Path) -> None:
     root = tmp_path / "flat"  # bố cục LabelImg/Kaggle: images/ + labels/ + classes.txt, không có split
     write_png(root / "images" / "0001.jpg", 1)
+    write_png(root / "split_dataset" / "train" / "images" / "dup.jpg", 2)  # thư mục split có sẵn phải bị bỏ qua
     (root / "labels").mkdir(parents=True)
     (root / "labels" / "0001.txt").write_text("1 0.5 0.5 0.2 0.2\n0 0.2 0.2 0.1 0.1\n", encoding="utf-8")
-    (root / "classes.txt").write_text("﻿W.224\nP.127*40\n\n", encoding="utf-8")
+    (root / "classes.txt").write_text("\ufeffW.224\nP.127*40\n\n", encoding="utf-8")
     records = list(rs.read_yolo_source(root, "classes.txt"))
     assert [(p.name, [a[0] for a in anns]) for p, anns in records] == [("0001.jpg", ["P.127*40", "W.224"])]
+
+
+@pytest.mark.parametrize("content", ["", "   \n\n", "W.224\n\nP.127*40\n"])
+def test_yolo_source_rejects_empty_or_gapped_classes_txt(tmp_path: Path, content: str) -> None:
+    root = tmp_path / "bad_classes"
+    write_png(root / "images" / "0001.jpg", 1)
+    (root / "classes.txt").write_text(content, encoding="utf-8")
+    with pytest.raises(ValueError, match="rỗng|dòng trống"):
+        list(rs.read_yolo_source(root, "classes.txt"))
 
 
 def test_source_without_mapping_fails_loudly(workspace: Path) -> None:
