@@ -83,6 +83,36 @@ sources:
       "P.245a": di_cham              # 1 biển, nhầm mã
       # Mọi lớp khác (P.103a/b/c, P.124b/c, P.130, P.131a, R.301c/d/e, W.*...) không liệt kê = drop.
 
+  # Dataset dashcam VN tải từ Kaggle (archive.zip, 19/11/2026): 3216 ảnh 960x540 / 1920x1080, 52 lớp,
+  # bố cục phẳng images/ + labels/ + classes.txt (kèm classes_vie.txt). Nguồn ảnh KHÁC v6 (camera, độ phân giải).
+  # Ảnh 0001..3216 là frame video liên tiếp: 93% cặp ảnh kề có độ giống >= 0.6 (cặp ngẫu nhiên: trung vị 0.16)
+  # -> group: stem + scene_merge để mỗi đoạn đường nằm trọn 1 split. Bỏ split_dataset/ có sẵn (chia theo ảnh, rò rỉ).
+  # Ánh xạ đã kiểm tra trực quan bằng ảnh cắt bbox (19/11/2026). Không có R.301a, W.209.
+  #   - ⚠️ CẦN NHÓM XÁC NHẬN (dataset v2): P.111 "Cấm xe hai và ba bánh" = hình xe máy + xe ba bánh bị gạch.
+  #     Đang ánh xạ vào lớp 4 cam_xe_mo_to theo Ý NGHĨA (người đi xe máy bị cấm, cùng quy tắc P.111a ở
+  #     classes.yaml). Hệ quả: 465/549 biển lớp 4 có hình P.111, chỉ 84 biển hình P.104 (1 xe máy).
+  #     Nếu nhóm muốn lớp 4 chỉ gồm hình P.104 -> đổi "P.111" thành drop (lớp 4 còn ~84 biển, vẫn >= 40).
+  #   - P.124c (cấm rẽ trái + quay đầu), P.124d, P.137, P.139, P.127*80 -> drop = mẫu âm khó.
+  - name: vn_dashcam
+    enabled: true
+    format: yolo
+    root: raw/vn_dashcam
+    data_yaml: classes.txt
+    group: stem
+    scene_merge: 0.6
+    map:
+      "P.102": cam_di_nguoc_chieu    # 470 biển
+      "P.123a": cam_re_trai          # 247 biển
+      "P.123b": cam_re_phai          # 186 biển
+      "P.124a*": cam_quay_dau        # 105 biển
+      "P.104": cam_xe_mo_to          # 45 biển
+      "P.111": cam_xe_mo_to          # 465 biển
+      "R.303": vong_xuyen            # 43 biển
+      "P.127*40": toc_do_40          # 275 biển
+      "P.127*50": toc_do_50          # 189 biển
+      "P.127*60": toc_do_60          # 459 biển
+      "W.245a": di_cham              # 372 biển
+
   # Clip tự quay đường phố TP.HCM, gán nhãn trên Roboflow / LabelImg (YOLO).
   - name: hcmc_selfrecorded
     enabled: false

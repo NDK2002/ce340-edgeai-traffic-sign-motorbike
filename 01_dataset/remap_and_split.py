@@ -175,7 +175,10 @@ def read_yolo_source(root: Path, yaml_name: str | None = None) -> Iterable[tuple
     yaml_path = next((p for p in candidates if p.is_file()), None)
     if yaml_path is None:
         raise FileNotFoundError(f"Nguồn YOLO cần file {candidates[0]} chứa 'names'")
-    names = (load_yaml(yaml_path) or {}).get("names")
+    if yaml_path.suffix.lower() == ".txt":  # classes.txt kiểu LabelImg: mỗi dòng 1 tên lớp, theo thứ tự id
+        names = [line.strip() for line in yaml_path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+    else:
+        names = (load_yaml(yaml_path) or {}).get("names")
     if isinstance(names, list):
         names = dict(enumerate(names))
     names = {int(k): str(v) for k, v in names.items()}
@@ -598,7 +601,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--min-instances", type=int, default=50, help="Cảnh báo khi lớp có ít biển hơn.")
     parser.add_argument("--data-yaml", type=Path, default=SCRIPT_DIR / "data.yaml",
                         help="data.yaml có 'path' tuyệt đối cho Ultralytics (mặc định 01_dataset/data.yaml).")
-    parser.add_argument("--dataset-path", default="/content/ce340_v1",
+    parser.add_argument("--dataset-path", default="/content/ce340_v2",
                         help="Giá trị 'path' ghi vào --data-yaml (nơi giải nén dataset khi train, VD Colab). "
                              "'local' = đường dẫn tuyệt đối của --out.")
     parser.add_argument("--summary", type=Path, default=SCRIPT_DIR / "dataset_summary.md")
