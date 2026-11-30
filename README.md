@@ -37,8 +37,8 @@ D:\Trí tuệ nhân tạo\HK3\Trí tuệ nhân tạo cho hệ thống nhúng\Đ�
 ├── 📝 De_Cuong_Chi_Tiet_Do_An_CE340.md             <-- Bản thảo Markdown đề cương chi tiết đầy đủ nội dung
 ├── 📑 Khao_Sat_De_Tai_Va_Phuong_An_Thiet_Ke_CE340.md <-- Báo cáo phân tích tính mới & so sánh gắn xe vs mũ bảo hiểm
 ├── 📋 Ke_Hoach_Thuc_Hien_Tuan_4.md                 <-- Kế hoạch & kết quả nghiệm thu chi tiết Tuần 4 (Hoàn thành 100%)
-├── 📋 Ke_Hoach_Thuc_Hien_Tuan_5.md                 <-- Kế hoạch & tổng kết nghiệm thu Tuần 5 (Dữ liệu thật, PTQ script, Firmware demo PR #8)
-├── 📋 Ke_Hoach_Thuc_Hien_Tuan_6.md                 <-- Kế hoạch thực hiện chi tiết Tuần 6 (Tối ưu hóa TinyML, thực nghiệm bo thật & Báo cáo Tuần 2)
+├── 📋 Ke_Hoach_Thuc_Hien_Tuan_5.md                 <-- Kế hoạch & tổng kết nghiệm thu Tuần 5 (PR #5, #7, #8 & Báo cáo Tuần 5)
+├── 📋 Ke_Hoach_Thuc_Hien_Tuan_6.md                 <-- Kế hoạch & cập nhật tiến độ Tuần 6 (PR #9, #10, Issue #11 & Báo cáo Tuần 6)
 └── 📖 README.md                                    <-- Tài liệu này
 ```
 
@@ -50,8 +50,8 @@ D:\Trí tuệ nhân tạo\HK3\Trí tuệ nhân tạo cho hệ thống nhúng\Đ�
 | :---: | :---: | :--- | :--- |
 | **Tuần 3** | 04/11 – 10/11 | Chốt đề tài & Nộp Đề cương chi tiết + Kế hoạch tiến độ | 🟢 **100% Hoàn thành** *(Đã nộp Giảng viên)* |
 | **Tuần 4** | 11/11 – 17/11 | Zero-Waiting Pipeline: Data Contract 12 lớp, mock benchmark, ngoại vi & BOM | 🟢 **100% Hoàn thành** *(Đã nghiệm thu & merge main)* |
-| **Tuần 5** | 18/11 – 24/11 | Dataset thật $\ge 1.000$ ảnh; script PTQ INT8; firmware demo & mô phỏng Wokwi | 🟢 **100% Hoàn thành** *(Merged PR #5, #7, #8)* |
-| **Tuần 6** | 25/11 – 01/12 | Tối ưu TinyML chuyên sâu (Pruning & INT8); nạp bo thật; **Nộp Báo cáo Tuần 2** | 🟡 **Đang thực hiện** *(25/11 – 01/12/2026)* |
+| **Tuần 5** | 18/11 – 24/11 | Dataset thật $\ge 1.000$ ảnh; script PTQ INT8; firmware demo & Wokwi; **Báo cáo Tuần 5** | 🟢 **Hoàn thành** *(Merged PR #5, #7, #8; đã tạo `Bao_Cao_Tuan_5_CE340.docx`)* |
+| **Tuần 6** | 25/11 – 01/12 | Thực nghiệm bo thật `[D5]`; Dataset v2 (3.295 ảnh); tháo nút thắt model thật; **Báo cáo Tuần 6** | 🟡 **Cập nhật 01/12** *(Merged PR #9, #10; đã tạo `Bao_Cao_Tuan_6_CE340.docx`; đang xử lý nút thắt weights thật — Issue #11)* |
 | **Tuần 7** | 02/12 – 08/12 | Nạp model lên ESP32-S3; ráp hộp ghi-đông; đo FPS/độ trễ; **Nộp Báo cáo Tuần 3** | **0%** *(Dự kiến)* |
 | **Tuần 8** | 09/12 – 15/12 | **BÁO CÁO VÀ BẢO VỆ NGHIỆM THU ĐỒ ÁN ĐỢT 1 TRƯỚC LỚP** | **0%** *(Dự kiến)* |
 | **Tuần 9** | 16/12 – 22/12 | Hiệu chỉnh sau bảo vệ (nếu có) & Đóng gói source code GitHub | **0%** *(Dự kiến)* |

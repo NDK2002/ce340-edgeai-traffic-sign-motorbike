@@ -71,7 +71,7 @@ Các con số trên (3 khung, 0,6, 10 giây, ngưỡng tối/mờ) nằm ở đ�
 ./05_firmware_esp32s3/pio.sh traffic_sign_alert device monitor | tee alert_log.txt
 ```
 
-Build đã kiểm chứng: **SUCCESS**, RAM 8,9%, Flash ~577 KB / 6 MB. **Chưa chạy trên bo thật.**
+Build đã kiểm chứng: **SUCCESS**, RAM 8,9%, Flash ~577 KB / 6 MB. **Đã chạy thực nghiệm trên bo thật `ESP32-S3-CAM N16R8` ngày 28/11** với model giả (OLED `0x3C` hiển thị màn hình chờ & cảnh báo "CAMERA BI CHE", ~5,6 FPS — xem [kết quả](../mock_inference_test/results/smoke_2026-11-28.md)); chờ `traffic_sign_model_int8.h` thật từ Sơn.
 
 ## Log để đánh giá demo
 

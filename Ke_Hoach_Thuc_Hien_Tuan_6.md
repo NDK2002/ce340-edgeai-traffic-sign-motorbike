@@ -2,7 +2,7 @@
 ## MÔN: TRÍ TUỆ NHÂN TẠO CHO HỆ THỐNG NHÚNG (`CE340`) — ĐỀ TÀI EDGE AI & TINYML
 
 > **Khoảng thời gian:** Thứ Tư `25/11/2026` – Thứ Ba `01/12/2026` *(Tuần 6 — Tối ưu hóa TinyML chuyên sâu, Thực nghiệm Bo mạch thật & Hoàn thành Báo cáo tiến độ Tuần 2)*  
-> **Trạng thái tài liệu:** 🟢 **KHỞI ĐỘNG CHÍNH THỨC TUẦN 6 (25/11/2026)** — Kế thừa trọn vẹn kết quả Tuần 5: Dữ liệu thật (PR #5), Script lượng tử hóa PTQ INT8 (PR #7) và Firmware cảnh báo demo + mô phỏng Wokwi (PR #8). Trọng tâm tuần này là đo đạc thực nghiệm trên kit ESP32-S3 thật, phân tích Trade-off đa chiều TinyML và hoàn thành Báo cáo tiến độ Tuần 2 nộp Giảng viên hướng dẫn.  
+> **Trạng thái tài liệu:** 🟡 **CẬP NHẬT TỔNG KẾT TUẦN 6 (01/12/2026)** — Đã hoàn thành nghiệm thu & merge sạch **PR #9** (`[D5]` smoke test bo thật `ESP32-S3-CAM N16R8`, OV3660, OLED `0x3C`, mạch đầy đủ không sụt nguồn, microSD ~1,7 MB/s) và **PR #10** (`[K1-v2]` Dataset v2 đạt **3.295 ảnh / 4.195 biển**, kiểm định QA `ce340_dataset_v2.zip` 0 lỗi nhãn); đồng thời đã hoàn thiện [`Bao_Cao_Tuan_5_CE340.docx`](./06_reports_slides/Bao_Cao_Tuan_5_CE340.docx) và [`Bao_Cao_Tuan_6_CE340.docx`](./06_reports_slides/Bao_Cao_Tuan_6_CE340.docx). Điểm nghẽn hiện tại nằm ở bàn giao weights thật (`batch = 1`) từ nhánh AI để mở khóa `[S5]` → `[D6]` (đã mở **GitHub Issue #11** ngày 01/12 đốc thúc & chuẩn bị phương án Colab dự phòng).  
 > **Tài liệu tham chiếu:** [De_Cuong_Chi_Tiet_Do_An_CE340.md](./De_Cuong_Chi_Tiet_Do_An_CE340.md) | [Ke_Hoach_Thuc_Hien_Tuan_5.md](./Ke_Hoach_Thuc_Hien_Tuan_5.md) | [classes.yaml](./01_dataset/classes.yaml) | [tinyml_toolchain_notes.md](./04_tinyml_optimization/tinyml_toolchain_notes.md) | [bom_and_hardware_specs.md](./05_firmware_esp32s3/bom_and_hardware_specs.md) | [giai_thich_phan_viec_duy.md](./05_firmware_esp32s3/giai_thich_phan_viec_duy.md)  
 > **Mục tiêu tối thượng Tuần 6:**
 > 1. **Thực nghiệm phần cứng thật:** Nạp firmware đo (`mock_inference_test`) và firmware demo (`traffic_sign_alert`) lên kit `ESP32-S3-CAM N16R8` thật; đo đạc số liệu thật 30 phút soak (FPS, Latency, SRAM/PSRAM, dòng mA). *(Duy + Hôn)*
@@ -55,13 +55,13 @@ flowchart TD
 
 ## II. MA TRẬN PHỤ THUỘC TỔNG HỢP & TIẾN ĐỘ TUẦN 6
 
-| Thành viên | MSSV | Đầu việc làm được NGAY (25/11 – 26/11) | Đầu việc PHẢI CHỜ người khác | Vai trò mở khóa cho người sau | Trạng thái bắt đầu (25/11/2026) |
+| Thành viên | MSSV | Đầu việc làm được NGAY (25/11 – 26/11) | Đầu việc PHẢI CHỜ người khác | Vai trò mở khóa cho người sau | Trạng thái thực tế (01/12/2026) |
 | :--- | :---: | :--- | :--- | :--- | :---: |
-| **Trần Hoàng Hôn** *(Trưởng nhóm / PM, QA & Ngoại vi)* | `26410046` | **`[H7]`**: Rà soát bộ testbench phần cứng, chuẩn bị khung báo cáo Tuần 2. | • **`[H7]`**: Chờ số liệu thực nghiệm từ `[D6]` và benchmark từ `[T6]`.<br>• **`[H8]`**: Chờ nghiệm thu từ 4 thành viên. | **`[H7]`–`[H8]` điều phối** toàn bộ chất lượng kỹ thuật và nộp báo cáo đúng hạn. | 🟡 **Khởi động Tuần 6** |
-| **Nguyễn Duy Khang** *(Kỹ sư Dữ liệu & Tăng cường ảnh)* | `26410055` | **`[K3]`**: Đóng gói tập kiểm thử thời tiết phức tạp độc lập (`test_weather/`), phân tích các ca khó. | Không bị phụ thuộc (dataset thật và pipeline augment đã hoàn thành ở Tuần 5). | **`[K3]` mở khóa** tập ảnh thử thách để Trung đánh giá độ bền vững của mô hình. | 🟡 **Khởi động Tuần 6** |
-| **Phạm Thành Trung** *(Kỹ sư AI — Huấn luyện & Benchmark)* | `26410141` | **`[T5]`**: Chốt checkpoint tốt nhất, xuất sạch trọng số (`best.pt`, `SavedModel`, `ONNX`). | **`[T6]`**: Chờ mô hình đã lượng tử hóa từ `[S5]` và tập `test_weather` từ `[K3]`. | **`[T5]` mở khóa** file weights thật cho Sơn lượng tử hóa TinyML. | 🟡 **Khởi động Tuần 6** |
-| **Hoàng Cao Sơn** *(Kỹ sư Tối ưu hóa TinyML)* | `25730061` | Chuẩn bị script `quantize_real_model.py` và môi trường Colab Linux. | **`[S5]`**: Chờ weights thật từ `[T5]`.<br>**`[S6]`**: Chờ kết quả đánh giá mAP đối chứng. | **`[S5]` mở khóa** file header `traffic_sign_model_int8.h` cho Duy nạp lên bo mạch thật. | 🟡 **Khởi động Tuần 6** |
-| **Vũ Văn Duy** *(Kỹ sư Nhúng & Thực nghiệm)* | `26410031` | **`[D5]`**: Smoke test bo `ESP32-S3-CAM N16R8`, kiểm tra camera OV2640/OV3660, quét I2C OLED `0x3C`. | **`[D6]`**: Chờ file header model thật từ `[S5]`. | **`[D6]` chốt hạ** toàn bộ số liệu đo đạc thực tế (FPS, mA) cho Báo cáo tiến độ Tuần 2. | 🟢 **`[D5]` hoàn tất (28–29/11)**: Flash 16 MB, PSRAM 8 MB, OV3660, OLED `0x3C`, mạch đầy đủ còi/LED/nút/tụ 470 µF không sụt nguồn, thẻ microSD ghi ~1,7 MB/s, ~5,6 FPS với model giả ([kết quả](./05_firmware_esp32s3/mock_inference_test/results/smoke_2026-11-28.md)).<br>🟡 **`[D6]`** chờ `traffic_sign_model_int8.h` từ `[S5]`. |
+| **Trần Hoàng Hôn** *(Trưởng nhóm / PM, QA & Ngoại vi)* | `26410046` | **`[H7]`**: Rà soát bộ testbench phần cứng, chuẩn bị khung báo cáo Tuần 2. | • **`[H7]`**: Chờ số liệu thực nghiệm từ `[D6]` và benchmark từ `[T6]`.<br>• **`[H8]`**: Chờ nghiệm thu từ 4 thành viên. | **`[H7]`–`[H8]` điều phối** toàn bộ chất lượng kỹ thuật và nộp báo cáo đúng hạn. | 🟢 **`[H7]` đã review/QA & merge PR #9, #10; mở Issue #11 tháo nút thắt model thật.**<br>🟢 **`[H8]` đã hoàn thiện [`Bao_Cao_Tuan_6_CE340.docx`](./06_reports_slides/Bao_Cao_Tuan_6_CE340.docx)** *(chờ đối soát cuối nếu có thêm số liệu `[T5][S5]` trước giờ nộp)*. |
+| **Nguyễn Duy Khang** *(Kỹ sư Dữ liệu & Tăng cường ảnh)* | `26410055` | **`[K3]`**: Đóng gói tập kiểm thử thời tiết phức tạp độc lập (`test_weather/`), phân tích các ca khó. | Không bị phụ thuộc (dataset thật và pipeline augment đã hoàn thành ở Tuần 5). | **`[K3]` mở khóa** tập ảnh thử thách để Trung đánh giá độ bền vững của mô hình. | 🟢 **`[K1-v2]` hoàn tất (PR #10 Merged 01/12):** Dataset v2 **3.295 ảnh / 4.195 biển**, 21/21 unit test pass, QA `ce340_dataset_v2.zip` đạt 100%.<br>🟡 **`[K3]`** đang đóng gói `test_weather/` & `weather_test_analysis.md`. |
+| **Phạm Thành Trung** *(Kỹ sư AI — Huấn luyện & Benchmark)* | `26410141` | **`[T5]`**: Chốt checkpoint tốt nhất, xuất sạch trọng số (`best.pt`, `SavedModel`, `ONNX`). | **`[T6]`**: Chờ mô hình đã lượng tử hóa từ `[S5]` và tập `test_weather` từ `[K3]`. | **`[T5]` mở khóa** file weights thật cho Sơn lượng tử hóa TinyML. | 🔴 **`[T5][T6]` đang chậm bàn giao weights thật (`batch = 1`)** *(Drive hiện mới có `mock_outputs.zip` từ Tuần 4 — đang đốc thúc gấp qua Issue #11)*. |
+| **Hoàng Cao Sơn** *(Kỹ sư Tối ưu hóa TinyML)* | `25730061` | Chuẩn bị script `quantize_real_model.py` và môi trường Colab Linux. | **`[S5]`**: Chờ weights thật từ `[T5]`.<br>**`[S6]`**: Chờ kết quả đánh giá mAP đối chứng. | **`[S5]` mở khóa** file header `traffic_sign_model_int8.h` cho Duy nạp lên bo mạch thật. | 🟡 **`[S5][S6]` script sẵn sàng — đang bị chặn bởi weights thật từ `[T5]`** *(Issue #11)*. |
+| **Vũ Văn Duy** *(Kỹ sư Nhúng & Thực nghiệm)* | `26410031` | **`[D5]`**: Smoke test bo `ESP32-S3-CAM N16R8`, kiểm tra camera OV2640/OV3660, quét I2C OLED `0x3C`. | **`[D6]`**: Chờ file header model thật từ `[S5]`. | **`[D6]` chốt hạ** toàn bộ số liệu đo đạc thực tế (FPS, mA) cho Báo cáo tiến độ Tuần 2. | 🟢 **`[D5]` hoàn tất (PR #9 Merged 01/12):** Flash 16 MB, PSRAM 8 MB, OV3660, OLED `0x3C`, mạch đầy đủ còi/LED/nút/tụ 470 µF không sụt nguồn, thẻ microSD ghi ~1,7 MB/s, ~5,6 FPS với model giả ([kết quả](./05_firmware_esp32s3/mock_inference_test/results/smoke_2026-11-28.md)).<br>🟡 **`[D6]`** chờ `traffic_sign_model_int8.h` từ `[S5]`. |
 
 ---
 
@@ -139,7 +139,7 @@ flowchart TD
   - [ ] Nạp thành công mô hình thật `traffic_sign_model_int8.h`, hệ thống tự động nhận diện đúng layout và chạy suy luận thời gian thực.
   - [ ] Đạt tốc độ suy luận $\ge 5 - 10\text{ FPS}$ (Pipeline ROI góc trên-phải).
   - [ ] Chạy liên tục (soak test) 30 phút ổn định không tràn RAM, không reset chip; ghi nhận chính xác dòng điện tiêu thụ (mA) qua USB tester.
-  - [ ] Chuyển đổi log Serial sang bảng Markdown và biểu đồ bằng `05_firmware_esp32s3/tools/bench_report.py`.
+  - [x] Chuyển đổi log Serial thật (`bench_2026-11-28_smoke.csv`, `bench_2026-11-29_sd.csv`) sang bảng Markdown bằng `05_firmware_esp32s3/tools/bench_report.py` và dựng biểu đồ benchmark đưa vào Báo cáo Tuần 6 *(chờ chạy lại sau khi có soak test 30 phút với model thật)*.
   - [ ] Có video clip ngắn (1–2 phút) quay cảnh hệ thống nhận diện biển báo trên bàn test.
 
 - [ ] **2. Tối ưu hóa TinyML & Đánh giá Trade-off (`[S5]`, `[S6]`):**
@@ -147,13 +147,14 @@ flowchart TD
   - [ ] Tỷ lệ giảm dung lượng mô hình $\ge 70\%$ so với FP32; suy giảm mAP $\le 3.0\%$.
   - [ ] Báo cáo phân tích Trade-off đa chiều: Accuracy vs Model Size vs Latency vs Energy.
 
-- [ ] **3. Benchmark AI đối chứng (`[T5]`, `[T6]`, `[K3]`):**
+- [ ] **3. Dữ liệu v2 & Benchmark AI đối chứng (`[K1-v2]`, `[K3]`, `[T5]`, `[T6]`):**
+  - [x] Mở rộng & kiểm định QA Dataset v2 (`PR #10` — `ce340_dataset_v2.zip`: 3.295 ảnh, 4.195 biển, 0 lỗi nhãn, 21/21 unit test pass).
   - [ ] Có bảng số liệu đối chứng hiệu năng giữa 3 baseline: YOLOv8n, YOLOv5u nano, MobileNetV2-SSD.
   - [ ] Đánh giá độ suy giảm hiệu năng khi gặp 4 điều kiện thời tiết: Mưa rơi (`rain`), Mờ chuyển động (`motion_blur`), Che khuất (`occlusion`), Thiếu sáng (`night`).
 
 - [ ] **4. Quản trị & Báo cáo tiến độ (`[H7]`, `[H8]`):**
-  - [ ] Toàn bộ mã nguồn và tài liệu mới được đưa lên GitHub qua Pull Request và merge sạch vào `main`.
-  - [ ] Hoàn thành tài liệu Báo cáo tiến độ Tuần 2 theo đúng biểu mẫu của Khoa KTMT (`Mẫu Báo cáo tuần x.docx`).
+  - [x] Toàn bộ mã nguồn và tài liệu mới của Tuần 6 (`PR #9`, `PR #10`) được review, QA fix và merge sạch vào `main`; đã mở **Issue #11** điều phối tháo nút thắt model thật.
+  - [x] Hoàn thành tài liệu Báo cáo tiến độ Tuần 2 ([`06_reports_slides/Bao_Cao_Tuan_6_CE340.docx`](./06_reports_slides/Bao_Cao_Tuan_6_CE340.docx)) và bổ sung lưu trữ [`Bao_Cao_Tuan_5_CE340.docx`](./06_reports_slides/Bao_Cao_Tuan_5_CE340.docx) đúng biểu mẫu Khoa KTMT.
   - [ ] Nộp báo cáo cho Giảng viên hướng dẫn (ThS. Phan Đình Duy) đúng hạn trước 23h59 ngày 01/12/2026.
 
 ---

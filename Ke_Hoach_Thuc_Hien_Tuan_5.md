@@ -60,7 +60,7 @@ flowchart TD
 
 | Thành viên | MSSV | Đầu việc làm được NGAY (18/11 – 20/11) | Đầu việc PHẢI CHỜ người khác | Vai trò mở khóa cho người sau | Trạng thái thực tế (24/11/2026) |
 | :--- | :---: | :--- | :--- | :--- | :---: |
-| **Trần Hoàng Hôn** *(Trưởng nhóm / PM, QA & Ngoại vi)* | `26410046` | **`[H4]`**: Ghép nối mã nguồn driver ngoại vi (`peripherals_test`) vào khung firmware suy luận chính. | • **`[H5]`**: Chờ số liệu đo đạc từ `[D4]` và benchmark từ `[T4]`.<br>• **`[H6]`**: Chờ xác nhận hoàn thành từ 4 thành viên. | **`[H4]` mở khóa** khung code tích hợp cho Duy; **`[H5]–[H6]` điều phối** nghiệm thu và nộp báo cáo đúng hạn. | 🟡 **`[H4]` Xong; Đang điều phối `[H5][H6]`** |
+| **Trần Hoàng Hôn** *(Trưởng nhóm / PM, QA & Ngoại vi)* | `26410046` | **`[H4]`**: Ghép nối mã nguồn driver ngoại vi (`peripherals_test`) vào khung firmware suy luận chính. | • **`[H5]`**: Chờ số liệu đo đạc từ `[D4]` và benchmark từ `[T4]`.<br>• **`[H6]`**: Chờ xác nhận hoàn thành từ 4 thành viên. | **`[H4]` mở khóa** khung code tích hợp cho Duy; **`[H5]–[H6]` điều phối** nghiệm thu và nộp báo cáo đúng hạn. | 🟢 **`[H4][H5]` Xong (PR #5, #7, #8); `[H6]` Đã lập `Bao_Cao_Tuan_5_CE340.docx`** |
 | **Nguyễn Duy Khang** *(Kỹ sư Dữ liệu & Tăng cường ảnh)* | `26410055` | **`[K1]`**: Chạy `remap_and_split.py` trên dataset công khai.<br>**`[K2]`**: Chạy `augment_weather.py` sinh ảnh thời tiết. | Không bị phụ thuộc (đã có `classes.yaml` từ Tuần 4 và dữ liệu thô trên Drive). | **`[K1]` & `[K2]` mở khóa** dữ liệu thật để Trung huấn luyện và tập ảnh hiệu chuẩn cho Sơn lượng tử hóa. | 🟢 **100% Hoàn thành**<br>*(Đã merge PR #5)* |
 | **Phạm Thành Trung** *(Kỹ sư AI — Huấn luyện & Benchmark)* | `26410141` | Chuẩn bị sẵn Colab Notebook, script huấn luyện và mount Google Drive. | **`[T3]` & `[T4]`**: Chờ bộ dữ liệu đã remap/split từ `[K1]` và dữ liệu tăng cường từ `[K2]`. | **`[T4]` mở khóa** file trọng số mô hình thật (`best.pt`, `SavedModel`, `ONNX`) cho Sơn tối ưu hóa. | 🟡 **Đang huấn luyện GPU `[T3][T4]`** |
 | **Hoàng Cao Sơn** *(Kỹ sư Tối ưu hóa TinyML)* | `25730061` | Chuẩn bị sẵn script PTQ INT8 và môi trường `tensorflow`, `tfmot`, `onnx2tf`. | **`[S3]` & `[S4]`**: Chờ trọng số mô hình thật từ `[T4]` và tập ảnh hiệu chuẩn từ `[K1]`. | **`[S4]` mở khóa** file `.tflite` INT8 và mảng C-array header `traffic_sign_model_int8.h` cho Duy nạp kit. | 🟢 **`[S3]` Script xong (PR #7)**<br>*(Chờ weights thật cho `[S4]`)* |
@@ -77,7 +77,7 @@ flowchart TD
 | :--- | :--- | :---: | :--- | :--- |
 | **`[H4]`**<br>18/11 – 20/11 | Tích hợp module ngoại vi ghi-đông (`peripherals_test`) vào dự án firmware chính | 🟢 **Hoàn thành 100%** | • File mã nguồn tích hợp `05_firmware_esp32s3/mock_inference_test/src/board_pins.h`<br>• Khung quản lý tác vụ FreeRTOS (Task Camera & Inference riêng, Task HMI OLED/Buzzer riêng). | • Biên dịch sạch không lỗi trên PlatformIO.<br>• Khi phát hiện nhãn mô phỏng, OLED cập nhật thông tin và còi Buzzer PWM kêu đúng nhịp.<br>• Nút Mute ngắt còi thành công qua cơ chế ngắt/event. |
 | **`[H5]`**<br>22/11 – 23/11 | Điều phối kiểm thử tích hợp phần cứng, QA chéo số liệu AI vs Nhúng & Review PRs | 🟢 **Hoàn thành** | • Đã review và merge **PR #5** (`[K1][K2]` Dữ liệu thật).<br>• Đã review và merge **PR #7** (`[S3]` PTQ script INT8).<br>• Đã review và merge **PR #8** (`[D2][D4]` Firmware demo cảnh báo, Wokwi, SSD on-chip decode, bench_report).<br>• Nhánh `main` GitHub sẵn sàng tích hợp sản phẩm tuần. | • Đảm bảo 100% code trên GitHub chạy được, không lỗi build.<br>• Toàn bộ số liệu mAP, FPS, Latency được đối soát chéo khớp nhau giữa các báo cáo. |
-| **`[H6]`**<br>23/11 – 24/11 | Hoàn thiện và nộp **Báo cáo tiến độ Tuần 1 (Đợt Tuần 5)** gửi Giảng viên hướng dẫn | 🟡 **Đang tổng hợp** | • File Báo cáo tiến độ Word & PDF: `06_reports_slides/Bao_Cao_Tuan_5_CE340.docx`<br>• Email / Nộp bài hệ thống đúng hạn trước 23h59 ngày 24/11/2026. | • Đúng mẫu quy định của Khoa KTMT (`Mẫu Báo cáo tuần x.docx`).<br>• Đầy đủ 4 mục: Nội dung, Phân công, Báo cáo quá trình, Kế hoạch tuần tới.<br>• Bảng số liệu định lượng rõ ràng, minh chứng ảnh chụp mạch thật. |
+| **`[H6]`**<br>23/11 – 24/11 | Hoàn thiện và nộp **Báo cáo tiến độ Tuần 1 (Đợt Tuần 5)** gửi Giảng viên hướng dẫn | 🟢 **Hoàn thành tài liệu** | • File Báo cáo tiến độ Word: [`06_reports_slides/Bao_Cao_Tuan_5_CE340.docx`](./06_reports_slides/Bao_Cao_Tuan_5_CE340.docx)<br>• Sẵn sàng xuất PDF / nộp Giảng viên hướng dẫn. | • Đúng mẫu quy định của Khoa KTMT (`Mẫu Báo cáo tuần x.docx`).<br>• Đầy đủ 4 mục: Nội dung, Phân công, Báo cáo quá trình, Kế hoạch tuần tới.<br>• Bảng số liệu định lượng rõ ràng, kèm ảnh lưới kiểm chứng augmentation thực tế. |
 
 ---
 
@@ -168,11 +168,11 @@ Mỗi phân hệ chỉ được xem là hoàn thành khi thỏa mãn đầy đ�
   - [ ] Đo đạc thực tế: FPS $\ge 5 - 10$, độ trễ 1 khung $< 150\text{ ms}$, RAM/PSRAM, Dòng điện tiêu thụ (mA).
   - [ ] Có video clip ngắn minh chứng hoạt động thực tế trên bàn test.
 
-- [ ] **5. Quản trị & Báo cáo tiến độ (`[H4]`, `[H5]`, `[H6]`):** *(ĐANG TIẾN HÀNH)*
+- [x] **5. Quản trị & Báo cáo tiến độ (`[H4]`, `[H5]`, `[H6]`):** *(ĐÃ HOÀN TẤT TÀI LIỆU & MERGE MAIN)*
   - [x] Toàn bộ mã nguồn mới được đẩy lên GitHub qua Pull Request (PR #5, PR #7, PR #8 đã merge thành công vào main).
   - [x] Khung ngoại vi `[H4]` ghép nối thành công vào dự án firmware.
-  - [ ] Hoàn thành tài liệu Báo cáo tiến độ Tuần 1 (Word & PDF) đúng quy chuẩn Khoa KTMT.
-  - [ ] Nộp báo cáo cho Giảng viên hướng dẫn đúng hạn (trước 23h59 ngày 24/11/2026).
+  - [x] Hoàn thành tài liệu Báo cáo tiến độ Tuần 1 (`06_reports_slides/Bao_Cao_Tuan_5_CE340.docx`) đúng quy chuẩn Khoa KTMT.
+  - [ ] Nộp báo cáo cho Giảng viên hướng dẫn (nếu chưa gửi bản Tuần 5 riêng).
 
 ---
 
