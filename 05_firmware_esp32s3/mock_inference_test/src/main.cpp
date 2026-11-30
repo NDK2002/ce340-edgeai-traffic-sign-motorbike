@@ -301,6 +301,14 @@ void benchmark_models() {
 // mọi frame ("cam_hal: FB-SIZE: 153600 != 614400"). Vì vậy mỗi lần đổi phải init lại camera.
 framesize_t g_frame = FRAMESIZE_INVALID;
 
+const char *frame_name(framesize_t fs) {
+  switch (fs) {
+    case FRAMESIZE_QVGA: return "QVGA";
+    case FRAMESIZE_VGA: return "VGA";
+    default: return "?";
+  }
+}
+
 bool init_camera(framesize_t fs = FRAMESIZE_VGA) {
   camera_config_t config = {};
   config.pin_pwdn = CAM_PIN_PWDN;
@@ -336,26 +344,20 @@ bool init_camera(framesize_t fs = FRAMESIZE_VGA) {
   }
   static bool sensor_logged = false;
   g_frame = fs;
-  ESP_LOGI(TAG, "Camera init OK (RGB565, %s)", fs == FRAMESIZE_QVGA ? "QVGA" : fs == FRAMESIZE_VGA ? "VGA" : "?");
+  ESP_LOGI(TAG, "Camera init OK (RGB565, %s)", frame_name(fs));
   ce340::tune_camera_sensor(!sensor_logged);  // OV2640 / OV3660 / OV5640: in tên (lần đầu) + chỉnh chiều ảnh
   sensor_logged = true;
   return true;
-}
-
-const char *frame_name(framesize_t fs) {
-  switch (fs) {
-    case FRAMESIZE_QVGA: return "QVGA";
-    case FRAMESIZE_VGA: return "VGA";
-    default: return "?";
-  }
 }
 
 // Đổi độ phân giải (init lại camera, xem g_frame) rồi bỏ vài frame đầu
 // (frame cũ + cảm biến tự cân bằng sáng).
 bool set_frame(framesize_t fs) {
   if (fs != g_frame) {
-    esp_camera_deinit();
-    g_frame = FRAMESIZE_INVALID;
+    if (g_frame != FRAMESIZE_INVALID) {
+      esp_camera_deinit();
+      g_frame = FRAMESIZE_INVALID;
+    }
     if (!init_camera(fs)) {
       ESP_LOGE(TAG, "Không đổi được độ phân giải sang %s", frame_name(fs));
       return false;
