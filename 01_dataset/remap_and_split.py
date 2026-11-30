@@ -175,12 +175,27 @@ def read_yolo_source(root: Path, yaml_name: str | None = None) -> Iterable[tuple
     yaml_path = next((p for p in candidates if p.is_file()), None)
     if yaml_path is None:
         raise FileNotFoundError(f"Nguồn YOLO cần file {candidates[0]} chứa 'names'")
-    names = (load_yaml(yaml_path) or {}).get("names")
+    if yaml_path.suffix.lower() == ".txt":  # classes.txt kiểu LabelImg: mỗi dòng 1 tên lớp, theo thứ tự id
+        raw_lines = [line.strip() for line in yaml_path.read_text(encoding="utf-8-sig").splitlines()]
+        while raw_lines and not raw_lines[-1]:
+            raw_lines.pop()
+        if not raw_lines or any(not line for line in raw_lines):
+            raise ValueError(f"File lớp '{yaml_path}' rỗng hoặc chứa dòng trống giữa danh sách")
+        names = raw_lines
+    else:
+        names = (load_yaml(yaml_path) or {}).get("names")
     if isinstance(names, list):
         names = dict(enumerate(names))
+    if not isinstance(names, dict) or not names:
+        raise ValueError(f"File '{yaml_path}' không có danh sách 'names' hợp lệ")
     names = {int(k): str(v) for k, v in names.items()}
 
-    image_dirs = sorted({p for p in root.rglob("images") if p.is_dir()})
+    # Bố cục phẳng (root/images chứa ảnh trực tiếp): ưu tiên chỉ đọc root/images để tránh quét trùng split_dataset/
+    root_images = root / "images"
+    if root_images.is_dir() and any(p.is_file() and p.suffix.lower() in IMAGE_EXTS for p in root_images.iterdir()):
+        image_dirs = [root_images]
+    else:
+        image_dirs = sorted({p for p in root.rglob("images") if p.is_dir()})
     if not image_dirs:
         raise FileNotFoundError(f"Không tìm thấy thư mục images/ trong {root}")
     for image_dir in image_dirs:
@@ -598,7 +613,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--min-instances", type=int, default=50, help="Cảnh báo khi lớp có ít biển hơn.")
     parser.add_argument("--data-yaml", type=Path, default=SCRIPT_DIR / "data.yaml",
                         help="data.yaml có 'path' tuyệt đối cho Ultralytics (mặc định 01_dataset/data.yaml).")
-    parser.add_argument("--dataset-path", default="/content/ce340_v1",
+    parser.add_argument("--dataset-path", default="/content/ce340_v2",
                         help="Giá trị 'path' ghi vào --data-yaml (nơi giải nén dataset khi train, VD Colab). "
                              "'local' = đường dẫn tuyệt đối của --out.")
     parser.add_argument("--summary", type=Path, default=SCRIPT_DIR / "dataset_summary.md")

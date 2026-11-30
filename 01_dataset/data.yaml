@@ -1,5 +1,5 @@
 # Sinh tự động bởi 01_dataset/remap_and_split.py — KHÔNG sửa tay, chạy lại script.
-path: /content/ce340_v1
+path: /content/ce340_v2
 train: images/train
 val: images/val
 test: images/test
