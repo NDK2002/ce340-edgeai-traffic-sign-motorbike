@@ -296,7 +296,20 @@ void benchmark_models() {
 
 // ---------------- Camera ----------------
 
-bool init_camera() {
+// Độ phân giải camera đang dùng. Với ảnh thô RGB565, esp32-camera cấp frame buffer đúng bằng
+// kích thước lúc init; đổi độ phân giải bằng set_framesize() khi đang chạy làm driver loại bỏ
+// mọi frame ("cam_hal: FB-SIZE: 153600 != 614400"). Vì vậy mỗi lần đổi phải init lại camera.
+framesize_t g_frame = FRAMESIZE_INVALID;
+
+const char *frame_name(framesize_t fs) {
+  switch (fs) {
+    case FRAMESIZE_QVGA: return "QVGA";
+    case FRAMESIZE_VGA: return "VGA";
+    default: return "?";
+  }
+}
+
+bool init_camera(framesize_t fs = FRAMESIZE_VGA) {
   camera_config_t config = {};
   config.pin_pwdn = CAM_PIN_PWDN;
   config.pin_reset = CAM_PIN_RESET;
@@ -318,7 +331,7 @@ bool init_camera() {
   config.ledc_timer = LEDC_TIMER_0;
   config.ledc_channel = LEDC_CHANNEL_0;
   config.pixel_format = PIXFORMAT_RGB565;  // ảnh thô, không phải giải nén JPEG trước khi suy luận
-  config.frame_size = FRAMESIZE_VGA;       // frame buffer cấp theo kích thước lớn nhất sẽ dùng
+  config.frame_size = fs;
   config.jpeg_quality = 12;
   config.fb_count = 2;
   config.fb_location = CAMERA_FB_IN_PSRAM;
@@ -329,25 +342,26 @@ bool init_camera() {
     ESP_LOGE(TAG, "Camera init lỗi 0x%x — kiểm tra cáp camera hoặc sai pinout (board_pins.h)", err);
     return false;
   }
-  ESP_LOGI(TAG, "Camera init OK (RGB565)");
-  ce340::tune_camera_sensor();  // OV2640 / OV3660 / OV5640: in tên + chỉnh chiều ảnh
+  static bool sensor_logged = false;
+  g_frame = fs;
+  ESP_LOGI(TAG, "Camera init OK (RGB565, %s)", frame_name(fs));
+  ce340::tune_camera_sensor(!sensor_logged);  // OV2640 / OV3660 / OV5640: in tên (lần đầu) + chỉnh chiều ảnh
+  sensor_logged = true;
   return true;
 }
 
-const char *frame_name(framesize_t fs) {
-  switch (fs) {
-    case FRAMESIZE_QVGA: return "QVGA";
-    case FRAMESIZE_VGA: return "VGA";
-    default: return "?";
-  }
-}
-
-// Đổi độ phân giải rồi bỏ vài frame đầu (frame cũ + cảm biến tự cân bằng sáng).
+// Đổi độ phân giải (init lại camera, xem g_frame) rồi bỏ vài frame đầu
+// (frame cũ + cảm biến tự cân bằng sáng).
 bool set_frame(framesize_t fs) {
-  sensor_t *s = esp_camera_sensor_get();
-  if (!s || s->set_framesize(s, fs) != 0) {
-    ESP_LOGE(TAG, "Không đổi được độ phân giải sang %s", frame_name(fs));
-    return false;
+  if (fs != g_frame) {
+    if (g_frame != FRAMESIZE_INVALID) {
+      esp_camera_deinit();
+      g_frame = FRAMESIZE_INVALID;
+    }
+    if (!init_camera(fs)) {
+      ESP_LOGE(TAG, "Không đổi được độ phân giải sang %s", frame_name(fs));
+      return false;
+    }
   }
   for (int i = 0; i < 4; ++i) {
     camera_fb_t *fb = esp_camera_fb_get();
