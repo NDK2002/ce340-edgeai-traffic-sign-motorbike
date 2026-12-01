@@ -47,8 +47,10 @@ __pycache__/
 *.onnx
 *.pb
 *.h5
+*.keras
 03_models_benchmark/runs/
 03_models_benchmark/mock_outputs/
+04_tinyml_optimization/pruned_models/
 saved_model/
 runs/
 weights/
