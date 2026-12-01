@@ -1,6 +1,6 @@
 # 04_tinyml_optimization — Tối ưu hóa TinyML (Pruning & Quantization INT8)
 
-* **Phụ trách chính:** Hoàng Cao Sơn (`[S1]`–`[S4]`)
+* **Phụ trách chính:** Hoàng Cao Sơn (`[S1]`–`[S6]`)
 * **Môi trường thực thi khuyến nghị:** **Google Colab (Linux)** để chạy `tfmot`, `onnx2tf`, `TFLiteConverter` (tránh xung đột dependency trên Windows).
 
 ## Sản phẩm bàn giao
@@ -11,6 +11,8 @@
 | `quantize_int8_mock.py` | Script PTQ Full INT8 mô phỏng trên model mock, tạo file `.h` ban đầu cho firmware nhúng | Hoàn thành Tuần 4 |
 | `mock_model_int8.h` | Mảng C-array model mock (`alignas(16)`) phục vụ kiểm thử pipeline | Hoàn thành Tuần 4 |
 | `quantize_real_model.py` | Script lượng tử hóa chính thức (Full INT8) cho mô hình thật: hỗ trợ 2 nhánh TF và ONNX, xuất `.tflite`, C-array `.h` và metadata `.json` | Hoàn thành Tuần 5 (PR #7) |
+| `prune_and_tradeoff.py` | Script khảo sát Structured Pruning (20%–40%) và phân tích Pareto Trade-off (`Accuracy vs Size vs Latency`) | Sẵn sàng Tuần 6 (`[S6]`) |
+| `quantization_tradeoff_report.md` | Báo cáo phân tích kỹ thuật INT8, Structured vs Unstructured Pruning trên ESP32-S3 và bảng đối chiếu số liệu | Khung sẵn sàng (`[S4]`/`[S6]`) |
 
 ---
 
@@ -60,5 +62,30 @@ python 04_tinyml_optimization/quantize_real_model.py \
 * **File C-array đầu ra:** Được căn chỉnh 16 bytes (`alignas(16)`), chứa hằng số độ dài `traffic_sign_model_int8_len`.
 * **Metadata JSON:** File `traffic_sign_model_int8.json` đi kèm lưu trữ scale và zero-point để đối chiếu.
 * **Tích hợp tự động:** Khi file `04_tinyml_optimization/traffic_sign_model_int8.h` xuất hiện, firmware `05_firmware_esp32s3/` sẽ tự động ưu tiên nạp mô hình thật lên đầu danh sách chạy suy luận.
+
+---
+
+## Hướng dẫn khảo sát Structured Pruning & Pareto Trade-off (`prune_and_tradeoff.py`)
+
+### 1. Khảo sát độ nhạy Structured Filter Pruning (20%–40% trên Colab)
+```bash
+python 04_tinyml_optimization/prune_and_tradeoff.py prune \
+  --model path/to/mobilenetv2_ssd.keras \
+  --ratios 0.2 0.3 0.4 \
+  --out-dir 04_tinyml_optimization/pruned_models
+```
+*(Lưu ý: bước trên dùng L1-norm filter masking để đo độ nhạy mAP; khi đóng gói xuống ESP32-S3 cần thu gọn kênh vật lý theo `alpha` trên MobileNetV2 hoặc `torch_pruning` trên YOLO rồi fine-tune trước khi chạy `quantize_real_model.py`.)*
+
+### 2. Tính Pareto Frontier & xuất biểu đồ Trade-off
+```bash
+# Chạy với dữ liệu benchmark thật (CSV gồm: variant,model_size_kb,map_05,latency_ms,pruning_ratio,quantized)
+python 04_tinyml_optimization/prune_and_tradeoff.py pareto \
+  --csv 04_tinyml_optimization/tradeoff_results.csv \
+  --out-png 04_tinyml_optimization/pareto_tradeoff.png \
+  --out-json 04_tinyml_optimization/pareto_summary.json
+
+# Kiểm thử nhanh pipeline với dữ liệu minh họa (không ghi đè ảnh/JSON)
+python 04_tinyml_optimization/prune_and_tradeoff.py pareto --demo
+```
 
 
