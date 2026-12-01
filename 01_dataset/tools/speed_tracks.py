@@ -1,4 +1,4 @@
-"""Tách lớp gộp P.127 (biển tốc độ tối đa) thành 40/50/60 theo track — hỗ trợ [K1].
+"""Tách lớp gộp P.127 (biển tốc độ tối đa) thành 40/50/60 theo track - hỗ trợ [K1].
 
 Dataset Roboflow VN gộp mọi tốc độ vào một lớp P.127, và nhiều frame có 2–5 biển tốc độ cạnh nhau,
 nên không gán theo clip được. Công cụ này:

@@ -46,11 +46,11 @@ int main() {
       policy.reset();
       if (blocked) {
         ++blocked_events;
-        std::printf("%6.1fs  ⚠ OLED: CAMERA BI CHE | LED sáng liên tục | còi 1 bíp (sáng %.0f, nét %.1f)\n",
+        std::printf("%6.1fs  [CANH BAO] OLED: CAMERA BI CHE | LED sáng liên tục | còi 1 bíp (sáng %.0f, nét %.1f)\n",
                     t / 1000.0, st.brightness, st.sharpness);
       } else {
         ++unblocked_events;
-        std::printf("%6.1fs  ✓ Camera nhìn rõ lại → OLED: DANG QUAN SAT\n", t / 1000.0);
+        std::printf("%6.1fs  [OK] Camera nhìn rõ lại -> OLED: DANG QUAN SAT\n", t / 1000.0);
       }
     }
     if (blocked) continue;  // đang bị che → không nhận diện, giống firmware
@@ -60,7 +60,7 @@ int main() {
       alerts.push_back(cls);
       const SignInfo &s = kSigns[cls];
       const bool high = std::strcmp(s.alert_level, "high") == 0;
-      std::printf("%6.1fs  🔔 CẢNH BÁO %s %s (điểm %.2f) | LED %s | còi %s\n", t / 1000.0, s.qcvn, s.name_vi,
+      std::printf("%6.1fs  [BIEN BAO] %s %s (điểm %.2f) | LED %s | còi %s\n", t / 1000.0, s.qcvn, s.name_vi,
                   step.score, high ? "chớp 3 lần" : "sáng 1 nhịp", high ? "3 bíp dồn dập" : "1 bíp");
       if (policy.speed_class() == cls) std::printf("          → màn hình chờ nhớ: GIOI HAN %s\n", s.name_vi);
     }
@@ -71,6 +71,6 @@ int main() {
   const bool ok = alerts == expected && blocked_events == 1 && unblocked_events == 1 && policy.speed_class() == 7;
   std::printf("\nTổng kết: %zu lần cảnh báo, %d lần báo camera bị che, tốc độ đang nhớ: lớp %d\n", alerts.size(),
               blocked_events, policy.speed_class());
-  std::printf("%s\n", ok ? "KẾT QUẢ ĐÚNG như kịch bản mong đợi" : "SAI so với mong đợi — xem dòng thời gian ở trên");
+  std::printf("%s\n", ok ? "KẾT QUẢ ĐÚNG như kịch bản mong đợi" : "SAI so với mong đợi - xem dòng thời gian ở trên");
   return ok ? 0 : 1;
 }

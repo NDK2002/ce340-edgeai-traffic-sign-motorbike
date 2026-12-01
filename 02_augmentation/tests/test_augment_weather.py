@@ -1,4 +1,4 @@
-"""Kiểm thử augment_weather.py — chạy: python -m pytest 02_augmentation/tests -q"""
+"""Kiểm thử augment_weather.py - chạy: python -m pytest 02_augmentation/tests -q"""
 
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
-// [H2] Firmware test ngoại vi cảnh báo ghi-đông — CE340
-// Trần Hoàng Hôn (MSSV: 26410046) — Trưởng nhóm / Giao tiếp ngoại vi
+// [H2] Firmware test ngoại vi cảnh báo ghi-đông - CE340
+// Trần Hoàng Hôn (MSSV: 26410046) - Trưởng nhóm / Giao tiếp ngoại vi
 //
 // Ngoại vi kiểm thử:
 //   1. Màn hình OLED 1.3" I2C SH1106 (SDA=GPIO41, SCL=GPIO42, Addr=0x3C)

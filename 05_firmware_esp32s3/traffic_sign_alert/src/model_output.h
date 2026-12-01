@@ -49,7 +49,7 @@ struct Detection {
   float box[4] = {0, 0, 0, 0};
 };
 
-// ---------------- Classifier ----------------
+// Classifier
 
 // Lớp có điểm cao nhất. Nếu đầu ra đã là xác suất thì giữ nguyên, nếu là logits thì tự tính softmax.
 inline Detection classify(const TensorView &out) {
@@ -75,7 +75,7 @@ inline Detection classify(const TensorView &out) {
   return d;
 }
 
-// ---------------- MobileNetV2-SSD ----------------
+// MobileNetV2-SSD
 
 constexpr int kSsdLevels = 6;
 constexpr int kSsdAnchorsPerCell = 4;
@@ -183,7 +183,7 @@ inline Detection ssd_best(const TensorView &cls, const TensorView &box, const fl
   return best;
 }
 
-// ---------------- Nhận dạng loại model ----------------
+// Nhận dạng loại model
 
 enum class OutputKind : uint8_t { kUnknown, kClassifier, kSsd };
 

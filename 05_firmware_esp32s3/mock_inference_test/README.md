@@ -1,4 +1,4 @@
-# [D2] mock_inference_test — Firmware benchmark trên ESP32-S3
+# [D2] mock_inference_test - Firmware benchmark trên ESP32-S3
 
 Firmware (ESP-IDF qua PlatformIO) cho bo **ESP32-S3-CAM N16R8**. Chạy một lượt rồi in số liệu cho Chương 4 của báo cáo:
 
@@ -6,7 +6,7 @@ Firmware (ESP-IDF qua PlatformIO) cho bo **ESP32-S3-CAM N16R8**. Chạy một l�
 |---|---|---|
 | `hw` | Flash, PSRAM, RAM trống, nhiệt độ chip (lúc khởi động, sau khi nạp model, sau khi bật camera, cuối) | Xác nhận đúng bo N16R8 |
 | `sd` | Tốc độ ghi thẻ microSD | Biết có kịp lưu ảnh khi chạy thử trên xe |
-| `model` | Mọi model trong `src/models.h`: kích thước, Tensor Arena, `Invoke()` khi arena ở PSRAM và SRAM | Bảng so sánh FP32 / INT8 / pruned / KD — phần tối ưu của Sơn |
+| `model` | Mọi model trong `src/models.h`: kích thước, Tensor Arena, `Invoke()` khi arena ở PSRAM và SRAM | Bảng so sánh FP32 / INT8 / pruned / KD - phần tối ưu của Sơn |
 | `camera` | Thời gian lấy 1 frame QVGA và VGA (RGB565) | Chọn phương án input |
 | `pipeline` | Chụp → crop ROI góc trên-phải + resize → `Invoke` → argmax, đo từng khâu, theo phương án A/B/C | Latency toàn hệ thống, FPS thực tế |
 | `soak` | Chạy pipeline liên tục 30 phút, mỗi 10 giây in FPS, nhiệt độ, PSRAM trống, số lỗi | Đo dòng (mA) trên USB tester, độ ổn định |
@@ -43,12 +43,12 @@ python3 05_firmware_esp32s3/tools/bench_report.py bench.csv -o bench_report.md -
 ### Lưu ý khi đọc số liệu
 
 - Bước `model` cho input toàn số 0: chỉ đo thời gian, không đo độ chính xác.
-- Model mock là **model phân loại** 160×160×3, nên số arena/latency của nó **thấp hơn nhiều** so với model thật — chỉ để chứng minh pipeline chạy thông.
+- Model mock là **model phân loại** 160×160×3, nên số arena/latency của nó **thấp hơn nhiều** so với model thật - chỉ để chứng minh pipeline chạy thông.
 - Tiền xử lý giả định model huấn luyện với ảnh chuẩn hoá về `[0, 1]` (hàm `build_lut`). Model của Trung/Sơn dùng cách chuẩn hoá khác thì sửa ở đó.
 - Thứ tự màu RGB565 theo `esp32-camera`. Khi có bo, chụp thử biển đỏ và kiểm tra kênh R có cao nhất không.
 - Trong lúc soak, chip chạy liên tục: đây là lúc đọc dòng (mA) trên USB tester. Sau khi soak xong chip ở trạng thái nghỉ: đọc thêm dòng lúc nghỉ để so sánh.
 
-## ⚠️ Repo nằm ở đường dẫn có dấu cách? Dùng `pio.sh`
+## Xử lý khi repo nằm ở đường dẫn có dấu cách (`pio.sh`)
 
 ESP-IDF từ chối build nếu đường dẫn có dấu cách (`Error: Detected a whitespace character in project paths`). Có 2 cách:
 
@@ -81,7 +81,7 @@ Firmware chiếm ~635 KB trên phân vùng app 6 MB → còn ~5.3 MB cho các mo
 
 1. Cài **VS Code** → tab Extensions → cài **PlatformIO IDE**.
 2. Mở thư mục `05_firmware_esp32s3/mock_inference_test/` trong VS Code (mở đúng thư mục này, không mở cả repo).
-3. Lần build đầu PlatformIO tự tải toolchain ESP-IDF (~1 GB) và các component `esp-tflite-micro`, `esp32-camera` — mất 10–20 phút.
+3. Lần build đầu PlatformIO tự tải toolchain ESP-IDF (~1 GB) và các component `esp-tflite-micro`, `esp32-camera` - mất 10–20 phút.
 
 Hoặc dùng dòng lệnh:
 
@@ -109,7 +109,7 @@ pio device monitor
 
 | Hiện tượng | Nguyên nhân hay gặp |
 |---|---|
-| `Bad CPU type in executable: .../tool-cmake/bin/cmake` | Mac M1/M2/M3 — đã xử lý bằng `platform_packages = platformio/tool-cmake@~3.30.2` trong `platformio.ini` |
+| `Bad CPU type in executable: .../tool-cmake/bin/cmake` | Mac M1/M2/M3 - đã xử lý bằng `platform_packages = platformio/tool-cmake@~3.30.2` trong `platformio.ini` |
 | Máy không nhận cổng COM | Cáp Type-C chỉ sạc, không có dây dữ liệu → đổi cáp; thử cổng Type-C còn lại |
 | Không nạp được | Giữ nút **BOOT**, nhấn **RST**, thả BOOT rồi nạp lại |
 | Bo reset liên tục, log báo lỗi PSRAM | Bo không phải N16R8 hoặc sai mode PSRAM (`CONFIG_SPIRAM_MODE_OCT`) |

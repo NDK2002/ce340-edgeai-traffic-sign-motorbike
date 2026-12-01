@@ -1,5 +1,5 @@
 // Pinout ESP32-S3-CAM N16R8 (sơ đồ camera tương thích Freenove ESP32-S3-WROOM CAM).
-// Nguồn sự thật: 05_firmware_esp32s3/bom_and_hardware_specs.md — sửa ở đó trước, rồi sửa ở đây.
+// Nguồn sự thật: 05_firmware_esp32s3/bom_and_hardware_specs.md - sửa ở đó trước, rồi sửa ở đây.
 #pragma once
 
 // --- Camera OV2640 ---

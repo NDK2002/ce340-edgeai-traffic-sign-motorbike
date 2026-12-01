@@ -3,7 +3,7 @@
 Bốn kịch bản (đều là biến đổi mức pixel, KHÔNG dịch/xoay ảnh nên tọa độ bbox giữ nguyên):
     rain         RandomRain (drizzle/heavy) + Spatter giọt nước đọng ống kính
     motion_blur  MotionBlur, kernel tỉ lệ theo kích thước ảnh (xe chạy 30–50 km/h)
-    occlusion    ConstrainedCoarseDropout — 1 mảng che nằm trong mỗi bbox, che < 40% diện tích biển
+    occlusion    ConstrainedCoarseDropout - 1 mảng che nằm trong mỗi bbox, che < 40% diện tích biển
     night        RandomBrightnessContrast + RandomGamma + GaussNoise (thiếu sáng ban đêm, nhiễu cảm biến)
 
 Mỗi ảnh đầu ra đều được kiểm tra: không mất nhãn, bbox không lệch, tỉ lệ che của từng biển < 40%.
@@ -60,7 +60,7 @@ PREVIEW_MAX_SIDE = 480
 GRID_THUMB = 160
 
 
-# ----------------------------------------------------------------------------- I/O
+# I/O
 
 
 def load_class_names(classes_path: Path) -> dict[int, str]:
@@ -113,11 +113,11 @@ def read_yolo_labels(path: Path, num_classes: int) -> tuple[list[list[float]], l
         x1, y1 = max(0.0, cx - w / 2), max(0.0, cy - h / 2)
         x2, y2 = min(1.0, cx + w / 2), min(1.0, cy + h / 2)
         if x2 <= x1 or y2 <= y1:
-            warnings.append(f"{path}:{line_no}: bbox rỗng sau khi cắt về [0,1] — bỏ qua")
+            warnings.append(f"{path}:{line_no}: bbox rỗng sau khi cắt về [0,1] - bỏ qua")
             continue
         clipped = [(x1 + x2) / 2, (y1 + y2) / 2, x2 - x1, y2 - y1]
         if not np.allclose(clipped, [cx, cy, w, h], atol=1e-6):
-            warnings.append(f"{path}:{line_no}: bbox vượt biên ảnh — đã cắt về [0,1]")
+            warnings.append(f"{path}:{line_no}: bbox vượt biên ảnh - đã cắt về [0,1]")
         bboxes.append(clipped)
         labels.append(class_id)
     return bboxes, labels, warnings
@@ -140,7 +140,7 @@ def list_images(images_dir: Path) -> list[Path]:
     return sorted(p for p in images_dir.iterdir() if p.suffix.lower() in IMAGE_EXTS)
 
 
-# ----------------------------------------------------------------------- transforms
+# transforms
 
 
 def _odd(value: float) -> int:
@@ -199,7 +199,7 @@ def build_transform(scenario: str, image_shape: tuple[int, ...], num_classes: in
     )
 
 
-# ------------------------------------------------------------------------ validation
+# validation
 
 
 def occlusion_fractions(occlusion_mask: np.ndarray, bboxes: list[list[float]]) -> list[float]:
@@ -235,7 +235,7 @@ def validate_output(
     return None
 
 
-# --------------------------------------------------------------------------- engine
+# engine
 
 
 @dataclass
@@ -266,7 +266,7 @@ class WeatherAugmenter:
     def augment(
         self, image: np.ndarray, bboxes: list[list[float]], labels: list[int], scenario: str
     ) -> tuple[np.ndarray | None, int, float, str | None]:
-        """Trả về (ảnh, số lần thử, tỉ lệ che lớn nhất, lỗi cuối) — ảnh None nếu hết lượt thử."""
+        """Trả về (ảnh, số lần thử, tỉ lệ che lớn nhất, lỗi cuối) - ảnh None nếu hết lượt thử."""
         transform = self._transform(scenario, image.shape)
         empty_mask = np.zeros(image.shape[:2], dtype=np.uint8)
         error = None
@@ -330,7 +330,7 @@ def run(args: argparse.Namespace) -> AugmentReport:
     return report
 
 
-# --------------------------------------------------------------------------- preview
+# preview
 
 
 def _color(class_id: int) -> tuple[int, int, int]:
@@ -425,12 +425,12 @@ def write_summary(args: argparse.Namespace, report: AugmentReport, images_dir: P
     (args.out / "augment_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({k: summary[k] for k in ("generated", "generated_total", "max_bbox_occlusion")}, ensure_ascii=False))
     if report.skipped:
-        print(f"CẢNH BÁO: bỏ qua {len(report.skipped)} mẫu — xem augment_summary.json", file=sys.stderr)
+        print(f"CẢNH BÁO: bỏ qua {len(report.skipped)} mẫu - xem augment_summary.json", file=sys.stderr)
     for warning in report.label_warnings:
         print(f"CẢNH BÁO: {warning}", file=sys.stderr)
 
 
-# ------------------------------------------------------------------------------ CLI
+# CLI
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:

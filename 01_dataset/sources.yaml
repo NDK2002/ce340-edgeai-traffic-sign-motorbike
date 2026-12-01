@@ -1,17 +1,16 @@
-# ==============================================================================
-# CE340 [K1] — KHAI BÁO NGUỒN DỮ LIỆU & ÁNH XẠ VỀ 12 LỚP (xem classes.yaml)
+# CE340 [K1] - KHAI BÁO NGUỒN DỮ LIỆU & ÁNH XẠ VỀ 12 LỚP (xem classes.yaml)
 #
 # Cách dùng:
 #   1. Tải dataset về 01_dataset/raw/<tên nguồn>/ (đã bị .gitignore chặn) hoặc lên Drive.
 #   2. Bật nguồn (enabled: true) rồi xem tên lớp THẬT của nguồn:
 #        python 01_dataset/remap_and_split.py --inspect
-#      Lệnh in sẵn khối 'map' (mặc định 'drop') — chép vào đây và sửa đích cho đúng.
+#      Lệnh in sẵn khối 'map' (mặc định 'drop') - chép vào đây và sửa đích cho đúng.
 #   3. Chạy gộp & chia:   python 01_dataset/remap_and_split.py --out <thư mục dataset trên Drive>
 #      Trên Colab: thêm --raw-root /content/drive/MyDrive/<thư mục raw>
 #
 # Quy tắc ánh xạ (bắt buộc đọc ghi chú QCVN trong classes.yaml):
 #   * Ánh xạ theo Ý NGHĨA & HÌNH DẠNG biển, không theo mã chữ máy móc.
-#     P.123a/b = Cấm rẽ trái/phải  (P.103a/b là Cấm ô tô rẽ — KHÔNG phải lớp 1/2)
+#     P.123a/b = Cấm rẽ trái/phải  (P.103a/b là Cấm ô tô rẽ - KHÔNG phải lớp 1/2)
 #     P.104 = Cấm xe mô tô; P.111a = Cấm xe gắn máy -> cùng lớp 4 cam_xe_mo_to
 #   * Lớp gộp nhiều nghĩa (VD "No turning" gồm cả rẽ trái/phải/quay đầu, "Max Speed" gồm mọi tốc độ)
 #     KHÔNG ánh xạ thẳng được -> để 'drop' (hoặc tách lớp thủ công trên Roboflow trước).
@@ -23,10 +22,9 @@
 #   stem            mỗi ảnh 1 nhóm (chỉ dùng khi các ảnh độc lập, không phải frame liên tiếp)
 #   regex:<pattern> khóa nhóm = nhóm bắt đầu tiên của regex trên tên file (không đuôi),
 #                   VD clip tự quay "q1_2026-11-20_000123.jpg" -> 'regex:^(.+)_\d+$'
-# ==============================================================================
 
 sources:
-  # Zalo AI Challenge 2020 — Traffic Sign Detection (COCO JSON, 7 lớp gộp).
+  # Zalo AI Challenge 2020 - Traffic Sign Detection (COCO JSON, 7 lớp gộp).
   # Tên lớp dưới đây theo mô tả cuộc thi, CHƯA kiểm tra trên file thật -> chạy --inspect để xác nhận.
   # Chỉ "No entry" ánh xạ thẳng được; các lớp còn lại gộp nhiều loại biển nên phải 'drop'.
   - name: zalo2020
@@ -56,7 +54,7 @@ sources:
   #   - Ảnh image_N cũng là frame video; vài clip IMG_xxxx liền nhau quay cùng đoạn đường
   #     -> scene_merge gộp ảnh liền kề giống nhau (ngưỡng 0.6, đã kiểm tra trực quan).
   #   - P.245a (1 biển) thực chất là biển "ĐI CHẬM" (W.245a) bị gán nhầm mã.
-  #   - P.123a: 2/13 biển có hình ô tô (nhãn lẫn P.103) — chấp nhận, số lượng rất nhỏ.
+  #   - P.123a: 2/13 biển có hình ô tô (nhãn lẫn P.103) - chấp nhận, số lượng rất nhỏ.
   #   - P.124b (Cấm ô tô quay đầu), P.103a/b/c (Cấm ô tô rẽ) để 'drop' -> thành mẫu âm khó, đúng ý đồ.
   - name: roboflow_vn
     enabled: true
@@ -88,7 +86,7 @@ sources:
   # Ảnh 0001..3216 là frame video liên tiếp: 93% cặp ảnh kề có độ giống >= 0.6 (cặp ngẫu nhiên: trung vị 0.16)
   # -> group: stem + scene_merge để mỗi đoạn đường nằm trọn 1 split. Bỏ split_dataset/ có sẵn (chia theo ảnh, rò rỉ).
   # Ánh xạ đã kiểm tra trực quan bằng ảnh cắt bbox (19/11/2026). Không có R.301a, W.209.
-  #   - ⚠️ CẦN NHÓM XÁC NHẬN (dataset v2): P.111 "Cấm xe hai và ba bánh" = hình xe máy + xe ba bánh bị gạch.
+  #   - [Cảnh báo] CẦN NHÓM XÁC NHẬN (dataset v2): P.111 "Cấm xe hai và ba bánh" = hình xe máy + xe ba bánh bị gạch.
   #     Đang ánh xạ vào lớp 4 cam_xe_mo_to theo Ý NGHĨA (người đi xe máy bị cấm, cùng quy tắc P.111a ở
   #     classes.yaml). Hệ quả: 465/549 biển lớp 4 có hình P.111, chỉ 84 biển hình P.104 (1 xe máy).
   #     Nếu nhóm muốn lớp 4 chỉ gồm hình P.104 -> đổi "P.111" thành drop (lớp 4 còn ~84 biển, vẫn >= 40).

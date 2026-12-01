@@ -48,7 +48,7 @@ IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 
 # Roboflow: "<goc>_jpg.rf.<hash>.jpg". Frame video:
 #   "<clip>_mp4-0012"      (Roboflow tự cắt video)
-#   "<clip>-MOV_out0012"   (ffmpeg "out%04d" — dataset Vietnam-Traffic-Sign-Detection v6)
+#   "<clip>-MOV_out0012"   (ffmpeg "out%04d" - dataset Vietnam-Traffic-Sign-Detection v6)
 #   "<clip>_frame_0012"
 ROBOFLOW_SUFFIX = re.compile(r"_(jpe?g|png|bmp|webp)\.rf\.[0-9a-f]+$", re.IGNORECASE)
 VIDEO_FRAME = re.compile(
@@ -56,7 +56,7 @@ VIDEO_FRAME = re.compile(
 )
 
 
-# ------------------------------------------------------------------------- data model
+# data model
 
 
 @dataclass
@@ -96,7 +96,7 @@ class SourceStats:
     warnings: list[str] = field(default_factory=list)
 
 
-# ----------------------------------------------------------------------- config / IO
+# config / IO
 
 
 def load_yaml(path: Path) -> Any:
@@ -164,7 +164,7 @@ def clip_box(class_id: int, x1: float, y1: float, x2: float, y2: float) -> Box |
     return Box(class_id, (x1 + x2) / 2, (y1 + y2) / 2, x2 - x1, y2 - y1)
 
 
-# ----------------------------------------------------------------------------- readers
+# readers
 # Mỗi reader trả về iterator (ảnh, [(tên lớp nguồn, x1, y1, x2, y2 chuẩn hóa 0..1)]).
 
 RawAnn = tuple[str, float, float, float, float]
@@ -250,7 +250,7 @@ def iter_source(spec: dict, base: Path) -> Iterable[tuple[Path, list[RawAnn]]]:
     raise ValueError(f"Nguồn '{spec.get('name')}': format '{fmt}' không hỗ trợ (yolo | coco)")
 
 
-# ------------------------------------------------------------------ scene / overrides
+# scene / overrides
 
 
 def natural_key(text: str) -> list[Any]:
@@ -258,7 +258,7 @@ def natural_key(text: str) -> list[Any]:
 
 
 def scene_feature(path: Path) -> np.ndarray:
-    """Vector đặc trưng phần trên ảnh (bỏ 45% dưới — tay lái/gương xe giống nhau ở mọi cảnh)."""
+    """Vector đặc trưng phần trên ảnh (bỏ 45% dưới - tay lái/gương xe giống nhau ở mọi cảnh)."""
     image = cv2.imdecode(np.fromfile(str(path), dtype=np.uint8), cv2.IMREAD_GRAYSCALE)
     if image is None:
         raise ValueError(f"Không đọc được ảnh: {path}")
@@ -270,7 +270,7 @@ def scene_feature(path: Path) -> np.ndarray:
 
 def merge_scenes(paths: list[Path], groups: dict[Path, str], threshold: float) -> tuple[dict[Path, str], int]:
     """Gộp nhóm của các ảnh liền kề (theo thứ tự tên tự nhiên) có nội dung giống nhau >= threshold.
-    Bắt các cảnh bị cắt thành nhiều clip/ảnh rời — nguồn rò rỉ mà quy tắc theo tên file không thấy."""
+    Bắt các cảnh bị cắt thành nhiều clip/ảnh rời - nguồn rò rỉ mà quy tắc theo tên file không thấy."""
     ordered = sorted(paths, key=lambda p: natural_key(p.stem))
     parent = {g: g for g in set(groups.values())}
 
@@ -304,7 +304,7 @@ def load_overrides(path: Path) -> dict[tuple[str, int], tuple[str, str]]:
     return overrides
 
 
-# ----------------------------------------------------------------------------- collect
+# collect
 
 
 def collect(
@@ -321,7 +321,7 @@ def collect(
             raise ValueError(f"Tên nguồn '{name}' chỉ được chứa chữ, số, '_' hoặc '-' (dùng làm tiền tố tên file)")
         mapping = {str(k): resolve_target(v, class_names) for k, v in (spec.get("map") or {}).items()}
         if not any(v is not None for v in mapping.values()):
-            raise ValueError(f"Nguồn '{name}' chưa ánh xạ lớp nào — chạy --inspect rồi điền 'map'")
+            raise ValueError(f"Nguồn '{name}' chưa ánh xạ lớp nào - chạy --inspect rồi điền 'map'")
         rule = spec.get("group", "auto")
         # Lớp nguồn chứa biển thuộc 12 lớp nhưng chưa tách được nhãn (VD P.127 gộp mọi tốc độ):
         # bỏ cả ảnh, vì giữ ảnh mà bỏ nhãn sẽ dạy model coi biển đó là nền.
@@ -380,7 +380,7 @@ def collect(
             samples.append(sample)
         st.overrides_applied = applied
         if applied != len(overrides):
-            st.warnings.append(f"label_overrides: chỉ áp dụng {applied}/{len(overrides)} dòng — "
+            st.warnings.append(f"label_overrides: chỉ áp dụng {applied}/{len(overrides)} dòng - "
                                "kiểm tra tên ảnh/box_index có khớp phiên bản dataset")
     return samples, stats
 
@@ -400,11 +400,11 @@ def select_backgrounds(samples: list[Sample], ratio: float, seed: int, stats: di
     return positives + kept
 
 
-# ------------------------------------------------------------------------------- split
+# split
 
 
 def _sq_error_delta(n: float, current: float, target: float) -> float:
-    """Mức tăng của (current - target)^2 / target khi thêm n — chuẩn hóa theo mục tiêu để split nhỏ
+    """Mức tăng của (current - target)^2 / target khi thêm n - chuẩn hóa theo mục tiêu để split nhỏ
     (test 10%) cũng được phủ đủ lớp hiếm, đồng thời phạt việc dồn cả nhóm lớn vào split nhỏ."""
     return (n * n + 2 * n * (current - target)) / target
 
@@ -447,7 +447,7 @@ def split_groups(samples: list[Sample], ratios: tuple[float, float, float], seed
     return assignment
 
 
-# ------------------------------------------------------------------------------ export
+# export
 
 
 def export(assignment: dict[str, list[Sample]], out: Path) -> None:
@@ -469,7 +469,7 @@ def export(assignment: dict[str, list[Sample]], out: Path) -> None:
 
 
 def data_yaml_text(class_names: dict[int, str], dataset_path: str | None) -> str:
-    header = "# Sinh tự động bởi 01_dataset/remap_and_split.py — KHÔNG sửa tay, chạy lại script.\n"
+    header = "# Sinh tự động bởi 01_dataset/remap_and_split.py - KHÔNG sửa tay, chạy lại script.\n"
     config: dict[str, Any] = {}
     if dataset_path:
         config["path"] = dataset_path
@@ -498,13 +498,13 @@ def write_summary(
                 widths[b.class_id].append(b.w)
 
     lines = [
-        "# BÁO CÁO PHÂN BỐ DATASET 12 LỚP — CE340 ([K1])",
+        "# Báo cáo phân bố Dataset 12 lớp - CE340 ([K1])",
         "",
         "> Sinh tự động bởi `01_dataset/remap_and_split.py`. Ảnh lưu trên Drive/Roboflow, không đưa lên GitHub.",
         "",
         f"* **Thư mục dataset:** `{args.out.resolve()}`",
         f"* **Tỉ lệ chia (theo nhóm chống rò rỉ frame):** "
-        f"{' / '.join(f'{r:.0%}' for r in args.ratios)} — seed `{args.seed}`",
+        f"{' / '.join(f'{r:.0%}' for r in args.ratios)} - seed `{args.seed}`",
         f"* **Tổng:** `{all_images}` ảnh, `{sum(total.values())}` biển, "
         f"`{sum(n_groups.values())}` nhóm",
         "",
@@ -547,15 +547,15 @@ def write_summary(
         lines += [
             f"### `{name}`",
             "",
-            f"* Ảnh đọc được: `{st.images}` — giữ `{st.kept_images}` (trong đó `{st.background_images}` ảnh nền), "
+            f"* Ảnh đọc được: `{st.images}` - giữ `{st.kept_images}` (trong đó `{st.background_images}` ảnh nền), "
             f"trùng lặp bị loại `{st.duplicates}`",
             f"* Gộp cảnh liền kề giống nhau (`scene_merge`): `{st.scene_merges}` lần; "
             f"nhãn sửa tay (`label_overrides`): `{st.overrides_applied}` biển",
             "* Ảnh bị loại do chứa lớp chưa tách nhãn (`exclude_if_present`): "
-            + (", ".join(f"`{k}`: {v} ảnh" for k, v in st.excluded.most_common()) or "—"),
-            "* Ánh xạ: " + (", ".join(f"`{k}`: {v}" for k, v in sorted(st.mapped.items())) or "—"),
+            + (", ".join(f"`{k}`: {v} ảnh" for k, v in st.excluded.most_common()) or "-"),
+            "* Ánh xạ: " + (", ".join(f"`{k}`: {v}" for k, v in sorted(st.mapped.items())) or "-"),
             "* Lớp nguồn bị bỏ (không thuộc 12 lớp): "
-            + (", ".join(f"`{k}`: {v}" for k, v in st.dropped.most_common()) or "—"),
+            + (", ".join(f"`{k}`: {v}" for k, v in st.dropped.most_common()) or "-"),
             "",
         ]
         warnings.extend(f"[{name}] {w}" for w in st.warnings[:20])
@@ -564,16 +564,16 @@ def write_summary(
     if group_sizes:
         group, size = group_sizes.most_common(1)[0]
         if size > 0.15 * all_images:
-            warnings.append(f"Nhóm '{group}' chiếm {size}/{all_images} ảnh — split có thể lệch, "
+            warnings.append(f"Nhóm '{group}' chiếm {size}/{all_images} ảnh - split có thể lệch, "
                             "xem lại quy tắc 'group' của nguồn")
 
-    lines += ["## 4. Cảnh báo", ""] + ([f"* ⚠️ {w}" for w in warnings] or ["* Không có."]) + [""]
+    lines += ["## 4. Cảnh báo", ""] + ([f"* [Cảnh báo] {w}" for w in warnings] or ["* Không có."]) + [""]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines), encoding="utf-8")
     return warnings
 
 
-# ----------------------------------------------------------------------------- inspect
+# inspect
 
 
 def inspect_sources(sources: list[dict], base: Path) -> str:
@@ -595,7 +595,7 @@ def inspect_sources(sources: list[dict], base: Path) -> str:
     return "\n".join(out)
 
 
-# --------------------------------------------------------------------------------- CLI
+# CLI
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -638,7 +638,7 @@ def main(argv: list[str] | None = None) -> int:
     else:
         sources = [s for s in sources if s.get("enabled", True)]
     if not sources:
-        raise SystemExit(f"Không có nguồn nào đang bật trong {args.sources} — đặt 'enabled: true' "
+        raise SystemExit(f"Không có nguồn nào đang bật trong {args.sources} - đặt 'enabled: true' "
                          "cho nguồn đã tải về (hoặc dùng --only <tên>)")
     base = (args.raw_root or args.sources.parent).resolve()
 
@@ -650,7 +650,7 @@ def main(argv: list[str] | None = None) -> int:
     samples, stats = collect(sources, base, class_names, sources_dir=args.sources.parent.resolve())
     samples = select_backgrounds(samples, args.background_ratio, args.seed, stats)
     if not any(s.boxes for s in samples):
-        raise SystemExit("Không còn biển nào sau ánh xạ — kiểm tra lại 'map' trong sources.yaml")
+        raise SystemExit("Không còn biển nào sau ánh xạ - kiểm tra lại 'map' trong sources.yaml")
     assignment = split_groups(samples, tuple(args.ratios), args.seed)
 
     export(assignment, args.out)

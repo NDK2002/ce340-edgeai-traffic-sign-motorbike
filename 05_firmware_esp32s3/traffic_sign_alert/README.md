@@ -1,4 +1,4 @@
-# traffic_sign_alert — Firmware cảnh báo biển báo (bản demo)
+# traffic_sign_alert - Firmware cảnh báo biển báo (bản demo)
 
 Chương trình chạy thật trên bo **ESP32-S3-CAM N16R8**: nhìn biển báo → báo cho người lái. Khác với `mock_inference_test/` (chỉ để đo số liệu), đây là firmware dùng khi demo.
 
@@ -45,7 +45,7 @@ Nếu model là YOLO (nhánh ONNX, ảnh `[0, 1]`) thì thêm `-DCE340_REAL_MODE
 
 ## Hoạt động thế nào
 
-- **Hai việc chạy song song trên 2 nhân CPU:** nhân 1 lo nhận diện, nhân 0 lo OLED/LED/buzzer — tiếng bíp không làm chậm nhận diện.
+- **Hai việc chạy song song trên 2 nhân CPU:** nhân 1 lo nhận diện, nhân 0 lo OLED/LED/buzzer - tiếng bíp không làm chậm nhận diện.
 - **Chống báo nhầm** (T9 trong [file tình huống](../../06_reports_slides/tinh_huong_thuc_te_va_tieu_chi_danh_gia.md)):
   - Cùng một biển phải xuất hiện **3 khung liên tiếp** với điểm ≥ 0,6 mới báo.
   - Biển còn trong khung hình thì **không báo lại**; cùng biển đó không báo lại trong **10 giây**.
@@ -55,7 +55,7 @@ Nếu model là YOLO (nhánh ONNX, ảnh `[0, 1]`) thì thêm `-DCE340_REAL_MODE
 - **Camera bị che** (T8): ảnh quá tối hoặc quá phẳng liên tục 2 giây → OLED hiện "CAMERA BI CHE", LED sáng liên tục, tạm ngừng nhận diện; ảnh tốt lại 1 giây thì tự trở lại.
 - **Nút GPIO47:** bấm để tắt/bật tiếng buzzer.
 
-Các con số trên (3 khung, 0,6, 10 giây, ngưỡng tối/mờ) nằm ở đầu `src/alert_policy.h` và `src/frame_quality.h`. **Chưa hiệu chỉnh trên bo thật** — xem mục "Khi có bo" bên dưới.
+Các con số trên (3 khung, 0,6, 10 giây, ngưỡng tối/mờ) nằm ở đầu `src/alert_policy.h` và `src/frame_quality.h`. **Chưa hiệu chỉnh trên bo thật** - xem mục "Khi có bo" bên dưới.
 
 ## Build / nạp / xem log
 
@@ -71,14 +71,14 @@ Các con số trên (3 khung, 0,6, 10 giây, ngưỡng tối/mờ) nằm ở đ�
 ./05_firmware_esp32s3/pio.sh traffic_sign_alert device monitor | tee alert_log.txt
 ```
 
-Build đã kiểm chứng: **SUCCESS**, RAM 8,9%, Flash ~577 KB / 6 MB. **Đã chạy thực nghiệm trên bo thật `ESP32-S3-CAM N16R8` ngày 28/11** với model giả (OLED `0x3C` hiển thị màn hình chờ & cảnh báo "CAMERA BI CHE", ~5,6 FPS — xem [kết quả](../mock_inference_test/results/smoke_2026-11-28.md)); chờ `traffic_sign_model_int8.h` thật từ Sơn.
+Build đã kiểm chứng: **SUCCESS**, RAM 8,9%, Flash ~577 KB / 6 MB. **Đã chạy thực nghiệm trên bo thật `ESP32-S3-CAM N16R8` ngày 28/11** với model giả (OLED `0x3C` hiển thị màn hình chờ & cảnh báo "CAMERA BI CHE", ~5,6 FPS - xem [kết quả](../mock_inference_test/results/smoke_2026-11-28.md)); chờ `traffic_sign_model_int8.h` thật từ Sơn.
 
 ## Log để đánh giá demo
 
 | Dòng | Khi nào | Cột |
 |---|---|---|
 | `CSV,sensor,...` | lúc khởi động | tên cảm biến camera thật (`OV2640` / `OV3660` / `OV5640`), mã PID |
-| `CSV,i2c,...` | lúc khởi động | cổng I2C và các địa chỉ trả lời — OLED đúng dây sẽ có `0x3C` |
+| `CSV,i2c,...` | lúc khởi động | cổng I2C và các địa chỉ trả lời - OLED đúng dây sẽ có `0x3C` |
 | `CSV,status,...` | mỗi giây | `t_ms, fps, top, score, brightness, sharpness, blocked, speed_class` |
 | `CSV,alert,...` | mỗi lần cảnh báo | `t_ms, class, qcvn, score` |
 | `CSV,blocked,...` | khi camera bị che / hết che | `t_ms, state` |
@@ -87,9 +87,9 @@ Khi phát lại video đường phố trước camera (Mục 7.1 file tình hu�
 
 ## Mô phỏng khi chưa có bo
 
-Camera không mô phỏng được, nên thay bằng **kịch bản** trong [`src/sim_scenario.h`](src/sim_scenario.h): mỗi bước quy định ảnh giả (bình thường / tối đen như bị che) và "model nhìn thấy biển gì, điểm bao nhiêu". Phần còn lại — đo độ sáng/độ nét, phát hiện camera bị che, quy tắc chống báo nhầm, OLED/LED/buzzer — là **code thật**. Kịch bản ~30 giây gồm: biển thoáng qua 2 khung, điểm thấp, biển cấm thật, gặp lại trong 10 giây, biển tốc độ 50, đi chậm, lấy tay che camera, biển tốc độ 40.
+Camera không mô phỏng được, nên thay bằng **kịch bản** trong [`src/sim_scenario.h`](src/sim_scenario.h): mỗi bước quy định ảnh giả (bình thường / tối đen như bị che) và "model nhìn thấy biển gì, điểm bao nhiêu". Phần còn lại - đo độ sáng/độ nét, phát hiện camera bị che, quy tắc chống báo nhầm, OLED/LED/buzzer - là **code thật**. Kịch bản ~30 giây gồm: biển thoáng qua 2 khung, điểm thấp, biển cấm thật, gặp lại trong 10 giây, biển tốc độ 50, đi chậm, lấy tay che camera, biển tốc độ 40.
 
-**Cách 1 — chạy ngay trên máy tính (không cần cài gì thêm):**
+**Cách 1 - chạy ngay trên máy tính (không cần cài gì thêm):**
 
 ```bash
 c++ -std=c++17 -I05_firmware_esp32s3/traffic_sign_alert/src -I05_firmware_esp32s3/peripherals_test/src 05_firmware_esp32s3/traffic_sign_alert/host_tests/sim_run.cpp -o /tmp/sim_run && /tmp/sim_run
@@ -97,14 +97,14 @@ c++ -std=c++17 -I05_firmware_esp32s3/traffic_sign_alert/src -I05_firmware_esp32s
 
 In ra dòng thời gian "lúc nào OLED hiện gì, LED/còi làm gì", cuối cùng tự kiểm tra: phải có đúng 4 lần cảnh báo + 1 lần báo camera bị che. Hiện **đúng như mong đợi**.
 
-**Cách 2 — xem màn hình OLED, LED, còi chạy trên Wokwi (VS Code):**
+**Cách 2 - xem màn hình OLED, LED, còi chạy trên Wokwi (VS Code):**
 
 1. Cài extension **Wokwi Simulator** trong VS Code, đăng nhập Wokwi và lấy license miễn phí theo hướng dẫn của extension.
 2. Build bản mô phỏng (không dùng camera, không dùng PSRAM):
    ```bash
    ./05_firmware_esp32s3/pio.sh traffic_sign_alert run -e wokwi
    ```
-3. Mở thư mục `~/ce340-build/05_firmware_esp32s3/traffic_sign_alert` trong VS Code (firmware nằm ở thư mục gương do `pio.sh` tạo), mở `diagram.json` → bấm ▶. Sơ đồ mạch giống `peripherals_test` của Hôn.
+3. Mở thư mục `~/ce340-build/05_firmware_esp32s3/traffic_sign_alert` trong VS Code (firmware nằm ở thư mục gương do `pio.sh` tạo), mở `diagram.json` → bấm Play. Sơ đồ mạch giống `peripherals_test` của Hôn.
 4. Log Serial có thêm dòng `CSV,sim,...` báo đang ở bước nào của kịch bản để đối chiếu với màn hình.
 
 Build bản Wokwi đã kiểm chứng: **SUCCESS**. **Chưa chạy thử trên Wokwi** (máy chưa cài extension). `pio.sh traffic_sign_alert` / `run -t upload` mặc định vẫn chỉ build và nạp bản cho bo thật.
@@ -115,7 +115,7 @@ Build bản Wokwi đã kiểm chứng: **SUCCESS**. **Chưa chạy thử trên W
 c++ -std=c++17 -I05_firmware_esp32s3/traffic_sign_alert/src 05_firmware_esp32s3/traffic_sign_alert/host_tests/test_logic.cpp -o /tmp/test_logic && /tmp/test_logic
 ```
 
-10 bài kiểm thử cho quy tắc chống báo nhầm (cần 3 khung, chỉ báo 1 lần, khoảng chờ 10 giây, nhớ biển tốc độ…) và phát hiện camera bị che — hiện **đạt cả 10**.
+10 bài kiểm thử cho quy tắc chống báo nhầm (cần 3 khung, chỉ báo 1 lần, khoảng chờ 10 giây, nhớ biển tốc độ…) và phát hiện camera bị che - hiện **đạt cả 10**.
 
 ```bash
 c++ -std=c++17 -O2 -I05_firmware_esp32s3/traffic_sign_alert/src 05_firmware_esp32s3/traffic_sign_alert/host_tests/test_model_output.cpp -o /tmp/test_model_output && /tmp/test_model_output
@@ -142,5 +142,5 @@ Hiện **đạt cả 16**. Sinh lại dữ liệu đối chiếu (cần `tensorf
 
 ## Lưu ý kỹ thuật
 
-- Buzzer (driver của Hôn) dùng `LEDC_TIMER_0 / CHANNEL_0`, nên camera ở đây dùng `LEDC_TIMER_1 / CHANNEL_1` — trùng nhau thì camera mất xung clock.
+- Buzzer (driver của Hôn) dùng `LEDC_TIMER_0 / CHANNEL_0`, nên camera ở đây dùng `LEDC_TIMER_1 / CHANNEL_1` - trùng nhau thì camera mất xung clock.
 - Camera dùng I2C1, OLED dùng I2C0, cả hai dùng driver I2C "legacy" (đặt trong `sdkconfig.defaults`). Trộn driver I2C cũ và mới sẽ làm ESP-IDF dừng ngay khi khởi động.

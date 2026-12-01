@@ -1,8 +1,8 @@
-# Báo cáo smoke-test AI — Tuần 4
+# Báo cáo smoke-test AI - Tuần 4
 
-**Người phụ trách:** Phạm Thành Trung (`26410141`)
-**Ngày chạy:** 18/11/2026
-**Mục đích:** xác nhận các pipeline huấn luyện, benchmark và export chạy được với mock assets. Đây không phải kết quả benchmark trên dataset thật.
+Người phụ trách: Phạm Thành Trung (`26410141`)  
+Ngày chạy: 18/11/2026  
+Mục đích: xác nhận các pipeline huấn luyện, benchmark và export chạy được với bộ ảnh mẫu. Đây không phải kết quả benchmark trên dataset thật.
 
 ## Cấu hình chạy
 
@@ -45,5 +45,5 @@ Run đầy đủ nằm tại `03_models_benchmark/runs/`; handoff mock gọn đ�
 - **[T2] Mock training/benchmark:** chạy smoke-test cả ba mô hình, sinh metric, confusion matrix và model artifacts; ONNX checker/Runtime, Keras/SavedModel inference và TFMOT wrapper đã qua kiểm tra.
 - **Cần chốt tên baseline YOLOv5:** checkpoint dùng hiện tại là YOLOv5u nano (`yolov5nu.pt`) để thay alias `yolov5-tiny`; nếu rubric yêu cầu một kiến trúc/checkpoint khác thì đổi weights và chạy lại benchmark trước khi nộp.
 - **Handoff TinyML:** có ONNX cho hai nhánh PyTorch và Keras/SavedModel cho nhánh TensorFlow. Bước pruning/INT8 và xác nhận op trên TFLM thuộc phần Sơn/Duy.
-- **Còn bước đồng bộ bên ngoài workspace:** mock artifacts có sẵn trong `mock_outputs/` để bàn giao tại máy này; chưa tải lên Google Drive vì workspace không có Drive connector/mount. Hãy chuyển artifacts lên Drive nếu nhóm cần truy cập từ Colab/máy khác.
+- Đồng bộ lên Google Drive: các file mẫu đã gom trong `mock_outputs/` ở máy cục bộ; cần tải lên Google Drive nếu các thành viên khác dùng trên Colab.
 - **Còn cần cho Tuần 5:** thay mock bằng dataset thật, chia train/val/test độc lập theo nguồn/video, huấn luyện baseline đủ epochs, chốt threshold bằng validation rồi đánh giá test một lần.

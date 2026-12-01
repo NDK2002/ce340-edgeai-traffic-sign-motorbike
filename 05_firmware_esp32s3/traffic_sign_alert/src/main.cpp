@@ -1,4 +1,4 @@
-// Firmware cảnh báo biển báo — CE340 Edge AI Traffic Sign (ESP32-S3-CAM N16R8)
+// Firmware cảnh báo biển báo - CE340 Edge AI Traffic Sign (ESP32-S3-CAM N16R8)
 //
 // Đây là chương trình demo thật (khác mock_inference_test chỉ để đo):
 //   camera → cắt vùng ROI góc trên-phải → model (classifier hoặc MobileNetV2-SSD, tự nhận) → quy tắc chống báo nhầm → OLED + LED + buzzer
@@ -53,7 +53,7 @@ namespace {
 
 const char *TAG = "alert";
 
-// ---------------- Cấu hình ----------------
+// Cấu hình
 constexpr size_t kAppModel = 0;               // chỉ số trong kModels (models.h)
 constexpr framesize_t kFrame = FRAMESIZE_VGA; // phương án C: cắt ROI từ VGA
 constexpr int kRoiSide = 160;                 // 0 = dùng cả khung hình rồi thu nhỏ (phương án A)
@@ -62,7 +62,7 @@ constexpr int64_t kStatusPeriodUs = 1000000;  // in CSV,status và cập nhật 
 constexpr size_t kProbeArenaSize = 2 * 1024 * 1024;
 constexpr int kNumSignClasses = 12;            // 12 lớp trong classes.yaml (lớp nền / "không phải biển" nằm sau)
 
-// ---------------- Thông điệp giữa 2 task ----------------
+// Thông điệp giữa 2 task
 enum class MsgKind : uint8_t { kSign, kBlocked, kUnblocked };
 struct AlertMsg {
   MsgKind kind;
@@ -77,7 +77,7 @@ struct StatusMsg {
 QueueHandle_t g_alert_q = nullptr;
 QueueHandle_t g_status_q = nullptr;  // hộp thư 1 phần tử, ghi đè (xQueueOverwrite)
 
-// ---------------- Ngoại vi (driver của Hôn) ----------------
+// Ngoại vi (driver của Hôn)
 ce340::SH1106Oled g_oled(I2C_NUM_0, PIN_OLED_SDA, PIN_OLED_SCL);
 ce340::BuzzerAlert g_buzzer(PIN_BUZZER);  // dùng LEDC_TIMER_0 / CHANNEL_0
 ce340::LedAlert g_led(static_cast<gpio_num_t>(PIN_ALERT_LED));
@@ -89,7 +89,7 @@ uint32_t now_ms() { return static_cast<uint32_t>(esp_timer_get_time() / 1000); }
 
 bool is_high(int cls) { return std::strcmp(kSigns[cls].alert_level, "high") == 0; }
 
-// ---------------- Màn hình OLED ----------------
+// Màn hình OLED
 
 void draw_status_bar(const StatusMsg &st) {
   char line[32];
@@ -149,7 +149,7 @@ void render_message(const char *l1, const char *l2) {
   g_oled.update();
 }
 
-// ---------------- Task cảnh báo (core 0) ----------------
+// Task cảnh báo (core 0)
 
 void alert_task(void *) {
   StatusMsg st;
@@ -215,7 +215,7 @@ void alert_task(void *) {
   }
 }
 
-// ---------------- Camera ----------------
+// Camera
 
 bool init_camera() {
 #if CE340_SIM
@@ -253,14 +253,14 @@ bool init_camera() {
   c.grab_mode = CAMERA_GRAB_LATEST;
   const esp_err_t err = esp_camera_init(&c);
   if (err != ESP_OK) {
-    ESP_LOGE(TAG, "Camera init lỗi 0x%x — kiểm tra cáp camera / board_pins.h", err);
+    ESP_LOGE(TAG, "Camera init lỗi 0x%x - kiểm tra cáp camera / board_pins.h", err);
     return false;
   }
   ce340::tune_camera_sensor();  // OV2640 / OV3660 / OV5640: in tên + chỉnh chiều ảnh
   return true;
 }
 
-// ---------------- Tiền xử lý (cùng cách với mock_inference_test) ----------------
+// Tiền xử lý (cùng cách với mock_inference_test)
 
 struct InputSpec {
   int w = 0, h = 0, c = 0;
@@ -342,7 +342,7 @@ bool preprocess(const camera_fb_t *fb, const InputSpec &s, const PixelLut &lut, 
   }
 }
 
-// ---------------- Giải mã đầu ra (model_output.h) ----------------
+// Giải mã đầu ra (model_output.h)
 
 ce340::TensorView view_of(const TfLiteTensor *t) {
   ce340::TensorView v;
@@ -397,7 +397,7 @@ ce340::Detection decode(tflite::MicroInterpreter *interp) {
   return ce340::classify(view_of(interp->output(0)));
 }
 
-// ---------------- Model ----------------
+// Model
 
 using OpResolver = tflite::MicroMutableOpResolver<24>;
 
@@ -450,7 +450,7 @@ tflite::MicroInterpreter *load_model(const ModelEntry &m) {
     heap_caps_free(probe);
   }
   if (used == 0) {
-    ESP_LOGE(TAG, "[%s] AllocateTensors() lỗi — thiếu op? xem resolver()", m.name);
+    ESP_LOGE(TAG, "[%s] AllocateTensors() lỗi - thiếu op? xem resolver()", m.name);
     return nullptr;
   }
   const size_t size = used + used / 10 + 1024;
@@ -467,7 +467,7 @@ tflite::MicroInterpreter *load_model(const ModelEntry &m) {
   return interp;
 }
 
-// ---------------- Task nhận diện (core 1) ----------------
+// Task nhận diện (core 1)
 
 void inference_task(void *arg) {
   auto *interp = static_cast<tflite::MicroInterpreter *>(arg);

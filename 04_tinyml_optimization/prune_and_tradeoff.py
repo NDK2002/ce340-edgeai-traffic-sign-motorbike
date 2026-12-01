@@ -266,7 +266,7 @@ def format_markdown_table(
         comp_pct = (1.0 - p.model_size_kb / baseline_size) * 100.0 if baseline_size > 0 else 0.0
         map_delta = p.map_05 - baseline_map
         in_frontier = (p.variant in frontier_set) if frontier_is_str else (p in frontier_set)
-        is_pareto = "✅" if in_frontier else "—"
+        is_pareto = "Có" if in_frontier else "-"
         cells = [
             f"`{p.variant}`",
             p.quantized,
@@ -279,9 +279,9 @@ def format_markdown_table(
             f"{p.fps:.2f}",
         ]
         if has_arena:
-            cells.append(f"{p.arena_kb:.1f}" if p.arena_kb is not None else "—")
+            cells.append(f"{p.arena_kb:.1f}" if p.arena_kb is not None else "-")
         if has_current:
-            cells.append(f"{p.current_ma:.1f}" if p.current_ma is not None else "—")
+            cells.append(f"{p.current_ma:.1f}" if p.current_ma is not None else "-")
         cells.append(is_pareto)
         lines.append("| " + " | ".join(cells) + " |")
     return "\n".join(lines)

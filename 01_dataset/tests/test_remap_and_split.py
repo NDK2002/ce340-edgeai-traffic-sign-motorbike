@@ -1,4 +1,4 @@
-"""Kiểm thử remap_and_split.py — chạy: python -m pytest 01_dataset/tests -q"""
+"""Kiểm thử remap_and_split.py - chạy: python -m pytest 01_dataset/tests -q"""
 
 from __future__ import annotations
 

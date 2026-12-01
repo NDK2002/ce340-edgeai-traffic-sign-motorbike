@@ -25,7 +25,7 @@ case "$MIRROR" in *" "*) echo "CE340_BUILD_DIR không được có dấu cách: 
 
 mkdir -p "$MIRROR/01_dataset" "$MIRROR/04_tinyml_optimization" "$MIRROR/05_firmware_esp32s3"
 
-# Model mock và model thật (chỉ file .h/.tflite) — giữ đúng cấu trúc thư mục để đường dẫn tương đối không đổi
+# Model mock và model thật (chỉ file .h/.tflite) - giữ đúng cấu trúc thư mục để đường dẫn tương đối không đổi
 rsync -a --delete "$REPO/01_dataset/mock_assets" "$MIRROR/01_dataset/"
 rsync -a --delete --include '*/' --include '*.h' --include '*.tflite' --exclude '*' \
   "$REPO/04_tinyml_optimization/" "$MIRROR/04_tinyml_optimization/"
@@ -46,5 +46,5 @@ cd "$MIRROR/05_firmware_esp32s3/$PROJECT"
 # Đưa file khoá phiên bản thư viện về repo để commit (cả nhóm build ra giống nhau)
 if [ -f dependencies.lock ] && ! cmp -s dependencies.lock "$SRC/dependencies.lock"; then
   cp dependencies.lock "$SRC/dependencies.lock"
-  echo ">> Đã cập nhật $PROJECT/dependencies.lock trong repo — nhớ commit file này"
+  echo ">> Đã cập nhật $PROJECT/dependencies.lock trong repo - nhớ commit file này"
 fi

@@ -95,9 +95,9 @@ def test_format_markdown_table_consistent_fp32_baseline_and_duplicate_variants()
     # Dòng fp32 phải là mốc 0.0% nén và +0.00% Δ mAP (không bị dòng INT8 1200 KB kéo lệch)
     assert "| `fp32` | FP32 | 0% | 1000.0 | 0.0% | 80.00% | +0.00% |" in rows[0]
     assert "| Arena (KB) | Dòng (mA) | Pareto |" in table
-    # Dòng dup đầu (Pareto) có ✅, dòng dup sau (bị trội) phải là —
-    assert rows[1].endswith("| ✅ |")
-    assert rows[2].endswith("| — |")
+    # Dòng dup đầu (Pareto) có Có, dòng dup sau (bị trội) phải là -
+    assert rows[1].endswith("| Có |")
+    assert rows[2].endswith("| - |")
 
 
 def test_plot_pareto_chart_and_cli_pareto_windows_encoding(tmp_path: Path):

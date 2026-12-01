@@ -1,4 +1,4 @@
-// [D2] Firmware benchmark — CE340 Edge AI Traffic Sign (ESP32-S3-CAM N16R8)
+// [D2] Firmware benchmark - CE340 Edge AI Traffic Sign (ESP32-S3-CAM N16R8)
 //
 // Chạy một lượt rồi in số liệu cho Chương 4 của báo cáo:
 //   1. Phần cứng: Flash, PSRAM, RAM trống, nhiệt độ chip, tốc độ ghi thẻ microSD.
@@ -45,7 +45,7 @@ namespace {
 
 const char *TAG = "ce340";
 
-// ---------------- Cấu hình đo ----------------
+// Cấu hình đo
 constexpr size_t kProbeArenaSize = 4 * 1024 * 1024;  // arena dò trong PSRAM để biết model cần bao nhiêu
 constexpr int kWarmupRuns = 3;
 constexpr int kTimedRuns = 20;
@@ -81,7 +81,7 @@ FILE *g_csv = nullptr;
 temperature_sensor_handle_t g_tsens = nullptr;
 size_t g_arena_needed[kNumModels] = {};
 
-// ---------------- Tiện ích ----------------
+// Tiện ích
 
 // In số liệu ra Serial và ghi thêm vào thẻ microSD (nếu có).
 void emit(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
@@ -138,7 +138,7 @@ void report_hardware(const char *stage) {
        (unsigned)(heap_caps_get_free_size(MALLOC_CAP_SPIRAM) / 1024), chip_temp_c());
 }
 
-// ---------------- Thẻ microSD ----------------
+// Thẻ microSD
 
 void init_sd() {
   esp_vfs_fat_sdmmc_mount_config_t mount = {};
@@ -157,7 +157,7 @@ void init_sd() {
   sdmmc_card_t *card = nullptr;
   const esp_err_t err = esp_vfs_fat_sdmmc_mount(kSdMount, &host, &slot, &mount, &card);
   if (err != ESP_OK) {
-    ESP_LOGW(TAG, "Không mount được microSD (0x%x) — số liệu chỉ in ra Serial", err);
+    ESP_LOGW(TAG, "Không mount được microSD (0x%x) - số liệu chỉ in ra Serial", err);
     return;
   }
   sdmmc_card_print_info(stdout, card);
@@ -165,7 +165,7 @@ void init_sd() {
   if (!g_csv) ESP_LOGW(TAG, "Không mở được /sdcard/bench.csv");
 }
 
-// Tốc độ ghi tuần tự — dùng để biết có kịp lưu ảnh camera ra thẻ khi chạy thử trên xe hay không.
+// Tốc độ ghi tuần tự - dùng để biết có kịp lưu ảnh camera ra thẻ khi chạy thử trên xe hay không.
 void sd_speed_test() {
   if (!g_csv) return;
   constexpr size_t kChunk = 4096;
@@ -187,10 +187,10 @@ void sd_speed_test() {
   heap_caps_free(buf);
 }
 
-// ---------------- TFLite Micro ----------------
+// TFLite Micro
 
 // Op cho các model phân loại thường gặp (CNN nhỏ, MobileNetV1/V2/V3). Model thiếu op thì
-// AllocateTensors() báo lỗi kèm tên op — thêm vào đây và tăng kích thước resolver nếu cần.
+// AllocateTensors() báo lỗi kèm tên op - thêm vào đây và tăng kích thước resolver nếu cần.
 using OpResolver = tflite::MicroMutableOpResolver<24>;
 
 OpResolver &resolver() {
@@ -268,7 +268,7 @@ void benchmark_models() {
   auto *probe = static_cast<uint8_t *>(
       heap_caps_aligned_alloc(16, kProbeArenaSize, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
   if (!probe) {
-    ESP_LOGE(TAG, "Không cấp phát được arena PSRAM — kiểm tra CONFIG_SPIRAM_MODE_OCT");
+    ESP_LOGE(TAG, "Không cấp phát được arena PSRAM - kiểm tra CONFIG_SPIRAM_MODE_OCT");
     return;
   }
   for (size_t i = 0; i < kNumModels; ++i) {
@@ -288,13 +288,13 @@ void benchmark_models() {
       bench_one(m, model, sram, sram_size, "sram");
       heap_caps_free(sram);
     } else {
-      ESP_LOGW(TAG, "[%s] SRAM trong không đủ %u B — model này phải chạy trên PSRAM", m.name, (unsigned)sram_size);
+      ESP_LOGW(TAG, "[%s] SRAM trong không đủ %u B - model này phải chạy trên PSRAM", m.name, (unsigned)sram_size);
     }
   }
   heap_caps_free(probe);
 }
 
-// ---------------- Camera ----------------
+// Camera
 
 // Độ phân giải camera đang dùng. Với ảnh thô RGB565, esp32-camera cấp frame buffer đúng bằng
 // kích thước lúc init; đổi độ phân giải bằng set_framesize() khi đang chạy làm driver loại bỏ
@@ -339,7 +339,7 @@ bool init_camera(framesize_t fs = FRAMESIZE_VGA) {
 
   const esp_err_t err = esp_camera_init(&config);
   if (err != ESP_OK) {
-    ESP_LOGE(TAG, "Camera init lỗi 0x%x — kiểm tra cáp camera hoặc sai pinout (board_pins.h)", err);
+    ESP_LOGE(TAG, "Camera init lỗi 0x%x - kiểm tra cáp camera hoặc sai pinout (board_pins.h)", err);
     return false;
   }
   static bool sensor_logged = false;
@@ -392,7 +392,7 @@ void benchmark_camera() {
   }
 }
 
-// ---------------- Tiền xử lý: crop ROI + resize + lượng tử hoá ----------------
+// Tiền xử lý: crop ROI + resize + lượng tử hoá
 
 struct InputSpec {
   int w = 0, h = 0, c = 0;
@@ -499,7 +499,7 @@ int argmax(const TfLiteTensor *out) {
   return best;
 }
 
-// ---------------- Pipeline đầu-cuối ----------------
+// Pipeline đầu-cuối
 
 struct StepTimes {
   int64_t capture_us = 0, preproc_us = 0, invoke_us = 0;
@@ -561,7 +561,7 @@ void run_soak(tflite::MicroInterpreter &interp, const ModelEntry &m, const Input
   if (kSoakSeconds <= 0) return;
   const PipelineCfg &cfg = kPipelineCfgs[kSoakCfg];
   if (!set_frame(cfg.frame)) return;
-  ESP_LOGI(TAG, "Soak %d giây với %s/%s — đọc dòng mA trên USB tester trong lúc này", kSoakSeconds, m.name, cfg.name);
+  ESP_LOGI(TAG, "Soak %d giây với %s/%s - đọc dòng mA trên USB tester trong lúc này", kSoakSeconds, m.name, cfg.name);
 
   const int64_t start = esp_timer_get_time();
   const int64_t end = start + static_cast<int64_t>(kSoakSeconds) * 1000000;
@@ -623,7 +623,7 @@ void benchmark_pipeline_and_soak() {
 }  // namespace
 
 extern "C" void app_main(void) {
-  ESP_LOGI(TAG, "===== CE340 [D2] bench — %u model =====", (unsigned)kNumModels);
+  ESP_LOGI(TAG, "===== CE340 [D2] bench - %u model =====", (unsigned)kNumModels);
   init_temp_sensor();
   init_sd();
   emit_headers();

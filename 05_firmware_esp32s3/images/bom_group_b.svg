@@ -3,8 +3,8 @@
     <g id="tile"><rect width="205" height="200" rx="10" fill="#f8fafc" stroke="#d5d9df"/></g>
   </defs>
   <rect width="880" height="500" fill="#ffffff"/>
-  <text x="440" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#111">Nhóm B — Ngoại vi cảnh báo: trông như thế nào?</text>
-  <text x="440" y="52" text-anchor="middle" font-size="12" fill="#666">Hình vẽ minh hoạ để nhận dạng khi mua — không phải ảnh sản phẩm thật</text>
+  <text x="440" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#111">Nhóm B - Ngoại vi cảnh báo: trông như thế nào?</text>
+  <text x="440" y="52" text-anchor="middle" font-size="12" fill="#666">Hình vẽ minh hoạ để nhận dạng khi mua - không phải ảnh sản phẩm thật</text>
 
   <!-- B1 OLED -->
   <g transform="translate(15,65)">

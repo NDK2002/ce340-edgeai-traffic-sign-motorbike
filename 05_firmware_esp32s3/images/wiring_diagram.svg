@@ -8,7 +8,7 @@
     </g>
   </defs>
   <rect width="900" height="730" fill="#ffffff"/>
-  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#111">Sơ đồ đấu nối ngoại vi — ESP32-S3-CAM N16R8</text>
+  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#111">Sơ đồ đấu nối ngoại vi - ESP32-S3-CAM N16R8</text>
 
   <!-- ===== Bo mạch ===== -->
   <rect x="60" y="60" width="320" height="580" rx="14" fill="#24476b" stroke="#16314d" stroke-width="3"/>
@@ -73,7 +73,7 @@
   </g>
 
   <!-- ===== Buzzer passive (kênh phụ) ===== -->
-  <text x="410" y="252" font-size="14" font-weight="bold" fill="#111">Buzzer passive 5V — kênh phụ, âm lượng vừa</text>
+  <text x="410" y="252" font-size="14" font-weight="bold" fill="#111">Buzzer passive 5V - kênh phụ, âm lượng vừa</text>
   <line x1="386" y1="278" x2="780" y2="278" stroke="#d62828" stroke-width="3.5"/>
   <text x="430" y="272" font-size="12" fill="#d62828">5V</text>
   <line x1="386" y1="320" x2="470" y2="320" stroke="#7c3aed" stroke-width="3.5"/>

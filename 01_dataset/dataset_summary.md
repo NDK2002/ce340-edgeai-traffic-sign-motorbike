@@ -1,10 +1,10 @@
-# BÁO CÁO PHÂN BỐ DATASET 12 LỚP — CE340 ([K1])
+# Báo cáo phân bố Dataset 12 lớp - CE340 (`[K1]`)
 
-> Sinh tự động bởi `01_dataset/remap_and_split.py`. Ảnh lưu trên Drive/Roboflow, không đưa lên GitHub.
+> Tạo tự động bởi `01_dataset/remap_and_split.py`. Ảnh lưu trên Drive/Roboflow, không đưa lên GitHub.
 
-* **Thư mục dataset:** `E:\projects\ce340-edgeai-traffic-sign-motorbike\01_dataset\processed`
-* **Tỉ lệ chia (theo nhóm chống rò rỉ frame):** 70% / 20% / 10% — seed `42`
-* **Tổng:** `3295` ảnh, `4195` biển, `335` nhóm
+* Thư mục dataset: `01_dataset/processed`
+* Tỉ lệ chia (theo nhóm chống rò rỉ frame): 70% / 20% / 10%, seed `42`
+* Tổng: `3295` ảnh, `4195` biển, `335` nhóm
 
 ## 1. Số ảnh theo split
 
@@ -37,7 +37,7 @@
 
 ### `roboflow_vn`
 
-* Ảnh đọc được: `3680` — giữ `1185` (trong đó `206` ảnh nền), trùng lặp bị loại `0`
+* Ảnh đọc được: `3680`, giữ `1185` (trong đó `206` ảnh nền), trùng lặp bị loại `0`
 * Gộp cảnh liền kề giống nhau (`scene_merge`): `172` lần; nhãn sửa tay (`label_overrides`): `1241` biển
 * Ảnh bị loại do chứa lớp chưa tách nhãn (`exclude_if_present`): `P.127_unknown`: 132 ảnh, `P.127_mixed`: 22 ảnh
 * Ánh xạ: `P.102 -> cam_di_nguoc_chieu`: 237, `P.104 -> cam_xe_mo_to`: 39, `P.123a -> cam_re_trai`: 13, `P.123b -> cam_re_phai`: 85, `P.124a -> cam_quay_dau`: 70, `P.127_40 -> toc_do_40`: 74, `P.127_50 -> toc_do_50`: 226, `P.127_60 -> toc_do_60`: 383, `P.245a -> di_cham`: 1, `R.303 -> vong_xuyen`: 53, `W.209 -> giao_nhau_den_tin_hieu`: 18, `W.245a -> di_cham`: 140
@@ -45,15 +45,15 @@
 
 ### `vn_dashcam`
 
-* Ảnh đọc được: `3216` — giữ `2110` (trong đó `123` ảnh nền), trùng lặp bị loại `0`
+* Ảnh đọc được: `3216`, giữ `2110` (trong đó `123` ảnh nền), trùng lặp bị loại `0`
 * Gộp cảnh liền kề giống nhau (`scene_merge`): `2981` lần; nhãn sửa tay (`label_overrides`): `0` biển
-* Ảnh bị loại do chứa lớp chưa tách nhãn (`exclude_if_present`): —
+* Ảnh bị loại do chứa lớp chưa tách nhãn (`exclude_if_present`): -
 * Ánh xạ: `P.102 -> cam_di_nguoc_chieu`: 470, `P.104 -> cam_xe_mo_to`: 45, `P.111 -> cam_xe_mo_to`: 465, `P.123a -> cam_re_trai`: 247, `P.123b -> cam_re_phai`: 186, `P.124a* -> cam_quay_dau`: 105, `P.127*40 -> toc_do_40`: 275, `P.127*50 -> toc_do_50`: 189, `P.127*60 -> toc_do_60`: 459, `R.303 -> vong_xuyen`: 43, `W.245a -> di_cham`: 372
 * Lớp nguồn bị bỏ (không thuộc 12 lớp): `P.130`: 1071, `R.302a`: 454, `P.131a`: 435, `W.224`: 312, `R.415a`: 280, `W.207`: 256, `P.124c`: 221, `P.107`: 214, `I.434a`: 213, `P.127*80`: 210, `I.407a`: 195, `W.201a`: 182, `S.505a*Xe tải`: 138, `W.221b`: 131, `W.201b`: 121, `P.137`: 87, `P.106a*Xe tải`: 85, `B.8a`: 82, `W.246a`: 80, `P.139`: 75, `P.117*`: 73, `P.129`: 56, `P.103a`: 52, `W.205b`: 47, `W.210`: 41, `Camera`: 38, `W.225`: 36, `W.205a`: 33, `W.203c`: 29, `P.124d`: 29, `W.239b*`: 27, `S.505a*Xe tải và công`: 27, `I.409`: 26, `S.505a*Xe máy`: 25, `W.205c`: 22, `R.301e`: 21, `W.202b`: 19, `P.124b1`: 16, `W.203b`: 11, `W.246c`: 5, `W.233`: 3
 
 ## 4. Cảnh báo
 
-* ⚠️ Lớp 5 'huong_di_thang' KHÔNG có mẫu nào
-* ⚠️ Lớp 10 'giao_nhau_den_tin_hieu' chỉ có 18 biển (< 50)
-* ⚠️ Lớp 10 'giao_nhau_den_tin_hieu' không có mẫu trong split val
-* ⚠️ Lớp 10 'giao_nhau_den_tin_hieu' không có mẫu trong split test
+* [Cảnh báo] Lớp 5 'huong_di_thang' không có mẫu nào
+* [Cảnh báo] Lớp 10 'giao_nhau_den_tin_hieu' chỉ có 18 biển (< 50)
+* [Cảnh báo] Lớp 10 'giao_nhau_den_tin_hieu' không có mẫu trong split val
+* [Cảnh báo] Lớp 10 'giao_nhau_den_tin_hieu' không có mẫu trong split test

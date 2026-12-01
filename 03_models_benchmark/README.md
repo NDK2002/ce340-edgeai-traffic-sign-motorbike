@@ -1,11 +1,11 @@
-# 03_models_benchmark — Huấn luyện đa mô hình & Benchmark
+# 03_models_benchmark - Huấn luyện đa mô hình và Benchmark
 
-* **Phụ trách chính:** Phạm Thành Trung (`[T1]`, `[T2]`)
-* **Sản phẩm Tuần 4:**
-  * `train_baseline.py`: huấn luyện YOLOv8n, YOLOv5 nano hoặc MobileNetV2-SSD; cho phép chọn `--imgsz 160`, `192` hoặc `320`.
-* `evaluate_benchmark.py`: đo macro Precision/Recall/F1, mAP@0.5, mAP@0.5:0.95 và confusion matrix cho checkpoint PyTorch/Keras.
-  * `mobilenetv2_ssd.py`: model SSD nhiều tầng, đọc nhãn YOLO và lưu cả `.keras` lẫn TensorFlow SavedModel.
-  * Checkpoint và run artifacts lớn phải lưu trên Google Drive; `.pt` và `.onnx` đã được `.gitignore` chặn.
+- Phụ trách chính: Phạm Thành Trung (`[T1]`, `[T2]`)
+- Các file chính:
+  - `train_baseline.py`: huấn luyện YOLOv8n, YOLOv5 nano hoặc MobileNetV2-SSD; cho phép chọn `--imgsz 160`, `192` hoặc `320`.
+  - `evaluate_benchmark.py`: đo macro Precision/Recall/F1, mAP@0.5, mAP@0.5:0.95 và confusion matrix cho checkpoint PyTorch/Keras.
+  - `mobilenetv2_ssd.py`: model SSD nhiều tầng, đọc nhãn YOLO và lưu cả `.keras` lẫn TensorFlow SavedModel.
+  - Checkpoint và run artifacts lớn lưu trên Google Drive; `.pt`, `.onnx` và `.keras` đã được chặn trong `.gitignore`.
 
 ## Trạng thái kiến trúc
 

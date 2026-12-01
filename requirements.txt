@@ -1,9 +1,7 @@
-# ==============================================================================
-# CE340 — Trí tuệ nhân tạo cho Hệ thống nhúng
+# CE340 - Trí tuệ nhân tạo cho Hệ thống nhúng
 # Đề tài: Nhận diện biển báo giao thông VN cho xe máy (Edge AI & TinyML)
 # Yêu cầu: Python 3.10+ (tương thích máy cá nhân và Google Colab GPU)
 # Cài đặt: pip install -r requirements.txt
-# ==============================================================================
 
 # --- Xử lý ảnh, cấu hình & trực quan hóa (Tất cả thành viên) ---
 numpy>=1.26.0,<2.0.0

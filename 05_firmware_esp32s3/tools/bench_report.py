@@ -3,7 +3,7 @@
 
 Đầu vào: file /sdcard/bench.csv chép từ thẻ nhớ, hoặc log Serial lưu bằng
     ./05_firmware_esp32s3/pio.sh mock_inference_test device monitor | tee bench_log.txt
-Chỉ đọc các dòng bắt đầu bằng "CSV," — dòng log khác được bỏ qua.
+Chỉ đọc các dòng bắt đầu bằng "CSV," - dòng log khác được bỏ qua.
 
 bench.csv ghi nối tiếp qua mỗi lần nạp/chạy, nên mỗi lần chạy bắt đầu bằng dòng tiêu đề "CSV,#hw,...".
 Mặc định báo cáo lần chạy cuối; --run N để chọn lần khác, --list để xem danh sách.
@@ -63,7 +63,7 @@ def num(v, default=math.nan):
 
 def fmt(v, digits=1):
     if isinstance(v, float):
-        return "—" if math.isnan(v) else f"{v:.{digits}f}"
+        return "-" if math.isnan(v) else f"{v:.{digits}f}"
     return str(v)
 
 
@@ -75,7 +75,7 @@ def table(headers, rows):
 
 
 def report(run, idx, total):
-    md = [f"# Kết quả đo trên ESP32-S3 — lần chạy {idx + 1}/{total}", ""]
+    md = [f"# Kết quả đo trên ESP32-S3 - lần chạy {idx + 1}/{total}", ""]
 
     if run["hw"]:
         md += ["## Phần cứng", ""]
@@ -103,12 +103,12 @@ def report(run, idx, total):
             speed = ps_ms / sr_ms if sr_ms and not math.isnan(sr_ms) and not math.isnan(ps_ms) else math.nan
             best = min(x for x in (ps_ms, sr_ms) if not math.isnan(x)) if not (math.isnan(ps_ms) and math.isnan(sr_ms)) else math.nan
             rows.append([name, m["input"], m["dtype"], m["size"], arena, ps_ms, sr_ms,
-                         "—" if math.isnan(speed) else f"×{speed:.2f}",
-                         "—" if math.isnan(best) else f"{1000 / best:.1f}"])
+                         "-" if math.isnan(speed) else f"×{speed:.2f}",
+                         "-" if math.isnan(best) else f"{1000 / best:.1f}"])
         md += ["## So sánh model (chỉ thời gian Invoke, input rỗng)", ""]
         md.append(table(["Model", "Input", "Kiểu", "Kích thước (KB)", "Tensor Arena (KB)", "Invoke PSRAM (ms)",
                          "Invoke SRAM (ms)", "SRAM nhanh hơn", "Invoke/s tối đa"], rows))
-        md += ["", "*\"—\" ở cột SRAM: arena không vừa SRAM trong, model buộc chạy trên PSRAM.*", ""]
+        md += ["", "*\"-\" ở cột SRAM: arena không vừa SRAM trong, model buộc chạy trên PSRAM.*", ""]
 
     if run["camera"]:
         md += ["## Camera", ""]
@@ -124,7 +124,7 @@ def report(run, idx, total):
         md += ["## Pipeline đầu-cuối (chụp → cắt ROI + resize → Invoke → argmax)", ""]
         md.append(table(["Model", "Phương án", "Frame", "Vùng cắt", "Chụp (ms)", "Tiền xử lý (ms)", "Invoke (ms)",
                          "Tổng (ms)", "FPS"], rows))
-        md += ["", f"Nhanh nhất: **{best['cfg']}** — {num(best['fps']):.1f} FPS ({num(best['total_ms']):.1f} ms/khung).", ""]
+        md += ["", f"Nhanh nhất: **{best['cfg']}** - {num(best['fps']):.1f} FPS ({num(best['total_ms']):.1f} ms/khung).", ""]
 
     if run["soak"]:
         fps = [num(r["fps"]) for r in run["soak"]]
@@ -136,7 +136,7 @@ def report(run, idx, total):
                          "PSRAM trống thấp nhất (KB)", "Số lỗi"],
                         [[f"{last['model']} / {last['cfg']}", num(last["elapsed_s"]) / 60, sum(fps) / len(fps), min(fps),
                           max(temp) if temp else math.nan, min(psram), last["errors"]]]))
-        md += ["", "*Dòng tiêu thụ (mA) đọc trên USB tester trong lúc soak — ghi tay vào báo cáo.*", ""]
+        md += ["", "*Dòng tiêu thụ (mA) đọc trên USB tester trong lúc soak - ghi tay vào báo cáo.*", ""]
 
     return "\n".join(md)
 

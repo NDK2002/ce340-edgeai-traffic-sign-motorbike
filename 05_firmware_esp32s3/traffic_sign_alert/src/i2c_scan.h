@@ -27,7 +27,7 @@ inline int i2c_scan(i2c_port_t port) {
     }
   }
   std::printf("\n");
-  if (found == 0) ESP_LOGW("i2c", "Không thấy thiết bị nào trên I2C%d — kiểm tra dây SDA/SCL, VCC/GND của OLED", port);
+  if (found == 0) ESP_LOGW("i2c", "Không thấy thiết bị nào trên I2C%d - kiểm tra dây SDA/SCL, VCC/GND của OLED", port);
   return found;
 }
 

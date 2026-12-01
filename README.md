@@ -1,58 +1,56 @@
-# HỒ SƠ ĐỒ ÁN MÔN HỌC CE340 - TRÍ TUỆ NHÂN TẠO CHO HỆ THỐNG NHÚNG
-## ĐỀ TÀI: HỆ THỐNG NHẬN DIỆN BIỂN BÁO GIAO THÔNG ĐƯỜNG BỘ VIỆT NAM CHO XE MÁY TRONG ĐIỀU KIỆN THỜI TIẾT PHỨC TẠP DỰA TRÊN EDGE AI & TINYML
+# Hồ sơ Đồ án môn học CE340 - Trí tuệ nhân tạo cho Hệ thống nhúng
 
----
+Đề tài: **Hệ thống nhận diện biển báo giao thông đường bộ Việt Nam cho xe máy trong điều kiện thời tiết phức tạp dựa trên Edge AI & TinyML**
 
-* **Đơn vị đào tạo:** Khoa Kỹ thuật Máy tính – Trường Đại học Công nghệ Thông tin (ĐHQG-HCM)
-* **Giảng viên hướng dẫn:** ThS. Phan Đình Duy (Email: `duypd@uit.edu.vn`)
-* **Học kỳ:** HK1 – Năm học 2026 – 2027
-* **Mục tiêu hoàn thành:** Báo cáo và nghiệm thu đồ án **Đợt 1 ở Tuần 8 (09/12/2026)**
+- Nhóm thực hiện: **Nhóm 007** (5 thành viên)
+- Lớp học phần: **CE340.G12.LT.TTNT**
+- Đơn vị đào tạo: Khoa Kỹ thuật Máy tính, Trường Đại học Công nghệ Thông tin (ĐHQG-HCM)
+- Giảng viên hướng dẫn: ThS. Phan Đình Duy (`duypd@uit.edu.vn`)
+- Học kỳ: HK1, năm học 2026 - 2027
+- Thời gian thực hiện: Tuần 3 đến Tuần 8 (`04/11 - 15/12/2026`); báo cáo đồ án (tính điểm cuối kỳ) ở **Tuần 9 (`16/12/2026`)**
 
----
+## Tóm tắt đề tài
 
-### DANH SÁCH NHÓM 5 THÀNH VIÊN & PHÂN CÔNG CHUYÊN TRÁCH
+Đề tài hướng đến xây dựng hệ thống nhận diện biển báo giao thông Việt Nam dành cho xe máy, có khả năng hoạt động độc lập trong điều kiện thời tiết phức tạp. Nhóm thực hiện thu thập, xử lý và tăng cường dữ liệu hình ảnh; huấn luyện, so sánh các mô hình học sâu như YOLO, MobileNet và tối ưu bằng kỹ thuật TinyML, lượng tử hóa INT8 để triển khai trên thiết bị nhúng ESP32-S3. Kết quả mong đợi là thiết bị nhỏ gọn gắn trên xe máy, có khả năng nhận diện biển báo theo thời gian thực và cảnh báo bằng hình ảnh, âm thanh, góp phần nâng cao an toàn giao thông.
 
-| STT | Họ và Tên | MSSV | Vai Trò Chuyên Trách | Đầu Việc Chính Trong Dự Án |
+## Danh sách thành viên và phân công
+
+| STT | Họ và tên | MSSV | Vai trò | Công việc chính |
 | :---: | :--- | :---: | :--- | :--- |
-| 1 | **Trần Hoàng Hôn** | `26410046` | **Trưởng nhóm / PM & QA** | Quản trị dự án (Agile WBS), kiểm soát chất lượng bàn giao (DoD), thiết kế kiến trúc nhúng, tối ưu hóa giao tiếp ngoại vi (OLED, Buzzer) và điều phối báo cáo |
-| 2 | **Nguyễn Duy Khang** | `26410055` | **Kỹ sư Dữ liệu** | Thu thập và gán nhãn dataset biển báo Việt Nam (QCVN 41:2019); xây dựng pipeline tăng cường dữ liệu thời tiết phức tạp (mưa, mờ, che khuất) |
-| 3 | **Phạm Thành Trung** | `26410141` | **Kỹ sư AI** | Huấn luyện đa mô hình học sâu (YOLOv8n, YOLOv5-tiny, MobileNetV2-SSD); đo lường và benchmark so sánh hiệu năng (`Precision`, `Recall`, `mAP@0.5`) |
-| 4 | **Vũ Văn Duy** | `26410031` | **Kỹ sư Nhúng & Thực nghiệm** | Triển khai nạp mô hình nén INT8 lên phần cứng thật (ESP32-S3), thi công hộp mạch bảo vệ gắn ghi-đông xe máy và đo đạc thông số thực tế (FPS, Latency, dòng điện mA) |
-| 5 | **Hoàng Cao Sơn** | `25730061` | **Kỹ sư Tối ưu hóa (TinyML)** | Thực hiện kỹ thuật cắt tỉa (Pruning) và lượng tử hóa sau huấn luyện (Post-Training Quantization INT8) trên TensorFlow Lite/ONNX |
+| 1 | Trần Hoàng Hôn | `26410046` | Trưởng nhóm, ngoại vi và kiểm tra tích hợp | Lập kế hoạch, kiểm tra chất lượng bàn giao, thiết kế mạch ngoại vi (OLED, Buzzer, LED) và tổng hợp báo cáo |
+| 2 | Nguyễn Duy Khang | `26410055` | Dữ liệu và tăng cường ảnh | Thu thập, chuẩn hóa nhãn dataset biển báo Việt Nam (QCVN 41:2019); xây dựng script tăng cường ảnh thời tiết (mưa, mờ, che khuất, thiếu sáng) |
+| 3 | Phạm Thành Trung | `26410141` | Huấn luyện và đánh giá mô hình | Huấn luyện các kiến trúc YOLOv8n, YOLOv5u nano, MobileNetV2-SSD; đo và so sánh Precision, Recall, F1, mAP@0.5 |
+| 4 | Vũ Văn Duy | `26410031` | Phần cứng và firmware ESP32-S3 | Nạp mô hình INT8 lên kit ESP32-S3-CAM, lắp ráp mạch và hộp gắn ghi-đông, đo thực tế FPS, độ trễ và dòng tiêu thụ (mA) |
+| 5 | Hoàng Cao Sơn | `25730061` | Tối ưu hóa TinyML | Thực hiện cắt tỉa (Pruning) và lượng tử hóa số nguyên 8-bit (PTQ INT8) bằng TFLite/ONNX cho vi điều khiển |
 
----
+## Cấu trúc thư mục dự án
 
-### CẤU TRÚC CÁC THƯ MỤC VÀ FILE TRONG DỰ ÁN
-
-```
-D:\Trí tuệ nhân tạo\HK3\Trí tuệ nhân tạo cho hệ thống nhúng\Đồ án\
-├── 📁 01_dataset/                                 <-- Thu thập, gán nhãn & Data Contract 12 lớp (classes.yaml)
-├── 📁 02_augmentation/                            <-- Pipeline Albumentations tăng cường thời tiết phức tạp
-├── 📁 03_models_benchmark/                         <-- Huấn luyện & đánh giá baseline (YOLOv8n, YOLOv5u, MobileNetV2-SSD)
-├── 📁 04_tinyml_optimization/                     <-- Tối ưu hóa TinyML: Pruning & Full INT8 Quantization cho ESP32-S3
-├── 📁 05_firmware_esp32s3/                        <-- BOM phần cứng, firmware demo cảnh báo (traffic_sign_alert), benchmark & driver ngoại vi
-├── 📁 06_reports_slides/                          <-- Báo cáo tuần, tài liệu kịch bản thực tế xe máy & slide nghiệm thu
-├── 📄 De_Cuong_Chi_Tiet_Do_An_CE340.docx           <-- [FILE CHÍNH THỨC NỘP THẦY] Đề cương chi tiết (Word)
-├── 📊 Ke_Hoach_Thuc_Hien_Do_An_CE340_Nhom_Hon.xlsx   <-- [FILE CHÍNH THỨC NỘP THẦY] Bảng tiến độ 8 tuần (Excel)
-├── 📝 De_Cuong_Chi_Tiet_Do_An_CE340.md             <-- Bản thảo Markdown đề cương chi tiết đầy đủ nội dung
-├── 📑 Khao_Sat_De_Tai_Va_Phuong_An_Thiet_Ke_CE340.md <-- Báo cáo phân tích tính mới & so sánh gắn xe vs mũ bảo hiểm
-├── 📋 Ke_Hoach_Thuc_Hien_Tuan_4.md                 <-- Kế hoạch & kết quả nghiệm thu chi tiết Tuần 4 (Hoàn thành 100%)
-├── 📋 Ke_Hoach_Thuc_Hien_Tuan_5.md                 <-- Kế hoạch & tổng kết nghiệm thu Tuần 5 (PR #5, #7, #8 & Báo cáo Tuần 5)
-├── 📋 Ke_Hoach_Thuc_Hien_Tuan_6.md                 <-- Kế hoạch & cập nhật tiến độ Tuần 6 (PR #9, #10, Issue #11 & Báo cáo Tuần 6)
-└── 📖 README.md                                    <-- Tài liệu này
+```text
+ce340-edgeai-traffic-sign-motorbike/
+  01_dataset/                                  Thu thập, chuẩn hóa nhãn và danh mục 12 lớp (classes.yaml)
+  02_augmentation/                             Script Albumentations giả lập 4 điều kiện thời tiết
+  03_models_benchmark/                         Huấn luyện và đánh giá baseline (YOLOv8n, YOLOv5u, MobileNetV2-SSD)
+  04_tinyml_optimization/                      Cắt tỉa (Pruning), lượng tử hóa Full INT8 và phân tích Pareto
+  05_firmware_esp32s3/                         Danh mục linh kiện (BOM), firmware cảnh báo (traffic_sign_alert), benchmark và driver ngoại vi
+  06_reports_slides/                           Báo cáo tuần, phân tích tình huống xe máy và slide nghiệm thu
+  De_Cuong_Chi_Tiet_Do_An_CE340.docx           Đề cương chi tiết nộp giảng viên (Word)
+  Ke_Hoach_Thuc_Hien_Do_An_CE340_Nhom_Hon.xlsx Bảng tiến độ thực hiện (Tuần 3 - Tuần 8) và báo cáo (Tuần 9)
+  De_Cuong_Chi_Tiet_Do_An_CE340.md             Bản Markdown đề cương chi tiết
+  Khao_Sat_De_Tai_Va_Phuong_An_Thiet_Ke_CE340.md Tài liệu khảo sát đề tài và so sánh phương án lắp đặt
+  Ke_Hoach_Thuc_Hien_Tuan_4.md                 Kế hoạch và kết quả Tuần 4
+  Ke_Hoach_Thuc_Hien_Tuan_5.md                 Kế hoạch và kết quả Tuần 5
+  Ke_Hoach_Thuc_Hien_Tuan_6.md                 Kế hoạch và cập nhật tiến độ Tuần 6
+  requirements.txt                             Danh sách thư viện Python dùng chung
 ```
 
----
+## Tiến độ thực hiện (Tuần 3 - Tuần 8) và báo cáo (Tuần 9)
 
-### TIẾN ĐỘ THỰC HIỆN & DEADLINE THEO TUẦN
-
-| Tuần | Mốc thời gian | Nhiệm vụ trọng tâm | Sản phẩm nghiệm thu |
+| Tuần | Thời gian | Nội dung trọng tâm | Trạng thái |
 | :---: | :---: | :--- | :--- |
-| **Tuần 3** | 04/11 – 10/11 | Chốt đề tài & Nộp Đề cương chi tiết + Kế hoạch tiến độ | 🟢 **100% Hoàn thành** *(Đã nộp Giảng viên)* |
-| **Tuần 4** | 11/11 – 17/11 | Zero-Waiting Pipeline: Data Contract 12 lớp, mock benchmark, ngoại vi & BOM | 🟢 **100% Hoàn thành** *(Đã nghiệm thu & merge main)* |
-| **Tuần 5** | 18/11 – 24/11 | Dataset thật $\ge 1.000$ ảnh; script PTQ INT8; firmware demo & Wokwi; **Báo cáo Tuần 5** | 🟢 **Hoàn thành** *(Merged PR #5, #7, #8; đã tạo `Bao_Cao_Tuan_5_CE340.docx`)* |
-| **Tuần 6** | 25/11 – 01/12 | Thực nghiệm bo thật `[D5]`; Dataset v2 (3.295 ảnh); tháo nút thắt model thật; **Báo cáo Tuần 6** | 🟡 **Cập nhật 01/12** *(Merged PR #9, #10; đã tạo `Bao_Cao_Tuan_6_CE340.docx`; đang xử lý nút thắt weights thật — Issue #11)* |
-| **Tuần 7** | 02/12 – 08/12 | Nạp model lên ESP32-S3; ráp hộp ghi-đông; đo FPS/độ trễ; **Nộp Báo cáo Tuần 3** | **0%** *(Dự kiến)* |
-| **Tuần 8** | 09/12 – 15/12 | **BÁO CÁO VÀ BẢO VỆ NGHIỆM THU ĐỒ ÁN ĐỢT 1 TRƯỚC LỚP** | **0%** *(Dự kiến)* |
-| **Tuần 9** | 16/12 – 22/12 | Hiệu chỉnh sau bảo vệ (nếu có) & Đóng gói source code GitHub | **0%** *(Dự kiến)* |
-| **Tuần 10**| 23/12/2026 | Ôn tập tổng kết và thi tập trung cuối kỳ môn CE340 (90 phút) | **0%** *(Dự kiến)* |
+| Tuần 3 | 04/11 - 10/11 | Chốt đề tài, nộp Đề cương chi tiết và bảng kế hoạch tiến độ | Hoàn thành (đã nộp giảng viên) |
+| Tuần 4 | 11/11 - 17/11 | Dựng khung dự án song song: danh mục 12 lớp, pipeline mẫu, driver ngoại vi và BOM phần cứng | Hoàn thành |
+| Tuần 5 | 18/11 - 24/11 | Dataset thật >= 1.000 ảnh, script PTQ INT8, firmware cảnh báo và mô phỏng Wokwi, Báo cáo Tuần 5 | Hoàn thành (đã lập `Bao_Cao_Tuan_5_CE340.docx`) |
+| Tuần 6 | 25/11 - 01/12 | Kiểm tra bo mạch thật `[D5]`, Dataset v2 (3.295 ảnh), script Pruning/Pareto `[S6]`, Báo cáo Tuần 6 | Đang cập nhật 01/12 (còn chờ weights thật từ nhánh huấn luyện để chạy `[S5]` và `[D6]`) |
+| Tuần 7 | 02/12 - 08/12 | Chốt weights thật, chạy nén INT8/Pruning, nạp mô hình lên ESP32-S3, đo soak 30 phút (FPS/độ trễ/mA) và nộp Báo cáo Tuần 7 | Dự kiến |
+| Tuần 8 | 09/12 - 15/12 | Tham gia buổi hướng dẫn trình bày báo cáo và slide (09/12); đóng hộp gắn ghi-đông thử nghiệm thực tế, quay video demo; hoàn thiện Báo cáo đồ án, slide và mã nguồn | Dự kiến |
+| Tuần 9 | 16/12/2026 | Báo cáo và bảo vệ nghiệm thu đồ án (đợt 1 lịch báo cáo 16/12, 23/12, 30/12); nộp báo cáo Word/PDF, slide và mã nguồn | Dự kiến |
