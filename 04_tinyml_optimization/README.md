@@ -74,11 +74,13 @@ python 04_tinyml_optimization/prune_and_tradeoff.py prune \
   --ratios 0.2 0.3 0.4 \
   --out-dir 04_tinyml_optimization/pruned_models
 ```
-*(Lưu ý: bước trên dùng L1-norm filter masking để đo độ nhạy mAP; khi đóng gói xuống ESP32-S3 cần thu gọn kênh vật lý theo `alpha` trên MobileNetV2 hoặc `torch_pruning` trên YOLO rồi fine-tune trước khi chạy `quantize_real_model.py`.)*
+*(Lưu ý: bước trên dùng L1-norm filter masking — tự động giữ nguyên các prediction head `ssd_class_*`/`ssd_box_*` và zero hóa đồng bộ `BatchNormalization` liền sau — để đo độ nhạy mAP; khi đóng gói xuống ESP32-S3 cần thu gọn kênh vật lý theo `alpha ∈ {0.75, 0.50, 0.35}` trên MobileNetV2 hoặc `torch_pruning` trên YOLO rồi fine-tune trước khi chạy `quantize_real_model.py`.)*
 
 ### 2. Tính Pareto Frontier & xuất biểu đồ Trade-off
 ```bash
-# Chạy với dữ liệu benchmark thật (CSV gồm: variant,model_size_kb,map_05,latency_ms,pruning_ratio,quantized)
+# Chạy với dữ liệu benchmark thật:
+# Cột bắt buộc: variant,model_size_kb,map_05 (thang 0-100),latency_ms
+# Cột tùy chọn: pruning_ratio (0.0-1.0),quantized,arena_kb,current_ma
 python 04_tinyml_optimization/prune_and_tradeoff.py pareto \
   --csv 04_tinyml_optimization/tradeoff_results.csv \
   --out-png 04_tinyml_optimization/pareto_tradeoff.png \
@@ -86,6 +88,9 @@ python 04_tinyml_optimization/prune_and_tradeoff.py pareto \
 
 # Kiểm thử nhanh pipeline với dữ liệu minh họa (không ghi đè ảnh/JSON)
 python 04_tinyml_optimization/prune_and_tradeoff.py pareto --demo
+
+# Chạy unit test cho pipeline pruning & Pareto
+pytest 04_tinyml_optimization/tests -v
 ```
 
 

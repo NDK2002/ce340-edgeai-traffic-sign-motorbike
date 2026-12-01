@@ -32,22 +32,22 @@ Trong quá trình khảo sát cắt tỉa mô hình (`[S6]`), cần phân biệt
    - **Hệ quả:** Dù tỷ lệ số `0` đạt 50%–80%, kích thước file `.tflite` (không nén zip), dung lượng SRAM Tensor Arena, số phép tính MACs và **độ trễ suy luận (latency) trên ESP32-S3 gần như không đổi**.
 
 2. **Structured Pruning (Cắt tỉa có cấu trúc — cắt bỏ nguyên Filter / Channel):**
-   - **Cơ chế:** Đánh giá tầm quan trọng theo chuẩn $L_1$-norm của từng filter `Conv2D` hoặc thu hẹp hệ số kênh `alpha` (width multiplier) ở các mức **20%, 30%, 40%**, loại bỏ hẳn các kênh dư thừa và fine-tune lại.
+   - **Cơ chế:** Đánh giá độ nhạy theo chuẩn $L_1$-norm của từng filter `Conv2D` (bảo toàn các head dự đoán `ssd_class_*` / `ssd_box_*` và zero hóa đồng bộ `BatchNormalization` liền sau) ở các mức **20%, 30%, 40%**, sau đó thu hẹp kênh vật lý và fine-tune lại trước khi lượng tử hóa INT8. *(Lưu ý: `tf.keras.applications.MobileNetV2` chỉ cung cấp pretrained ImageNet cho các mốc rời rạc `alpha ∈ {0.35, 0.50, 0.75, 1.0}`, tương ứng mức giảm kênh 25% ở `alpha=0.75` và 50% ở `alpha=0.50`; với nhánh YOLO dùng `torch_pruning`.)*
    - **Lợi ích thực tế trên ESP32-S3:** Mô hình thu gọn vẫn là **dense tensor** tương thích 100% với `ESP-NN`, nhưng số chiều kênh giảm trực tiếp → giảm đồng thời **kích thước Flash (`.h`), dung lượng Tensor Arena (SRAM/PSRAM), số FLOPs và độ trễ suy luận (ms)**.
 
 ---
 
 ## 3. Bảng Đối chiếu Thực nghiệm: FP32 vs INT8 vs Structured Pruning
 
-> *[CHỜ SỐ LIỆU THẬT]* — Sau khi chạy `quantize_real_model.py` và `prune_and_tradeoff.py` trên Google Colab với weights `[T5]` + đo thực nghiệm `[D6]`, cập nhật số liệu vào bảng dưới đây:
+> *[CHỜ SỐ LIỆU THẬT]* — Sau khi chạy `quantize_real_model.py` và `prune_and_tradeoff.py` trên Google Colab với weights `[T5]` + đo thực nghiệm `[D6]` (`bench_report.py` + USB tester), cập nhật số liệu vào bảng dưới đây:
 
-| Cấu hình mô hình | Định dạng | Tỉ lệ cắt tỉa | Kích thước (KB) | Tỷ lệ nén vs FP32 | mAP@0.5 (%) | Suy giảm mAP | Latency ESP32-S3 (ms) | FPS | 100% Ops TFLM/ESP-NN |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Baseline (`FP32`) | FP32 | 0% | *TBD* | — | *TBD* | — | *TBD* | *TBD* | — |
-| Full INT8 (`PTQ`) | INT8 | 0% | *TBD* | *Mục tiêu $\ge 70\%$* | *TBD* | *Mục tiêu $\le 3.0\%$* | *TBD* | *Mục tiêu $\ge 5–10$* | *TBD* |
-| Structured Pruned 20% + INT8 | INT8 | 20% | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
-| Structured Pruned 30% + INT8 | INT8 | 30% | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
-| Structured Pruned 40% + INT8 | INT8 | 40% | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
+| Cấu hình mô hình | Định dạng | Tỉ lệ cắt tỉa | Kích thước (KB) | Tỷ lệ nén vs FP32 | mAP@0.5 (%) | Δ mAP | Latency ESP32-S3 (ms) | FPS | Tensor Arena (KB) | Dòng (mA) | 100% Ops TFLM/ESP-NN |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Baseline (`FP32`) | FP32 | 0% | *TBD* | — | *TBD* | — | *TBD* | *TBD* | *TBD* | *TBD* | — |
+| Full INT8 (`PTQ`) | INT8 | 0% | *TBD* | *Mục tiêu $\ge 70\%$* | *TBD* | *Mục tiêu $\le 3.0\%$* | *TBD* | *Mục tiêu $\ge 5–10$* | *TBD* | *TBD* | *TBD* |
+| Structured Pruned 20% + INT8 | INT8 | 20% | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
+| Structured Pruned 30% + INT8 | INT8 | 30% | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
+| Structured Pruned 40% + INT8 | INT8 | 40% | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* | *TBD* |
 
 ---
 
