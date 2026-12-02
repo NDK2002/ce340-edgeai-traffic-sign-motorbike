@@ -1,9 +1,9 @@
 # Kế hoạch thực hiện Đồ án Tuần 5 (18/11 - 24/11/2026)
 
 Môn: **Trí tuệ nhân tạo cho Hệ thống nhúng (CE340.G12.LT.TTNT)** - **Nhóm 007**  
-Trạng thái: **Tổng kết Tuần 5 (25/11/2026)** - Đã hoàn thành và hợp nhất dữ liệu thật kèm script tăng cường thời tiết (`[K1][K2]`, PR #5), script lượng tử hóa mô hình thật PTQ INT8 (`[S3]`, PR #7), firmware cảnh báo demo + mô phỏng Wokwi + giải mã SSD trên chip + công cụ tổng hợp log (`[D3][D4]`, PR #8) và lập `Bao_Cao_Tuan_5_CE340.docx`. Phần huấn luyện GPU 3 mô hình thật đang tiếp tục sang Tuần 6.
+Trạng thái: **Tổng kết Tuần 5 (25/11/2026)** - Đã hoàn thành và hợp nhất dữ liệu thật kèm script tăng cường thời tiết (`[K1][K2]`, PR #5), script lượng tử hóa mô hình thật PTQ INT8 (`[S3]`, PR #7), firmware cảnh báo demo + mô phỏng Wokwi + giải mã SSD trên chip + công cụ tổng hợp log (`[D3][D4]`, PR #8) và lập `Báo cáo Tuần 5 CE340.docx`. Phần huấn luyện GPU 3 mô hình thật đang tiếp tục sang Tuần 6.
 
-Tài liệu liên quan: [De_Cuong_Chi_Tiet_Do_An_CE340.md](./De_Cuong_Chi_Tiet_Do_An_CE340.md) | [Ke_Hoach_Thuc_Hien_Tuan_4.md](./Ke_Hoach_Thuc_Hien_Tuan_4.md) | [classes.yaml](./01_dataset/classes.yaml) | [tinyml_toolchain_notes.md](./04_tinyml_optimization/tinyml_toolchain_notes.md) | [bom_and_hardware_specs.md](./05_firmware_esp32s3/bom_and_hardware_specs.md)
+Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20cương%20chi%20tiết%20Đồ%20án%20CE340.md) | [Kế hoạch thực hiện Tuần 4.md](./Kế%20hoạch%20thực%20hiện%20Tuần%204.md) | [classes.yaml](./01_dataset/classes.yaml) | [tinyml_toolchain_notes.md](./04_tinyml_optimization/tinyml_toolchain_notes.md) | [bom_and_hardware_specs.md](./05_firmware_esp32s3/bom_and_hardware_specs.md)
 
 Mục tiêu chính Tuần 5:
 1. Hoàn thiện bộ dữ liệu thật >= 1.000 ảnh gán nhãn 12 lớp QCVN 41:2019 kèm script tăng cường thời tiết (đạt).
@@ -57,7 +57,7 @@ flowchart TD
 
 | Thành viên | MSSV | Đầu việc làm trước (18/11 - 20/11) | Đầu việc phụ thuộc | Đầu ra cho bước sau | Trạng thái (24/11/2026) |
 | :--- | :---: | :--- | :--- | :--- | :---: |
-| Trần Hoàng Hôn (Trưởng nhóm, ngoại vi) | `26410046` | `[H4]`: ghép driver ngoại vi (`peripherals_test`) vào firmware chính | `[H5]`: chờ số liệu từ `[D4]`, `[T4]`; `[H6]`: tổng hợp báo cáo | `[H4]` cung cấp phần ngoại vi cho firmware của Duy; `[H5]-[H6]` kiểm tra và nộp báo cáo | `[H4][H5]` xong (PR #5, #7, #8); `[H6]` đã lập `Bao_Cao_Tuan_5_CE340.docx` |
+| Trần Hoàng Hôn (Trưởng nhóm, ngoại vi) | `26410046` | `[H4]`: ghép driver ngoại vi (`peripherals_test`) vào firmware chính | `[H5]`: chờ số liệu từ `[D4]`, `[T4]`; `[H6]`: tổng hợp báo cáo | `[H4]` cung cấp phần ngoại vi cho firmware của Duy; `[H5]-[H6]` kiểm tra và nộp báo cáo | `[H4][H5]` xong (PR #5, #7, #8); `[H6]` đã lập `Báo cáo Tuần 5 CE340.docx` |
 | Nguyễn Duy Khang (Dữ liệu và tăng cường ảnh) | `26410055` | `[K1]`: chạy `remap_and_split.py`; `[K2]`: chạy `augment_weather.py` | Không phụ thuộc (đã có `classes.yaml` và dữ liệu thô trên Drive) | Cung cấp dataset thật cho phần huấn luyện và ảnh hiệu chuẩn cho bước nén INT8 | Hoàn thành (đã merge PR #5) |
 | Phạm Thành Trung (Huấn luyện và benchmark) | `26410141` | Chuẩn bị notebook Colab, script huấn luyện và kết nối Drive | `[T3]`, `[T4]`: chờ bộ dữ liệu từ `[K1]` và `[K2]` | Cung cấp trọng số thật (`best.pt`, `SavedModel`, `ONNX`) cho bước nén TinyML | Đang huấn luyện GPU `[T3][T4]` |
 | Hoàng Cao Sơn (Tối ưu hóa TinyML) | `25730061` | Chuẩn bị script PTQ INT8 và môi trường `tensorflow`, `tfmot`, `onnx2tf` | `[S3]`, `[S4]`: chờ trọng số thật từ `[T4]` và ảnh hiệu chuẩn từ `[K1]` | Cung cấp `.tflite` INT8 và `traffic_sign_model_int8.h` cho firmware | `[S3]` xong script (PR #7); `[S4]` chờ weights thật |
@@ -71,7 +71,7 @@ flowchart TD
 | :--- | :--- | :---: | :--- | :--- |
 | `[H4]` (18/11 - 20/11) | Tích hợp driver ngoại vi (`peripherals_test`) vào firmware chính | Hoàn thành | `05_firmware_esp32s3/mock_inference_test/src/board_pins.h` và khung 2 task FreeRTOS (tách task camera/suy luận và task OLED/Buzzer). | Build sạch trên PlatformIO; cập nhật OLED và kêu còi PWM đúng nhịp; nút Mute hoạt động. |
 | `[H5]` (22/11 - 23/11) | Kiểm tra tích hợp, đối chiếu chéo AI vs Nhúng và review PR | Hoàn thành | Đã review và hợp nhất PR #5 (`[K1][K2]`), PR #7 (`[S3]`), PR #8 (`[D2][D4]`). | Mã nguồn trên `main` chạy được, không lỗi build; số liệu giữa các nhóm khớp nhau. |
-| `[H6]` (23/11 - 24/11) | Hoàn thiện và nộp Báo cáo Tuần 5 | Hoàn thành tài liệu | [06_reports_slides/Bao_Cao_Tuan_5_CE340.docx](./06_reports_slides/Bao_Cao_Tuan_5_CE340.docx). | Đúng mẫu Khoa KTMT, đủ 4 mục và có ảnh lưới kiểm chứng augmentation. |
+| `[H6]` (23/11 - 24/11) | Hoàn thiện và nộp Báo cáo Tuần 5 | Hoàn thành tài liệu | [06_reports_slides/Báo cáo Tuần 5 CE340.docx](./06_reports_slides/Báo%20cáo%20Tuần%205%20CE340.docx). | Đúng mẫu Khoa KTMT, đủ 4 mục và có ảnh lưới kiểm chứng augmentation. |
 
 ### 2. Nguyễn Duy Khang (`26410055`) - Dữ liệu và tăng cường ảnh
 
@@ -136,7 +136,7 @@ flowchart TD
 - [x] **5. Quản trị và báo cáo (`[H4]`, `[H5]`, `[H6]`):**
   - [x] Hợp nhất PR #5, PR #7, PR #8 vào `main`.
   - [x] Ghép driver ngoại vi `[H4]` vào firmware.
-  - [x] Lập xong `06_reports_slides/Bao_Cao_Tuan_5_CE340.docx` đúng mẫu Khoa KTMT.
+  - [x] Lập xong `06_reports_slides/Báo cáo Tuần 5 CE340.docx` đúng mẫu Khoa KTMT.
 
 ## VI. Chuyển giao sang Tuần 6 và phương án dự phòng
 

@@ -3,7 +3,7 @@
 Môn: **Trí tuệ nhân tạo cho Hệ thống nhúng (CE340.G12.LT.TTNT)** - **Nhóm 007**  
 Trạng thái (cập nhật 02/12/2026): Đã tiếp nhận và kiểm tra toàn vẹn gói bàn giao `Week6_T5_T6` từ Phạm Thành Trung trên Google Drive (295/295 tệp khớp SHA256), gồm 4 mô hình huấn luyện thật trên Dataset v2 (`batch = 1`), 150 ảnh hiệu chuẩn, 4 tập kiểm thử thời tiết (1.316 ảnh) và bản `traffic_sign_model_int8.h` của `MobileNetV2-SSD` (1,85 MB, giảm 72,78%, 6 toán tử chuẩn khớp `models.h` và `model_output.h`). Nút thắt ở Tuần 6 đã được tháo gỡ để mở khóa ngay `[S5]`, `[S6]` và `[D6]`. Điểm cần xử lý trọng tâm trong Tuần 7 là độ chính xác nhận diện còn thấp (`YOLOv5u-nano 320ft`: 49,06% val / 34,90% test; `SSD`: 11,52% val / 2,29% test) do biển báo quá nhỏ khi resize full-frame (60,5% < 4% khung ảnh) và anchor SSD lệch kích thước (87,7% nhỏ hơn anchor tối thiểu 0,08). Nhóm thống nhất chiến lược 2 nhánh trên Issue #11: nâng độ phân giải YOLO (640×640 + trộn thời tiết) cho benchmark GPU và huấn luyện **ROI Classifier 13 lớp (kiến trúc P1)** để chạy thật trên ESP32-S3.
 
-Tài liệu liên quan: [De_Cuong_Chi_Tiet_Do_An_CE340.md](./De_Cuong_Chi_Tiet_Do_An_CE340.md) | [Ke_Hoach_Thuc_Hien_Tuan_6.md](./Ke_Hoach_Thuc_Hien_Tuan_6.md) | [dataset_summary.md](./01_dataset/dataset_summary.md) | [quantization_tradeoff_report.md](./04_tinyml_optimization/quantization_tradeoff_report.md) | [bom_and_hardware_specs.md](./05_firmware_esp32s3/bom_and_hardware_specs.md) | [Issue #11](https://github.com/mrkiss-it/ce340-edgeai-traffic-sign-motorbike/issues/11)
+Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20cương%20chi%20tiết%20Đồ%20án%20CE340.md) | [Kế hoạch thực hiện Tuần 6.md](./Kế%20hoạch%20thực%20hiện%20Tuần%206.md) | [dataset_summary.md](./01_dataset/dataset_summary.md) | [quantization_tradeoff_report.md](./04_tinyml_optimization/quantization_tradeoff_report.md) | [bom_and_hardware_specs.md](./05_firmware_esp32s3/bom_and_hardware_specs.md) | [Issue #11](https://github.com/mrkiss-it/ce340-edgeai-traffic-sign-motorbike/issues/11)
 
 Mục tiêu chính Tuần 7 (tuần nghỉ học làm đồ án, chuẩn bị bước sang Tuần 8 đóng gói demo và buổi hướng dẫn 09/12):
 1. Thực nghiệm phần cứng thật với mô hình thật: nạp ngay `traffic_sign_model_int8.h` (SSD 1,85 MB) đo Tensor Arena, FPS, độ trễ, RAM/PSRAM, dòng điện (mA) và chạy **soak test 30 phút**, chốt phương án vận hành C (VGA crop) hay B (QVGA) (Duy, Hôn).
@@ -68,7 +68,7 @@ flowchart TD
 | Mã CV và hạn | Công việc | Sản phẩm bàn giao | Tiêu chí kiểm tra |
 | :--- | :--- | :--- | :--- |
 | `[H9]` (02/12 - 07/12) | Review & hợp nhất PR của Trung, Khang, Sơn, Duy; dọn tệp nén 330 MB ra khỏi thư mục Git; đối chiếu số liệu AI - TinyML - Nhúng | Nhánh `main` sạch không chứa tệp nặng (`.zip`/`.pt`/`.keras`); bảng đối chiếu thống nhất mAP, dung lượng, Arena, FPS, độ trễ, dòng mA; cập nhật trạng thái Issue #4, #6, #11. | Toàn bộ unit test (`pytest`) và build PlatformIO trên `main` đều PASS; số liệu giữa 3 nhánh khớp nhau 100%. |
-| `[H10]` (07/12 - 08/12) | Hoàn thiện Báo cáo Tuần 7 và chuẩn bị khung Báo cáo đồ án + Slide cho buổi hướng dẫn ngày 09/12 | `06_reports_slides/Bao_Cao_Tuan_7_CE340.docx` (và PDF) nộp trước 23h59 ngày 08/12/2026; dàn ý Báo cáo đồ án & Slide Tuần 8. | Đúng mẫu Khoa KTMT, phản ánh đầy đủ số liệu đo thật trên bo ESP32-S3 và kết quả cải thiện mô hình. |
+| `[H10]` (07/12 - 08/12) | Hoàn thiện Báo cáo Tuần 7 và chuẩn bị khung Báo cáo đồ án + Slide cho buổi hướng dẫn ngày 09/12 | `06_reports_slides/Báo cáo Tuần 7 CE340.docx` (và PDF) nộp trước 23h59 ngày 08/12/2026; dàn ý Báo cáo đồ án & Slide Tuần 8. | Đúng mẫu Khoa KTMT, phản ánh đầy đủ số liệu đo thật trên bo ESP32-S3 và kết quả cải thiện mô hình. |
 
 ### 2. Nguyễn Duy Khang (`26410055`) - Dữ liệu và tăng cường ảnh
 
@@ -127,7 +127,7 @@ flowchart TD
   - [ ] Hoàn thiện bộ **ROI Crop 13 lớp** (giữ nguyên split chống rò rỉ), `01_dataset/weather_test_analysis.md`, và mô hình **Nhánh B** (`MobileNetV2` ROI Classifier >= 85% Top-1/Macro-F1 trên các lớp có mẫu).
 - [ ] **4. Quản trị & Báo cáo Tuần 7 (`[H9]`, `[H10]`):**
   - [ ] Nhánh `main` sạch (đã loại bỏ tệp `.zip` nặng khỏi thư mục Git), toàn bộ unit test và build PlatformIO đều PASS.
-  - [ ] Hoàn thiện và nộp `06_reports_slides/Bao_Cao_Tuan_7_CE340.docx` (và PDF) trước 23h59 ngày 08/12/2026; sẵn sàng dàn ý cho buổi hướng dẫn 09/12.
+  - [ ] Hoàn thiện và nộp `06_reports_slides/Báo cáo Tuần 7 CE340.docx` (và PDF) trước 23h59 ngày 08/12/2026; sẵn sàng dàn ý cho buổi hướng dẫn 09/12.
 
 ## VI. Rủi ro kỹ thuật và chuyển tiếp sang Tuần 8 - Tuần 9
 
