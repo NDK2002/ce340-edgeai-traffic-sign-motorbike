@@ -32,6 +32,7 @@ __pycache__/
 01_dataset/val/
 01_dataset/test/
 01_dataset/processed/
+01_dataset/roi_cls/
 01_dataset/**/*.zip
 01_dataset/overrides/**/sheet_*.jpg
 02_augmentation/**/*.zip
@@ -40,6 +41,19 @@ __pycache__/
 01_dataset/mock_assets/*.cache
 01_dataset/mock_assets/*.zip
 02_augmentation/outputs/
+
+# Large archives & Drive handoff / extracted folders (never commit to Git)
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+Week6_T5_T6/
+week6_real_outputs/
+test_weather/
+ce340_dataset_v*/
+ce340_roi_cls_v*/
 
 # Heavy model checkpoints & training runs (keep compact INT8 .tflite / .h stubs)
 *.pt
@@ -51,6 +65,8 @@ __pycache__/
 03_models_benchmark/runs/
 03_models_benchmark/mock_outputs/
 04_tinyml_optimization/pruned_models/
+04_tinyml_optimization/calibration/
+04_tinyml_optimization/models/
 saved_model/
 runs/
 weights/
