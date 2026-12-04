@@ -5,6 +5,20 @@ Trạng thái (cập nhật 02/12/2026): Đã tiếp nhận và kiểm tra toàn
 
 Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20cương%20chi%20tiết%20Đồ%20án%20CE340.md) | [Kế hoạch thực hiện Tuần 6.md](./Kế%20hoạch%20thực%20hiện%20Tuần%206.md) | [dataset_summary.md](./01_dataset/dataset_summary.md) | [quantization_tradeoff_report.md](./04_tinyml_optimization/quantization_tradeoff_report.md) | [bom_and_hardware_specs.md](./05_firmware_esp32s3/bom_and_hardware_specs.md) | [Issue #11](https://github.com/mrkiss-it/ce340-edgeai-traffic-sign-motorbike/issues/11)
 
+## Cập nhật tiến độ đến 04/12/2026
+
+Đối chiếu bản thư mục dự án hiện có: tài liệu và sản phẩm mới nhất ghi nhận được là gói bàn giao Tuần 6 ngày 02/12; chưa có báo cáo, log đo model thật, kết quả pruning/Pareto, dataset ROI hoặc checkpoint/kết quả huấn luyện Tuần 7 được cập nhật trong bản thư mục này. Các đầu việc đó được ghi là **chưa có minh chứng trong thư mục**, không đồng nghĩa nhóm chưa thực hiện trên Drive hoặc ở nơi khác. Cần đồng bộ sản phẩm và số liệu thực tế trước khi đánh dấu hoàn thành.
+
+| Hạng mục | Tiến độ có thể xác nhận từ thư mục hiện tại |
+| :--- | :--- |
+| Nền tảng đến hết Tuần 6 | Có Dataset v2 (3.295 ảnh / 4.195 biển), firmware và ngoại vi đã chạy với model mẫu, cùng gói bàn giao model thật ngày 02/12. |
+| Đo model thật trên ESP32-S3 (`[D6]`) | Chưa thấy log Arena/FPS/RAM/dòng điện hoặc soak test 30 phút; số liệu bo hiện có là với model mẫu. |
+| Pruning/Pareto (`[S5][S6]`) | Đã có script và khung báo cáo; bảng thực nghiệm vẫn còn `*TBD*`, chưa thấy kết quả pruning trên weights thật. |
+| Cải thiện mô hình (`[T6-PR][T7][K3][K4][T8]`) | Chưa thấy minh chứng mới về PR/benchmark weather `320ft`, phân tích thời tiết, bộ ROI 13 lớp hoặc kết quả YOLO 640 / ROI Classifier. |
+| Báo cáo Tuần 7 | File Word tồn tại nhưng đang là khung; chưa có số đo/kết quả Tuần 7 được xác nhận trong thư mục. |
+
+**Việc cần ưu tiên trước hạn 08/12:** cập nhật log model thật và soak test; chốt ít nhất một nhánh mô hình chạy được trên thiết bị; điền số liệu TinyML có thể kiểm chứng; rồi hoàn thiện báo cáo Tuần 7. Nếu kết quả đang nằm trên Drive, cần đồng bộ bản tóm tắt/CSV và đường dẫn checkpoint vào thư mục dự án để xác nhận trạng thái.
+
 Mục tiêu chính Tuần 7 (tuần nghỉ học làm đồ án, chuẩn bị bước sang Tuần 8 đóng gói demo và buổi hướng dẫn 09/12):
 1. Thực nghiệm phần cứng thật với mô hình thật: nạp ngay `traffic_sign_model_int8.h` (SSD 1,85 MB) đo Tensor Arena, FPS, độ trễ, RAM/PSRAM, dòng điện (mA) và chạy **soak test 30 phút**, chốt phương án vận hành C (VGA crop) hay B (QVGA) (Duy, Hôn).
 2. Hoàn tất nén TinyML & đánh đổi Pareto: xác nhận toán tử TFLM/ESP-NN, chạy Structured Pruning (20% - 40%) trên `mobilenetv2_ssd.keras` thật điền kín bảng đánh đổi, sau đó nén Full INT8 cho mô hình **ROI Classifier 13 lớp** (Sơn).

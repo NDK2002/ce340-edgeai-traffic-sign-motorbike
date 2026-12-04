@@ -52,6 +52,6 @@ ce340-edgeai-traffic-sign-motorbike/
 | Tuần 4 | 11/11 - 17/11 | Dựng khung dự án song song: danh mục 12 lớp, pipeline mẫu, driver ngoại vi và BOM phần cứng | Hoàn thành |
 | Tuần 5 | 18/11 - 24/11 | Dataset thật >= 1.000 ảnh, script PTQ INT8, firmware cảnh báo và mô phỏng Wokwi, Báo cáo Tuần 5 | Hoàn thành (đã lập `Báo cáo Tuần 5 CE340.docx`) |
 | Tuần 6 | 25/11 - 01/12 | Kiểm tra bo mạch thật `[D5]`, Dataset v2 (3.295 ảnh), script Pruning/Pareto `[S6]`, bàn giao gói `Week6_T5_T6` và Báo cáo Tuần 6 | Hoàn thành (đã lập `Báo cáo Tuần 6 CE340.docx` và nhận gói weights thật trên Drive ngày 02/12) |
-| Tuần 7 | 02/12 - 08/12 | Đo bo thật & soak test 30 phút (`[D6]`), Pruning/Pareto (`[S6]`), nâng mAP YOLO 640 (`[T7]`), train & nén ROI Classifier 13 lớp (`[K4][T8][S7][D7]`), Báo cáo Tuần 7 | Đang thực hiện (xem `Kế hoạch thực hiện Tuần 7.md`) |
+| Tuần 7 | 02/12 - 08/12 | Đo bo thật & soak test 30 phút (`[D6]`), Pruning/Pareto (`[S6]`), nâng mAP YOLO 640 (`[T7]`), train & nén ROI Classifier 13 lớp (`[K4][T8][S7][D7]`), Báo cáo Tuần 7 | Đang thực hiện; đối chiếu thư mục ngày 04/12 chưa thấy minh chứng mới sau gói bàn giao 02/12 (xem `Kế hoạch thực hiện Tuần 7.md`) |
 | Tuần 8 | 09/12 - 15/12 | Tham gia buổi hướng dẫn trình bày báo cáo và slide (09/12); đóng hộp gắn ghi-đông thử nghiệm thực tế, quay video demo; hoàn thiện Báo cáo đồ án, slide và mã nguồn | Dự kiến |
 | Tuần 9 | 16/12/2026 | Báo cáo và bảo vệ nghiệm thu đồ án (đợt 1 lịch báo cáo 16/12, 23/12, 30/12); nộp báo cáo Word/PDF, slide và mã nguồn | Dự kiến |
