@@ -63,6 +63,25 @@ Lưu ý cho bản v2:
 - `label_overrides: <csv>`: đổi lớp nguồn của từng bbox (`image_stem,box_index,source_class,new_class`) trước khi ánh xạ; báo lỗi nếu CSV lệch phiên bản dataset.
 - `exclude_if_present: [...]`: loại cả ảnh chứa lớp nguồn chưa gán được nhãn (tránh giữ ảnh mà bỏ nhãn khiến model coi biển đó là nền).
 
+## `[K4]` Bộ ROI Crop 13 lớp cho ROI Classifier (nhánh B, kiến trúc P1)
+
+`build_roi_classifier_dataset.py` cắt mỗi biển trong `processed/` thành ảnh vuông `128x128` (nới margin ngẫu nhiên 15% - 25%), crop nằm đúng split của ảnh gốc trong Dataset v2 (0 rò rỉ frame), và sinh lớp `12_background` gồm:
+
+- `other_sign`: biển ngoài 12 lớp (P.130, P.131a, P.103a, P.127 80 km/h...) lấy từ nhãn gốc trong `raw/` làm mẫu âm khó;
+- `scene`: vùng ngẫu nhiên không chạm vào bất kỳ biển nào, kể cả biển ngoài 12 lớp (cần `raw/` vì `processed/` đã bỏ nhãn các biển này).
+
+```powershell
+python 01_dataset/build_roi_classifier_dataset.py --zip 01_dataset/ce340_roi_cls_v1.zip
+# Tham số chính: --size 128  --margin 0.15 0.25  --min-side 12  --background-ratio 0.5  --hard-negative-share 0.5
+python -m pytest 01_dataset/tests/test_build_roi_classifier_dataset.py -q
+```
+
+Đầu ra `roi_cls/{train,val,test}/{00_cam_di_nguoc_chieu,...,12_background}/` đọc thẳng bằng `keras.utils.image_dataset_from_directory` (tiền tố 2 chữ số giữ chỉ số lớp = `class_id`, mọi split luôn đủ 13 thư mục), kèm `manifest.csv` (ảnh gốc, bbox, vùng cắt từng crop) và `roi_dataset_summary.md`.
+
+| Bản | Nguồn | Crop (train/val/test) | Ghi chú |
+| :--- | :--- | ---: | :--- |
+| `roi_cls_v1` (03/12) | Dataset v2 | 6004 (4166/1238/600) | 4002 crop biển + 2002 nền (1002 `other_sign`, 1000 `scene`); bỏ 193 biển < 12 px (160 thuộc lớp 0); lớp 5 trống, lớp 10 chỉ có 18 crop ở train |
+
 ### Tách biển tốc độ `P.127`
 
 ```powershell
