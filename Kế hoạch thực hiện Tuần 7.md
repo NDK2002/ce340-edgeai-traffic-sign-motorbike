@@ -16,7 +16,7 @@ Trạng thái dưới đây dựa trên nội dung đang có trong repo; thiếu
 | ROI Classifier `[T8]` | Bản tham chiếu MobileNetV2 α=0,50, 128×128: val 86,75% Top-1 / 83,35% Macro-F1; test 80,00% / 77,76%. Chưa đạt mục tiêu 85%. Với ngưỡng 0,6, test 80,50% / 77,66%; đây là thống kê trên crop, không phải tỷ lệ cảnh báo thực tế. Các thử nghiệm nền khó, chữ số tốc độ và temperature chưa cho lý do thay bản tham chiếu. |
 | YOLO 640 `[T7]` | Chưa thấy checkpoint, benchmark clean/weather hoặc kết quả trong repo; chưa thể xác nhận hoàn thành. |
 | TinyML `[S5][S6][S7]` | Có metadata SSD INT8 và script pruning, nhưng `tflm_device_verified` vẫn là `false`; bảng Pareto còn `*TBD*`. Chưa có artefact classifier INT8. |
-| Bo thật `[D6][D7]` | Chưa thấy log đo model thật, soak test 30 phút hoặc kết quả classifier trên ESP32-S3. Các log hiện có thuộc thử nghiệm model mẫu trước đó. |
+| Bo thật `[D6][D7]` | `[D6]` đã có log model SSD thật và soak 30 phút trên ESP32-S3 ([`d6_2026-12-04_ssd.md`](./05_firmware_esp32s3/mock_inference_test/results/d6_2026-12-04_ssd.md)): 1,3 FPS, không đạt < 150 ms. Chưa có kết quả classifier `[D7]`. |
 | Báo cáo Tuần 7 | File Word hiện là bản nháp có chỗ giữ chỗ `[CẬP NHẬT TUẦN 7]`; chưa có bản hoàn chỉnh/PDF hoặc minh chứng đã nộp. Cần thay các câu dự kiến bằng kết quả thực tế trước khi nộp. |
 
 **Ưu tiên còn lại trước hạn 08/12:** đồng bộ kết quả thực nghiệm nếu đang lưu ngoài repo; ưu tiên xác nhận một luồng model chạy được trên bo, chốt số liệu TinyML có thể kiểm chứng, rồi sửa báo cáo Tuần 7 theo đúng bằng chứng. Không gộp kết quả classifier trên crop với khả năng tự tìm biển trong toàn khung hình: thử nghiệm định vị bằng màu hiện có chỉ đạt recall proposal 6,69% trên validation và chưa được xác nhận trên camera/bo thật.
@@ -75,7 +75,7 @@ flowchart TD
 | Nguyễn Duy Khang (Dữ liệu và tăng cường ảnh) | `26410055` | `[K3]`: hoàn thiện `weather_test_analysis.md`; `[K4]`: cắt bộ **ROI Crop 13 lớp** từ Dataset v2 + ảnh nền | Rà soát nhãn lớp `cam_quay_dau` và kiểm tra bổ sung lớp 5, lớp 10 (nếu có nguồn sạch) | Cung cấp tập ROI Crop 13 lớp không rò rỉ frame cho `[T8]` | **Đã xong phần chính `[K3]` & `[K4]`:** đã merge PR #14, PR #13 (`38/38` test pass) và bàn giao `ce340_roi_cls_v1.zip` (`6.004` crop `128×128`); lớp 5 vẫn `0` mẫu, lớp 10 có `18` mẫu ở `train`. |
 | Phạm Thành Trung (Huấn luyện và benchmark) | `26410141` | `[T6-PR]`: mở PR code/báo cáo Tuần 6 & bổ sung weather cho `320ft`; `[T7]`: chạy YOLO `640×640` | `[T8]`: MobileNetV2 ROI 128×128 `alpha=0.50`, batch 1; thử tăng cường nền/tốc độ chỉ từ train | Cung cấp bảng mAP (`[T7]`) và weights ROI Classifier cho `[S7]` | `[T6-PR]` đã merge; benchmark 320ft đủ 4 weather set (mAP@0.5 16,34–21,29%). `[T8]` có model/report; kết quả test 80,00% / 77,76%, chưa đạt mục tiêu 85%. Thử nghiệm tiếp chưa thay bản tham chiếu; `[T7]` YOLO 640 chưa có minh chứng trong repo. |
 | Hoàng Cao Sơn (Tối ưu hóa TinyML) | `25730061` | `[S5]`: xác nhận SSD INT8/TFLM; `[S6]`: chạy Pruning 20% - 40% & Pareto trên `mobilenetv2_ssd.keras` thật | `[S7]`: nén Full INT8 ROI Classifier sau `[T8]` | Điền số liệu kiểm chứng vào `quantization_tradeoff_report.md` và bàn giao classifier `.h` cho `[D7]` | Script và metadata SSD có trong repo; chưa thấy log xác nhận `AllocateTensors()` trên bo, kết quả pruning/Pareto hoặc classifier INT8. |
-| Vũ Văn Duy (Nhúng và thực nghiệm) | `26410031` | `[D6]`: nạp SSD INT8, đo Arena/FPS/mA và chạy **soak test 30 phút** | `[D7]`: nạp ROI Classifier INT8 và kiểm thử trên bàn | Cung cấp `bench.csv`, bảng/biểu đồ `bench_report.py`, chốt cấu hình và chuẩn bị hộp gắn xe | Chưa thấy log đo model thật hoặc soak test trong repo; `models.h` / `model_output.h` sẵn sàng về mặt mã nguồn nhưng chưa phải bằng chứng model đã chạy trên bo. |
+| Vũ Văn Duy (Nhúng và thực nghiệm) | `26410031` | `[D6]`: nạp SSD INT8, đo Arena/FPS/mA và chạy **soak test 30 phút** | `[D7]`: nạp ROI Classifier INT8 và kiểm thử trên bàn | Cung cấp `bench.csv`, bảng/biểu đồ `bench_report.py`, chốt cấu hình và chuẩn bị hộp gắn xe | `[D6]` xong 04/12: SSD035 arena 657 KB (PSRAM), 719 ms/`Invoke`, pipeline B 1,3 FPS, soak 30 phút 0 lỗi, chốt B. Chưa đo mA. Xem [`d6_2026-12-04_ssd.md`](./05_firmware_esp32s3/mock_inference_test/results/d6_2026-12-04_ssd.md). `[D7]` chờ classifier INT8 `.h` từ `[S7]`. |
 
 ## III. Kế hoạch chi tiết từng thành viên
 
@@ -137,8 +137,8 @@ Lịch dưới đây là kế hoạch ban đầu; trạng thái thực tế đư
 ## V. Danh mục kiểm tra nghiệm thu Tuần 7
 
 - [ ] **1. Phần cứng thật & thực nghiệm (`[D6]`, `[D7]`):**
-  - [ ] Đã nạp `traffic_sign_model_int8.h` (SSD 1,85 MB) chạy thành công trên `ESP32-S3-CAM N16R8`, xác nhận `AllocateTensors()` và đo đủ Tensor Arena, FPS, latency (ms), SRAM/PSRAM, dòng điện (mA).
-  - [ ] Hoàn thành **soak test 30 phút** không crash, không tràn bộ nhớ; xuất bảng Markdown và biểu đồ từ `bench_report.py`.
+  - [x] Đã nạp `traffic_sign_model_int8.h` (SSD 1,85 MB) chạy thành công trên `ESP32-S3-CAM N16R8`, xác nhận `AllocateTensors()` và đo đủ Tensor Arena, FPS, latency (ms), SRAM/PSRAM. *Dòng điện (mA) chưa đo do chưa có USB tester.*
+  - [x] Hoàn thành **soak test 30 phút** không crash, không tràn bộ nhớ; xuất bảng Markdown và biểu đồ từ `bench_report.py`.
   - [ ] Nạp bản **ROI Classifier 13 lớp INT8**, tự nhận layout `classifier` qua `model_output.h`, đạt >= 5 - 10 FPS, độ trễ < 150 ms và nhận diện ổn định trên bàn test.
 - [ ] **2. Tối ưu hóa TinyML & Pareto (`[S5]`, `[S6]`, `[S7]`):**
   - [ ] Hoàn tất bảng thực nghiệm thật (hết ô `*TBD*`) và biểu đồ `pareto_tradeoff.png` cho FP32, INT8 và Structured Pruning 20% - 40%.
