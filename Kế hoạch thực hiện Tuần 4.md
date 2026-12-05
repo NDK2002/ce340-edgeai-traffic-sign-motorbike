@@ -3,7 +3,7 @@
 Môn: **Trí tuệ nhân tạo cho Hệ thống nhúng (CE340.G12.LT.TTNT)** - **Nhóm 007**  
 Trạng thái: **Đã nghiệm thu (19/11/2026)** - Toàn bộ sản phẩm Tuần 4 đã được cập nhật vào nhánh `main` (các commit `e56c65a`, `0dc8d64`, `fa06698`, `ee20191`, `aa1679e`).
 
-Tài liệu liên quan: [De_Cuong_Chi_Tiet_Do_An_CE340.md](./De_Cuong_Chi_Tiet_Do_An_CE340.md) | [Khao_Sat_De_Tai_Va_Phuong_An_Thiet_Ke_CE340.md](./Khao_Sat_De_Tai_Va_Phuong_An_Thiet_Ke_CE340.md) | [Ke_Hoach_Thuc_Hien_Do_An_CE340_Nhom_Hon.xlsx](./Ke_Hoach_Thuc_Hien_Do_An_CE340_Nhom_Hon.xlsx) | [README.md](./README.md)
+Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20cương%20chi%20tiết%20Đồ%20án%20CE340.md) | [Khảo sát đề tài và phương án thiết kế CE340.md](./Khảo%20sát%20đề%20tài%20và%20phương%20án%20thiết%20kế%20CE340.md) | [Kế hoạch thực hiện Đồ án CE340 Nhóm 007.xlsx](./Kế%20hoạch%20thực%20hiện%20Đồ%20án%20CE340%20Nhóm%20007.xlsx) | [README.md](./README.md)
 
 Phạm vi Tuần 4 là dựng khung làm việc song song cho 5 thành viên theo phân công cập nhật (Vũ Văn Duy phụ trách Nhúng và Thực nghiệm, Hoàng Cao Sơn phụ trách Tối ưu hóa TinyML). Kho GitHub chỉ lưu mã nguồn, `classes.yaml`, `requirements.txt`, tài liệu, ảnh mẫu nhỏ và file `.tflite`/`.h` gọn; bộ ảnh dữ liệu (`images/`, `raw/`) và trọng số lớn (`.pt`, `.onnx`) được loại trừ trong `.gitignore` và lưu trên Google Drive / Roboflow.
 

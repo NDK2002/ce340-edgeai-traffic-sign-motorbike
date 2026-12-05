@@ -27,20 +27,21 @@
 
 ```text
 ce340-edgeai-traffic-sign-motorbike/
-  01_dataset/                                  Thu thập, chuẩn hóa nhãn và danh mục 12 lớp (classes.yaml)
-  02_augmentation/                             Script Albumentations giả lập 4 điều kiện thời tiết
-  03_models_benchmark/                         Huấn luyện và đánh giá baseline (YOLOv8n, YOLOv5u, MobileNetV2-SSD)
-  04_tinyml_optimization/                      Cắt tỉa (Pruning), lượng tử hóa Full INT8 và phân tích Pareto
-  05_firmware_esp32s3/                         Danh mục linh kiện (BOM), firmware cảnh báo (traffic_sign_alert), benchmark và driver ngoại vi
-  06_reports_slides/                           Báo cáo tuần, phân tích tình huống xe máy và slide nghiệm thu
-  De_Cuong_Chi_Tiet_Do_An_CE340.docx           Đề cương chi tiết nộp giảng viên (Word)
-  Ke_Hoach_Thuc_Hien_Do_An_CE340_Nhom_Hon.xlsx Bảng tiến độ thực hiện (Tuần 3 - Tuần 8) và báo cáo (Tuần 9)
-  De_Cuong_Chi_Tiet_Do_An_CE340.md             Bản Markdown đề cương chi tiết
-  Khao_Sat_De_Tai_Va_Phuong_An_Thiet_Ke_CE340.md Tài liệu khảo sát đề tài và so sánh phương án lắp đặt
-  Ke_Hoach_Thuc_Hien_Tuan_4.md                 Kế hoạch và kết quả Tuần 4
-  Ke_Hoach_Thuc_Hien_Tuan_5.md                 Kế hoạch và kết quả Tuần 5
-  Ke_Hoach_Thuc_Hien_Tuan_6.md                 Kế hoạch và cập nhật tiến độ Tuần 6
-  requirements.txt                             Danh sách thư viện Python dùng chung
+  01_dataset/                                     Thu thập, chuẩn hóa nhãn và danh mục 12 lớp (classes.yaml)
+  02_augmentation/                                Script Albumentations giả lập 4 điều kiện thời tiết
+  03_models_benchmark/                            Huấn luyện và đánh giá baseline (YOLOv8n, YOLOv5u, MobileNetV2-SSD)
+  04_tinyml_optimization/                         Cắt tỉa (Pruning), lượng tử hóa Full INT8 và phân tích Pareto
+  05_firmware_esp32s3/                            Danh mục linh kiện (BOM), firmware cảnh báo (traffic_sign_alert), benchmark và driver ngoại vi
+  06_reports_slides/                              Báo cáo tuần, phân tích tình huống xe máy, báo cáo đồ án và slide nghiệm thu
+  Đề cương chi tiết Đồ án CE340.docx              Đề cương chi tiết nộp giảng viên (Word)
+  Kế hoạch thực hiện Đồ án CE340 Nhóm 007.xlsx    Bảng tiến độ thực hiện (Tuần 3 - Tuần 8) và báo cáo (Tuần 9)
+  Đề cương chi tiết Đồ án CE340.md                Bản Markdown đề cương chi tiết
+  Khảo sát đề tài và phương án thiết kế CE340.md  Tài liệu khảo sát đề tài và so sánh phương án lắp đặt
+  Kế hoạch thực hiện Tuần 4.md                    Kế hoạch và kết quả Tuần 4
+  Kế hoạch thực hiện Tuần 5.md                    Kế hoạch và kết quả Tuần 5
+  Kế hoạch thực hiện Tuần 6.md                    Kế hoạch và kết quả Tuần 6
+  Kế hoạch thực hiện Tuần 7.md                    Kế hoạch thực hiện Tuần 7 (tối ưu 2 nhánh & đo bo thật)
+  requirements.txt                                Danh sách thư viện Python dùng chung
 ```
 
 ## Tiến độ thực hiện (Tuần 3 - Tuần 8) và báo cáo (Tuần 9)
@@ -49,8 +50,8 @@ ce340-edgeai-traffic-sign-motorbike/
 | :---: | :---: | :--- | :--- |
 | Tuần 3 | 04/11 - 10/11 | Chốt đề tài, nộp Đề cương chi tiết và bảng kế hoạch tiến độ | Hoàn thành (đã nộp giảng viên) |
 | Tuần 4 | 11/11 - 17/11 | Dựng khung dự án song song: danh mục 12 lớp, pipeline mẫu, driver ngoại vi và BOM phần cứng | Hoàn thành |
-| Tuần 5 | 18/11 - 24/11 | Dataset thật >= 1.000 ảnh, script PTQ INT8, firmware cảnh báo và mô phỏng Wokwi, Báo cáo Tuần 5 | Hoàn thành (đã lập `Bao_Cao_Tuan_5_CE340.docx`) |
-| Tuần 6 | 25/11 - 01/12 | Kiểm tra bo mạch thật `[D5]`, Dataset v2 (3.295 ảnh), script Pruning/Pareto `[S6]`, Báo cáo Tuần 6 | Đang cập nhật 01/12 (còn chờ weights thật từ nhánh huấn luyện để chạy `[S5]` và `[D6]`) |
-| Tuần 7 | 02/12 - 08/12 | Chốt weights thật, chạy nén INT8/Pruning, nạp mô hình lên ESP32-S3, đo soak 30 phút (FPS/độ trễ/mA) và nộp Báo cáo Tuần 7 | Dự kiến |
+| Tuần 5 | 18/11 - 24/11 | Dataset thật >= 1.000 ảnh, script PTQ INT8, firmware cảnh báo và mô phỏng Wokwi, Báo cáo Tuần 5 | Hoàn thành (đã lập `Báo cáo Tuần 5 CE340.docx`) |
+| Tuần 6 | 25/11 - 01/12 | Kiểm tra bo mạch thật `[D5]`, Dataset v2 (3.295 ảnh), script Pruning/Pareto `[S6]`, bàn giao gói `Week6_T5_T6` và Báo cáo Tuần 6 | Hoàn thành (đã lập `Báo cáo Tuần 6 CE340.docx` và nhận gói weights thật trên Drive ngày 02/12) |
+| Tuần 7 | 02/12 - 08/12 | Đo bo thật & soak test 30 phút (`[D6]`), Pruning/Pareto (`[S6]`), nâng mAP YOLO 640 (`[T7]`), train & nén ROI Classifier 13 lớp (`[K4][T8][S7][D7]`), Báo cáo Tuần 7 | Đang thực hiện (xem `Kế hoạch thực hiện Tuần 7.md`) |
 | Tuần 8 | 09/12 - 15/12 | Tham gia buổi hướng dẫn trình bày báo cáo và slide (09/12); đóng hộp gắn ghi-đông thử nghiệm thực tế, quay video demo; hoàn thiện Báo cáo đồ án, slide và mã nguồn | Dự kiến |
 | Tuần 9 | 16/12/2026 | Báo cáo và bảo vệ nghiệm thu đồ án (đợt 1 lịch báo cáo 16/12, 23/12, 30/12); nộp báo cáo Word/PDF, slide và mã nguồn | Dự kiến |

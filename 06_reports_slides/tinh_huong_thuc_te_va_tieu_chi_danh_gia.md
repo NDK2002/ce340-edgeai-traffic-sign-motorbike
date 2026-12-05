@@ -2,7 +2,7 @@
 
 - Người soạn: Vũ Văn Duy (`26410031`)
 - Trạng thái: Đề xuất cần cả nhóm thống nhất (xem [Mục 8](#8-quyết-định-cần-chốt-ở-buổi-sync))
-* **Liên quan:** [Đề cương](../De_Cuong_Chi_Tiet_Do_An_CE340.md) · [BOM & phần cứng](../05_firmware_esp32s3/bom_and_hardware_specs.md) · [`classes.yaml`](../01_dataset/classes.yaml)
+* **Liên quan:** [Đề cương](../Đề%20cương%20chi%20tiết%20Đồ%20án%20CE340.md) · [BOM & phần cứng](../05_firmware_esp32s3/bom_and_hardware_specs.md) · [`classes.yaml`](../01_dataset/classes.yaml)
 
 ## 1. Vì sao cần tài liệu này
 
