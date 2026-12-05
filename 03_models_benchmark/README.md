@@ -71,3 +71,80 @@ Kết quả benchmark gồm `benchmark_metrics.json`, `benchmark_summary.csv` v�
 
 API train, validation và export dựa trên [tài liệu Python của Ultralytics](https://docs.ultralytics.com/usage/python/) và [tài liệu YOLOv5 của Ultralytics](https://docs.ultralytics.com/models/yolov5/).
 
+## Tuần 6: weights thật và đối chứng FP32/INT8
+
+Dùng `data.yaml` nằm **trong dataset đã giải nén**, ví dụ `01_dataset/processed/data.yaml`; file ở gốc `01_dataset/data.yaml` trỏ tới `/content/ce340_v2` trên Colab. Dataset v2 có 2.307/659/329 ảnh train/val/test; lớp 5 chưa có mẫu và lớp 10 chưa có val/test. Điểm mAP hiện chỉ đại diện các lớp có ground truth; số lớp thiếu được lưu trong JSON. Giữ nguyên ánh xạ dataset v2 đã merge, ghi rõ P.111 đang chờ nhóm quyết định; không tự đổi nhãn giữa các lượt so sánh.
+
+Chạy trọn `[T5]` (audit ảnh/nhãn, phát hiện ảnh trùng pixel giữa split, train, validation và ZIP batch 1):
+
+```powershell
+python 03_models_benchmark/run_real_training.py `
+  --data 01_dataset/processed/data.yaml --model yolov8n `
+  --imgsz 160 --epochs 50 --batch 16 --device 0 `
+  --project 03_models_benchmark/runs/week6 --name real-yolov8n-160
+
+python 03_models_benchmark/run_real_training.py `
+  --data 01_dataset/processed/data.yaml --model mobilenetv2-ssd `
+  --alpha 0.35 --imgsz 160 --epochs 30 --batch 16 `
+  --project 03_models_benchmark/runs/week6 --name real-ssd035-160
+```
+
+Chọn tên run mới mỗi lần. Trên Colab, đặt `--project` trên Drive đã mount để checkpoint sống qua lần ngắt runtime; ảnh dataset vẫn đọc từ `/content`. Script không tự khởi tạo hoặc đăng nhập Colab. MobileNet lưu `last.keras` mỗi epoch, `mobilenetv2_ssd.keras` theo validation loss tốt nhất và snapshot mỗi 5 epoch; `--weights` mở một lượt warm start với optimizer mới. YOLO hỗ trợ `--resume --weights path/to/last.pt` để khôi phục epoch/optimizer; mặc định `workers=0` để ổn định RAM Windows. Tắt lật ngang/dọc YOLO vì lật ảnh làm đổi nghĩa biển rẽ trái/phải.
+
+`export_handoff.py` nhận checkpoint có sẵn, xuất ONNX hoặc Keras/SavedModel có batch cố định 1, kiểm tra shape và đối chiếu số với checkpoint gốc, tạo ZIP cùng manifest SHA-256:
+
+```powershell
+python 03_models_benchmark/export_handoff.py `
+  --weights path/to/mobilenetv2_ssd.keras --imgsz 160 `
+  --output 03_models_benchmark/runs/week6/handoff-ssd `
+  --evidence path/to/training_log.json path/to/benchmark_metrics.json
+```
+
+Gửi ZIP và số liệu validation cho Sơn trước; `manifest.json` ghi rõ tiền xử lý, tensor I/O và trạng thái chưa kiểm tra trên TFLM thật. Handoff tự động lưu `handoff_status.json` cho biết có đạt mục tiêu validation mAP@0.5 75% hay chưa, không tự đánh dấu đạt. Kiểm tra ảnh trùng không chứng minh mọi clip đã chia nhóm đúng; provenance nhóm/video vẫn cần giữ từ Khang.
+
+`prepare_calibration.py --data <data.yaml> --output <thư-mục-mới> --samples 150` chọn ảnh **chỉ từ train**, ưu tiên phủ các lớp có mẫu rồi lấy ngẫu nhiên với seed 42; kèm manifest SHA-256 để Sơn tái tạo đúng tập hiệu chuẩn. Notebook `week6_real_training.ipynb` nhận `week6_training_code.zip` và dataset từ Drive để chạy cùng bộ mã trên Colab; chưa tự đăng nhập hoặc khởi chạy Colab từ máy này.
+
+Chạy `[T6]` sau khi có SSD INT8 và tập thời tiết độc lập từ Khang:
+
+Có thể tái tạo tập thời tiết bằng chính `02_augmentation/augment_weather.py` qua wrapper dưới đây. Wrapper chỉ đọc split test đã audit, tạo 329 ảnh cho mỗi kịch bản, kèm SHA-256 ảnh nguồn/ảnh sinh/nhãn và preview để kiểm tra:
+
+```powershell
+python 03_models_benchmark/prepare_weather_test.py `
+  --data 01_dataset/processed/data.yaml `
+  --audit path/to/dataset_audit.json `
+  --output 01_dataset/processed/test_weather
+```
+
+```powershell
+python 03_models_benchmark/compare_fp32_int8.py `
+  --fp32 path/to/mobilenetv2_ssd.keras `
+  --int8 path/to/traffic_sign_model_int8.tflite `
+  --validation-metrics path/to/validation/benchmark_metrics.json `
+  --data 01_dataset/processed/data.yaml `
+  --weather rain=path/to/rain/data.yaml `
+  --weather motion_blur=path/to/motion_blur/data.yaml `
+  --weather occlusion=path/to/occlusion/data.yaml `
+  --weather night=path/to/night/data.yaml `
+  --output 03_models_benchmark/runs/week6/comparison
+```
+
+Weather YAML giữ cùng `names`, có `test` trỏ đến ảnh đã tăng cường **từ clean test** và nhãn tương ứng (cấu trúc `images/` ↔ `labels/`), `source_split: test` và `source_manifest` là đường dẫn JSON do wrapper sinh. Evaluator kiểm tra ảnh nguồn thuộc clean test và SHA-256 ảnh/nhãn weather trước khi chấm. Đây là thời tiết mô phỏng, không chứng minh hiệu năng ngoài đường trong mưa/đêm thật. So sánh dùng đúng checkpoint FP32 theo SHA-256 và ngưỡng chốt trên validation; không tune lại trên test hay INT8. CSV ghi suy giảm mAP theo điểm phần trăm. Chưa có weather thì bỏ `--weather`; đầu ra ghi phần thời tiết còn thiếu. TFLite evaluator hiện nhận đúng hợp đồng SSD hai output, kiểm tra scale/zero-point và giải lượng tử; không dùng detection mAP cho classifier ROI.
+
+File JSON bên cạnh INT8 phải có `source_model_sha256` và `quantized_sha256` (do `quantize_real_model.py` ghi) để chứng minh đúng cặp model; dùng `--int8-metadata` nếu JSON nằm chỗ khác. Kiểu làm tròn input int8 của evaluator khớp `lroundf(x/scale) + zero_point` trong firmware.
+
+Evaluator mới dùng cùng phép tính AP nội suy 101 điểm, P/R/F1 từ TP/FP thực tế cho YOLO và SSD; confusion matrix dùng cùng ngưỡng confidence và IoU 0.5. Số liệu mock trong báo cáo Tuần 4 là lịch sử của evaluator cũ, không dùng thay số liệu thật. `latency_ms_host_pipeline` là thời gian máy chủ, không phải FPS/latency ESP32; Duy vẫn phải đo model thật trên bo.
+
+Kiểm tra phần xử lý dữ liệu, metrics và I/O bằng `python -m pytest 03_models_benchmark/tests -q`.
+
+## Báo cáo và đóng gói kết quả Tuần 6
+
+Kết quả chạy thật, các điểm yếu của dataset, đối chứng INT8 và giới hạn chưa kiểm tra trên bo được ghi ở [`06_reports_slides/week6_ai_real_report.md`](../06_reports_slides/week6_ai_real_report.md). Bản minh chứng gọn được theo dõi bằng Git: [`benchmark_real_summary.csv`](benchmark_real_summary.csv), [`comparison/benchmark_comparison_report.csv`](comparison/benchmark_comparison_report.csv), [`test_weather_yolov5u_nano_320ft.csv`](test_weather_yolov5u_nano_320ft.csv), confusion matrices trong `comparison/` và `confusion_matrices/week6/yolov5u_nano_320ft/`, cùng metadata [`traffic_sign_model_int8.json`](../04_tinyml_optimization/traffic_sign_model_int8.json). Weights, dataset, `.tflite` và file header `.h` vẫn được bàn giao qua Drive, không qua Git.
+
+Sau khi có đủ đầu ra trong `runs/week6/`, đóng gói mã nguồn/notebook, checkpoints batch 1, metrics, confusion matrices và model INT8 bằng:
+
+```powershell
+python 03_models_benchmark/package_week6_delivery.py
+```
+
+Mặc định ZIP được tạo trong `03_models_benchmark/runs/week6/delivery/`, thư mục này bị Git ignore cùng model và run artifacts. `ce340_week6_real_handoff.zip` là gói weights + bằng chứng; `ce340_week6_test_weather.zip` là tập thời tiết độc lập để chuyển riêng. `delivery_checksums.txt` ghi SHA-256 của từng gói. ZIP yêu cầu thư mục đầu ra mới/trống để tránh ghi đè bản đã tạo.
+

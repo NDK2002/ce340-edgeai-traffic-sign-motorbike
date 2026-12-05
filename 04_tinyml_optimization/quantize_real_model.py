@@ -10,6 +10,7 @@ Khuyến nghị chạy trên Google Colab (Linux) sau khi cài `requirements.txt
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -168,6 +169,12 @@ def _inspect_tflite_model(int8_bytes: bytes) -> tuple[list[str], list[str], dict
 
     inputs = interpreter.get_input_details()
     outputs = interpreter.get_output_details()
+    for detail in [*inputs, *outputs]:
+        signature = detail.get("shape_signature", detail["shape"])
+        if len(signature) == 0 or int(signature[0]) != 1 or any(int(x) < 1 for x in signature):
+            raise ValueError(f"Export a fully fixed batch=1 model before INT8: {detail['name']} {signature}")
+        if detail["dtype"] != np.int8:
+            raise ValueError(f"Full INT8 requires int8 for every I/O tensor: {detail['name']}")
     quant_params = {"inputs": [], "outputs": []}
 
     print("\n--- [I/O Details & Quantization Parameters] ---")
@@ -189,7 +196,7 @@ def _inspect_tflite_model(int8_bytes: bytes) -> tuple[list[str], list[str], dict
             raise AssertionError(f"Input {detail['name']} chưa phải int8 ({detail['dtype']})")
 
         quant_params["inputs"].append(
-            {"name": detail["name"], "shape": list(detail["shape"]), "scale": scale, "zero_point": zp}
+            {"name": detail["name"], "shape": [int(x) for x in detail["shape"]], "scale": scale, "zero_point": zp}
         )
 
     for i, detail in enumerate(outputs):
@@ -207,10 +214,11 @@ def _inspect_tflite_model(int8_bytes: bytes) -> tuple[list[str], list[str], dict
             f"scale={scale:.7f} | zero_point={zp}"
         )
         quant_params["outputs"].append(
-            {"name": detail["name"], "shape": list(detail["shape"]), "scale": scale, "zero_point": zp}
+            {"name": detail["name"], "shape": [int(x) for x in detail["shape"]], "scale": scale, "zero_point": zp}
         )
 
-    ops = sorted({op["op_name"] for op in interpreter._get_ops_details()})
+    # DELEGATE is a host interpreter execution detail, not a model FlatBuffer operator.
+    ops = sorted({op["op_name"] for op in interpreter._get_ops_details()} - {"DELEGATE"})
     unsupported = [op for op in ops if op not in TFLM_SUPPORTED_OPS]
     return ops, unsupported, quant_params
 
@@ -321,7 +329,7 @@ def main() -> None:
     if unsupported:
         print(f"[WARN] Ops ngoài danh sách TFLM cơ bản: {unsupported}")
     else:
-        print("[Ops] 100% ops nằm trong tập hỗ trợ TFLM / ESP-NN.")
+        print("[Ops] Tên toán tử khớp allowlist; phiên bản kernel và Tensor Arena vẫn cần kiểm tra trên ESP32.")
 
     args.output_tflite.parent.mkdir(parents=True, exist_ok=True)
     args.output_tflite.write_bytes(int8_bytes)
@@ -335,6 +343,11 @@ def main() -> None:
     )
 
     meta_json_path = args.output_header.with_suffix(".json")
+    quant_params.update(preprocessing=norm_mode, ops=ops, unsupported_ops=unsupported,
+                        tflm_device_verified=False,
+                        quantized_sha256=hashlib.sha256(int8_bytes).hexdigest())
+    if args.model.is_file():
+        quant_params["source_model_sha256"] = hashlib.sha256(args.model.read_bytes()).hexdigest()
     meta_json_path.write_text(json.dumps(quant_params, indent=2), encoding="utf-8")
 
     print(f"\n[Done] Saved TFLite: {args.output_tflite}")

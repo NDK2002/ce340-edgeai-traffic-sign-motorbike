@@ -1,0 +1,50 @@
+{
+  "inputs": [
+    {
+      "name": "serving_default_image:0",
+      "shape": [
+        1,
+        160,
+        160,
+        3
+      ],
+      "scale": 0.007843137718737125,
+      "zero_point": -1
+    }
+  ],
+  "outputs": [
+    {
+      "name": "StatefulPartitionedCall:0",
+      "shape": [
+        1,
+        3752,
+        4
+      ],
+      "scale": 0.096210777759552,
+      "zero_point": 52
+    },
+    {
+      "name": "StatefulPartitionedCall:1",
+      "shape": [
+        1,
+        3752,
+        13
+      ],
+      "scale": 0.14743386209011078,
+      "zero_point": 33
+    }
+  ],
+  "preprocessing": "minus_one_to_one",
+  "ops": [
+    "ADD",
+    "CONCATENATION",
+    "CONV_2D",
+    "DEPTHWISE_CONV_2D",
+    "PAD",
+    "RESHAPE"
+  ],
+  "unsupported_ops": [],
+  "tflm_device_verified": false,
+  "quantized_sha256": "8aab8e5c1cf9c7b019c2b79c4de93328ee0fe55e3f10f0b17b892bb85604a74d",
+  "source_model_sha256": "87628033eea812aab44a15535cd9e727cbd5811bce517bf3ad8db117b5e56e65"
+}
