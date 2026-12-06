@@ -17,6 +17,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <new>
 
 #include "esp_camera.h"
 #include "esp_heap_caps.h"
@@ -42,11 +43,16 @@
 #include "model_output.h"
 #include "i2c_scan.h"
 #include "sim_scenario.h"
+#include "roi_proposals.h"
 
 // CE340_SIM=1 (env "wokwi" trong platformio.ini): không dùng camera, thay bằng ảnh giả + kịch bản
 // trong sim_scenario.h. Mọi phần còn lại (model, chống báo nhầm, OLED/LED/buzzer) chạy như thật.
 #ifndef CE340_SIM
 #define CE340_SIM 0
+#endif
+// Opt-in experiment: build -e esp32s3_auto_roi. Validate on the real board first.
+#ifndef CE340_AUTO_ROI
+#define CE340_AUTO_ROI 0
 #endif
 
 namespace {
@@ -331,15 +337,19 @@ void crop_resize(const uint8_t *src, int src_w, const Rect &r, const InputSpec &
   }
 }
 
-bool preprocess(const camera_fb_t *fb, const InputSpec &s, const PixelLut &lut, TfLiteTensor *in) {
+bool preprocess_rect(const camera_fb_t *fb, const InputSpec &s, const PixelLut &lut, TfLiteTensor *in,
+                     const Rect &r) {
   if (fb->format != PIXFORMAT_RGB565) return false;
-  const Rect r = roi_rect(fb->width, fb->height, kRoiSide);
   switch (s.type) {
     case kTfLiteInt8: crop_resize(fb->buf, fb->width, r, s, lut.i8, in->data.int8); return true;
     case kTfLiteUInt8: crop_resize(fb->buf, fb->width, r, s, lut.u8, in->data.uint8); return true;
     case kTfLiteFloat32: crop_resize(fb->buf, fb->width, r, s, lut.f32, in->data.f); return true;
     default: return false;
   }
+}
+
+bool preprocess(const camera_fb_t *fb, const InputSpec &s, const PixelLut &lut, TfLiteTensor *in) {
+  return preprocess_rect(fb, s, lut, in, roi_rect(fb->width, fb->height, kRoiSide));
 }
 
 // Giải mã đầu ra (model_output.h)
@@ -359,6 +369,7 @@ ce340::TensorView view_of(const TfLiteTensor *t) {
 
 ce340::OutputLayout g_layout;
 float *g_anchors = nullptr;  // chỉ dùng với SSD: số anchor × 4 float (cx, cy, w, h)
+ce340::RoiProposer *g_roi_proposer = nullptr;
 
 // Nhận dạng model là classifier hay MobileNetV2-SSD theo shape đầu ra. Với SSD sinh sẵn bảng anchor.
 bool setup_decoder(tflite::MicroInterpreter *interp, const ModelEntry &m) {
@@ -383,6 +394,19 @@ bool setup_decoder(tflite::MicroInterpreter *interp, const ModelEntry &m) {
     }
     ce340::ssd_build_anchors(in_h, g_anchors);
   }
+#if CE340_AUTO_ROI && !CE340_SIM
+  if (g_layout.kind != ce340::OutputKind::kClassifier || outs[0].last_dim() != 13) {
+    ESP_LOGE(TAG, "AUTO_ROI requires a 13-class classifier including background; refusing fixed-ROI fallback");
+    return false;
+  }
+  void *roi_memory = heap_caps_malloc(sizeof(ce340::RoiProposer), MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+  if (!roi_memory) {
+    ESP_LOGE(TAG, "AUTO_ROI: cannot allocate %u bytes in PSRAM", static_cast<unsigned>(sizeof(ce340::RoiProposer)));
+    return false;
+  }
+  g_roi_proposer = new (roi_memory) ce340::RoiProposer();
+  std::printf("CSV,#roi,t_ms,proposals,invokes,x,y,w,h,total_ms\n");
+#endif
   std::printf("CSV,model,%s,%s,%dx%d,%d,%u\n", m.name, ce340::kind_name(g_layout.kind), in_w, in_h, g_layout.anchors,
               m.len);
   return true;
@@ -483,6 +507,7 @@ void inference_task(void *arg) {
 
   ce340::AlertPolicy policy;
   ce340::BlockedDetector detector;
+  Rect previous_roi{0, 0, 0, 0};
   int frames = 0, last_top = -1;
   float last_score = 0;
   ce340::FrameStats last_stats;
@@ -531,7 +556,32 @@ void inference_task(void *arg) {
     const bool blocked = detector.update(last_stats, t_ms);
 
     bool ok = false;
-    if (!blocked) ok = preprocess(fb, spec, lut, interp->input(0));
+    ce340::Detection frame_detection;
+    Rect selected_roi{0, 0, 0, 0};
+    if (!blocked && g_roi_proposer && fb->format == PIXFORMAT_RGB565) {
+      const int64_t roi_start = now_us();
+      ce340::RoiProposal proposals[ce340::RoiProposer::kMaxProposals];
+      const int n = g_roi_proposer->find(fb->buf, fb->len, fb->width, fb->height, proposals);
+      int invokes = 0;
+      // Bound cost: at most 3 candidate inferences per frame, no blind fixed crop fallback.
+      for (int i = 0; i < std::min(n, 3); ++i) {
+        const auto &p = proposals[i];
+        const Rect r{p.x, p.y, p.w, p.h};
+        if (!preprocess_rect(fb, spec, lut, interp->input(0), r)) continue;
+        ++invokes;
+        if (interp->Invoke() != kTfLiteOk) continue;
+        const ce340::Detection d = decode(interp);
+        if (d.cls >= 0 && d.cls < kNumSignClasses && (!ok || d.score > frame_detection.score)) {
+          frame_detection = d; selected_roi = r; ok = true;
+        }
+      }
+      std::printf("CSV,roi,%" PRIu32 ",%d,%d,%d,%d,%d,%d,%.2f\n", t_ms, n, invokes,
+                  selected_roi.x, selected_roi.y, selected_roi.w, selected_roi.h,
+                  (now_us()-roi_start)/1000.0);
+    } else if (!blocked && !g_roi_proposer) {
+      // Existing fixed-crop path, including simulation and SSD hardware fallback.
+      ok = preprocess(fb, spec, lut, interp->input(0));
+    }
 #if !CE340_SIM
     esp_camera_fb_return(fb);  // trả frame sớm để camera chụp tiếp trong lúc Invoke
 #endif
@@ -545,10 +595,20 @@ void inference_task(void *arg) {
 
     last_top = -1;
     last_score = 0;
-    if (ok && interp->Invoke() == kTfLiteOk) {
-      const ce340::Detection det = decode(interp);
+    if (ok && (g_roi_proposer || interp->Invoke() == kTfLiteOk)) {
+      const ce340::Detection det = g_roi_proposer ? frame_detection : decode(interp);
       last_top = det.cls;
       last_score = det.score;
+      if (g_roi_proposer) {
+        // Class-only confirmation must not join unrelated locations into a streak.
+        const int iw = std::max(0, std::min(previous_roi.x+previous_roi.w, selected_roi.x+selected_roi.w)-
+                                    std::max(previous_roi.x, selected_roi.x));
+        const int ih = std::max(0, std::min(previous_roi.y+previous_roi.h, selected_roi.y+selected_roi.h)-
+                                    std::max(previous_roi.y, selected_roi.y));
+        const int union_area = previous_roi.w*previous_roi.h + selected_roi.w*selected_roi.h-iw*ih;
+        if (union_area <= 0 || iw*ih < 0.1f*union_area) policy.reset();
+        previous_roi = selected_roi;
+      }
 #if CE340_SIM
       // Model mock chỉ đoán ngẫu nhiên → dùng "kết quả model" do kịch bản quy định
       // (Invoke vẫn chạy thật để đo tốc độ).
@@ -561,6 +621,9 @@ void inference_task(void *arg) {
         xQueueSend(g_alert_q, &msg, 0);
         std::printf("CSV,alert,%" PRIu32 ",%d,%s,%.2f\n", t_ms, cls, kSigns[cls].qcvn, last_score);
       }
+    } else {
+      policy.update(-1, 0, t_ms);  // a missing/failed frame breaks consecutive confirmation
+      previous_roi = Rect{0, 0, 0, 0};
     }
     ++frames;
 

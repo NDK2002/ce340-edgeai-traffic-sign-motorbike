@@ -1,0 +1,29 @@
+{
+  "weights_identical_to_reference": {
+    "roi_classifier_hard_background_recovered": true,
+    "roi_classifier_hard_background_head": true
+  },
+  "evaluation_split_sha256": "c2b44a7d09c7afa76f34e469fbbf7636ce5f208cfe8d9019ff0fae94103c71f1",
+  "held_out_images_unchanged": 1838,
+  "reviewed_hard_negatives": 382,
+  "unique_train_source_frames": 382,
+  "saved_model_input": [
+    1,
+    128,
+    128,
+    3
+  ],
+  "saved_model_output": [
+    1,
+    13
+  ],
+  "max_abs_export_error": 7.460698725481052e-14,
+  "export_recovery": "completed; source AutoGraph disabled for straight-line serving function to avoid source inspection mismatch",
+  "model_promoted": false,
+  "confidence_policy_activated": false,
+  "int8_conversion": false,
+  "board_run": false,
+  "annotated_sign_exclusion_verified": 382,
+  "unit_tests": "15 ROI tests passed",
+  "export_comparison_cases": 1
+}
