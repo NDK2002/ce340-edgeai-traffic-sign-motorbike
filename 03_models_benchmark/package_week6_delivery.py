@@ -33,6 +33,14 @@ def archive(entries,path,prefix=''):
 def files(folder,prefix):
     return [(path,prefix+path.relative_to(folder).as_posix()) for path in sorted(folder.rglob('*')) if path.is_file()]
 
+def _weather_files(folder: Path) -> list[Path]:
+    if not folder.is_dir():
+        raise FileNotFoundError(f'Weather dataset directory not found: {folder}')
+    paths = sorted(path for path in folder.rglob('*') if path.is_file())
+    if not paths:
+        raise ValueError(f'Weather dataset directory contains no files: {folder}')
+    return paths
+
 def main():
     global DELIVERY
     parser=argparse.ArgumentParser(description='Package the Week 6 model handoff and evidence.')
@@ -122,13 +130,13 @@ def main():
     weather=ROOT/'01_dataset/processed/test_weather'
     # Existing YAMLs contain local absolute paths; provide relative roots in the portable archive.
     weather_zip=DELIVERY/'ce340_week6_test_weather.zip'
-    if shutil.disk_usage(BASE).free < sum(p.stat().st_size for p in weather.rglob('*') if p.is_file())*1.05:
+    weather_files = _weather_files(weather)
+    if shutil.disk_usage(BASE).free < sum(path.stat().st_size for path in weather_files)*1.05:
         print('Weather ZIP deferred: not enough free disk; uncompressed weather remains available.',flush=True)
     else:
         import yaml
         with zipfile.ZipFile(weather_zip,'x',zipfile.ZIP_DEFLATED,compresslevel=6) as zf:
-            for path in sorted(weather.rglob('*')):
-                if not path.is_file(): continue
+            for path in weather_files:
                 relative='test_weather/'+path.relative_to(weather).as_posix()
                 if path.name=='data.yaml':
                     config=yaml.safe_load(path.read_text(encoding='utf-8'))

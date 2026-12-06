@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import sys
+from types import SimpleNamespace
 
 import numpy as np
 from PIL import Image
@@ -12,7 +13,8 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from dataset_audit import audit_dataset
 from detection_metrics import calculate_metrics, match_class
-from inference_benchmark import quantize_tensor, dequantize_tensor
+from inference_benchmark import _runtime_device, quantize_tensor, dequantize_tensor
+from package_week6_delivery import _weather_files
 
 
 def test_duplicate_detection_is_false_positive_and_absent_class_is_not_scored():
@@ -51,6 +53,27 @@ def test_integer_io_uses_scale_zero_point_rounding_and_clipping():
     assert quantize_tensor(np.array([-.25, .25]), {"dtype": np.int8, "quantization": (.5, -3)}).tolist() == [-4, -2]
     with pytest.raises(ValueError, match="scale"):
         quantize_tensor(np.zeros(1), {"dtype": np.int8, "quantization": (0., 0)})
+
+
+def test_runtime_device_supports_legacy_and_keras3_variables():
+    legacy = SimpleNamespace(device="/device:CPU:0")
+    keras3 = SimpleNamespace(value=SimpleNamespace(device="/device:GPU:0"))
+    assert _runtime_device(legacy) == "/device:CPU:0"
+    assert _runtime_device(keras3) == "/device:GPU:0"
+
+
+def test_weather_packaging_rejects_missing_or_empty_directory(tmp_path):
+    with pytest.raises(FileNotFoundError, match="not found"):
+        _weather_files(tmp_path / "missing")
+
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    with pytest.raises(ValueError, match="no files"):
+        _weather_files(empty)
+
+    manifest = empty / "data.yaml"
+    manifest.write_text("test: images\n")
+    assert _weather_files(empty) == [manifest]
 
 
 def test_audit_rejects_cross_split_pixel_leakage(tmp_path):

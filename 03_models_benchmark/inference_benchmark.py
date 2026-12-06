@@ -44,6 +44,13 @@ def dequantize_tensor(values: np.ndarray, detail: dict) -> np.ndarray:
     return (values.astype(np.float32) - zero) * scale
 
 
+def _runtime_device(variable) -> str:
+    device = getattr(variable, "device", None)
+    if device is None:
+        device = getattr(getattr(variable, "value", None), "device", "unknown")
+    return str(device)
+
+
 def _tflite_predictor(weights: Path, imgsz: int, num_classes: int):
     import tensorflow as tf
     interpreter = tf.lite.Interpreter(model_path=str(weights), num_threads=2)
@@ -108,7 +115,7 @@ def evaluate_checkpoint(weights: Path, data: Path, output: Path, *, imgsz=160, s
                 pixels = np.asarray(image.convert("RGB").resize((imgsz, imgsz)), dtype=np.float32) / 127.5 - 1.
             logits, boxes = infer(pixels[None])
             return _decode_predictions(logits[0], boxes[0], anchors, len(names))
-        io.update(input_dtype="float32", runtime_device=model.weights[0].device)
+        io.update(input_dtype="float32", runtime_device=_runtime_device(model.weights[0]))
     elif weights.suffix == ".tflite":
         predict, io = _tflite_predictor(weights, imgsz, len(names))
         if require_int8 and (io["input_dtype"] != "int8" or any(d != "int8" for d in io["output_dtypes"])):
