@@ -1,0 +1,31 @@
+{
+  "source_model": "runs\\roi_classifier_context_balanced\\best.keras",
+  "source_sha256": "c5f247757da26ff512f6c6759c36340384aa04d019de6d45542bd5fb071b6704",
+  "selected_temperature": 3.0,
+  "selected_threshold": 0.4549669921398163,
+  "feasible_on_validation": true,
+  "validation": {
+    "temperature": 3.0,
+    "feasible": true,
+    "top1_accuracy": 0.8570274636510501,
+    "macro_f1": 0.8257818053340487,
+    "background_false_alarm_rate": 0.04600484261501214,
+    "signs_missed_as_background_rate": 0.13333333333333333,
+    "threshold": 0.4549669921398163,
+    "meets_constraints": true
+  },
+  "test": {
+    "top1_accuracy": 0.7866666666666666,
+    "macro_f1": 0.7527244594141872,
+    "background_false_alarm_rate": 0.12,
+    "signs_missed_as_background_rate": 0.165
+  },
+  "reference_test_06": {
+    "top1_accuracy": 0.805,
+    "macro_f1": 0.7766155899410815,
+    "background_false_alarm_rate": 0.14500000000000002,
+    "signs_missed_as_background_rate": 0.1025
+  },
+  "activated": false,
+  "note": "Validation-only parameter selection; reused test benchmark. Not folded into weights, not applied to firmware, no INT8/board validation."
+}

@@ -1,0 +1,22 @@
+{
+  "bundle": "runs/week7_roi_speed_candidate_20261206/week7_roi_speed_candidate.zip",
+  "zip_crc_ok": true,
+  "checksums_passed": 182,
+  "inference_input": [
+    1,
+    128,
+    128,
+    3
+  ],
+  "inference_output": [
+    1,
+    13
+  ],
+  "calibration_train_only": 150,
+  "numeric_comparison_samples": 11,
+  "max_abs_error": 8.940696716308594e-07,
+  "reference_reports_preserved": true,
+  "confidence_tests": "6 passed",
+  "int8_conversion": false,
+  "board_run": false
+}

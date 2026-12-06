@@ -1,0 +1,23 @@
+{
+  "source": "01_dataset/processed",
+  "output": "01_dataset/processed/sign_localizer",
+  "splits": {
+    "train": {
+      "images": 2307,
+      "boxes": 2920,
+      "negatives": 237
+    },
+    "val": {
+      "images": 659,
+      "boxes": 852,
+      "negatives": 68
+    },
+    "test": {
+      "images": 329,
+      "boxes": 423,
+      "negatives": 24
+    }
+  },
+  "mapping": "Known sign IDs 0..11 -> traffic_sign ID 0. Unknown IDs omitted.",
+  "leakage_check": "No identical image SHA256 across splits; video-group leakage remains governed by Dataset v2 split contract."
+}

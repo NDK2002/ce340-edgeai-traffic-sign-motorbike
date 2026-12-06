@@ -136,6 +136,33 @@ Evaluator mới dùng cùng phép tính AP nội suy 101 điểm, P/R/F1 từ TP
 
 Kiểm tra phần xử lý dữ liệu, metrics và I/O bằng `python -m pytest 03_models_benchmark/tests -q`.
 
+## ROI Classifier Tuần 7 (T8)
+
+Kết quả và giới hạn: [roi_classifier_report.md](roi_classifier_report.md), [kiểm tra gói bàn giao](roi_verification_report.json). Bản tối ưu `MobileNetV2 alpha=0.50, 128×128` đạt val **86,75% Top-1 / 83,35% Macro-F1**, test **80,00% / 77,76%**; chưa đạt đầy đủ mục tiêu 85%. Chỉ đánh giá trên crop, 11 lớp có mẫu val/test (gồm nền). Model chưa INT8/chưa đo trên bo. So với bản fine-tune trước, raw background→sign tăng từ 15% lên 18%; cần đo lại sau ngưỡng và lọc theo thời gian trên thiết bị.
+
+Để lặp lại lần fine-tune tối ưu từ checkpoint baseline đã train (chọn thư mục output mới):
+
+```sh
+python 03_models_benchmark/train_roi_classifier.py --alpha 0.5 --imgsz 128 --warm-start runs/roi_classifier_a050_128/best.keras --head-epochs 0 --fine-tune-epochs 16 --fine-tune-layers 90 --fine-tune-lr 0.00003 --camera-augmentation --output runs/roi_classifier_repeat --threads 4
+```
+
+Checkpoint được chọn theo Macro-F1 validation; EarlyStopping và learning rate cũng theo chỉ số đó. Giữ BatchNormalization ở inference theo [hướng dẫn TensorFlow](https://www.tensorflow.org/guide/keras/transfer_learning). Biến đổi ảnh train không lật biển trái/phải. Test là benchmark đã được quan sát từ các thử nghiệm trước, không phải holdout mới.
+
+Lần tối ưu tiếp thêm 2.764 ảnh ghép từ foreground/nền train và giảm mức cân bằng loss (`class-weight-power=0.25`). Không thêm ảnh camera thật; 1.838 ảnh val/test giữ nguyên. [Rà dữ liệu và lệch bối cảnh](roi_data_audit/README.md), [thống kê tăng cường](roi_context_augmentation_summary.json). Có thể lặp lại với các thư mục output mới:
+
+```sh
+python 03_models_benchmark/augment_roi_backgrounds.py --output 01_dataset/processed/roi_context_repeat
+python 03_models_benchmark/train_roi_classifier.py --dataset 01_dataset/processed/roi_context_repeat --alpha 0.5 --imgsz 128 --warm-start runs/roi_classifier_a050_128_deep/best.keras --head-epochs 0 --fine-tune-epochs 14 --fine-tune-layers 90 --fine-tune-lr 0.00002 --class-weight-power 0.25 --output runs/roi_context_repeat --threads 4
+```
+
+Gói mới tại `runs/week7_roi_context_handoff_20261206/week7_roi_optimized_handoff.zip`: Keras và SavedModel batch 1, input `[-1,1]`, 13 xác suất, 150 crop calibration **chỉ từ train**, mapping lớp, CSV, báo cáo, source và SHA256. Đã bỏ optimizer khỏi artifact inference; việc giảm dung lượng này **không phải INT8**. Dùng SavedModel khi chuyển qua script quantization legacy Keras của Sơn. Dataset và weights không đưa vào Git.
+
+Thử nghiệm tiếp về tốc độ/confidence: [roi_speed_optimization_report.md](roi_speed_optimization_report.md). Ứng viên thêm chữ số tổng hợp đạt raw test **80,33% Top-1 / 79,39% Macro-F1**, nhưng tại ngưỡng 0,6 đạt **78,83% / 76,80%**, thấp hơn tham chiếu sau cùng ngưỡng (**80,50% / 77,66%**). Ngưỡng mới giảm nhầm nền nhưng tăng bỏ sót; chưa áp dụng vào firmware và chưa thay các báo cáo tham chiếu. Gói thử nghiệm riêng: `runs/week7_roi_speed_candidate_20261206/week7_roi_speed_candidate.zip`. Đây vẫn là MobileNetV2 cùng kiến trúc; chưa đạt target 85%, chưa INT8/chưa có ảnh OV3660 để xác nhận.
+
+Lượt bổ sung nền khó: [roi_hard_background_report.md](roi_hard_background_report.md). Đã rà 400 crop lỗi từ ảnh train, giữ 382 crop; hai cách train chưa vượt Macro-F1 validation **82,71% sau ngưỡng 0,6** nên weights tham chiếu được giữ nguyên. Hiệu chỉnh temperature giảm nhầm nền nhưng tăng bỏ sót trên test; không áp dụng. Bộ crop bổ sung và mã review ở `runs/roi_hard_background_experiment_20261206/roi_hard_background_review.zip`, không kèm model thay thế. Dùng `--selection-confidence 0.6` nếu chọn checkpoint theo pipeline này; không so trực tiếp cột `val_macro_f1` của run đó với run chọn bằng raw argmax.
+
+Tự tìm vùng biển là việc riêng với phân loại crop. Xem [phương án định vị, phép đo và chế độ firmware thử nghiệm](../05_firmware_esp32s3/traffic_sign_alert/roi_localization_plan.md). Cách tìm bằng màu mới đạt 11,50% crop phù hợp trên validation nên **không chọn làm giải pháp nhận diện ngoài đường**. Đã chuẩn bị dataset một lớp để thử detector nhỏ; chưa train detector đó.
+
 ## Báo cáo và đóng gói kết quả Tuần 6
 
 Kết quả chạy thật, các điểm yếu của dataset, đối chứng INT8 và giới hạn chưa kiểm tra trên bo được ghi ở [`06_reports_slides/week6_ai_real_report.md`](../06_reports_slides/week6_ai_real_report.md). Bản minh chứng gọn được theo dõi bằng Git: [`benchmark_real_summary.csv`](benchmark_real_summary.csv), [`comparison/benchmark_comparison_report.csv`](comparison/benchmark_comparison_report.csv), [`test_weather_yolov5u_nano_320ft.csv`](test_weather_yolov5u_nano_320ft.csv), confusion matrices trong `comparison/` và `confusion_matrices/week6/yolov5u_nano_320ft/`, cùng metadata [`traffic_sign_model_int8.json`](../04_tinyml_optimization/traffic_sign_model_int8.json). Weights, dataset, `.tflite` và file header `.h` vẫn được bàn giao qua Drive, không qua Git.

@@ -1,0 +1,19 @@
+file,reason
+train/12_background/hard_background_0001.jpg,Conservative visual exclusion: sign-like or ambiguous; no automatic relabeling
+train/12_background/hard_background_0004.jpg,Conservative visual exclusion: sign-like or ambiguous; no automatic relabeling
+train/12_background/hard_background_0012.jpg,Conservative visual exclusion: sign-like or ambiguous; no automatic relabeling
+train/12_background/hard_background_0014.jpg,Conservative visual exclusion: sign-like or ambiguous; no automatic relabeling
+train/12_background/hard_background_0019.jpg,Conservative visual exclusion: sign-like or ambiguous; no automatic relabeling
+train/12_background/hard_background_0023.jpg,Conservative visual exclusion: sign-like or ambiguous; no automatic relabeling
+train/12_background/hard_background_0025.jpg,Conservative visual exclusion: sign-like or ambiguous; no automatic relabeling
+train/12_background/hard_background_0026.jpg,Conservative visual exclusion: sign-like or ambiguous; no automatic relabeling
+train/12_background/hard_background_0033.jpg,Conservative visual exclusion: sign-like or ambiguous; no automatic relabeling
+train/12_background/hard_background_0035.jpg,Conservative visual exclusion: sign-like or ambiguous; no automatic relabeling
+train/12_background/hard_background_0036.jpg,Conservative visual exclusion: sign-like or ambiguous; no automatic relabeling
+train/12_background/hard_background_0043.jpg,Conservative visual exclusion: sign-like or ambiguous; no automatic relabeling
+train/12_background/hard_background_0045.jpg,Conservative visual exclusion: sign-like or ambiguous; no automatic relabeling
+train/12_background/hard_background_0051.jpg,Conservative visual exclusion: sign-like or ambiguous; no automatic relabeling
+train/12_background/hard_background_0053.jpg,Conservative visual exclusion: sign-like or ambiguous; no automatic relabeling
+train/12_background/hard_background_0084.jpg,Conservative visual exclusion: sign-like or ambiguous; no automatic relabeling
+train/12_background/hard_background_0157.jpg,Conservative visual exclusion: sign-like or ambiguous; no automatic relabeling
+train/12_background/hard_background_0338.jpg,Conservative visual exclusion: sign-like or ambiguous; no automatic relabeling

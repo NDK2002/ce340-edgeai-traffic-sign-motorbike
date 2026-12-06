@@ -1,0 +1,81 @@
+{
+  "model": "runs\\roi_classifier_speed_curriculum\\best.keras",
+  "model_sha256": "cc369c9920f8cfce56324a5ae63ee3f5bd7d20905053fad2a1ec68ee3ee1a8b0",
+  "threshold": 0.6745526194572449,
+  "constraints_feasible_on_validation": false,
+  "class_thresholds": [
+    0.6000000238418579,
+    0.9977115988731384,
+    0.7612108588218689,
+    0.6000000238418579,
+    0.7477179765701294,
+    0.6000000238418579,
+    0.6000000238418579,
+    0.6486566066741943,
+    0.7454157471656799,
+    0.6000000238418579,
+    0.6000000238418579,
+    0.6000000238418579
+  ],
+  "class_constraints_feasible_on_validation": true,
+  "proposed_validation_background_cap": 0.05,
+  "proposed_validation_missed_sign_cap": 0.15,
+  "selection": "Maximum validation Macro-F1 within caps. If infeasible, minimize background errors within the missed-sign cap. Infeasibility remains explicit. Threshold frozen before test evaluation.",
+  "raw": {
+    "val": {
+      "top1_accuracy": 0.8651050080775444,
+      "macro_f1": 0.8351215566733522,
+      "background_false_alarm_rate": 0.09200968523002417,
+      "signs_missed_as_background_rate": 0.09333333333333334
+    },
+    "test": {
+      "top1_accuracy": 0.8033333333333333,
+      "macro_f1": 0.7938778508956225,
+      "background_false_alarm_rate": 0.17000000000000004,
+      "signs_missed_as_background_rate": 0.095
+    }
+  },
+  "firmware_default_06": {
+    "val": {
+      "top1_accuracy": 0.8586429725363489,
+      "macro_f1": 0.8264214169245004,
+      "background_false_alarm_rate": 0.07506053268765134,
+      "signs_missed_as_background_rate": 0.12
+    },
+    "test": {
+      "top1_accuracy": 0.7883333333333333,
+      "macro_f1": 0.7679920436442234,
+      "background_false_alarm_rate": 0.135,
+      "signs_missed_as_background_rate": 0.15
+    }
+  },
+  "selected_policy": {
+    "val": {
+      "top1_accuracy": 0.8521809369951535,
+      "macro_f1": 0.8208146999083056,
+      "background_false_alarm_rate": 0.06779661016949157,
+      "signs_missed_as_background_rate": 0.14303030303030304
+    },
+    "test": {
+      "top1_accuracy": 0.7883333333333333,
+      "macro_f1": 0.762535218689896,
+      "background_false_alarm_rate": 0.10999999999999999,
+      "signs_missed_as_background_rate": 0.175
+    }
+  },
+  "class_policy": {
+    "val": {
+      "top1_accuracy": 0.8626817447495961,
+      "macro_f1": 0.826239217408607,
+      "background_false_alarm_rate": 0.048426150121065326,
+      "signs_missed_as_background_rate": 0.1406060606060606
+    },
+    "test": {
+      "top1_accuracy": 0.7783333333333333,
+      "macro_f1": 0.7539805470257172,
+      "background_false_alarm_rate": 0.125,
+      "signs_missed_as_background_rate": 0.1725
+    }
+  },
+  "note": "Single-crop metrics only; test is a reused benchmark. No temporal filtering, INT8 or board validation. Recalibrate after INT8."
+}
