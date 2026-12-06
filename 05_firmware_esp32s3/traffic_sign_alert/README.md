@@ -10,7 +10,7 @@ Camera (VGA) → kiểm tra camera bị che → cắt ô 160×160 góc trên-ph�
 | Thành phần | Lấy từ đâu |
 |---|---|
 | Bảng chân, danh sách model | `mock_inference_test/src/board_pins.h`, `models.h` (dùng chung, không copy) |
-| Driver OLED SH1106, buzzer, LED, nút, icon 12 biển | `peripherals_test/src/` của Hôn (`[H2]`) |
+| Driver OLED SH1106, buzzer, LED, nút, icon 10 biển | `peripherals_test/src/` của Hôn (`[H2]`) |
 | Giải mã đầu ra model (classifier / SSD, tự nhận) | `src/model_output.h` |
 | Quy tắc chống báo nhầm | `src/alert_policy.h` |
 | Phát hiện camera bị che / quá tối / quá mờ | `src/frame_quality.h` |
@@ -21,8 +21,8 @@ Firmware tự nhận loại model theo shape đầu ra lúc khởi động và i
 
 | Loại | Đầu ra | Cách lấy kết quả |
 |---|---|---|
-| Classifier (đề xuất P1) | 1 tensor `[1, 12]`, hoặc `[1, 13]` nếu có lớp "không phải biển" | Lớp điểm cao nhất (tự softmax nếu là logits) |
-| MobileNetV2-SSD (`03_models_benchmark/mobilenetv2_ssd.py`) | 2 tensor `[1, A, 13]` logits + `[1, A, 4]` offset, lớp 12 là nền | Sinh anchor giống `build_anchors()`, softmax bằng bảng tra, lấy phát hiện điểm cao nhất + khung |
+| Classifier (đề xuất P1) | 1 tensor `[1, 10]`, hoặc `[1, 11]` nếu có lớp nền "không phải biển" (ROI Classifier dùng `[1, 11]`) | Lớp điểm cao nhất (tự softmax nếu là logits) |
+| MobileNetV2-SSD (`03_models_benchmark/mobilenetv2_ssd.py`) | 2 tensor `[1, A, 11]` logits + `[1, A, 4]` offset, lớp 10 là nền | Sinh anchor giống `build_anchors()`, softmax bằng bảng tra, lấy phát hiện điểm cao nhất + khung |
 
 Model thật của Sơn: chỉ cần đặt `04_tinyml_optimization/traffic_sign_model_int8.h` (định dạng của `quantize_real_model.py`). `models.h` tự đưa model đó lên đầu danh sách, cả firmware này lẫn `mock_inference_test` dùng nó, không cần sửa code. **Lần đầu thêm (hoặc xoá) file model phải build sạch một lần**, vì PlatformIO không tự thấy header mới xuất hiện qua `__has_include`:
 
@@ -49,7 +49,7 @@ Nếu model là YOLO (nhánh ONNX, ảnh `[0, 1]`) thì thêm `-DCE340_REAL_MODE
 - **Chống báo nhầm** (T9 trong [file tình huống](../../06_reports_slides/tinh_huong_thuc_te_va_tieu_chi_danh_gia.md)):
   - Cùng một biển phải xuất hiện **3 khung liên tiếp** với điểm ≥ 0,6 mới báo.
   - Biển còn trong khung hình thì **không báo lại**; cùng biển đó không báo lại trong **10 giây**.
-  - Lớp có số thứ tự ≥ 12 (ví dụ lớp "không phải biển" nếu nhóm thêm sau) → bỏ qua.
+  - Lớp có số thứ tự ≥ 10 (lớp nền "không phải biển") → bỏ qua.
 - **Cảnh báo:** biển cấm / đi chậm → LED nháy 3 lần + 3 tiếng bíp dồn dập; biển khác → 1 nhịp. OLED hiện icon + tên biển trong 3 giây.
 - **Biển tốc độ** (40/50/60) được nhớ và hiện cố định trên màn hình chờ đến khi gặp biển tốc độ mới.
 - **Camera bị che** (T8): ảnh quá tối hoặc quá phẳng liên tục 2 giây → OLED hiện "CAMERA BI CHE", LED sáng liên tục, tạm ngừng nhận diện; ảnh tốt lại 1 giây thì tự trở lại.
@@ -121,15 +121,15 @@ c++ -std=c++17 -I05_firmware_esp32s3/traffic_sign_alert/src 05_firmware_esp32s3/
 c++ -std=c++17 -O2 -I05_firmware_esp32s3/traffic_sign_alert/src 05_firmware_esp32s3/traffic_sign_alert/host_tests/test_model_output.cpp -o /tmp/test_model_output && /tmp/test_model_output
 ```
 
-16 bài kiểm thử cho bộ giải mã đầu ra (`src/model_output.h`), đối chiếu với code Python của dự án qua `host_tests/ssd_fixture.h`:
+17 bài kiểm thử cho bộ giải mã đầu ra (`src/model_output.h`), đối chiếu với code Python của dự án qua `host_tests/ssd_fixture.h`:
 
 - Số anchor ở 5 cỡ ảnh khớp model Keras thật.
 - Anchor C++ trùng từng bit với `build_anchors()`.
 - Phát hiện tốt nhất (anchor, lớp, điểm softmax, khung) khớp giải mã numpy theo `_decode_predictions()`. Bản INT8 dùng bảng tra exp cho cùng kết quả với bản FP32.
 - Classifier xử lý cả xác suất lẫn logits INT8.
-- Nhận dạng đúng loại model, kể cả khi thứ tự 2 đầu ra SSD bị đảo, và báo lỗi rõ khi model export batch động.
+- Nhận dạng đúng loại model, kể cả khi thứ tự 2 đầu ra SSD bị đảo, và báo lỗi rõ khi model export batch động hoặc model cũ 12 lớp (`[1, 12]`).
 
-Hiện **đạt cả 16**. Sinh lại dữ liệu đối chiếu (cần `tensorflow` + `tf-keras`): `python 05_firmware_esp32s3/tools/make_ssd_fixture.py`.
+Hiện **đạt cả 17**. Sinh lại dữ liệu đối chiếu (cần `tensorflow` + `tf-keras`): `python 05_firmware_esp32s3/tools/make_ssd_fixture.py`.
 
 ## Khi có bo
 

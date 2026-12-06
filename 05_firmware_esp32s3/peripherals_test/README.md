@@ -17,9 +17,9 @@ Lưu ý phần cứng: tất cả chân ngoại vi được chọn tránh các c
 
 ![Sơ đồ đấu nối dây SVG](../images/wiring_diagram.svg)
 
-## 2. Chính sách cảnh báo và mô phỏng 12 biển báo
+## 2. Chính sách cảnh báo và mô phỏng 10 biển báo
 
-Chương trình lần lượt hiển thị 12 lớp biển báo trong [`01_dataset/classes.yaml`](../../01_dataset/classes.yaml):
+Chương trình lần lượt hiển thị 10 lớp biển báo trong [`01_dataset/classes.yaml`](../../01_dataset/classes.yaml):
 
 | Class ID | Mã QCVN | Tên biển báo | Nhóm | Mức độ | LED | Buzzer (LEDC PWM) |
 | :---: | :--- | :--- | :---: | :---: | :--- | :--- |
@@ -27,14 +27,12 @@ Chương trình lần lượt hiển thị 12 lớp biển báo trong [`01_datas
 | 1 | `P.123a` | Cấm rẽ trái | Cấm | High | Chớp nhanh 3 nhịp | 3 tiếng bíp dồn dập (2.7 kHz) |
 | 2 | `P.123b` | Cấm rẽ phải | Cấm | High | Chớp nhanh 3 nhịp | 3 tiếng bíp dồn dập (2.7 kHz) |
 | 3 | `P.124a` | Cấm quay đầu | Cấm | High | Chớp nhanh 3 nhịp | 3 tiếng bíp dồn dập (2.7 kHz) |
-| 4 | `P.104` | Cấm xe mô tô | Cấm | High | Chớp nhanh 3 nhịp | 3 tiếng bíp dồn dập (2.7 kHz) |
-| 5 | `R.301a` | Hướng đi thẳng | Hiệu lệnh | Medium | Sáng giữ 180 ms | 1 tiếng bíp ngắn (2.2 kHz, 120 ms) |
-| 6 | `R.303` | Vòng xuyến | Hiệu lệnh | Medium | Sáng giữ 180 ms | 1 tiếng bíp ngắn (2.2 kHz) |
-| 7 | `P.127` | Tốc độ tối đa 40 | Tốc độ | Medium | Sáng giữ 180 ms | 1 tiếng bíp ngắn (2.2 kHz) |
-| 8 | `P.127` | Tốc độ tối đa 50 | Tốc độ | Medium | Sáng giữ 180 ms | 1 tiếng bíp ngắn (2.2 kHz) |
-| 9 | `P.127` | Tốc độ tối đa 60 | Tốc độ | Medium | Sáng giữ 180 ms | 1 tiếng bíp ngắn (2.2 kHz) |
-| 10 | `W.209` | Giao nhau đèn tín hiệu | Cảnh báo | Medium | Sáng giữ 180 ms | 1 tiếng bíp ngắn (2.2 kHz) |
-| 11 | `W.245` | Đi chậm | Cảnh báo | High | Chớp nhanh 3 nhịp | 3 tiếng bíp dồn dập (2.7 kHz) |
+| 4 | `P.104` / `P.111` | Cấm xe mô tô / Cấm xe hai và ba bánh | Cấm | High | Chớp nhanh 3 nhịp | 3 tiếng bíp dồn dập (2.7 kHz) |
+| 5 | `R.303` | Vòng xuyến | Hiệu lệnh | Medium | Sáng giữ 180 ms | 1 tiếng bíp ngắn (2.2 kHz, 120 ms) |
+| 6 | `P.127` | Tốc độ tối đa 40 | Tốc độ | Medium | Sáng giữ 180 ms | 1 tiếng bíp ngắn (2.2 kHz) |
+| 7 | `P.127` | Tốc độ tối đa 50 | Tốc độ | Medium | Sáng giữ 180 ms | 1 tiếng bíp ngắn (2.2 kHz) |
+| 8 | `P.127` | Tốc độ tối đa 60 | Tốc độ | Medium | Sáng giữ 180 ms | 1 tiếng bíp ngắn (2.2 kHz) |
+| 9 | `W.245` | Đi chậm | Cảnh báo | High | Chớp nhanh 3 nhịp | 3 tiếng bíp dồn dập (2.7 kHz) |
 
 Khi nhấn nút trên `GPIO 47`, trạng thái còi chuyển qua lại giữa `MUTE: BAT` và `MUTE: TAT`; lúc tắt tiếng thì OLED và LED vẫn hiển thị bình thường.
 
@@ -51,11 +49,11 @@ Khi nhấn nút trên `GPIO 47`, trạng thái còi chuyển qua lại giữa `M
   src/
     CMakeLists.txt         Đăng ký component và include headers
     font5x7.h              Bảng font ASCII 5x7
-    sign_icons.h           Bitmap 32x32 pixel cho 12 lớp biển báo
+    sign_icons.h           Bitmap 32x32 pixel cho 10 lớp biển báo
     sh1106_oled.h          Driver I2C màn hình SH1106 1.3" (128x64)
     buzzer_alert.h         Driver còi Buzzer PWM LEDC
     led_alert.h            Driver LED đỏ và nút bấm chống dội
-    main.cpp               Chương trình kiểm thử lần lượt 12 biển báo
+    main.cpp               Chương trình kiểm thử lần lượt 10 biển báo
 ```
 
 ## 4. Biên dịch và chạy thử

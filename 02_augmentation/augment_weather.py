@@ -334,7 +334,7 @@ def run(args: argparse.Namespace) -> AugmentReport:
 
 
 def _color(class_id: int) -> tuple[int, int, int]:
-    hue = int(class_id * 180 / 12) % 180
+    hue = int(class_id * 180 / 10) % 180
     bgr = cv2.cvtColor(np.uint8([[[hue, 220, 255]]]), cv2.COLOR_HSV2RGB)[0, 0]
     return int(bgr[0]), int(bgr[1]), int(bgr[2])
 
@@ -437,7 +437,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Tăng cường ảnh thời tiết phức tạp (mưa, mờ, che khuất, đêm) cho CE340.")
     parser.add_argument("--images", type=Path, default=DEFAULT_IMAGES, help="Thư mục ảnh nguồn (1 split).")
     parser.add_argument("--labels", type=Path, help="Thư mục nhãn YOLO; mặc định suy ra images -> labels.")
-    parser.add_argument("--classes", type=Path, default=DEFAULT_CLASSES, help="Data contract 12 lớp.")
+    parser.add_argument("--classes", type=Path, default=DEFAULT_CLASSES, help="Data contract 10 lớp.")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="Thư mục xuất (tạo images/ và labels/).")
     parser.add_argument("--scenarios", nargs="+", choices=SCENARIOS, default=list(SCENARIOS))
     parser.add_argument("--copies", type=int, default=1, help="Số bản sinh cho mỗi ảnh × mỗi kịch bản.")

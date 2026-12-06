@@ -35,7 +35,7 @@
 #include "buzzer_alert.h"   // peripherals_test/src (Hôn)
 #include "led_alert.h"      // peripherals_test/src (Hôn)
 #include "sh1106_oled.h"    // peripherals_test/src (Hôn)
-#include "sign_icons.h"     // peripherals_test/src (Hôn): kSigns[12] + icon 32x32
+#include "sign_icons.h"     // peripherals_test/src (Hôn): kSigns[kNumSigns] + icon 32x32
 #include "camera_sensor.h"  // mock_inference_test/src
 #include "alert_policy.h"
 #include "frame_quality.h"
@@ -60,7 +60,7 @@ constexpr int kRoiSide = 160;                 // 0 = dùng cả khung hình rồ
 constexpr uint32_t kAlertShowMs = 3000;       // giữ màn hình cảnh báo bao lâu
 constexpr int64_t kStatusPeriodUs = 1000000;  // in CSV,status và cập nhật FPS mỗi giây
 constexpr size_t kProbeArenaSize = 2 * 1024 * 1024;
-constexpr int kNumSignClasses = 12;            // 12 lớp trong classes.yaml (lớp nền / "không phải biển" nằm sau)
+constexpr int kNumSignClasses = kNumSigns;     // 10 lớp trong classes.yaml (lớp nền / "không phải biển" nằm sau)
 
 // Thông điệp giữa 2 task
 enum class MsgKind : uint8_t { kSign, kBlocked, kUnblocked };

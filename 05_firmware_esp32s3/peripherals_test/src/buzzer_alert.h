@@ -74,7 +74,7 @@ class BuzzerAlert {
     }
   }
 
-  // Cảnh báo hiệu lệnh, tốc độ, cảnh báo giao lộ:
+  // Cảnh báo hiệu lệnh (vòng xuyến), tốc độ:
   // 1 tiếng bíp ngắn dứt khoát (120ms)
   void alert_medium() {
     if (muted_) return;

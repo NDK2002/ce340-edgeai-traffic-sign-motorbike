@@ -22,7 +22,7 @@ spec.loader.exec_module(rs)
 
 SOURCE_NAMES = ["P.102", "P.123a", "P.103a", "P.127_50", "W.245"]
 YOLO_MAP = {"P.102": "cam_di_nguoc_chieu", "P.123a": "cam_re_trai", "P.103a": "drop",
-            "P.127_50": "toc_do_50", "W.245": 11}
+            "P.127_50": "toc_do_50", "W.245": 9}
 
 
 def write_png(path: Path, seed: int, size: tuple[int, int] = (64, 48)) -> None:
@@ -117,13 +117,13 @@ def test_group_key(stem: str, rule: str, expected: str) -> None:
 def test_resolve_target_accepts_name_id_drop_and_rejects_unknown() -> None:
     names = rs.load_class_names(CLASSES)
     assert rs.resolve_target("cam_re_trai", names) == 1
-    assert rs.resolve_target(11, names) == 11
+    assert rs.resolve_target(9, names) == 9
     assert rs.resolve_target("drop", names) is None
     assert rs.resolve_target(None, names) is None
     with pytest.raises(ValueError):
         rs.resolve_target("cam_o_to", names)
     with pytest.raises(ValueError):
-        rs.resolve_target(12, names)
+        rs.resolve_target(10, names)
 
 
 def test_end_to_end_mapping_split_and_reports(workspace: Path) -> None:
@@ -140,9 +140,9 @@ def test_end_to_end_mapping_split_and_reports(workspace: Path) -> None:
 
     # 2) Ánh xạ đúng & P.103a / Max Speed bị bỏ
     all_ids = Counter(c for files in splits.values() for ids in files.values() for c in ids)
-    assert set(all_ids) <= {0, 1, 8, 11}
+    assert set(all_ids) <= {0, 1, 7, 9}
     rf_ids = [ids for files in splits.values() for stem, ids in files.items() if stem.startswith("rf__clip03_")]
-    assert all(ids == [8] for ids in rf_ids)  # clip03 -> P.127_50 -> toc_do_50
+    assert all(ids == [7] for ids in rf_ids)  # clip03 -> P.127_50 -> toc_do_50
 
     # 3) Ảnh trùng bị loại; ảnh Zalo 'Max Speed' thành ảnh nền và bị giới hạn theo --background-ratio
     names = {stem for files in splits.values() for stem in files}
@@ -159,9 +159,9 @@ def test_end_to_end_mapping_split_and_reports(workspace: Path) -> None:
 
     # 5) data.yaml & báo cáo
     portable = yaml.safe_load((workspace / "out" / "data.yaml").read_text(encoding="utf-8"))
-    assert "path" not in portable and portable["nc"] == 12 and portable["train"] == "images/train"
+    assert "path" not in portable and portable["nc"] == 10 and portable["train"] == "images/train"
     shared = yaml.safe_load((workspace / "data.yaml").read_text(encoding="utf-8"))
-    assert shared["path"] == "/content/ce340_v2"  # mặc định: nơi giải nén trên Colab
+    assert shared["path"] == "/content/ce340_v3"  # mặc định: nơi giải nén trên Colab
     summary = (workspace / "summary.md").read_text(encoding="utf-8")
     assert "`P.103a`" in summary and "P.123a -> cam_re_trai" in summary
 
@@ -254,7 +254,7 @@ def test_label_overrides_rename_boxes_and_detect_mismatch(workspace: Path) -> No
     (workspace / "sources.yaml").write_text(yaml.safe_dump(config, allow_unicode=True), encoding="utf-8")
     assert run_main(workspace, "--only", "rf") == 0
     labels = {stem: ids for files in read_split(workspace / "out").values() for stem, ids in files.items()}
-    assert labels[f"rf__{stem}"][0] == 11
+    assert labels[f"rf__{stem}"][0] == 9
 
     (workspace / "ov.csv").write_text(f"image_stem,box_index,source_class,new_class\n{stem},0,P.127,X\n",
                                       encoding="utf-8")

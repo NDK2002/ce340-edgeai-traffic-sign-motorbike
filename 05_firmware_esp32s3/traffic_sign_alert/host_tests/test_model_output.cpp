@@ -69,11 +69,11 @@ void test_anchor_values() {
 void test_ssd_int8() {
   std::vector<float> anchors(fx::kAnchors * 4);
   ssd_build_anchors(fx::kImgsz, anchors.data());
-  const TensorView cls = view(fx::kCls, ElemType::kInt8, fx::kClsScale, fx::kClsZp, {1, fx::kAnchors, 13});
+  const TensorView cls = view(fx::kCls, ElemType::kInt8, fx::kClsScale, fx::kClsZp, {1, fx::kAnchors, fx::kNumClasses + 1});
   const TensorView box = view(fx::kBox, ElemType::kInt8, fx::kBoxScale, fx::kBoxZp, {1, fx::kAnchors, 4});
 
   const auto t0 = std::chrono::steady_clock::now();
-  const Detection d = ssd_best(cls, box, anchors.data(), 12);
+  const Detection d = ssd_best(cls, box, anchors.data(), fx::kNumClasses);
   const double us = std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - t0).count();
 
   char buf[160];
@@ -94,12 +94,12 @@ void test_ssd_int8() {
 void test_ssd_float_matches_int8() {
   std::vector<float> anchors(fx::kAnchors * 4);
   ssd_build_anchors(fx::kImgsz, anchors.data());
-  std::vector<float> clsf(fx::kAnchors * 13), boxf(fx::kAnchors * 4);
+  std::vector<float> clsf(fx::kAnchors * (fx::kNumClasses + 1)), boxf(fx::kAnchors * 4);
   for (size_t i = 0; i < clsf.size(); ++i) clsf[i] = (fx::kCls[i] - fx::kClsZp) * fx::kClsScale;
   for (size_t i = 0; i < boxf.size(); ++i) boxf[i] = (fx::kBox[i] - fx::kBoxZp) * fx::kBoxScale;
-  const TensorView cls = view(clsf.data(), ElemType::kFloat32, 0, 0, {1, fx::kAnchors, 13});
+  const TensorView cls = view(clsf.data(), ElemType::kFloat32, 0, 0, {1, fx::kAnchors, fx::kNumClasses + 1});
   const TensorView box = view(boxf.data(), ElemType::kFloat32, 0, 0, {1, fx::kAnchors, 4});
-  const Detection d = ssd_best(cls, box, anchors.data(), 12);
+  const Detection d = ssd_best(cls, box, anchors.data(), fx::kNumClasses);
   check(d.anchor == fx::kBestAnchor && d.cls == fx::kBestClass && std::fabs(d.score - fx::kBestScore) < 1e-5f,
         "SSD FP32: cùng kết quả với bản INT8 (bảng tra exp không làm sai)");
 }
@@ -119,28 +119,33 @@ void test_classifier() {
 
 void test_layout() {
   int8_t dummy[4] = {};
-  const TensorView c12 = view(dummy, ElemType::kInt8, 1, 0, {1, 12});
-  OutputLayout L = detect_layout(&c12, 1, 96, 96, 12);
-  check(L.kind == OutputKind::kClassifier, "nhận dạng: [1, 12] → classifier");
+  const TensorView c10 = view(dummy, ElemType::kInt8, 1, 0, {1, 10});
+  OutputLayout L = detect_layout(&c10, 1, 96, 96, 10);
+  check(L.kind == OutputKind::kClassifier, "nhận dạng: [1, 10] → classifier");
 
-  const TensorView c13 = view(dummy, ElemType::kInt8, 1, 0, {1, 13});
-  L = detect_layout(&c13, 1, 64, 64, 12);
-  check(L.kind == OutputKind::kClassifier, "nhận dạng: [1, 13] (có lớp không-phải-biển) → classifier");
+  const TensorView c11 = view(dummy, ElemType::kInt8, 1, 0, {1, 11});
+  L = detect_layout(&c11, 1, 64, 64, 10);
+  check(L.kind == OutputKind::kClassifier, "nhận dạng: [1, 11] (có lớp nền) → classifier");
+
+  // Model cũ train theo 12 lớp của Đề cương (Dataset v1/v2) phải bị từ chối, không chạy với nhãn lệch.
+  const TensorView c12 = view(dummy, ElemType::kInt8, 1, 0, {1, 12});
+  L = detect_layout(&c12, 1, 96, 96, 10);
+  check(L.kind == OutputKind::kUnknown, "nhận dạng: [1, 12] (model 12 lớp cũ) → báo lỗi");
 
   TensorView ssd_box_first[2] = {view(dummy, ElemType::kInt8, 1, 0, {1, 3752, 4}),
-                                 view(dummy, ElemType::kInt8, 1, 0, {1, 3752, 13})};
-  L = detect_layout(ssd_box_first, 2, 160, 160, 12);
+                                 view(dummy, ElemType::kInt8, 1, 0, {1, 3752, 11})};
+  L = detect_layout(ssd_box_first, 2, 160, 160, 10);
   check(L.kind == OutputKind::kSsd && L.cls_index == 1 && L.box_index == 0 && L.anchors == 3752,
         "nhận dạng: SSD 160 với đầu ra box đứng trước");
 
-  TensorView dynamic[2] = {view(dummy, ElemType::kInt8, 1, 0, {1, 1, 4}), view(dummy, ElemType::kInt8, 1, 0, {1, 1, 13})};
-  L = detect_layout(dynamic, 2, 96, 96, 12);
+  TensorView dynamic[2] = {view(dummy, ElemType::kInt8, 1, 0, {1, 1, 4}), view(dummy, ElemType::kInt8, 1, 0, {1, 1, 11})};
+  L = detect_layout(dynamic, 2, 96, 96, 10);
   check(L.kind == OutputKind::kUnknown && L.error != nullptr, "nhận dạng: SSD batch động [1,1,x] → báo lỗi rõ ràng",
         L.error ? L.error : "");
 
-  TensorView wrong_size[2] = {view(dummy, ElemType::kInt8, 1, 0, {1, 3752, 13}),
+  TensorView wrong_size[2] = {view(dummy, ElemType::kInt8, 1, 0, {1, 3752, 11}),
                               view(dummy, ElemType::kInt8, 1, 0, {1, 3752, 4})};
-  L = detect_layout(wrong_size, 2, 96, 96, 12);
+  L = detect_layout(wrong_size, 2, 96, 96, 10);
   check(L.kind == OutputKind::kUnknown, "nhận dạng: số anchor không khớp cỡ ảnh → báo lỗi");
 }
 

@@ -98,7 +98,7 @@ Camera → kiểm tra camera bị che → cắt ô 160×160 góc trên-phải �
 ```
 
 - **Chia 2 nhân CPU:** nhân 1 chỉ lo nhận diện; nhân 0 lo màn hình, đèn, còi. Giống PC đa nhân: còi đang kêu không làm chậm nhận diện.
-- **Dùng lại code của bạn khác, không chép:** driver OLED/còi/LED/icon 12 biển của Hôn, bảng chân và danh sách model dùng chung với chương trình đo.
+- **Dùng lại code của bạn khác, không chép:** driver OLED/còi/LED/icon 10 biển của Hôn, bảng chân và danh sách model dùng chung với chương trình đo.
 - **Chống báo nhầm** (tình huống T9 trong [file tình huống](../06_reports_slides/tinh_huong_thuc_te_va_tieu_chi_danh_gia.md)):
   1. Cùng một biển phải thấy **3 khung hình liên tiếp**, độ tin cậy **≥ 0,6** mới báo → loại nhiễu thoáng qua.
   2. Biển còn trong khung hình thì **không báo lại**; cùng biển đó **10 giây** sau mới được báo lại.

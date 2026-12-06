@@ -1,4 +1,4 @@
-"""Gộp dataset biển báo công khai về 12 lớp CE340 và chia Train/Val/Test theo nhóm ([K1]).
+"""Gộp dataset biển báo công khai về 10 lớp CE340 và chia Train/Val/Test theo nhóm ([K1]).
 
 Quy trình:
     1. Khai báo nguồn trong 01_dataset/sources.yaml (YOLO/Roboflow hoặc COCO JSON như Zalo AI).
@@ -73,7 +73,7 @@ class Sample:
     source: str
     image_path: Path
     group: str
-    boxes: list[Box] = field(default_factory=list)  # đã ánh xạ sang 12 lớp đích
+    boxes: list[Box] = field(default_factory=list)  # đã ánh xạ sang 10 lớp đích
     dropped: Counter = field(default_factory=Counter)  # tên lớp nguồn bị bỏ -> số biển
     digest: str = ""
 
@@ -323,7 +323,7 @@ def collect(
         if not any(v is not None for v in mapping.values()):
             raise ValueError(f"Nguồn '{name}' chưa ánh xạ lớp nào - chạy --inspect rồi điền 'map'")
         rule = spec.get("group", "auto")
-        # Lớp nguồn chứa biển thuộc 12 lớp nhưng chưa tách được nhãn (VD P.127 gộp mọi tốc độ):
+        # Lớp nguồn chứa biển thuộc 10 lớp nhưng chưa tách được nhãn (VD P.127 gộp mọi tốc độ):
         # bỏ cả ảnh, vì giữ ảnh mà bỏ nhãn sẽ dạy model coi biển đó là nền.
         exclude = {str(c) for c in spec.get("exclude_if_present") or []}
         conflict = exclude & {k for k, v in mapping.items() if v is not None}
@@ -498,7 +498,7 @@ def write_summary(
                 widths[b.class_id].append(b.w)
 
     lines = [
-        "# Báo cáo phân bố Dataset 12 lớp - CE340 ([K1])",
+        "# Báo cáo phân bố Dataset 10 lớp - CE340 ([K1])",
         "",
         "> Sinh tự động bởi `01_dataset/remap_and_split.py`. Ảnh lưu trên Drive/Roboflow, không đưa lên GitHub.",
         "",
@@ -554,7 +554,7 @@ def write_summary(
             "* Ảnh bị loại do chứa lớp chưa tách nhãn (`exclude_if_present`): "
             + (", ".join(f"`{k}`: {v} ảnh" for k, v in st.excluded.most_common()) or "-"),
             "* Ánh xạ: " + (", ".join(f"`{k}`: {v}" for k, v in sorted(st.mapped.items())) or "-"),
-            "* Lớp nguồn bị bỏ (không thuộc 12 lớp): "
+            "* Lớp nguồn bị bỏ (không thuộc 10 lớp): "
             + (", ".join(f"`{k}`: {v}" for k, v in st.dropped.most_common()) or "-"),
             "",
         ]
@@ -599,7 +599,7 @@ def inspect_sources(sources: list[dict], base: Path) -> str:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Gộp & chia dataset 12 lớp biển báo CE340 theo nhóm.")
+    parser = argparse.ArgumentParser(description="Gộp & chia dataset 10 lớp biển báo CE340 theo nhóm.")
     parser.add_argument("--sources", type=Path, default=DEFAULT_SOURCES, help="File khai báo nguồn & ánh xạ.")
     parser.add_argument("--raw-root", type=Path,
                         help="Gốc của đường dẫn trong sources.yaml (mặc định: thư mục chứa sources.yaml).")
@@ -613,7 +613,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--min-instances", type=int, default=50, help="Cảnh báo khi lớp có ít biển hơn.")
     parser.add_argument("--data-yaml", type=Path, default=SCRIPT_DIR / "data.yaml",
                         help="data.yaml có 'path' tuyệt đối cho Ultralytics (mặc định 01_dataset/data.yaml).")
-    parser.add_argument("--dataset-path", default="/content/ce340_v2",
+    parser.add_argument("--dataset-path", default="/content/ce340_v3",
                         help="Giá trị 'path' ghi vào --data-yaml (nơi giải nén dataset khi train, VD Colab). "
                              "'local' = đường dẫn tuyệt đối của --out.")
     parser.add_argument("--summary", type=Path, default=SCRIPT_DIR / "dataset_summary.md")
