@@ -1,14 +1,14 @@
 # Kế hoạch thực hiện Đồ án Tuần 6 (25/11 - 01/12/2026)
 
 Môn: **Trí tuệ nhân tạo cho Hệ thống nhúng (CE340.G12.LT.TTNT)** - **Nhóm 007**  
-Trạng thái: **Tổng kết Tuần 6 (cập nhật 02/12/2026)** - Đã hoàn thành và hợp nhất PR #9 (`[D5]` kiểm tra bo thật `ESP32-S3-CAM N16R8`, camera OV3660, OLED `0x3C`, mạch ngoại vi có tụ 470 uF ổn định nguồn, microSD ~1,7 MB/s), PR #10 (`[K1-v2]` mở rộng Dataset v2 đạt **3.295 ảnh / 4.195 biển báo**, kiểm tra 0 lỗi nhãn) và PR #12 (`[S6]` script cắt tỉa cấu trúc, phân tích Pareto và khung báo cáo đánh đổi); đồng thời hoàn thiện [Báo cáo Tuần 5 CE340.docx](./06_reports_slides/Báo%20cáo%20Tuần%205%20CE340.docx) và [Báo cáo Tuần 6 CE340.docx](./06_reports_slides/Báo%20cáo%20Tuần%206%20CE340.docx). Ngày 02/12/2026, nhóm đã tiếp nhận và kiểm chứng gói bàn giao `Week6_T5_T6` của Phạm Thành Trung trên Google Drive (khớp **295/295 SHA256**: 4 mô hình thật `batch = 1`, 150 ảnh hiệu chuẩn, 4 tập test thời tiết 1.316 ảnh và bản `traffic_sign_model_int8.h` của `MobileNetV2-SSD` dung lượng 1,85 MB giảm 72,78%, 6 toán tử chuẩn khớp `models.h`/`model_output.h`), chính thức tháo nút thắt để triển khai `[S5]/[S6]`, `[D6]` và phương án nâng độ chính xác 2 nhánh tại [Kế hoạch thực hiện Tuần 7.md](./Kế%20hoạch%20thực%20hiện%20Tuần%207.md).
+Trạng thái: **Tổng kết Tuần 6 (cập nhật 05/12/2026)** - Đã hoàn thành và hợp nhất PR #9 (`[D5]` kiểm tra bo thật `ESP32-S3-CAM N16R8`, camera OV3660, OLED `0x3C`, mạch ngoại vi có tụ 470 uF ổn định nguồn, microSD ~1,7 MB/s), PR #10 (`[K1-v2]` mở rộng Dataset v2 đạt **3.295 ảnh / 4.195 biển báo**, kiểm tra 0 lỗi nhãn) và PR #12 (`[S6]` script cắt tỉa cấu trúc, phân tích Pareto và khung báo cáo đánh đổi); đồng thời hoàn thiện [Báo cáo Tuần 5 CE340.docx](./06_reports_slides/Báo%20cáo%20Tuần%205%20CE340.docx) và [Báo cáo Tuần 6 CE340.docx](./06_reports_slides/Báo%20cáo%20Tuần%206%20CE340.docx). Ngày 05/12/2026, nhóm đã tiếp nhận và kiểm chứng gói bàn giao `Week6_T5_T6` của Phạm Thành Trung trên Google Drive (khớp **295/295 SHA256**: 4 mô hình thật `batch = 1`, 150 ảnh hiệu chuẩn, 4 tập test thời tiết 1.316 ảnh và bản `traffic_sign_model_int8.h` của `MobileNetV2-SSD` dung lượng 1,85 MB giảm 72,78%, 6 toán tử chuẩn khớp `models.h`/`model_output.h`), chính thức tháo nút thắt để triển khai `[S5]/[S6]`, `[D6]` và phương án nâng độ chính xác 2 nhánh tại [Kế hoạch thực hiện Tuần 7.md](./Kế%20hoạch%20thực%20hiện%20Tuần%207.md).
 
 Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20cương%20chi%20tiết%20Đồ%20án%20CE340.md) | [Kế hoạch thực hiện Tuần 5.md](./Kế%20hoạch%20thực%20hiện%20Tuần%205.md) | [Kế hoạch thực hiện Tuần 7.md](./Kế%20hoạch%20thực%20hiện%20Tuần%207.md) | [classes.yaml](./01_dataset/classes.yaml) | [tinyml_toolchain_notes.md](./04_tinyml_optimization/tinyml_toolchain_notes.md) | [bom_and_hardware_specs.md](./05_firmware_esp32s3/bom_and_hardware_specs.md) | [giai_thich_phan_viec_duy.md](./05_firmware_esp32s3/giai_thich_phan_viec_duy.md)
 
 Mục tiêu chính Tuần 6:
 1. Kiểm tra phần cứng thật: nạp `mock_inference_test` và `traffic_sign_alert` lên kit `ESP32-S3-CAM N16R8`, đo thực tế FPS, độ trễ, SRAM/PSRAM và dòng điện (Duy, Hôn) — *đạt phần kiểm tra bo thật `[D5]`; bước nạp model thật & soak 30 phút `[D6]` đã mở khóa ngày 02/12, chuyển sang Tuần 7*.
 2. Tối ưu hóa TinyML: chuẩn bị công cụ Structured Pruning (20% - 40%), Full INT8 Quantization và phân tích Pareto giữa độ chính xác, dung lượng và độ trễ (Sơn, Trung) — *đạt phần công cụ & khung báo cáo `[S6]` (PR #12), đã có bản SSD INT8 bước đầu 1,85 MB; bước chạy Pruning/Pareto thật chuyển sang Tuần 7*.
-3. Đánh giá điều kiện thời tiết phức tạp: chuẩn bị tập kiểm thử độc lập gồm mưa, mờ rung, che khuất và thiếu sáng (Khang, Trung) — *đạt Dataset v2 (PR #10) và 4 tập test thời tiết (1.316 ảnh); còn mở PR code Tuần 6, bổ sung weather cho `320ft` và viết `weather_test_analysis.md` sang Tuần 7*.
+3. Đánh giá điều kiện thời tiết phức tạp: chuẩn bị tập kiểm thử độc lập gồm mưa, mờ rung, che khuất và thiếu sáng (Khang, Trung) — *đã có 4 tập test (1.316 ảnh); PR #15 đã mở và weather `320ft` đã chạy đủ; chờ review/merge PR và Khang hoàn tất `weather_test_analysis.md`*.
 4. Hoàn thiện và nộp Báo cáo Tuần 6 (đợt báo cáo tiến độ thứ 2) theo mẫu Khoa KTMT trước 23h59 ngày 01/12/2026 (Hôn điều phối) — *đã hoàn thiện `Báo cáo Tuần 6 CE340.docx`*.
 
 ## I. Sơ đồ phụ thuộc đầu việc Tuần 6
@@ -28,7 +28,7 @@ flowchart TD
     end
 
     subgraph PHASE3["Giai đoạn 3: Đối chứng thời tiết & tổng hợp đo đạc"]
-        T6["[T6] Trung: So sánh FP32/INT8 & thời tiết (XONG SSD/YOLO160, CÒN PR & 320FT WEATHER)"]
+        T6["[T6] Trung: So sánh FP32/INT8 & thời tiết (XONG SSD/YOLO160/320FT; PR #15 chờ review)"]
         BR["Duy: Xuất bảng Markdown & biểu đồ bằng bench_report.py (XONG SMOKE -> CHẠY LẠI TUẦN 7)"]
     end
 
@@ -50,13 +50,13 @@ flowchart TD
     H7 --> H8
 ```
 
-## II. Ma trận phụ thuộc và tiến độ (Tổng kết 02/12/2026)
+## II. Ma trận phụ thuộc và tiến độ (Tổng kết 05/12/2026)
 
-| Thành viên | MSSV | Đầu việc làm trước (25/11 - 26/11) | Đầu việc phụ thuộc | Đầu ra cho bước sau | Trạng thái (02/12/2026) |
+| Thành viên | MSSV | Đầu việc làm trước (25/11 - 26/11) | Đầu việc phụ thuộc | Đầu ra cho bước sau | Trạng thái (05/12/2026) |
 | :--- | :---: | :--- | :--- | :--- | :--- |
 | Trần Hoàng Hôn (Trưởng nhóm, ngoại vi) | `26410046` | `[H7]`: rà soát testbench phần cứng, chuẩn bị khung báo cáo | `[H7]`: kiểm tra bàn giao & review PR; `[H8]`: tổng hợp báo cáo tuần | Kiểm tra chất lượng tích hợp, mở khóa Tuần 7 và hoàn thiện báo cáo | **Hoàn thành:** đã review/merge PR #9, #10, #12; kiểm chứng gói Drive `Week6_T5_T6` (295/295 SHA256); cập nhật phương án 2 nhánh trên Issue #11; lập [Báo cáo Tuần 6 CE340.docx](./06_reports_slides/Báo%20cáo%20Tuần%206%20CE340.docx) và [Kế hoạch thực hiện Tuần 7.md](./Kế%20hoạch%20thực%20hiện%20Tuần%207.md) |
 | Nguyễn Duy Khang (Dữ liệu và tăng cường ảnh) | `26410055` | `[K1-v2]`: mở rộng Dataset v2; `[K3]`: đóng gói `test_weather/` và phân tích ca khó | Không phụ thuộc | Cung cấp Dataset v2 và tập kiểm thử thời tiết cho nhánh đánh giá mô hình | **`[K1-v2]` xong (PR #10):** Dataset v2 **3.295 ảnh / 4.195 biển**, 0 lỗi nhãn; dữ liệu `test_weather` (1.316 ảnh) đã đóng gói; còn `weather_test_analysis.md` chuyển đầu Tuần 7 |
-| Phạm Thành Trung (Huấn luyện và benchmark) | `26410141` | `[T5]`: chốt checkpoint và xuất `best.pt`, `SavedModel`, `ONNX` (`batch = 1`) | `[T6]`: so sánh FP32 vs INT8 trên tập clean và 4 kịch bản thời tiết | Cung cấp weights thật, 150 ảnh calibration và bản SSD INT8 bước đầu cho Sơn & Duy | **Đã bàn giao Drive (02/12):** 4 model thật (`YOLOv5u-nano 320ft` tốt nhất: 49,06% val / 34,90% test; `SSD` 11,52% val / 2,29% test + bản INT8 1,85 MB); chưa đạt >= 75%, còn mở PR mã nguồn & chạy weather `320ft` chuyển sang Tuần 7 |
+| Phạm Thành Trung (Huấn luyện và benchmark) | `26410141` | `[T5]`: chốt checkpoint và xuất `best.pt`, `SavedModel`, `ONNX` (`batch = 1`) | `[T6]`: so sánh FP32 vs INT8 trên tập clean và 4 kịch bản thời tiết | Cung cấp weights thật, 150 ảnh calibration và bản SSD INT8 bước đầu cho Sơn & Duy | **Đã bàn giao Drive (02/12):** 4 model thật (`YOLOv5u-nano 320ft` tốt nhất: 49,06% val / 34,90% test; `SSD` 11,52% val / 2,29% test + bản INT8 1,85 MB); weather `320ft` đã chạy đủ 4 kịch bản (mAP 16,34–21,29%); PR #15 đang chờ review. Mục tiêu 75% chưa đạt. |
 | Hoàng Cao Sơn (Tối ưu hóa TinyML) | `25730061` | Hoàn thiện script `quantize_real_model.py`, `prune_and_tradeoff.py` và khung báo cáo đánh đổi | `[S5]`: xác nhận weights thật/INT8 từ `[T5]`; `[S6]`: chạy Pruning/Pareto trên weights thật | Cung cấp `traffic_sign_model_int8.h` xác nhận TFLM và bảng đánh đổi thật | **`[S6]` xong script & khung báo cáo (PR #12);** `[S5]` và chạy số liệu thật `[S6]` vừa được mở khóa ngày 02/12, chuyển thực hiện ngay đầu Tuần 7 |
 | Vũ Văn Duy (Nhúng và thực nghiệm) | `26410031` | `[D5]`: kiểm tra bo `ESP32-S3-CAM N16R8`, camera OV2640/OV3660, quét I2C OLED `0x3C` | `[D6]`: nạp `traffic_sign_model_int8.h` đo FPS/RAM/mA và soak test 30 phút | Cung cấp số liệu thực nghiệm phần cứng thật cho báo cáo | **`[D5]` xong (PR #9):** Flash 16 MB, PSRAM 8 MB, OV3660, OLED `0x3C`, tụ 470 uF ổn định, microSD ~1,7 MB/s, ~5,6 FPS với model mẫu ([chi tiết](./05_firmware_esp32s3/mock_inference_test/results/smoke_2026-11-28.md)); `[D6]` vừa mở khóa ngày 02/12 bằng bản SSD INT8, chuyển chạy đầu Tuần 7 |
 
@@ -81,7 +81,7 @@ flowchart TD
 | Mã CV và hạn | Công việc | Trạng thái | Sản phẩm bàn giao | Tiêu chí kiểm tra |
 | :--- | :--- | :---: | :--- | :--- |
 | `[T5]` (25/11 - 02/12) | Chốt checkpoint tốt nhất và xuất mô hình trung gian (`batch = 1`) | Đã bàn giao Drive (chưa đạt >= 75%) | Gói `ce340_week6_real_handoff.zip` trên Drive gồm `best.pt`/`best.onnx` (`yolov8n`, `yolov5u-nano`, `yolov5u-nano-320ft`), `mobilenetv2_ssd.keras`/`saved_model/` và bản SSD INT8 1,85 MB. | Export cố định `batch = 1` đạt parity ONNX và khớp allowlist TFLM; `YOLOv5u-nano 320ft` đạt 49,06% val / 34,90% test (nâng mAP chuyển sang `[T7][T8]` Tuần 7). |
-| `[T6]` (27/11 - 02/12) | So sánh FP32 vs INT8 trên tập test thường và tập thời tiết | Xong phần lớn (còn PR & weather `320ft`) | `week6_ai_real_report.md`, `benchmark_real_summary.csv`, `comparison/benchmark_comparison_report.csv`, confusion matrix cho SSD (FP32/INT8) và YOLO 160 trên 4 tập thời tiết. | Cần mở PR đưa code/báo cáo nhẹ lên `main` và bổ sung 4 kịch bản thời tiết cho `yolov5u-nano-320ft` đầu Tuần 7. |
+| `[T6]` (27/11 - 02/12) | So sánh FP32 vs INT8 trên tập test thường và tập thời tiết | Benchmark đã đủ; PR #15 chờ review/merge | `week6_ai_real_report.md`, `benchmark_real_summary.csv`, `comparison/benchmark_comparison_report.csv`, confusion matrix SSD (FP32/INT8), YOLO 160 và YOLO 320ft trên 4 tập thời tiết. | PR #15 đưa code/báo cáo nhẹ lên `main`; weather 320ft đã chạy đủ 4 kịch bản với confidence cố định từ validation. |
 
 ### 4. Hoàng Cao Sơn (`25730061`) - Tối ưu hóa TinyML
 
@@ -109,7 +109,7 @@ flowchart TD
 | Thứ Hai (30/11) | `[H7]` Họp đối chiếu số liệu AI vs Nhúng; `[H8]` soạn thảo Báo cáo Tuần 6 |
 | Thứ Ba (01/12) | `[H8]` Kiểm tra minh chứng, hoàn thiện Word/PDF và nộp Báo cáo Tuần 6 cho ThS. Phan Đình Duy |
 
-## V. Danh mục kiểm tra nghiệm thu Tuần 6 (Tổng kết 02/12/2026)
+## V. Danh mục kiểm tra nghiệm thu Tuần 6 (Tổng kết 05/12/2026)
 
 - [ ] **1. Phần cứng thật và thực nghiệm (`[D5]` hoàn thành; `[D6]` chuyển đầu Tuần 7):**
   - [x] Bo `ESP32-S3-CAM N16R8` trên breadboard nhận đúng Flash 16 MB, PSRAM 8 MB, camera OV3660 và OLED `0x3C` (PR #9, đã sửa lỗi đổi độ phân giải QVGA/VGA ngày 28/11).
@@ -122,7 +122,7 @@ flowchart TD
 - [ ] **3. Dữ liệu v2 và benchmark đối chứng (`[K1-v2]` xong; `[K3]`, `[T5]`, `[T6]` hoàn tất bàn giao Drive ngày 02/12):**
   - [x] Dataset v2 (`PR #10`, `ce340_dataset_v2.zip`): 3.295 ảnh, 4.195 biển báo, 0 lỗi nhãn, 24/24 unit test pass.
   - [x] Có bảng so sánh hiệu năng 4 mô hình (`YOLOv8n`, `YOLOv5u-nano`, `YOLOv5u-nano-320ft`, `MobileNetV2-SSD`) trên tập thường và 4 kịch bản thời tiết (`rain`, `motion_blur`, `occlusion`, `night`, 1.316 ảnh) cho SSD và YOLO 160 trong gói Drive `Week6_T5_T6` (khớp 295/295 SHA256).
-  - [ ] Hợp nhất PR mã nguồn Tuần 6 lên `main`, bổ sung weather test cho `yolov5u-nano-320ft`, viết `weather_test_analysis.md` và triển khai cải thiện độ chính xác 2 nhánh (chưa đạt mục tiêu val >= 75%) *(chuyển sang Tuần 7)*.
+  - [ ] Hợp nhất PR #15 mã nguồn Tuần 6 lên `main`, hoàn thiện `weather_test_analysis.md` với Khang và triển khai cải thiện độ chính xác 2 nhánh (chưa đạt mục tiêu val >= 75%) *(chuyển sang Tuần 7)*.
 - [x] **4. Quản trị và báo cáo (`[H7]`, `[H8]`):**
   - [x] Hợp nhất PR #9, PR #10, PR #12 vào `main`, kiểm chứng gói `Week6_T5_T6`, cập nhật Issue #11 và lập [Kế hoạch thực hiện Tuần 7.md](./Kế%20hoạch%20thực%20hiện%20Tuần%207.md).
   - [x] Hoàn thiện [Báo cáo Tuần 6 CE340.docx](./06_reports_slides/Báo%20cáo%20Tuần%206%20CE340.docx) và lưu trữ [Báo cáo Tuần 5 CE340.docx](./06_reports_slides/Báo%20cáo%20Tuần%205%20CE340.docx) theo mẫu Khoa KTMT.
