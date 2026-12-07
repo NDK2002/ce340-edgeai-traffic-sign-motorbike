@@ -32,7 +32,7 @@ Luồng mục tiêu: **camera → detector nhỏ định vị biển → cắt v
 2. Thử nghiệm kiến trúc dành cho ESP32 như **ESPDet-Pico** của Espressif. Đây là ứng viên cần kiểm chứng, chưa có weights biển báo hoặc tích hợp trong firmware này. Nguồn chính thức: [ESP-Detection](https://github.com/espressif/esp-detection). Số liệu hãng cho bài toán mèo không được dùng làm FPS/accuracy biển báo của nhóm.
 3. Xuất/đo detector trước trên bo. ESP-Detection dùng **ESP-DL**, trong khi firmware hiện dùng **TFLite Micro**; cần nhánh tích hợp runtime và decoder riêng, không đổi tên `.espdl` thành `.h` TFLite. Không nạp trực tiếp YOLO ONNX vào decoder classifier/SSD hiện tại.
 4. Sau khi detector đạt recall phù hợp trên validation, đánh giá classifier trên **crop detector tạo ra**, không chỉ crop từ nhãn. Có thể phải bổ sung crop lỗi và nền từ train để huấn luyện lại classifier; không đưa crop val/test vào train.
-5. Đo tổng thời gian `camera + detector + crop + classifier + quyết định`, Tensor Arena/PSRAM, dòng mA và soak 30 phút. Hai model có thể vượt ngân sách độ trễ; nếu vậy so detector 12 lớp chạy một lần với luồng hai bước và chọn theo số đo.
+5. Đo tổng thời gian `camera + detector + crop + classifier + quyết định`, Tensor Arena/PSRAM, dòng mA và soak 30 phút. Hai model có thể vượt ngân sách độ trễ; nếu vậy so detector 10 lớp chạy một lần với luồng hai bước và chọn theo số đo.
 
 Đã chuẩn bị dữ liệu định vị một lớp tại `01_dataset/processed/sign_localizer/` bằng `03_models_benchmark/prepare_sign_proposal_dataset.py`: train 2.307 ảnh / 2.920 bbox, val 659 / 852, test 329 / 423. ID 0..11 được gộp thành `traffic_sign=0`; giữ ảnh âm tính. Đã kiểm tra SHA256 không có ảnh giống hệt qua các split, nhưng điều này không thay thế kiểm tra nhóm video của Dataset v2. **Chuẩn bị dataset không có nghĩa đã train detector.**
 
@@ -56,11 +56,11 @@ python 03_models_benchmark/evaluate_roi_proposals.py --runner runs/roi_proposals
 
 Windows có thể dùng đuôi `.exe`; MinGW cũ cần thư mục `bin` trong PATH. Header chạy được với C++11; các host test decoder cũ của repo cần thư viện chuẩn C++17 đầy đủ.
 
-Sau khi Sơn cung cấp **classifier 13 lớp có nền, INT8, input [-1,1], batch 1** đúng thứ tự `ce340_roi_cls_v1/classes.txt`:
+Sau khi Sơn cung cấp **classifier 11 lớp (10 lớp biển + nền), INT8, input [-1,1], batch 1** đúng thứ tự `ce340_roi_cls_v2/classes.txt`:
 
 ```sh
 ./05_firmware_esp32s3/pio.sh traffic_sign_alert run -e esp32s3_auto_roi -t clean
 ./05_firmware_esp32s3/pio.sh traffic_sign_alert run -e esp32s3_auto_roi
 ```
 
-Chế độ này từ chối model SSD/mock/12 lớp thay vì âm thầm trở lại crop cố định. Workspace tìm vùng dùng 76.800 byte PSRAM; giữ framebuffer trong lúc xử lý tối đa 3 ứng viên nên phải đo lại độ trễ/camera buffer. Không có ứng viên thì không gọi classifier; frame lỗi/không có biển làm đứt chuỗi xác nhận. Ứng viên nhảy sang vị trí khác cũng làm đứt chuỗi. `CSV,roi` ghi số vùng đề xuất, số lần Invoke, vùng được chọn và thời gian trên bo; điểm đề xuất màu không phải xác suất loại biển.
+Chế độ này từ chối model SSD/mock và classifier sai số lớp (kể cả bản 13 lớp cũ train trên `ce340_roi_cls_v1`) thay vì âm thầm trở lại crop cố định. Workspace tìm vùng dùng 76.800 byte PSRAM; giữ framebuffer trong lúc xử lý tối đa 3 ứng viên nên phải đo lại độ trễ/camera buffer. Không có ứng viên thì không gọi classifier; frame lỗi/không có biển làm đứt chuỗi xác nhận. Ứng viên nhảy sang vị trí khác cũng làm đứt chuỗi. `CSV,roi` ghi số vùng đề xuất, số lần Invoke, vùng được chọn và thời gian trên bo; điểm đề xuất màu không phải xác suất loại biển.

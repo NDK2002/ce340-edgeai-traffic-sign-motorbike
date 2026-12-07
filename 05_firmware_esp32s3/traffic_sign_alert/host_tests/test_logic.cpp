@@ -72,19 +72,19 @@ static void test_other_class_not_blocked_by_cooldown() {
 static void test_not_a_sign_class_ignored() {
   AlertPolicy p;
   int r = 0;
-  for (int i = 0; i < 5; ++i) r = p.update(12, 0.99f, i * 200);  // lớp thứ 13 "không phải biển"
+  for (int i = 0; i < 5; ++i) r = p.update(10, 0.99f, i * 200);  // lớp nền id 10 "không phải biển"
   CHECK(r == -1);
 }
 
 static void test_speed_limit_memory() {
   AlertPolicy p;
   CHECK(p.speed_class() == -1);
-  for (int i = 0; i < 3; ++i) p.update(8, 0.9f, i * 200);
-  CHECK(p.speed_class() == 8);
-  for (int i = 0; i < 3; ++i) p.update(0, 0.9f, 1000 + i * 200);
-  CHECK(p.speed_class() == 8);  // gặp biển khác vẫn giữ giới hạn tốc độ
-  for (int i = 0; i < 3; ++i) p.update(7, 0.9f, 2000 + i * 200);
+  for (int i = 0; i < 3; ++i) p.update(7, 0.9f, i * 200);  // toc_do_50
   CHECK(p.speed_class() == 7);
+  for (int i = 0; i < 3; ++i) p.update(0, 0.9f, 1000 + i * 200);
+  CHECK(p.speed_class() == 7);  // gặp biển khác vẫn giữ giới hạn tốc độ
+  for (int i = 0; i < 3; ++i) p.update(6, 0.9f, 2000 + i * 200);  // toc_do_40
+  CHECK(p.speed_class() == 6);
 }
 
 // Tạo khung RGB565 xám: pattern 0 = phẳng, 1 = bàn cờ (nhiều cạnh).

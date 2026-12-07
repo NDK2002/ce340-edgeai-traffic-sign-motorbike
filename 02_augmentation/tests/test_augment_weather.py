@@ -15,7 +15,7 @@ aw = importlib.util.module_from_spec(spec)
 sys.modules["augment_weather"] = aw
 spec.loader.exec_module(aw)
 
-NUM_CLASSES = 12
+NUM_CLASSES = 10
 BBOXES = [[0.3, 0.3, 0.2, 0.2], [0.7, 0.6, 0.15, 0.25]]
 LABELS = [1, 7]
 

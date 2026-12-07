@@ -181,7 +181,7 @@ Số liệu thật (arena đã dùng, thời gian `Invoke()`) sẽ lấy từ `[
 
 ### 5.1 Demo chính: phát lại video đường phố trước camera
 
-1. Một người lái xe, một người ngồi sau cầm **điện thoại quay video** các tuyến đường TP.HCM có biển trong 12 lớp (ban ngày, ngược sáng, chiều tối, sau mưa).
+1. Một người lái xe, một người ngồi sau cầm **điện thoại quay video** các tuyến đường TP.HCM có biển trong 10 lớp (ban ngày, ngược sáng, chiều tối, sau mưa).
 2. Trên bàn: đặt bo ESP32-S3 cố định, camera hướng vào màn hình laptop/màn hình lớn đang **phát lại video** đó.
 3. Thiết bị nhận diện và cảnh báo trên OLED + LED + buzzer như khi chạy thật. Quay lại cảnh này để đưa vào slide.
 

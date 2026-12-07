@@ -81,11 +81,11 @@ def processed(tmp_path: Path) -> Path:
     root = tmp_path / "processed"
     make_processed(root, {
         "train": {
-            "src__a": [yolo_line(0, 20, 20, 60, 60), yolo_line(9, 200, 30, 240, 70)],
+            "src__a": [yolo_line(0, 20, 20, 60, 60), yolo_line(8, 200, 30, 240, 70)],
             "src__b": [yolo_line(3, 100, 100, 140, 140)],
-            "src__bg": [],  # ảnh nền: không có biển nào thuộc 12 lớp
+            "src__bg": [],  # ảnh nền: không có biển nào thuộc 10 lớp
         },
-        "val": {"src__c": [yolo_line(11, 50, 50, 90, 90)]},
+        "val": {"src__c": [yolo_line(9, 50, 50, 90, 90)]},
         "test": {"src__d": [yolo_line(0, 150, 40, 190, 80), yolo_line(4, 10, 10, 14, 14)]},  # 4x4 px: quá nhỏ
     })
     return root
@@ -96,7 +96,7 @@ def test_positive_crops_go_to_class_folder_of_their_split(processed: Path, tmp_p
     roi.build(processed, out, raw_boxes={}, seed=0)
     rows = [r for r in read_manifest(out) if r["kind"] == "sign"]
     assert sorted((r["split"], int(r["class_id"])) for r in rows) == [
-        ("test", 0), ("train", 0), ("train", 3), ("train", 9), ("val", 11)]
+        ("test", 0), ("train", 0), ("train", 3), ("train", 8), ("val", 9)]
     for r in rows:
         path = out / r["file"]
         assert path.is_file()
@@ -106,11 +106,11 @@ def test_positive_crops_go_to_class_folder_of_their_split(processed: Path, tmp_p
         assert image.shape == (128, 128, 3)
 
 
-def test_every_split_has_all_13_class_folders(processed: Path, tmp_path: Path) -> None:
+def test_every_split_has_all_11_class_folders(processed: Path, tmp_path: Path) -> None:
     out = tmp_path / "roi"
     roi.build(processed, out, raw_boxes={}, seed=0)
     expected = [f"{i:02d}_{name}" for i, name in enumerate(roi.CLASS_NAMES)]
-    assert expected[-1] == "12_background" and len(expected) == 13
+    assert expected[-1] == "10_background" and len(expected) == 11
     for split in roi.SPLITS:
         # Keras image_dataset_from_directory sắp xếp tên thư mục -> chỉ số lớp = class_id
         assert sorted(p.name for p in (out / split).iterdir() if p.is_dir()) == expected
@@ -132,7 +132,7 @@ def test_tiny_boxes_are_skipped_and_counted(processed: Path, tmp_path: Path) -> 
 
 def test_scene_backgrounds_avoid_all_signs_including_raw_only_ones(processed: Path, tmp_path: Path) -> None:
     out = tmp_path / "roi"
-    # Biển ngoài 12 lớp (VD P.130) có trong nhãn gốc raw nhưng đã bị bỏ khỏi processed
+    # Biển ngoài 10 lớp (VD P.130) có trong nhãn gốc raw nhưng đã bị bỏ khỏi processed
     raw_only = (260 / W, 120 / H, 300 / W, 160 / H)
     raw_boxes = {"src__bg": [raw_only], "src__a": [(20 / W, 20 / H, 60 / W, 60 / H)]}
     roi.build(processed, out, raw_boxes=raw_boxes, seed=0, background_ratio=3.0, hard_negative_share=0.0)
@@ -147,7 +147,7 @@ def test_scene_backgrounds_avoid_all_signs_including_raw_only_ones(processed: Pa
         assert not any(overlaps(crop, b) for b in boxes), r
 
 
-def test_raw_boxes_outside_the_12_classes_become_hard_negatives(processed: Path, tmp_path: Path) -> None:
+def test_raw_boxes_outside_the_sign_classes_become_hard_negatives(processed: Path, tmp_path: Path) -> None:
     out = tmp_path / "roi"
     other = (260 / W, 120 / H, 300 / W, 160 / H)
     # Box raw trùng biển lớp 0 của src__a -> KHÔNG được coi là mẫu âm
@@ -155,8 +155,8 @@ def test_raw_boxes_outside_the_12_classes_become_hard_negatives(processed: Path,
     roi.build(processed, out, raw_boxes={"src__a": [same_as_positive, other]}, seed=0,
               background_ratio=1.0, hard_negative_share=1.0)
     hard = [r for r in read_manifest(out) if r["kind"] == "other_sign"]
-    assert [(r["split"], r["source_image"], r["class_id"]) for r in hard] == [("train", "src__a.jpg", "12")]
-    assert (out / hard[0]["file"]).parent.name == "12_background"
+    assert [(r["split"], r["source_image"], r["class_id"]) for r in hard] == [("train", "src__a.jpg", "10")]
+    assert (out / hard[0]["file"]).parent.name == "10_background"
     crop = tuple(float(hard[0][k]) for k in ("crop_x1", "crop_y1", "crop_x2", "crop_y2"))
     assert crop[0] <= 260 and crop[1] <= 120 and crop[2] >= 300 and crop[3] >= 160
 
@@ -166,7 +166,7 @@ def test_background_count_follows_ratio_of_positives(processed: Path, tmp_path: 
     roi.build(processed, out, raw_boxes={}, seed=0, background_ratio=2.0)
     rows = read_manifest(out)
     train_pos = sum(r["split"] == "train" and r["kind"] == "sign" for r in rows)
-    train_bg = sum(r["split"] == "train" and r["class_id"] == "12" for r in rows)
+    train_bg = sum(r["split"] == "train" and r["class_id"] == "10" for r in rows)
     assert train_pos == 3 and train_bg == 6
 
 
@@ -190,7 +190,7 @@ def test_summary_and_classes_files_are_written(processed: Path, tmp_path: Path) 
     roi.build(processed, out, raw_boxes={}, seed=0)
     assert (out / "classes.txt").read_text(encoding="utf-8").splitlines() == roi.CLASS_NAMES
     summary = (out / "roi_dataset_summary.md").read_text(encoding="utf-8")
-    assert "12_background" in summary and "huong_di_thang" in summary
+    assert "10_background" in summary and "vong_xuyen" in summary  # lớp 0 mẫu vẫn có dòng
 
 
 # raw boxes

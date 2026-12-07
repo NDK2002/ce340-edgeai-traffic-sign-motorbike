@@ -1,4 +1,4 @@
-# CE340 [K1] - KHAI BÁO NGUỒN DỮ LIỆU & ÁNH XẠ VỀ 12 LỚP (xem classes.yaml)
+# CE340 [K1] - KHAI BÁO NGUỒN DỮ LIỆU & ÁNH XẠ VỀ 10 LỚP (xem classes.yaml)
 #
 # Cách dùng:
 #   1. Tải dataset về 01_dataset/raw/<tên nguồn>/ (đã bị .gitignore chặn) hoặc lên Drive.
@@ -11,10 +11,11 @@
 # Quy tắc ánh xạ (bắt buộc đọc ghi chú QCVN trong classes.yaml):
 #   * Ánh xạ theo Ý NGHĨA & HÌNH DẠNG biển, không theo mã chữ máy móc.
 #     P.123a/b = Cấm rẽ trái/phải  (P.103a/b là Cấm ô tô rẽ - KHÔNG phải lớp 1/2)
-#     P.104 = Cấm xe mô tô; P.111a = Cấm xe gắn máy -> cùng lớp 4 cam_xe_mo_to
+#     P.104 = Cấm xe mô tô; P.111 = Cấm xe hai và ba bánh -> cùng lớp 4 cam_xe_mo_to (chốt 06/12/2026)
+#     R.301a (đi thẳng), W.209 (đèn tín hiệu) đã bỏ khỏi danh mục -> 'drop' = mẫu âm khó.
 #   * Lớp gộp nhiều nghĩa (VD "No turning" gồm cả rẽ trái/phải/quay đầu, "Max Speed" gồm mọi tốc độ)
 #     KHÔNG ánh xạ thẳng được -> để 'drop' (hoặc tách lớp thủ công trên Roboflow trước).
-#   * Đích: tên lớp trong classes.yaml, hoặc class_id 0..11, hoặc 'drop'.
+#   * Đích: tên lớp trong classes.yaml, hoặc class_id 0..9, hoặc 'drop'.
 #
 # Trường 'group' (chống rò rỉ frame khi chia 70/20/10):
 #   auto            gộp các bản augment Roboflow của cùng ảnh gốc ("_jpg.rf.<hash>") và frame video
@@ -47,7 +48,7 @@ sources:
   # 3680 ảnh 640x640, 58 lớp, không augment. 3499 ảnh là frame của 217 clip "IMG_xxxx-MOV_outNNNN"
   # và 203 clip bị Roboflow rải sang nhiều split -> bắt buộc chia lại theo clip (group: auto).
   # Ánh xạ đã kiểm tra trực quan bằng ảnh cắt bbox (18/11/2026):
-  #   - KHÔNG có R.301a (đi thẳng): R.301c/d/e là mũi tên rẽ -> lớp 5 huong_di_thang chưa có mẫu.
+  #   - KHÔNG có R.301a (đi thẳng): R.301c/d/e là mũi tên rẽ (lớp đi thẳng đã bỏ khỏi danh mục).
   #   - P.127 gộp tốc độ 30/40/50/60/80, 61/93 clip có 2–5 biển tốc độ cạnh nhau -> tách theo track
   #     bằng tools/speed_tracks.py (383 track đọc số bằng mắt, xem overrides/p127/track_labels.yaml).
   #     30/80 -> drop (mẫu âm khó); không đọc được / track ghép nhầm -> loại cả ảnh.
@@ -76,7 +77,7 @@ sources:
       "P.124a": cam_quay_dau         # 70 biển
       "P.104": cam_xe_mo_to          # 39 biển
       "R.303": vong_xuyen            # 54 biển
-      "W.209": giao_nhau_den_tin_hieu  # 18 biển
+      "W.209": drop                  # 18 biển, 1 cảnh -> lớp đã bỏ khỏi danh mục (06/12/2026), thành mẫu âm
       "W.245a": di_cham              # 159 biển
       "P.245a": di_cham              # 1 biển, nhầm mã
       # Mọi lớp khác (P.103a/b/c, P.124b/c, P.130, P.131a, R.301c/d/e, W.*...) không liệt kê = drop.
@@ -86,10 +87,10 @@ sources:
   # Ảnh 0001..3216 là frame video liên tiếp: 93% cặp ảnh kề có độ giống >= 0.6 (cặp ngẫu nhiên: trung vị 0.16)
   # -> group: stem + scene_merge để mỗi đoạn đường nằm trọn 1 split. Bỏ split_dataset/ có sẵn (chia theo ảnh, rò rỉ).
   # Ánh xạ đã kiểm tra trực quan bằng ảnh cắt bbox (19/11/2026). Không có R.301a, W.209.
-  #   - [Cảnh báo] CẦN NHÓM XÁC NHẬN (dataset v2): P.111 "Cấm xe hai và ba bánh" = hình xe máy + xe ba bánh bị gạch.
-  #     Đang ánh xạ vào lớp 4 cam_xe_mo_to theo Ý NGHĨA (người đi xe máy bị cấm, cùng quy tắc P.111a ở
-  #     classes.yaml). Hệ quả: 465/549 biển lớp 4 có hình P.111, chỉ 84 biển hình P.104 (1 xe máy).
-  #     Nếu nhóm muốn lớp 4 chỉ gồm hình P.104 -> đổi "P.111" thành drop (lớp 4 còn ~84 biển, vẫn >= 40).
+  #   - P.111 "Cấm xe hai và ba bánh" (hình xe máy + xe ba bánh bị gạch) gộp vào lớp 4 cam_xe_mo_to theo
+  #     Ý NGHĨA (người đi xe máy bị cấm) - nhóm đã chốt 06/12/2026. Bỏ P.111 sẽ biến 465 biển có hình xe máy
+  #     thành mẫu âm, làm mô hình khó nhận P.104. Hệ quả: 465/549 biển lớp 4 có hình P.111, chỉ 84 biển P.104
+  #     -> khi train cân bằng mẫu P.104, khi đánh giá báo cáo riêng độ chính xác trên ảnh P.104.
   #   - P.124c (cấm rẽ trái + quay đầu), P.124d, P.137, P.139, P.127*80 -> drop = mẫu âm khó.
   - name: vn_dashcam
     enabled: true

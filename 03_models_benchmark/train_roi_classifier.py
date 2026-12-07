@@ -1,4 +1,7 @@
-"""Train and evaluate the CE340 13-class MobileNetV2 ROI classifier.
+"""Train and evaluate the CE340 MobileNetV2 ROI classifier.
+
+The class count comes from the dataset's classes.txt (sign classes followed by
+`background` as the last id): 11 for ce340_roi_cls_v2, 13 for the older v1.
 
 The exported SavedModel has a fixed batch-1 input and expects float32 pixels
 normalized to [-1, 1]. INT8 conversion is intentionally handled separately by
@@ -22,12 +25,12 @@ import numpy as np
 import tensorflow as tf
 
 
-NUM_CLASSES = 13
+NUM_CLASSES = 0  # set from classes.txt by load_manifest(); background is NUM_CLASSES - 1
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=Path("ce340_roi_cls_v1"))
+    parser.add_argument("--dataset", type=Path, default=Path("ce340_roi_cls_v2"))
     parser.add_argument("--output", type=Path, default=Path("runs/roi_classifier_a035_128"))
     parser.add_argument("--imgsz", type=int, choices=(96, 128), default=128)
     parser.add_argument("--alpha", type=float, choices=(0.35, 0.5), default=0.35)
@@ -46,7 +49,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--class-weight-power", type=float, default=0.5,
                         help="0 = uniform loss; 0.5 = square-root inverse-frequency")
     parser.add_argument("--class-weight-multipliers", default="",
-                        help="Optional training loss factors, e.g. 8:1.5,12:1.5; selected from validation errors")
+                        help="Optional training loss factors, e.g. 7:1.5,10:1.5 (v2 ids: toc_do_50, background); selected from validation errors")
     parser.add_argument("--selection-confidence", type=float, default=0.0,
                         help="Checkpoint Macro-F1 after reject-to-background at this fixed threshold; 0=raw")
     return parser.parse_args()
@@ -60,7 +63,7 @@ def parse_class_multipliers(value: str) -> dict[int, float]:
         class_text, factor_text = item.split(':')
         cid, factor = int(class_text), float(factor_text)
         if cid in factors or not 0 <= cid < NUM_CLASSES or not 0 < factor <= 3:
-            raise ValueError('Class multipliers require unique IDs 0..12 and factors in (0,3]')
+            raise ValueError(f'Class multipliers require unique IDs 0..{NUM_CLASSES - 1} and factors in (0,3]')
         factors[cid] = factor
     return factors
 
@@ -80,9 +83,11 @@ def load_manifest(dataset_dir: Path) -> tuple[list[dict[str, Any]], list[str]]:
     if not manifest.is_file() or not classes_file.is_file():
         raise FileNotFoundError(f"Expected manifest.csv and classes.txt under {dataset_dir}")
 
+    global NUM_CLASSES
     class_names = [line.strip() for line in classes_file.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
-    if len(class_names) != NUM_CLASSES:
-        raise ValueError(f"Expected {NUM_CLASSES} class names, found {len(class_names)}")
+    if len(class_names) < 2 or class_names[-1] != "background":
+        raise ValueError(f"classes.txt must list sign classes then 'background' last; found {class_names}")
+    NUM_CLASSES = len(class_names)
 
     with manifest.open("r", newline="", encoding="utf-8-sig") as handle:
         rows = list(csv.DictReader(handle))
@@ -207,7 +212,7 @@ def collect_predictions(model: tf.keras.Model, dataset: tf.data.Dataset,
         probabilities = model(images, training=False).numpy()
         true_labels.append(labels.numpy())
         predicted = np.argmax(probabilities, axis=1)
-        predicted_labels.append(np.where(probabilities.max(axis=1) >= confidence_threshold, predicted, 12))
+        predicted_labels.append(np.where(probabilities.max(axis=1) >= confidence_threshold, predicted, NUM_CLASSES - 1))
     return np.concatenate(true_labels), np.concatenate(predicted_labels)
 
 
@@ -326,9 +331,9 @@ def write_report(
         "# Báo cáo train ROI Classifier MobileNetV2 (T8)",
         "",
         f"- Thời điểm: {config['created_utc']}",
-        f"- Cấu hình: MobileNetV2 alpha={config['alpha']}, input {config['image_size']}×{config['image_size']}, 13 đầu ra.",
+        f"- Cấu hình: MobileNetV2 alpha={config['alpha']}, input {config['image_size']}×{config['image_size']}, {len(config['class_names'])} đầu ra.",
         "- Khởi tạo backbone từ ImageNet; fine-tune bằng train split, chọn checkpoint theo Macro-F1 trên validation.",
-        "- Đầu vào model: `float32` trong `[-1, 1]`; đầu ra: xác suất `[1, 13]` khi dùng SavedModel.",
+        f"- Đầu vào model: `float32` trong `[-1, 1]`; đầu ra: xác suất `[1, {len(config['class_names'])}]` khi dùng SavedModel.",
         "- Chọn checkpoint theo Macro-F1 validation; test không dùng để chọn checkpoint.",
     ]
     if config.get('selection_confidence', 0) > 0:
@@ -387,8 +392,18 @@ def write_report(
             "## Phạm vi đánh giá và giới hạn dữ liệu",
             "",
             f"- Macro-F1 test tính trên {len(supported)} lớp có mẫu test: " + ", ".join(supported) + ".",
-            "- Lớp `huong_di_thang` không có ảnh ở bất kỳ split nào; model không thể học hoặc đánh giá lớp này.",
-            "- Lớp `giao_nhau_den_tin_hieu` có ảnh train nhưng không có val/test; không có kết quả độc lập cho lớp này.",
+            *[
+                f"- Lớp `{name}` không có ảnh ở bất kỳ split nào; model không thể học hoặc đánh giá lớp này."
+                for name in config["class_names"]
+                if not any(dataset_counts[split].get(name, 0) for split in ("train", "val", "test"))
+            ],
+            *[
+                f"- Lớp `{name}` có ảnh train nhưng không có val/test; không có kết quả độc lập cho lớp này."
+                for name in config["class_names"]
+                if dataset_counts["train"].get(name, 0)
+                and not dataset_counts["val"].get(name, 0)
+                and not dataset_counts["test"].get(name, 0)
+            ],
             "- Đánh giá này đo phân loại crop đã được cung cấp; không đo khả năng detector tìm đúng ROI trong khung hình.",
             "- Báo nhầm nền trong bảng là tỷ lệ crop nền bị argmax thành biển; chưa áp dụng ngưỡng và xác nhận 3 khung, không phải tỷ lệ cảnh báo nhầm trên thiết bị.",
             *([f"- Ghi chú tập test: {config['test_protocol_note']}"] if config.get("test_protocol_note") else []),
@@ -458,6 +473,9 @@ def main() -> None:
         model = tf.keras.models.load_model(args.warm_start, compile=False)
         if model.input_shape != (None, args.imgsz, args.imgsz, 3):
             raise ValueError("Warm start requires a matching dynamic-batch training checkpoint")
+        if model.output_shape[-1] != NUM_CLASSES:
+            raise ValueError(f"Warm-start checkpoint has {model.output_shape[-1]} outputs but the dataset has "
+                             f"{NUM_CLASSES} classes; a 13-class v1 checkpoint cannot seed the 11-class v2 model")
         backbone = next(layer for layer in model.layers if isinstance(layer, tf.keras.Model))
         if f"_{args.alpha:.2f}_" not in backbone.name:
             raise ValueError(f"Checkpoint backbone {backbone.name} does not match --alpha")

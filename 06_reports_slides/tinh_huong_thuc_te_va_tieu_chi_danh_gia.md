@@ -17,7 +17,7 @@ Tài liệu này liệt kê: phạm vi đề tài (làm gì / không làm gì), 
 | **Mưa** | Mưa phùn, đường ướt sau mưa, kính camera đọng vài giọt nước | Mưa lớn: người lái thường trùm áo mưa che luôn thiết bị, hoặc chuyển sang đi ô tô / Grab - thiết bị chỉ cần **tự báo "camera bị che"** |
 | **Ánh sáng** | Ban ngày, ngược sáng sáng sớm / chiều tối, ban đêm đường có đèn | Đêm đường không đèn |
 | **Tốc độ** | 30–50 km/h (nội đô) | > 60 km/h |
-| **Biển báo** | 12 lớp trong `classes.yaml`, biển tròn/tam giác cỡ chuẩn | Biển phụ có chữ (giờ áp dụng, "trừ xe ..."), biển điện tử |
+| **Biển báo** | 10 lớp trong `classes.yaml`, biển tròn/tam giác cỡ chuẩn | Biển phụ có chữ (giờ áp dụng, "trừ xe ..."), biển điện tử |
 | **Vị trí** | Biển ở lề phải, phía trên làn đường | Biển treo giữa đường trên giá long môn |
 
 ## 3. Chín tình huống khó
@@ -90,7 +90,7 @@ Biển tròn cỡ chuẩn đường đô thị đường kính khoảng **70 cm*
 
 Không làm bản gắn xe chống nước, nên phần lớn đánh giá làm **trên bàn** với video thật:
 
-1. Một người lái, một người ngồi sau cầm **điện thoại quay video** các tuyến đường TP.HCM có biển trong 12 lớp, theo ma trận điều kiện ở bước 2 bên dưới. Ghi lại tốc độ và vị trí các biển.
+1. Một người lái, một người ngồi sau cầm **điện thoại quay video** các tuyến đường TP.HCM có biển trong 10 lớp, theo ma trận điều kiện ở bước 2 bên dưới. Ghi lại tốc độ và vị trí các biển.
 2. Đặt bo ESP32-S3 cố định trên bàn, camera hướng vào màn hình đang **phát lại video** đó (tắt đèn phòng để giảm phản chiếu).
 3. Thiết bị nhận diện và cảnh báo như khi chạy thật; đếm báo đúng / bỏ sót / báo nhầm theo bảng ở bước 5.
 4. Cùng một video chạy lại với từng model (FP32 / INT8 / pruned) → so sánh các model **trong cùng điều kiện**.
@@ -99,7 +99,7 @@ Không làm bản gắn xe chống nước, nên phần lớn đánh giá làm *
 
 ### 7.2 Quy trình quay video / chạy thử ngoài đường
 
-1. **Chọn 1 cung đường cố định** (2–5 km) có sẵn nhiều biển thuộc 12 lớp; lập danh sách biển và vị trí trước.
+1. **Chọn 1 cung đường cố định** (2–5 km) có sẵn nhiều biển thuộc 10 lớp; lập danh sách biển và vị trí trước.
 2. **Ma trận điều kiện** - chạy cùng cung đường ở: ban ngày · sáng sớm/chiều (ngược sáng) · tối · sau mưa.
 3. **Hai người:** người lái chỉ tập trung lái; người ngồi sau quay video (điện thoại) và ghi chép. Clip gắn tạm thiết bị chỉ làm khi trời khô, thử ở bãi trống trước.
 4. Thẻ microSD: firmware ghi số liệu đo ra `bench.csv`; video điện thoại → cắt khung hình gửi Khang bổ sung dữ liệu thật.
@@ -125,7 +125,7 @@ Không làm bản gắn xe chống nước, nên phần lớn đánh giá làm *
 |---|---|---|
 | P1 | Đổi bài toán trên chip từ **YOLO detection** sang **classification trên vùng ROI**; YOLO giữ làm baseline chạy trên GPU | Trung, Sơn, Duy · Nội dung 3–4 đề cương |
 | P2 | Thêm **GTSRB** làm bộ dữ liệu so sánh với các bài báo | Khang, Trung |
-| P3 | Đối chiếu lại mã 12 biển theo **QCVN 41:2024/BGTVT** (thay QCVN 41:2019 từ 01/01/2025) | Khang · `classes.yaml`, đề cương |
+| P3 | Đối chiếu lại mã 10 biển theo **QCVN 41:2024/BGTVT** (thay QCVN 41:2019 từ 01/01/2025) | Khang · `classes.yaml`, đề cương |
 | P4 | Sửa mục tiêu FPS / độ trễ trong đề cương (< 150 ms, ≥ 10–15 FPS) cho khớp con số thực tế khoảng 5 FPS | Cả nhóm · đề cương |
 | P5 | Thay các trích dẫn trong đề cương chưa xác minh được bằng nguồn có tác giả / DOI | Hôn · đề cương |
 
@@ -135,7 +135,7 @@ Không làm bản gắn xe chống nước, nên phần lớn đánh giá làm *
 
 | | YOLO (phát hiện) | Phân loại trên ROI |
 |---|---|---|
-| Đầu vào → đầu ra | Cả khung hình → nhiều khung (vị trí, lớp, độ tin cậy) | Ảnh cắt nhỏ (48–96 px) → 1 nhãn trong 12 lớp hoặc "không phải biển" |
+| Đầu vào → đầu ra | Cả khung hình → nhiều khung (vị trí, lớp, độ tin cậy) | Ảnh cắt nhỏ (48–96 px) → 1 nhãn trong 10 lớp hoặc "không phải biển" |
 | Chạy trên ESP32-S3 | Nặng, dễ vướng op TFLite Micro không hỗ trợ, hậu xử lý NMS phức tạp | Nhẹ (CNN nhỏ / MobileNetV2 0.35), chỉ cần argmax - firmware D2 đã có sẵn |
 | Nén INT8 / pruning / KD | Rủi ro mất chính xác ở đầu ra | Đơn giản → có thời gian so sánh nhiều kỹ thuật nén |
 | Nhãn dữ liệu | Khung bao | Ảnh cắt + nhãn lớp - **cắt tự động từ nhãn YOLO đang có** |

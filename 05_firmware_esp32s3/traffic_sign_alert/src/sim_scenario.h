@@ -24,7 +24,7 @@ struct SimStep {
   const char *expect;  // hệ thống phải làm gì
 };
 
-// Lớp theo 01_dataset/classes.yaml: 0 cấm ngược chiều, 7/8 tốc độ 40/50, 11 đi chậm.
+// Lớp theo 01_dataset/classes.yaml: 0 cấm ngược chiều, 6/7 tốc độ 40/50, 9 đi chậm.
 inline constexpr SimStep kSimScenario[] = {
     {3000, SimFrame::kNormal, -1, 0.0f, "Duong trong", "OLED: DANG QUAN SAT"},
     {200, SimFrame::kNormal, 0, 0.90f, "Bien cam thoang qua 2 khung", "KHONG bao (chua du 3 khung)"},
@@ -35,13 +35,13 @@ inline constexpr SimStep kSimScenario[] = {
     {1000, SimFrame::kNormal, -1, 0.0f, "Duong trong", "-"},
     {1500, SimFrame::kNormal, 0, 0.85f, "Gap lai bien do sau 1 giay", "KHONG bao lai (chua qua 10 giay)"},
     {2000, SimFrame::kNormal, -1, 0.0f, "Duong trong", "-"},
-    {1500, SimFrame::kNormal, 8, 0.80f, "Bien toc do 50", "BAO: P.127 50, 1 bip; man hinh cho nho toc do 50"},
+    {1500, SimFrame::kNormal, 7, 0.80f, "Bien toc do 50", "BAO: P.127 50, 1 bip; man hinh cho nho toc do 50"},
     {3000, SimFrame::kNormal, -1, 0.0f, "Duong trong", "OLED cho hien GIOI HAN 50"},
-    {1500, SimFrame::kNormal, 11, 0.75f, "Bien di cham", "BAO muc cao: W.245, 3 bip"},
+    {1500, SimFrame::kNormal, 9, 0.75f, "Bien di cham", "BAO muc cao: W.245, 3 bip"},
     {2000, SimFrame::kNormal, -1, 0.0f, "Duong trong", "-"},
     {3500, SimFrame::kDark, -1, 0.0f, "Lay tay che camera 3.5 giay", "Sau 2 giay: CAMERA BI CHE, LED sang lien tuc"},
     {2000, SimFrame::kNormal, -1, 0.0f, "Bo tay ra", "Sau 1 giay: tro lai DANG QUAN SAT"},
-    {1500, SimFrame::kNormal, 7, 0.90f, "Bien toc do 40", "BAO: P.127 40; man hinh cho doi sang 40"},
+    {1500, SimFrame::kNormal, 6, 0.90f, "Bien toc do 40", "BAO: P.127 40; man hinh cho doi sang 40"},
     {3000, SimFrame::kNormal, -1, 0.0f, "Duong trong", "OLED cho hien GIOI HAN 40"},
 };
 inline constexpr size_t kSimSteps = sizeof(kSimScenario) / sizeof(kSimScenario[0]);

@@ -2,10 +2,10 @@
 // trên máy tính (host_tests/test_model_output.cpp).
 //
 // Hai loại model được nhận tự động theo shape đầu ra (detect_layout):
-//   - Classifier (đề xuất P1): 1 đầu ra [1, N], N = 12 lớp, hoặc 13 nếu thêm lớp "không phải biển".
-//   - MobileNetV2-SSD (03_models_benchmark/mobilenetv2_ssd.py): 2 đầu ra [1, A, 13] logits lớp và
-//     [1, A, 4] offset khung. Lớp cuối (12) là nền. Anchor sinh y hệt build_anchors() trong Python.
-// Thứ tự 2 đầu ra SSD đổi giữa các lần export, nên nhận theo chiều cuối (13 hay 4), không theo thứ tự.
+//   - Classifier (đề xuất P1): 1 đầu ra [1, N], N = 10 lớp biển, hoặc 11 nếu có lớp nền "không phải biển".
+//   - MobileNetV2-SSD (03_models_benchmark/mobilenetv2_ssd.py): 2 đầu ra [1, A, 11] logits lớp và
+//     [1, A, 4] offset khung. Lớp cuối (10) là nền. Anchor sinh y hệt build_anchors() trong Python.
+// Thứ tự 2 đầu ra SSD đổi giữa các lần export, nên nhận theo chiều cuối (11 hay 4), không theo thứ tự.
 #pragma once
 
 #include <algorithm>
@@ -203,7 +203,7 @@ inline const char *kind_name(OutputKind k) {
   }
 }
 
-// outs: các đầu ra của model. in_h, in_w: kích thước ảnh vào. num_classes: số lớp biển (12).
+// outs: các đầu ra của model. in_h, in_w: kích thước ảnh vào. num_classes: số lớp biển (10).
 inline OutputLayout detect_layout(const TensorView *outs, int n, int in_h, int in_w, int num_classes) {
   OutputLayout L;
   if (n == 1) {
@@ -213,7 +213,7 @@ inline OutputLayout detect_layout(const TensorView *outs, int n, int in_h, int i
       L.cls_index = 0;
       return L;
     }
-    L.error = "1 đầu ra nhưng không phải [1, 12] hoặc [1, 13]";
+    L.error = "1 đầu ra nhưng không phải [1, num_classes] hoặc [1, num_classes + 1]";
     return L;
   }
   if (n == 2) {
@@ -222,7 +222,7 @@ inline OutputLayout detect_layout(const TensorView *outs, int n, int in_h, int i
       if (outs[i].ndims == 3 && outs[i].last_dim() == 4) L.box_index = i;
     }
     if (L.cls_index < 0 || L.box_index < 0 || L.cls_index == L.box_index) {
-      L.error = "2 đầu ra nhưng không phải cặp SSD [1, A, 13] + [1, A, 4]";
+      L.error = "2 đầu ra nhưng không phải cặp SSD [1, A, num_classes + 1] + [1, A, 4]";
       return L;
     }
     const int A = outs[L.cls_index].dims[1];

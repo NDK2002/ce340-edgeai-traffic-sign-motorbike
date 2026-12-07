@@ -7,9 +7,9 @@ Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20
 
 ## 1. Điểm xuất phát và nguyên tắc tuần 8
 
-- Đã có ROI Classifier MobileNetV2 α=0,50, 128×128: validation 86,75% Top-1 / 83,35% Macro-F1; test 80,00% / 77,76%. Kết quả test chưa đạt mục tiêu 85%, và đo trên crop đã có sẵn chứ không đo khả năng tự tìm biển trong toàn khung hình.
+- Đã có ROI Classifier MobileNetV2 α=0,50, 128×128: validation 86,75% Top-1 / 83,35% Macro-F1; test 80,00% / 77,76%. Kết quả test chưa đạt mục tiêu 85%, và đo trên crop đã có sẵn chứ không đo khả năng tự tìm biển trong toàn khung hình. Bản này là 13 lớp, train trên `ce340_roi_cls_v1`; từ 06/12 phạm vi đã chốt 10 lớp biển nên phải train lại bản 11 lớp (10 biển + nền) trên `ce340_roi_cls_v2` trước khi lượng tử hóa và nạp bo (firmware từ chối model 13 lớp).
 - Chưa có trong repo minh chứng classifier Full INT8 chạy trên ESP32-S3, log đo model thật/soak test, hoặc kết quả YOLO 640 và Pareto pruning. Đây là việc cần xác minh/đóng trước khi khẳng định demo hoặc báo cáo đã hoàn tất.
-- Lớp `huong_di_thang` chưa có mẫu; lớp `giao_nhau_den_tin_hieu` chưa có val/test. Không suy diễn độ chính xác cho các lớp không có dữ liệu đánh giá độc lập.
+- Đã chốt 10 lớp biển (06/12): bỏ `huong_di_thang` (R.301a, 0 mẫu) và `giao_nhau_den_tin_hieu` (W.209, 18 mẫu một cảnh, không có val/test); hai biển này thành mẫu âm của lớp nền. Dataset v3 có đủ 10/10 lớp ở cả train/val/test. P.111 vẫn gộp trong lớp 4 (`cam_xe_mo_to`); báo cáo riêng độ chính xác trên ảnh P.104.
 - Tìm ROI bằng màu chỉ đạt recall proposal 6,69% trên validation và chưa chạy trên bo thật; không sử dụng như một giải pháp định vị đã đạt yêu cầu ngoài đường.
 - Mọi số liệu báo cáo phải truy ra được log, CSV, checkpoint hoặc phép đo có ngày tháng. Phân biệt rõ kết quả crop, kết quả mô hình, kết quả trên bo và kết quả toàn pipeline.
 
@@ -41,7 +41,7 @@ Các mốc dưới đây là kế hoạch đề xuất, được chốt lại sa
 
 | Thời hạn | Mã việc | Công việc chi tiết | Bàn giao và tiêu chí hoàn thành |
 | :--- | :--- | :--- | :--- |
-| 09–10/12 | `[K5]` | Chốt danh sách lớp có/không có mẫu ở từng split; rà lại phạm vi kết luận cho 11 lớp có test và lớp 5/lớp 10 còn thiếu dữ liệu đánh giá độc lập | Bảng phân bố train/val/test mới nhất và ghi chú lớp không thể đánh giá; không suy rộng kết quả sang lớp thiếu mẫu |
+| 09–10/12 | `[K5]` | Rà bảng phân bố Dataset v3 / `ce340_roi_cls_v2` theo từng split (10 lớp biển + nền) và ghi chú phạm vi kết luận: R.301a, W.209 đã loại khỏi danh mục; tách số liệu P.104 trong lớp 4 | Bảng phân bố train/val/test mới nhất và ghi chú lớp ít mẫu; không suy rộng kết quả sang biển ngoài danh mục |
 | 10–11/12 | `[K5]` | Nếu được phép thu ảnh, lập quy tắc chụp ảnh OV3660/camera thật: khoảng cách, góc, ánh sáng, nền; lưu ảnh kiểm tra riêng, không đưa vào train/test hiện hữu | Thư mục/tệp manifest ghi nguồn, thời gian, thiết bị và nhãn; tách riêng dữ liệu mới khỏi các split dùng báo cáo |
 | 11–12/12 | `[K5]` | Rà nhãn các ảnh mới và kiểm tra trùng lặp/frame gần giống; phối hợp Trung chỉ dùng bộ này cho đánh giá camera độc lập nếu số lượng và chất lượng đủ | Báo cáo kiểm tra nhãn, ảnh lỗi/không rõ được loại có lý do; không chỉnh nhãn test dựa trên dự đoán của model |
 | 13/12 | `[K5]` | Tổng hợp lỗi theo lớp, điều kiện chụp và trường hợp nền; đề xuất các ảnh đại diện đưa vào demo có kiểm soát | CSV/Markdown ngắn, có số mẫu và cách chọn; cảnh báo rõ nếu tập nhỏ, thiên lệch hoặc chưa đủ để kết luận |
@@ -51,7 +51,7 @@ Các mốc dưới đây là kế hoạch đề xuất, được chốt lại sa
 
 | Thời hạn | Mã việc | Công việc chi tiết | Bàn giao và tiêu chí hoàn thành |
 | :--- | :--- | :--- | :--- |
-| 09–10/12 | `[T9]` | Đồng bộ checkpoint, cấu hình, thứ tự lớp, chuẩn hóa và script của ROI Classifier tham chiếu; xác nhận hash của gói chuyển cho Sơn và Duy | Gói model có README/metadata batch 1, shape đầu vào/đầu ra, preprocessing, class order và checksum; chỉ định rõ đây là bản tham chiếu FP32 |
+| 09–10/12 | `[T9]` | Train lại ROI Classifier 11 lớp trên `ce340_roi_cls_v2` (script đã tự đọc số lớp từ `classes.txt`); đồng bộ checkpoint, cấu hình, thứ tự lớp, chuẩn hóa và xác nhận hash của gói chuyển cho Sơn và Duy | Gói model có README/metadata batch 1, shape đầu vào/đầu ra `[1, 11]`, preprocessing, class order và checksum; chỉ định rõ đây là bản tham chiếu FP32 |
 | 10–11/12 | `[T9]` | Chốt trạng thái YOLO 640: nếu có checkpoint thì chạy/evaluate clean và các weather set bằng ngưỡng đã chọn từ validation; nếu chưa có thì ghi lý do và giữ kết quả 320ft làm mốc hiện có | CSV kết quả, cấu hình và đường dẫn checkpoint; không báo cáo YOLO 640 hoàn tất khi thiếu checkpoint/log |
 | 10–12/12 | `[T9]` | Cùng Khang đánh giá khả năng dùng detector định vị một lớp chỉ khi nhóm/giảng viên chốt cần; tách chỉ số proposal/detector khỏi classifier và kiểm tra trên validation | Báo cáo recall/precision theo định nghĩa rõ ràng, kích thước ảnh và số vùng; không dùng dữ liệu test để chọn ngưỡng hoặc tinh chỉnh |
 | 12/12 | `[T9]` | Cùng Duy kiểm tra tương thích model với decoder/luồng camera trước khi khóa lựa chọn demo | Xác nhận bằng build/smoke test, hoặc ghi rõ điểm nghẽn và phương án fallback; không coi SavedModel/ONNX là đã chạy trên ESP32 |
@@ -106,7 +106,7 @@ Các mốc dưới đây là kế hoạch đề xuất, được chốt lại sa
 2. **Nếu chưa có định vị tự động đáng tin cậy:** demo classifier trên crop/biển được đặt trước camera trong môi trường bàn test có kiểm soát; nói rõ đây là minh họa phân loại, không phải nhận diện biển tự động khi xe đang chạy. Ghi giới hạn và công việc cần tiếp tục trong báo cáo.
 3. **Nếu model INT8 chưa chạy được trên bo:** không thay bằng kết quả mô phỏng; giữ bản demo firmware đã build được, trình bày lỗi/phụ thuộc và báo cáo model/metrics offline tách biệt. Ưu tiên sửa compile/runtime và thu log trước khi tiếp tục thêm tính năng.
 4. **Nếu không hoàn thành soak test hoặc hộp gắn xe:** demo tĩnh trên bàn, nguồn ổn định và có dây cố định; không thử nghiệm trên đường giao thông công cộng. Ghi chính xác thời lượng test và điều kiện môi trường.
-5. **Nếu dữ liệu camera ít hoặc thiếu lớp:** công bố số mẫu và lớp được đánh giá; không mở rộng kết luận ra 13 lớp. Không đưa ảnh test vào huấn luyện hoặc chọn ngưỡng.
+5. **Nếu dữ liệu camera ít hoặc thiếu lớp:** công bố số mẫu và lớp được đánh giá; không mở rộng kết luận ra cả 10 lớp biển. Không đưa ảnh test vào huấn luyện hoặc chọn ngưỡng.
 
 ## 6. Danh mục kiểm tra trước khi phát hành
 

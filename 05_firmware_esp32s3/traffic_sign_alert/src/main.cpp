@@ -36,7 +36,7 @@
 #include "buzzer_alert.h"   // peripherals_test/src (Hôn)
 #include "led_alert.h"      // peripherals_test/src (Hôn)
 #include "sh1106_oled.h"    // peripherals_test/src (Hôn)
-#include "sign_icons.h"     // peripherals_test/src (Hôn): kSigns[12] + icon 32x32
+#include "sign_icons.h"     // peripherals_test/src (Hôn): kSigns[kNumSigns] + icon 32x32
 #include "camera_sensor.h"  // mock_inference_test/src
 #include "alert_policy.h"
 #include "frame_quality.h"
@@ -66,7 +66,7 @@ constexpr int kRoiSide = 160;                 // 0 = dùng cả khung hình rồ
 constexpr uint32_t kAlertShowMs = 3000;       // giữ màn hình cảnh báo bao lâu
 constexpr int64_t kStatusPeriodUs = 1000000;  // in CSV,status và cập nhật FPS mỗi giây
 constexpr size_t kProbeArenaSize = 2 * 1024 * 1024;
-constexpr int kNumSignClasses = 12;            // 12 lớp trong classes.yaml (lớp nền / "không phải biển" nằm sau)
+constexpr int kNumSignClasses = kNumSigns;     // 10 lớp trong classes.yaml (lớp nền / "không phải biển" nằm sau)
 
 // Thông điệp giữa 2 task
 enum class MsgKind : uint8_t { kSign, kBlocked, kUnblocked };
@@ -395,8 +395,9 @@ bool setup_decoder(tflite::MicroInterpreter *interp, const ModelEntry &m) {
     ce340::ssd_build_anchors(in_h, g_anchors);
   }
 #if CE340_AUTO_ROI && !CE340_SIM
-  if (g_layout.kind != ce340::OutputKind::kClassifier || outs[0].last_dim() != 13) {
-    ESP_LOGE(TAG, "AUTO_ROI requires a 13-class classifier including background; refusing fixed-ROI fallback");
+  if (g_layout.kind != ce340::OutputKind::kClassifier || outs[0].last_dim() != kNumSignClasses + 1) {
+    ESP_LOGE(TAG, "AUTO_ROI requires a %d-class classifier including background; refusing fixed-ROI fallback",
+             kNumSignClasses + 1);
     return false;
   }
   void *roi_memory = heap_caps_malloc(sizeof(ce340::RoiProposer), MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);

@@ -1,27 +1,27 @@
-"""Cắt bộ dữ liệu ROI Classifier 13 lớp từ Dataset v2 ([K4], nhánh B - kiến trúc P1 trên ESP32-S3).
+"""Cắt bộ dữ liệu ROI Classifier 11 lớp từ Dataset v3 ([K4], nhánh B - kiến trúc P1 trên ESP32-S3).
 
 Quy trình:
-    python 01_dataset/build_roi_classifier_dataset.py --zip 01_dataset/ce340_roi_cls_v1.zip
+    python 01_dataset/build_roi_classifier_dataset.py --zip 01_dataset/ce340_roi_cls_v2.zip
     (mặc định đọc 01_dataset/processed, nhãn gốc ở 01_dataset/raw, ghi ra 01_dataset/roi_cls)
 
 Đầu ra (đọc thẳng bằng keras.utils.image_dataset_from_directory(<out>/train, ...)):
-    <out>/{train,val,test}/{00_cam_di_nguoc_chieu,...,11_di_cham,12_background}/*.jpg
+    <out>/{train,val,test}/{00_cam_di_nguoc_chieu,...,09_di_cham,10_background}/*.jpg
     <out>/manifest.csv            mỗi crop 1 dòng: ảnh gốc, bbox, vùng cắt, loại crop
-    <out>/classes.txt             13 tên lớp theo thứ tự class_id (lớp 12 = background)
+    <out>/classes.txt             11 tên lớp theo thứ tự class_id (lớp 10 = background)
     <out>/roi_dataset_summary.md  phân bố crop theo lớp/split, số biển bị bỏ vì quá nhỏ
     Tên thư mục lớp có tiền tố 2 chữ số nên Keras sắp xếp ra đúng chỉ số = class_id; mọi split luôn
-    có đủ 13 thư mục (kể cả lớp chưa có mẫu như lớp 5) để chỉ số lớp không bị lệch.
+    có đủ 11 thư mục (kể cả lớp chưa có mẫu) để chỉ số lớp không bị lệch.
 
 Đặc điểm:
-    * Chống rò rỉ: crop của ảnh nào nằm đúng split của ảnh đó trong Dataset v2 (đã chia theo nhóm video).
+    * Chống rò rỉ: crop của ảnh nào nằm đúng split của ảnh đó trong Dataset v3 (đã chia theo nhóm video).
     * Crop biển: hình vuông bao bbox, nới margin ngẫu nhiên trong [--margin] (mặc định 15% - 25%) mỗi
       phía, đẩy vào trong khi chạm mép ảnh, resize về --size (mặc định 128, train 96 thì tự thu nhỏ).
     * Biển có cạnh dài < --min-side px (trên ảnh gốc) bị bỏ vì quá mờ khi phóng to, có đếm trong báo cáo.
-    * Lớp 12 background gồm 2 loại:
-        - other_sign: biển KHÔNG thuộc 12 lớp (P.130, P.131a, P.103a, P.127 80 km/h...) lấy từ nhãn gốc
+    * Lớp 10 background gồm 2 loại:
+        - other_sign: biển KHÔNG thuộc 10 lớp (P.130, P.131a, P.103a, P.127 80 km/h...) lấy từ nhãn gốc
           trong raw/ (processed/ đã bỏ nhãn này) -> mẫu âm khó, dạy model không báo nhầm biển khác.
         - scene: vùng vuông ngẫu nhiên (cỡ giống crop biển) không chạm vào bất kỳ biển nào, kể cả biển
-          ngoài 12 lớp chỉ có trong raw/.
+          ngoài 10 lớp chỉ có trong raw/.
       Số crop nền mỗi split = --background-ratio x số crop biển; --hard-negative-share là phần dành cho
       other_sign (thiếu thì bù bằng scene).
 """
@@ -160,7 +160,7 @@ class Stats:
     counts: Counter = field(default_factory=Counter)          # (split, class_id) -> số crop
     kinds: Counter = field(default_factory=Counter)           # (split, kind) -> số crop
     skipped_small: Counter = field(default_factory=Counter)   # (split, class_id) -> số biển bị bỏ
-    hard_available: Counter = field(default_factory=Counter)  # split -> số biển ngoài 12 lớp dùng được
+    hard_available: Counter = field(default_factory=Counter)  # split -> số biển ngoài 10 lớp dùng được
     raw_missing: int = 0                                      # ảnh processed không tìm thấy nhãn gốc
     warnings: list[str] = field(default_factory=list)
 
@@ -170,8 +170,8 @@ class _ImageInfo:
     path: Path
     width: int
     height: int
-    signs: list[Rect]   # biển thuộc 12 lớp (processed)
-    others: list[Rect]  # biển ngoài 12 lớp (chỉ có trong raw)
+    signs: list[Rect]   # biển thuộc 10 lớp (processed)
+    others: list[Rect]  # biển ngoài 10 lớp (chỉ có trong raw)
 
 
 def _list_images(directory: Path) -> list[Path]:
@@ -206,8 +206,8 @@ def build(
     jpeg_quality: int = 95,
     scene_attempts: int = 50,
 ) -> Stats:
-    """Sinh crop 13 lớp vào `out`. `raw_boxes` = load_raw_boxes(...) hoặc None nếu không có raw/
-    (khi đó lớp nền không có other_sign và crop scene có thể dính biển ngoài 12 lớp)."""
+    """Sinh crop 11 lớp vào `out`. `raw_boxes` = load_raw_boxes(...) hoặc None nếu không có raw/
+    (khi đó lớp nền không có other_sign và crop scene có thể dính biển ngoài 10 lớp)."""
     rng = random.Random(seed)
     stats = Stats()
     _reset_output(out)
@@ -231,7 +231,7 @@ def build(
         crop_fracs: list[float] = []  # cạnh crop biển / cạnh ngắn ảnh -> cỡ crop scene
         hard_candidates: list[tuple[int, Rect, tuple[int, int, int, int]]] = []
 
-        # Lượt 1: crop biển 12 lớp, ghi nhận vị trí mọi biển để chọn nền
+        # Lượt 1: crop biển 10 lớp, ghi nhận vị trí mọi biển để chọn nền
         for image_path in _list_images(dataset / "images" / split):
             image = read_image(image_path)
             height, width = image.shape[:2]
@@ -263,7 +263,7 @@ def build(
                 if max(box[2] - box[0], box[3] - box[1]) < min_side:
                     continue
                 crop = square_crop(box, width, height, rng.uniform(*margin))
-                # Biển treo chung cột: bỏ crop nếu dính vào biển thuộc 12 lớp (sẽ thành nhãn sai)
+                # Biển treo chung cột: bỏ crop nếu dính vào biển thuộc 10 lớp (sẽ thành nhãn sai)
                 if not any(intersects(crop, s) for s in signs):
                     hard_candidates.append((len(infos) - 1, box, crop))
 
@@ -312,7 +312,7 @@ def build(
 
     if raw_boxes is None:
         stats.warnings.append("Không dùng nhãn gốc raw/: lớp nền không có mẫu other_sign và crop scene "
-                              "có thể chứa biển ngoài 12 lớp")
+                              "có thể chứa biển ngoài 10 lớp")
     elif stats.raw_missing:
         stats.warnings.append(f"{stats.raw_missing} ảnh trong dataset không tìm thấy nhãn gốc trong raw/")
     for class_id, name in enumerate(CLASS_NAMES):
@@ -327,14 +327,14 @@ def build(
 def write_summary(path: Path, stats: Stats, dataset: Path, size: int, margin: tuple[float, float],
                   min_side: float, background_ratio: float, hard_negative_share: float, seed: int) -> None:
     lines = [
-        "# BÁO CÁO BỘ DỮ LIỆU ROI CLASSIFIER 13 LỚP — CE340 ([K4])",
+        f"# BÁO CÁO BỘ DỮ LIỆU ROI CLASSIFIER {len(CLASS_NAMES)} LỚP — CE340 ([K4])",
         "",
         "> Sinh tự động bởi `01_dataset/build_roi_classifier_dataset.py`. Ảnh lưu trên Drive, không đưa lên GitHub.",
         "",
-        f"* **Dataset nguồn:** `{dataset.resolve()}` (giữ nguyên split chống rò rỉ frame của Dataset v2)",
+        f"* **Dataset nguồn:** `{dataset.resolve()}` (giữ nguyên split chống rò rỉ frame)",
         f"* **Tham số:** crop vuông `{size}x{size}`, margin `{margin[0]:.0%} - {margin[1]:.0%}`, "
         f"bỏ biển cạnh < `{min_side:g}` px, nền = `{background_ratio:g}` x số crop biển "
-        f"(`{hard_negative_share:.0%}` là biển ngoài 12 lớp), seed `{seed}`",
+        f"(`{hard_negative_share:.0%}` là biển ngoài {BACKGROUND_ID} lớp biển), seed `{seed}`",
         "",
         "## 1. Số crop theo lớp",
         "",
@@ -351,9 +351,9 @@ def write_summary(path: Path, stats: Stats, dataset: Path, size: int, margin: tu
                  f"{sum(stats.skipped_small.values())} |")
     lines += [
         "",
-        "## 2. Thành phần lớp `12_background`",
+        f"## 2. Thành phần lớp `{class_dir(BACKGROUND_ID)}`",
         "",
-        "| Split | Biển ngoài 12 lớp (`other_sign`) | Có sẵn | Vùng nền (`scene`) |",
+        f"| Split | Biển ngoài {BACKGROUND_ID} lớp (`other_sign`) | Có sẵn | Vùng nền (`scene`) |",
         "| :--- | ---: | ---: | ---: |",
     ]
     for sp in SPLITS:
@@ -368,25 +368,25 @@ def write_summary(path: Path, stats: Stats, dataset: Path, size: int, margin: tu
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Cắt bộ ROI Classifier 13 lớp từ Dataset v2 ([K4]).")
+    parser = argparse.ArgumentParser(description="Cắt bộ ROI Classifier 11 lớp từ Dataset v3 ([K4]).")
     parser.add_argument("--dataset", type=Path, default=SCRIPT_DIR / "processed",
                         help="Dataset YOLO đã chia (images/labels/{train,val,test}).")
     parser.add_argument("--out", type=Path, default=SCRIPT_DIR / "roi_cls")
     parser.add_argument("--sources", type=Path, default=SCRIPT_DIR / "sources.yaml",
-                        help="sources.yaml dùng để đọc nhãn gốc (biển ngoài 12 lớp).")
+                        help="sources.yaml dùng để đọc nhãn gốc (biển ngoài 10 lớp).")
     parser.add_argument("--raw-root", type=Path,
                         help="Gốc của đường dẫn trong sources.yaml (mặc định: thư mục chứa sources.yaml).")
     parser.add_argument("--no-raw", action="store_true",
-                        help="Không đọc raw/ (nền không có other_sign, có thể dính biển ngoài 12 lớp).")
+                        help="Không đọc raw/ (nền không có other_sign, có thể dính biển ngoài 10 lớp).")
     parser.add_argument("--size", type=int, default=128, help="Cạnh ảnh crop đầu ra (px).")
     parser.add_argument("--margin", type=float, nargs=2, default=(0.15, 0.25), metavar=("MIN", "MAX"))
     parser.add_argument("--min-side", type=float, default=12, help="Bỏ biển có cạnh dài nhỏ hơn (px ảnh gốc).")
     parser.add_argument("--background-ratio", type=float, default=0.5,
                         help="Số crop nền mỗi split = tỉ lệ này x số crop biển.")
     parser.add_argument("--hard-negative-share", type=float, default=0.5,
-                        help="Phần crop nền lấy từ biển ngoài 12 lớp (0..1).")
+                        help="Phần crop nền lấy từ biển ngoài 10 lớp (0..1).")
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--zip", type=Path, help="Đóng gói thư mục đầu ra thành file .zip (VD ce340_roi_cls_v1.zip).")
+    parser.add_argument("--zip", type=Path, help="Đóng gói thư mục đầu ra thành file .zip (VD ce340_roi_cls_v2.zip).")
     args = parser.parse_args(argv)
     if not 0 <= args.margin[0] <= args.margin[1]:
         parser.error("--margin cần 0 <= MIN <= MAX")
@@ -401,7 +401,7 @@ def main(argv: list[str] | None = None) -> int:
             stream.reconfigure(encoding="utf-8", errors="replace")
     args = parse_args(argv)
     if not (args.dataset / "images").is_dir():
-        raise SystemExit(f"Không thấy {args.dataset / 'images'} - chạy remap_and_split.py hoặc giải nén dataset v2")
+        raise SystemExit(f"Không thấy {args.dataset / 'images'} - chạy remap_and_split.py hoặc giải nén dataset v3")
     raw_boxes = None
     if not args.no_raw:
         raw_root = (args.raw_root or args.sources.parent).resolve()

@@ -28,7 +28,7 @@ def evaluation_fingerprint(dataset):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--candidates', type=Path, nargs='+', required=True)
-    p.add_argument('--dataset', type=Path, default=Path('ce340_roi_cls_v1'))
+    p.add_argument('--dataset', type=Path, default=Path('ce340_roi_cls_v2'))
     p.add_argument('--output', type=Path, default=Path('runs/week7_roi_optimized_handoff'))
     p.add_argument('--candidate', action='store_true', help='Experimental bundle; do not overwrite reference reports')
     p.add_argument('--evidence', type=Path, nargs='*', default=[])
@@ -49,6 +49,13 @@ def main():
     if calibration_classes!=reference_classes:
         raise ValueError('Calibration dataset class mapping differs from model')
     selected, config = max(candidates, key=lambda item: item[1]['metrics']['val']['macro_f1_supported_classes'])
+    counts = config['dataset_counts']
+    missing_note = ' '.join(
+        [f'ID {cid} ({name}) không có ảnh train;' for cid, name in enumerate(reference_classes)
+         if not counts['train'].get(name, 0)] +
+        [f'ID {cid} ({name}) không có val/test;' for cid, name in enumerate(reference_classes)
+         if counts['train'].get(name, 0) and not counts['val'].get(name, 0) and not counts['test'].get(name, 0)]
+    ) or 'Mọi lớp đều có ảnh ở train/val/test.'
     out = args.output.resolve()
     if out.exists(): raise FileExistsError(f'Refusing to overwrite handoff: {out}')
     out.mkdir(parents=True)
@@ -95,8 +102,8 @@ def main():
     (out/'README_HANDOFF.md').write_text(
         ('# Ứng viên ROI — cần review đánh đổi confidence, chưa thay bản tham chiếu\n\n' if args.candidate else '# Bàn giao ROI Classifier tối ưu — T8\n\n') +
         'Model FP32, chưa lượng tử hóa INT8. Input RGB float32 [-1,1], NHWC [1,128,128,3]; '
-        'output xác suất [1,13], thứ tự trong classes.txt, ID 12 là nền. '
-        'ID 5 không có ảnh train; ID 10 không có val/test.\n\n'
+        f'output xác suất [1,{len(reference_classes)}], thứ tự trong classes.txt, ID {len(reference_classes)-1} là nền. '
+        + missing_note + '\n\n'
         'Dùng saved_model/ cho nhánh tf của quantize_real_model.py để tránh khác biệt Keras 3/tf-keras. '
         'Calibration gồm 150 crop chỉ từ train, lấy theo lớp; không dùng calibration toàn cảnh của SSD.\n\n'
         'Ví dụ từ repo (thay HANDOFF bằng đường dẫn thư mục đã giải nén):\n\n'
@@ -131,7 +138,7 @@ def main():
     with (dataset/'manifest.csv').open(newline='',encoding='utf-8-sig') as f:
         train = [row for row in csv.DictReader(f) if row['split']=='train']
     chosen = []
-    for cid in range(13):
+    for cid in range(len(reference_classes)):
         group = [row for row in train if int(row['class_id'])==cid]
         chosen.extend(rng.sample(group,min(12,len(group))))
     used = {row['file'] for row in chosen}

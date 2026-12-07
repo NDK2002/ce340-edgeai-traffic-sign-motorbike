@@ -7,7 +7,7 @@
 //   3. Đèn LED đỏ siêu sáng cảnh báo (GPIO21)
 //   4. Nút bấm tắt/bật tiếng cảnh báo (GPIO47, pull-up)
 //
-// Vòng lặp mô phỏng lần lượt 12 lớp biển báo trong `01_dataset/classes.yaml`
+// Vòng lặp mô phỏng lần lượt 10 lớp biển báo trong `01_dataset/classes.yaml`
 // với bitmap icon 32x32, âm thanh và tín hiệu LED tương ứng cấp độ cảnh báo.
 
 #include <cstdio>
@@ -57,7 +57,7 @@ void render_sign_ui(const SignInfo &sign, bool is_muted, int index) {
 
   // 1. Thanh tiêu đề trên cùng
   char header[32];
-  std::snprintf(header, sizeof(header), "[%02d/11] %s", index, sign.qcvn);
+  std::snprintf(header, sizeof(header), "[%02d/%02d] %s", index, kNumSigns - 1, sign.qcvn);
   g_oled.draw_string(2, 2, header);
   g_oled.draw_line_h(0, 12, 128);
 
@@ -118,7 +118,7 @@ extern "C" void app_main(void) {
     render_splash();
   }
 
-  ESP_LOGI(TAG, "Bat dau vong lap kiem thu 12 bien bao giao thong...");
+  ESP_LOGI(TAG, "Bat dau vong lap kiem thu %d bien bao giao thong...", kNumSigns);
   int sign_idx = 0;
 
   while (true) {
@@ -160,7 +160,7 @@ extern "C" void app_main(void) {
     }
 
     // Chuyển sang biển tiếp theo
-    sign_idx = (sign_idx + 1) % 12;
+    sign_idx = (sign_idx + 1) % kNumSigns;
   }
 }
 

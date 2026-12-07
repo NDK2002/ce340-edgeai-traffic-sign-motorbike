@@ -138,6 +138,8 @@ Kiểm tra phần xử lý dữ liệu, metrics và I/O bằng `python -m pytest
 
 ## ROI Classifier Tuần 7 (T8)
 
+> **Cập nhật 06/12 (chốt 10 lớp biển):** các số liệu và gói bàn giao dưới đây là model **13 lớp** train trên `ce340_roi_cls_v1`. Firmware hiện chỉ nhận classifier `[1, 11]` (10 lớp biển + nền), nên cần train lại trên `ce340_roi_cls_v2`. Các script ROI (`train_roi_classifier.py`, `calibrate_roi_confidence.py`, `calibrate_roi_temperature.py`, `mine_roi_hard_negatives.py`, `augment_roi_backgrounds.py`, `build_roi_speed_curriculum.py`, `package_roi_handoff.py`) tự đọc số lớp và ID nền từ `classes.txt`, nên chạy được với cả hai bộ; mặc định `--dataset` là `ce340_roi_cls_v2`. Checkpoint 13 lớp không dùng được để `--warm-start` cho bản 11 lớp (script báo lỗi vì khác số đầu ra).
+
 Kết quả và giới hạn: [roi_classifier_report.md](roi_classifier_report.md), [kiểm tra gói bàn giao](roi_verification_report.json). Bản tối ưu `MobileNetV2 alpha=0.50, 128×128` đạt val **86,75% Top-1 / 83,35% Macro-F1**, test **80,00% / 77,76%**; chưa đạt đầy đủ mục tiêu 85%. Chỉ đánh giá trên crop, 11 lớp có mẫu val/test (gồm nền). Model chưa INT8/chưa đo trên bo. So với bản fine-tune trước, raw background→sign tăng từ 15% lên 18%; cần đo lại sau ngưỡng và lọc theo thời gian trên thiết bị.
 
 Để lặp lại lần fine-tune tối ưu từ checkpoint baseline đã train (chọn thư mục output mới):

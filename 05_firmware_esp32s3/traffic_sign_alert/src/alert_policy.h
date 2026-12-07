@@ -4,7 +4,7 @@
 //   1. Chỉ báo khi CÙNG một lớp xuất hiện ở >= confirm_frames khung liên tiếp với điểm >= min_score.
 //   2. Mỗi lần biển xuất hiện chỉ báo 1 lần (biển còn trong khung hình thì không báo lại).
 //   3. Cùng một lớp không báo lại trong cooldown_ms kể từ lần báo trước.
-//   4. Lớp >= num_classes (ví dụ lớp "không phải biển" nếu nhóm thêm sau) → coi như không có biển.
+//   4. Lớp >= num_classes (lớp nền / "không phải biển" id 10 của ROI Classifier) → coi như không có biển.
 //   5. Biển tốc độ (40/50/60) được nhớ để OLED hiện cố định đến khi gặp biển tốc độ mới.
 #pragma once
 
@@ -13,12 +13,12 @@
 namespace ce340 {
 
 struct AlertPolicyConfig {
-  int num_classes = 12;
+  int num_classes = 10;  // kNumSigns trong sign_icons.h
   int confirm_frames = 3;
   float min_score = 0.6f;
   uint32_t cooldown_ms = 10000;
-  int speed_class_first = 7;  // toc_do_40
-  int speed_class_last = 9;   // toc_do_60
+  int speed_class_first = 6;  // toc_do_40
+  int speed_class_last = 8;   // toc_do_60
 };
 
 class AlertPolicy {
@@ -57,7 +57,7 @@ class AlertPolicy {
     return top_class;
   }
 
-  // Lớp biển tốc độ đang áp dụng (7/8/9), -1 nếu chưa gặp.
+  // Lớp biển tốc độ đang áp dụng (6/7/8), -1 nếu chưa gặp.
   int speed_class() const { return speed_class_; }
 
  private:

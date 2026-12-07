@@ -167,7 +167,8 @@ def _verify_int8_interpreter(int8_bytes: bytes) -> None:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Mock Pruning + Full INT8 pipeline (CE340)")
     parser.add_argument("--imgsz", type=int, default=160, help="Kích thước ảnh đầu vào (mặc định: 160)")
-    parser.add_argument("--num-classes", type=int, default=12, help="Số lớp biển báo (mặc định: 12)")
+    parser.add_argument("--num-classes", type=int, default=11,
+                        help="Số đầu ra (mặc định: 11 = 10 lớp biển + 1 lớp nền, như ROI Classifier)")
     parser.add_argument("--epochs", type=int, default=2, help="Số epoch mock để cập nhật pruning step")
     parser.add_argument(
         "--mock-images",

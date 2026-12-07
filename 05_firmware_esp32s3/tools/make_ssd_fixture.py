@@ -20,7 +20,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "03_models_benchmark"))
 import mobilenetv2_ssd as ssd  # noqa: E402
 
-NUM_CLASSES = 12
+NUM_CLASSES = 10  # số lớp biển trong 01_dataset/classes.yaml (SSD thêm 1 lớp nền ở cuối)
 SIZES = (96, 128, 160, 192, 320)
 
 
@@ -81,6 +81,7 @@ def main() -> None:
         "namespace fx {",
         f"constexpr int kImgsz = {args.imgsz};",
         f"constexpr int kAnchors = {A};",
+        f"constexpr int kNumClasses = {NUM_CLASSES};",
         f"constexpr int kSizes[] = {{{', '.join(str(s) for s in SIZES)}}};",
         f"constexpr int kCounts[] = {{{', '.join(str(len(counts[s][1])) for s in SIZES)}}};",
         f"constexpr int kShapes[] = {{{', '.join(str(h) for h, _ in shapes)}}};",

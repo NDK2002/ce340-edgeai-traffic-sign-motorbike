@@ -39,7 +39,7 @@ def collect_logits(model, dataset, split):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--model',type=Path,required=True)
-    p.add_argument('--dataset',type=Path,default=Path('ce340_roi_cls_v1'))
+    p.add_argument('--dataset',type=Path,default=Path('ce340_roi_cls_v2'))
     p.add_argument('--output',type=Path,required=True)
     args=p.parse_args()
     if args.output.exists():raise FileExistsError(args.output)
@@ -62,8 +62,8 @@ def main():
     result=dict(source_model=str(args.model),source_sha256=hashlib.sha256(args.model.read_bytes()).hexdigest(),
                 selected_temperature=chosen['temperature'],selected_threshold=chosen['threshold'],
                 feasible_on_validation=bool(feasible),validation=chosen,
-                test=metrics(test_y,reject_predictions(softmax(test_logits,chosen['temperature']),chosen['threshold'])),
-                reference_test_06=metrics(test_y,reject_predictions(softmax(test_logits,1.),.6)),
+                test=metrics(test_y,reject_predictions(softmax(test_logits,chosen['temperature']),chosen['threshold']),test_logits.shape[1]),
+                reference_test_06=metrics(test_y,reject_predictions(softmax(test_logits,1.),.6),test_logits.shape[1]),
                 activated=False,note='Validation-only parameter selection; reused test benchmark. Not folded into weights, not applied to firmware, no INT8/board validation.')
     args.output.mkdir(parents=True)
     (args.output/'temperature_analysis.json').write_text(json.dumps(result,indent=2),encoding='utf-8')

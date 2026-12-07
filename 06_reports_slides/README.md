@@ -9,6 +9,6 @@
   - [`Kế hoạch thực hiện Tuần 8.md`](../Kế%20hoạch%20thực%20hiện%20Tuần%208.md): Kế hoạch hoàn thiện demo, báo cáo, slide và mã nguồn trong tuần 09/12 - 15/12/2026.
   - [`Báo cáo Đồ án CE340 Nhóm 007.docx`](./Báo%20cáo%20Đồ%20án%20CE340%20Nhóm%20007.docx): Khung Báo cáo đồ án cuối kỳ theo mẫu chính thức UIT/CITD (đã hoàn thiện ~65–70% nội dung 5 chương, 7 bảng, 5 hình vẽ và tài liệu tham khảo IEEE; chừa sẵn vị trí `[CẬP NHẬT TUẦN 7/8]`)
   - [`Slide Báo cáo Đồ án CE340 Nhóm 007.pptx`](./Slide%20Báo%20cáo%20Đồ%20án%20CE340%20Nhóm%20007.pptx): Bộ 15 Slide thuyết trình theo mẫu chính thức UIT chuẩn bị cho buổi hướng dẫn ngày 09/12 và bảo vệ Đợt 1 ngày 16/12/2026
-  - [`figures/`](./figures/): 4 biểu đồ và sơ đồ kiến trúc độ phân giải 300 DPI trích từ dữ liệu thực nghiệm (`fig_system_architecture.png`, `fig_dataset_v2_distribution.png`, `fig_week6_model_comparison.png`, `fig_esp32_pipeline_latency.png`)
+  - [`figures/`](./figures/): 5 biểu đồ và sơ đồ kiến trúc độ phân giải 300 DPI trích từ dữ liệu thực nghiệm (`fig_system_architecture.png`, `fig_dataset_v3_distribution.png` (Hình 4.1 hiện hành, 10 lớp), `fig_dataset_v2_distribution.png` (bản cũ 12 lớp, Tuần 6), `fig_week6_model_comparison.png`, `fig_esp32_pipeline_latency.png`)
   - [`week4_ai_smoke_report.md`](./week4_ai_smoke_report.md): Báo cáo chạy thử 3 mô hình baseline Tuần 4
   - [`tinh_huong_thuc_te_va_tieu_chi_danh_gia.md`](./tinh_huong_thuc_te_va_tieu_chi_danh_gia.md): 9 tình huống thực tế khi chạy xe máy, các chỉ số đánh giá ngoài mAP và quy trình chạy thử

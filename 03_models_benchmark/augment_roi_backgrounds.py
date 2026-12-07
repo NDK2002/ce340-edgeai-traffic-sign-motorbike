@@ -17,6 +17,10 @@ import cv2
 import numpy as np
 
 
+BLUE_SIGNS={'vong_xuyen','huong_di_thang'}
+YELLOW_SIGNS={'di_cham','giao_nhau_den_tin_hieu'}
+
+
 def foreground(image, row):
     """Keep the annotated sign; use its coloured outer contour when unambiguous."""
     h,w=image.shape[:2]
@@ -28,9 +32,10 @@ def foreground(image, row):
     if x2<=x1 or y2<=y1: raise ValueError('Invalid sign rectangle: '+row['file'])
     hsv=cv2.cvtColor(image,cv2.COLOR_BGR2HSV)
     hue,sat,value=cv2.split(hsv)
-    cid=int(row['class_id'])
-    if cid in (5,6): colour=(hue>=90)&(hue<=140)&(sat>65)&(value>45)
-    elif cid in (10,11): colour=(hue>=12)&(hue<=42)&(sat>65)&(value>45)
+    # Rim colour by class name, so the same code works for ROI v1 (13 classes) and v2 (11 classes).
+    name=row.get('class_name','')
+    if name in BLUE_SIGNS: colour=(hue>=90)&(hue<=140)&(sat>65)&(value>45)
+    elif name in YELLOW_SIGNS: colour=(hue>=12)&(hue<=42)&(sat>65)&(value>45)
     else: colour=((hue<13)|(hue>165))&(sat>65)&(value>45)
     allowed=np.zeros((h,w),np.uint8);allowed[y1:y2,x1:x2]=255
     colour=(colour.astype(np.uint8)*255)&allowed
@@ -79,7 +84,7 @@ def composite(sign, mask, background, rng):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--dataset',type=Path,default=Path('ce340_roi_cls_v1'))
+    p.add_argument('--dataset',type=Path,default=Path('ce340_roi_cls_v2'))
     p.add_argument('--output',type=Path,default=Path('01_dataset/processed/roi_context_aug'))
     p.add_argument('--per-class',type=int,default=300)
     p.add_argument('--seed',type=int,default=42)
@@ -103,7 +108,8 @@ def main():
             preserved+=1
     synthetic=[];methods=Counter();counts=Counter()
     # Each observed training sign contributes at most twice; rare classes aren't fabricated as new classes.
-    for cid in range(12):
+    classes=[c.strip() for c in (source/'classes.txt').read_text(encoding='utf-8-sig').splitlines() if c.strip()]
+    for cid in range(len(classes)-1):  # every sign class; background is the last id
         group=[r for r in rows if r['split']=='train' and r['kind']=='sign' and int(r['class_id'])==cid]
         choices=group*2;rng.shuffle(choices)
         for index,row in enumerate(choices[:args.per_class]):

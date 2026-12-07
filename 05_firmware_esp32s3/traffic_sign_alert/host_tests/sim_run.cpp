@@ -67,8 +67,8 @@ int main() {
   }
 
   // Kiểm tra: đúng 4 lần báo (cấm ngược chiều, tốc độ 50, đi chậm, tốc độ 40), 1 lần che camera.
-  const std::vector<int> expected = {0, 8, 11, 7};
-  const bool ok = alerts == expected && blocked_events == 1 && unblocked_events == 1 && policy.speed_class() == 7;
+  const std::vector<int> expected = {0, 7, 9, 6};
+  const bool ok = alerts == expected && blocked_events == 1 && unblocked_events == 1 && policy.speed_class() == 6;
   std::printf("\nTổng kết: %zu lần cảnh báo, %d lần báo camera bị che, tốc độ đang nhớ: lớp %d\n", alerts.size(),
               blocked_events, policy.speed_class());
   std::printf("%s\n", ok ? "KẾT QUẢ ĐÚNG như kịch bản mong đợi" : "SAI so với mong đợi - xem dòng thời gian ở trên");
