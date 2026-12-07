@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--dataset',type=Path,default=Path('ce340_roi_cls_v1'))
+    p.add_argument('--dataset',type=Path,default=Path('ce340_roi_cls_v2'))
     p.add_argument('--output',type=Path,default=Path('03_models_benchmark/roi_data_audit'))
     args=p.parse_args();args.output.mkdir(parents=True,exist_ok=True)
     with (args.dataset/'manifest.csv').open(newline='',encoding='utf-8-sig') as f: rows=list(csv.DictReader(f))

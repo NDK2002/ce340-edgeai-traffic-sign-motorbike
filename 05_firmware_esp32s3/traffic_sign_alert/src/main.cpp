@@ -395,8 +395,9 @@ bool setup_decoder(tflite::MicroInterpreter *interp, const ModelEntry &m) {
     ce340::ssd_build_anchors(in_h, g_anchors);
   }
 #if CE340_AUTO_ROI && !CE340_SIM
-  if (g_layout.kind != ce340::OutputKind::kClassifier || outs[0].last_dim() != 13) {
-    ESP_LOGE(TAG, "AUTO_ROI requires a 13-class classifier including background; refusing fixed-ROI fallback");
+  if (g_layout.kind != ce340::OutputKind::kClassifier || outs[0].last_dim() != kNumSignClasses + 1) {
+    ESP_LOGE(TAG, "AUTO_ROI requires a %d-class classifier including background; refusing fixed-ROI fallback",
+             kNumSignClasses + 1);
     return false;
   }
   void *roi_memory = heap_caps_malloc(sizeof(ce340::RoiProposer), MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);

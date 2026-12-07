@@ -1,7 +1,7 @@
 """Cắt bộ dữ liệu ROI Classifier 11 lớp từ Dataset v3 ([K4], nhánh B - kiến trúc P1 trên ESP32-S3).
 
 Quy trình:
-    python 01_dataset/build_roi_classifier_dataset.py --zip 01_dataset/ce340_roi_cls_v1.zip
+    python 01_dataset/build_roi_classifier_dataset.py --zip 01_dataset/ce340_roi_cls_v2.zip
     (mặc định đọc 01_dataset/processed, nhãn gốc ở 01_dataset/raw, ghi ra 01_dataset/roi_cls)
 
 Đầu ra (đọc thẳng bằng keras.utils.image_dataset_from_directory(<out>/train, ...)):
@@ -386,7 +386,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--hard-negative-share", type=float, default=0.5,
                         help="Phần crop nền lấy từ biển ngoài 10 lớp (0..1).")
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--zip", type=Path, help="Đóng gói thư mục đầu ra thành file .zip (VD ce340_roi_cls_v1.zip).")
+    parser.add_argument("--zip", type=Path, help="Đóng gói thư mục đầu ra thành file .zip (VD ce340_roi_cls_v2.zip).")
     args = parser.parse_args(argv)
     if not 0 <= args.margin[0] <= args.margin[1]:
         parser.error("--margin cần 0 <= MIN <= MAX")

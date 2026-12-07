@@ -64,7 +64,10 @@ def main():
         reader=csv.DictReader(f);fields=list(reader.fieldnames);rows=list(reader)
     fields+=['rendered_number','font_name']
     backgrounds=[r for r in rows if r['split']=='train' and r['kind']=='scene']
-    classes=(args.dataset/'classes.txt').read_text(encoding='utf-8-sig').splitlines()
+    classes=[c.strip() for c in (args.dataset/'classes.txt').read_text(encoding='utf-8-sig').splitlines() if c.strip()]
+    if classes[-1]!='background':raise ValueError('classes.txt must end with background')
+    speed_id={n:classes.index(f'toc_do_{n}') for n in (40,50,60)}
+    background_id=len(classes)-1  # 10 in ce340_roi_cls_v2, 12 in v1
     args.output.mkdir(parents=True)
     shutil.copy2(args.dataset/'classes.txt',args.output/'classes.txt')
     for row in rows:
@@ -72,7 +75,8 @@ def main():
         try:os.link(source,dest)
         except OSError:shutil.copy2(source,dest)
     added=[];counts=Counter()
-    for number,cid,count in ((40,7,200),(50,8,200),(60,9,200),(30,12,100),(70,12,100),(80,12,100),(100,12,100)):
+    plan=[(n,speed_id[n],200) for n in (40,50,60)]+[(n,background_id,100) for n in (30,70,80,100)]
+    for number,cid,count in plan:
         for i in range(count):
             bg=rng.choice(backgrounds);font=rng.choice(fonts)
             with Image.open(args.dataset/bg['file']) as image:
@@ -92,7 +96,7 @@ def main():
                  augmented_rows=prior['augmented_rows']+len(added),new_rendered_rows=len(added),
                  rendered_per_class=dict(counts),font_names=[p.name for p in fonts],
                  font_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in fonts},
-                 note='Train-only rendered speed symbols, plus prior train-only composites. Out-of-scope speeds 30/70/80/100 are background class 12. No new real-world/camera observations.')
+                 note='Train-only rendered speed symbols, plus prior train-only composites. Out-of-scope speeds 30/70/80/100 use the background class (last id). No new real-world/camera observations.')
     (args.output/'augmentation_summary.json').write_text(json.dumps(summary,indent=2),encoding='utf-8')
     print(json.dumps(summary,indent=2))
 

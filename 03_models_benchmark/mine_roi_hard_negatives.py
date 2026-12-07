@@ -60,6 +60,10 @@ def main():
     tf.config.threading.set_intra_op_parallelism_threads(2)
     tf.config.threading.set_inter_op_parallelism_threads(2)
     model=tf.keras.models.load_model(args.model,compile=False)
+    classes=[c.strip() for c in (args.dataset/'classes.txt').read_text(encoding='utf-8-sig').splitlines() if c.strip()]
+    background_id=len(classes)-1  # background is the last class (10 in ce340_roi_cls_v2, 12 in v1)
+    if classes[-1]!='background' or model.output_shape[-1]!=len(classes):
+        raise ValueError(f'Model outputs {model.output_shape[-1]} classes; classes.txt lists {len(classes)} with background last')
     process=subprocess.Popen([str(args.runner.resolve())],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
     candidates=[];batch=[];metadata=[];count=0
     def infer():
@@ -67,7 +71,7 @@ def main():
         scores=model(np.stack(batch)/127.5-1.,training=False).numpy()
         for info,probs in zip(metadata,scores):
             cid=int(np.argmax(probs));score=float(probs[cid])
-            if cid<12 and score>=args.min_score:candidates.append(dict(info,predicted_class=cid,score=score))
+            if cid<background_id and score>=args.min_score:candidates.append(dict(info,predicted_class=cid,score=score))
         batch.clear();metadata.clear()
     try:
         for path in sorted((args.frames/'images/train').glob('*')):
@@ -105,7 +109,7 @@ def main():
         src=args.dataset/row['file'];dest=args.output/row['file'];dest.parent.mkdir(parents=True,exist_ok=True)
         try:os.link(src,dest)
         except OSError:shutil.copy2(src,dest)
-    bg_dir=next(Path(r['file']).parent for r in rows if r['split']=='train' and int(r['class_id'])==12)
+    bg_dir=next(Path(r['file']).parent for r in rows if r['split']=='train' and int(r['class_id'])==background_id)
     added=[];review=[]
     exclusions=set()
     if args.exclude_review_csv:
@@ -120,7 +124,7 @@ def main():
         if rel.as_posix() in exclusions:continue
         patch.save(args.output/rel,quality=95)
         row=dict.fromkeys(fields,'')
-        row.update(file=rel.as_posix(),split='train',class_id=12,class_name='background',kind='mined_background',
+        row.update(file=rel.as_posix(),split='train',class_id=background_id,class_name='background',kind='mined_background',
                    source_image=info['source_image'],crop_x1=x*info['source_w']/640,crop_y1=y*info['source_h']/480,
                    crop_x2=(x+w)*info['source_w']/640,crop_y2=(y+h)*info['source_h']/480,
                    mining_score=info['score'],mining_class=info['predicted_class'],mining_margin_pixels=8)
