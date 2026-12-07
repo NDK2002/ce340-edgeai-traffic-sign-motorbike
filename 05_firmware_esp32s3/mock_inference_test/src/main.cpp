@@ -53,8 +53,11 @@ constexpr int kCameraRuns = 20;
 constexpr int kPipelineRuns = 30;
 constexpr size_t kPipelineModel = 0;   // chỉ số trong kModels dùng cho pipeline và soak
 // 0 = bỏ qua soak (mặc định để boot và chạy benchmark nhanh).
-// Đặt > 0 (ví dụ 30 * 60) khi cần đo nhiệt độ/dòng mA trên USB tester trong 30 phút.
-constexpr int kSoakSeconds = 0;
+// Bật soak 30 phút bằng env "soak": ./05_firmware_esp32s3/pio.sh mock_inference_test run -e soak -t upload
+#ifndef CE340_SOAK_SECONDS
+#define CE340_SOAK_SECONDS 0
+#endif
+constexpr int kSoakSeconds = CE340_SOAK_SECONDS;
 constexpr int kSoakReportSeconds = 10;
 constexpr int kRoiMarginRight = 0;     // ROI bám góc trên-phải: biển báo nằm ở lề phải, phía trên
 constexpr int kRoiMarginTop = 0;
@@ -73,7 +76,12 @@ constexpr PipelineCfg kPipelineCfgs[] = {
     {"C_vga_roi160", FRAMESIZE_VGA, 160},
     {"C2_vga_roi320", FRAMESIZE_VGA, 320},
 };
-constexpr size_t kSoakCfg = 2;  // phương án dùng khi soak (C_vga_roi160)
+// Phương án dùng khi soak: B_qvga_roi160 (chốt ở [D6] 04/12: chụp QVGA 28 ms so với VGA 119 ms,
+// và với SSD thì inference ở VGA chậm thêm ~48 ms do camera tranh băng thông PSRAM).
+#ifndef CE340_SOAK_CFG
+#define CE340_SOAK_CFG 1
+#endif
+constexpr size_t kSoakCfg = CE340_SOAK_CFG;
 
 constexpr size_t kNumModels = sizeof(kModels) / sizeof(kModels[0]);
 
