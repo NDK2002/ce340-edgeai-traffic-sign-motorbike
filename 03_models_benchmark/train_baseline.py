@@ -1,4 +1,4 @@
-"""Train a CE340 traffic-sign detection baseline with Ultralytics YOLO.
+"""Train CE340 traffic-sign baselines with Ultralytics YOLO or TensorFlow SSD.
 
 Run from the repository root, for example:
     python 03_models_benchmark/train_baseline.py --data 01_dataset/mock_assets/data_mock.yaml \
@@ -38,7 +38,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--weights",
-        help="YOLO checkpoint/YAML hoặc file weights MobileNetV2 Keras; mặc định là checkpoint pretrained.",
+        help="YOLO checkpoint/YAML hoặc model Keras đầy đủ để warm start; mặc định dùng pretrained.",
     )
     parser.add_argument(
         "--data",
@@ -51,12 +51,17 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--batch", type=int, default=16)
     parser.add_argument("--seed", type=int, default=42, help="Seed để tái lập lần chạy.")
     parser.add_argument("--freeze-backbone", action="store_true", help="Đóng băng backbone MobileNetV2.")
+    parser.add_argument("--alpha", type=float, choices=(0.35, 0.5, 0.75, 1.0), default=1.0,
+                        help="MobileNetV2 width multiplier; không đổi thứ tự SSD anchors.")
+    parser.add_argument("--save-period", type=int, default=5, help="Lưu checkpoint định kỳ theo epoch.")
+    parser.add_argument("--resume", action="store_true", help="YOLO only: resume optimizer/epoch from --weights last.pt.")
     parser.add_argument("--device", default=None, help="YOLO: ví dụ 0 hoặc cpu; TensorFlow tự chọn thiết bị khả dụng.")
     parser.add_argument("--workers", type=int, default=0, help="Mặc định 0 để chạy ổn định trên Windows.")
+    parser.add_argument("--cache", choices=("none", "ram", "disk"), default="none", help="YOLO image cache.")
     parser.add_argument("--project", type=Path, default=SCRIPT_DIR / "runs")
     parser.add_argument("--name", help="Tên thư mục kết quả; mặc định tự tạo theo model và kích thước ảnh.")
     parser.add_argument("--export", choices=("none", "onnx", "saved_model", "both"), default="none")
-    parser.add_argument("--exist-ok", action="store_true", help="Cho phép ghi vào thư mục kết quả cùng tên đã có.")
+    parser.add_argument("--exist-ok", action="store_true", help="YOLO only: ghi vào run có sẵn; MobileNet cần --name mới.")
     return parser.parse_args()
 
 
@@ -81,12 +86,18 @@ def validate_data_config(data_path: Path) -> dict[str, Any]:
 
 def main() -> None:
     args = parse_args()
+    if min(args.epochs, args.batch, args.save_period) < 1:
+        raise SystemExit("epochs, batch và save-period phải >= 1.")
+    if args.resume and (args.model == "mobilenetv2-ssd" or not args.weights):
+        raise SystemExit("--resume requires a YOLO --weights last.pt; Keras --weights is a warm start.")
     data_path = args.data.expanduser().resolve()
     data_config = validate_data_config(data_path)
 
     run_name = args.name or f"week4-{args.model}-{args.imgsz}"
     project_dir = args.project.expanduser().resolve()
     if args.model == "mobilenetv2-ssd":
+        if args.export not in ("none", "saved_model"):
+            raise SystemExit("MobileNet lưu Keras/SavedModel; --export onnx/both chỉ áp dụng cho YOLO.")
         output_dir = project_dir / run_name
         if output_dir.exists() and any(output_dir.iterdir()):
             raise SystemExit(
@@ -105,8 +116,11 @@ def main() -> None:
             epochs=args.epochs,
             batch=args.batch,
             seed=args.seed,
-            backbone_weights=args.weights or "imagenet",
+            backbone_weights="imagenet",
+            initial_checkpoint=Path(args.weights) if args.weights else None,
             freeze_backbone=args.freeze_backbone,
+            alpha=args.alpha,
+            save_period=args.save_period,
         )
         print(f"Training xong. Keras model: {keras_path}")
         print(f"SavedModel: {output_dir / 'saved_model'}")
@@ -135,6 +149,12 @@ def main() -> None:
         "plots": True,
         "seed": args.seed,
         "deterministic": True,
+        "save_period": args.save_period,
+        "resume": args.resume,
+        "cache": False if args.cache == "none" else args.cache,
+        # Horizontal flips change the meaning of left/right traffic signs.
+        "fliplr": 0.0,
+        "flipud": 0.0,
     }
     if args.device is not None:
         train_options["device"] = args.device
@@ -154,6 +174,7 @@ def main() -> None:
         "batch": args.batch,
         "seed": args.seed,
         "device": args.device or "auto",
+        "resumed": args.resume,
         "versions": {
             package: importlib.metadata.version(package)
             for package in ("ultralytics", "torch", "torchvision")
@@ -172,7 +193,7 @@ def main() -> None:
         trained_model = YOLO(str(best_weights))
         formats = ("onnx", "saved_model") if args.export == "both" else (args.export,)
         for export_format in formats:
-            exported = trained_model.export(format=export_format, imgsz=args.imgsz)
+            exported = trained_model.export(format=export_format, imgsz=args.imgsz, batch=1, dynamic=False)
             print(f"Đã export {export_format}: {exported}")
 
 

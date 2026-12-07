@@ -15,13 +15,13 @@
 
 ## Danh sách thành viên và phân công
 
-| STT | Họ và tên | MSSV | Vai trò | Công việc chính |
-| :---: | :--- | :---: | :--- | :--- |
-| 1 | Trần Hoàng Hôn | `26410046` | Trưởng nhóm, ngoại vi và kiểm tra tích hợp | Lập kế hoạch, kiểm tra chất lượng bàn giao, thiết kế mạch ngoại vi (OLED, Buzzer, LED) và tổng hợp báo cáo |
-| 2 | Nguyễn Duy Khang | `26410055` | Dữ liệu và tăng cường ảnh | Thu thập, chuẩn hóa nhãn dataset biển báo Việt Nam (QCVN 41:2019); xây dựng script tăng cường ảnh thời tiết (mưa, mờ, che khuất, thiếu sáng) |
-| 3 | Phạm Thành Trung | `26410141` | Huấn luyện và đánh giá mô hình | Huấn luyện các kiến trúc YOLOv8n, YOLOv5u nano, MobileNetV2-SSD; đo và so sánh Precision, Recall, F1, mAP@0.5 |
-| 4 | Vũ Văn Duy | `26410031` | Phần cứng và firmware ESP32-S3 | Nạp mô hình INT8 lên kit ESP32-S3-CAM, lắp ráp mạch và hộp gắn ghi-đông, đo thực tế FPS, độ trễ và dòng tiêu thụ (mA) |
-| 5 | Hoàng Cao Sơn | `25730061` | Tối ưu hóa TinyML | Thực hiện cắt tỉa (Pruning) và lượng tử hóa số nguyên 8-bit (PTQ INT8) bằng TFLite/ONNX cho vi điều khiển |
+| STT | Họ và tên        |    MSSV    | Vai trò                                    | Công việc chính                                                                                                                              |
+| :-: | :--------------- | :--------: | :----------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------- |
+|  1  | Trần Hoàng Hôn   | `26410046` | Trưởng nhóm, ngoại vi và kiểm tra tích hợp | Lập kế hoạch, kiểm tra chất lượng bàn giao, thiết kế mạch ngoại vi (OLED, Buzzer, LED) và tổng hợp báo cáo                                   |
+|  2  | Nguyễn Duy Khang | `26410055` | Dữ liệu và tăng cường ảnh                  | Thu thập, chuẩn hóa nhãn dataset biển báo Việt Nam (QCVN 41:2019); xây dựng script tăng cường ảnh thời tiết (mưa, mờ, che khuất, thiếu sáng) |
+|  3  | Phạm Thành Trung | `26410141` | Huấn luyện và đánh giá mô hình             | Huấn luyện các kiến trúc YOLOv8n, YOLOv5u nano, MobileNetV2-SSD; đo và so sánh Precision, Recall, F1, mAP@0.5                                |
+|  4  | Vũ Văn Duy       | `26410031` | Phần cứng và firmware ESP32-S3             | Nạp mô hình INT8 lên kit ESP32-S3-CAM, lắp ráp mạch và hộp gắn ghi-đông, đo thực tế FPS, độ trễ và dòng tiêu thụ (mA)                        |
+|  5  | Hoàng Cao Sơn    | `25730061` | Tối ưu hóa TinyML                          | Thực hiện cắt tỉa (Pruning) và lượng tử hóa số nguyên 8-bit (PTQ INT8) bằng TFLite/ONNX cho vi điều khiển                                    |
 
 ## Cấu trúc thư mục dự án
 
@@ -40,18 +40,19 @@ ce340-edgeai-traffic-sign-motorbike/
   Kế hoạch thực hiện Tuần 4.md                    Kế hoạch và kết quả Tuần 4
   Kế hoạch thực hiện Tuần 5.md                    Kế hoạch và kết quả Tuần 5
   Kế hoạch thực hiện Tuần 6.md                    Kế hoạch và kết quả Tuần 6
-  Kế hoạch thực hiện Tuần 7.md                    Kế hoạch thực hiện Tuần 7 (tối ưu 2 nhánh & đo bo thật)
+  Kế hoạch thực hiện Tuần 7.md                    Kế hoạch và cập nhật tiến độ Tuần 7
+  Kế hoạch thực hiện Tuần 8.md                    Kế hoạch đóng gói demo, báo cáo và slide
   requirements.txt                                Danh sách thư viện Python dùng chung
 ```
 
 ## Tiến độ thực hiện (Tuần 3 - Tuần 8) và báo cáo (Tuần 9)
 
-| Tuần | Thời gian | Nội dung trọng tâm | Trạng thái |
-| :---: | :---: | :--- | :--- |
-| Tuần 3 | 04/11 - 10/11 | Chốt đề tài, nộp Đề cương chi tiết và bảng kế hoạch tiến độ | Hoàn thành (đã nộp giảng viên) |
-| Tuần 4 | 11/11 - 17/11 | Dựng khung dự án song song: danh mục 12 lớp, pipeline mẫu, driver ngoại vi và BOM phần cứng | Hoàn thành |
-| Tuần 5 | 18/11 - 24/11 | Dataset thật >= 1.000 ảnh, script PTQ INT8, firmware cảnh báo và mô phỏng Wokwi, Báo cáo Tuần 5 | Hoàn thành (đã lập `Báo cáo Tuần 5 CE340.docx`) |
-| Tuần 6 | 25/11 - 01/12 | Kiểm tra bo mạch thật `[D5]`, Dataset v2 (3.295 ảnh), script Pruning/Pareto `[S6]`, bàn giao gói `Week6_T5_T6` và Báo cáo Tuần 6 | Hoàn thành (đã lập `Báo cáo Tuần 6 CE340.docx` và nhận gói weights thật trên Drive ngày 02/12) |
-| Tuần 7 | 02/12 - 08/12 | Đo bo thật & soak test 30 phút (`[D6]`), Pruning/Pareto (`[S6]`), nâng mAP YOLO 640 (`[T7]`), chốt 10 lớp biển + Dataset v3, train & nén ROI Classifier 11 lớp (`[K4][T8][S7][D7]`), Báo cáo Tuần 7 | Đang thực hiện (xem `Kế hoạch thực hiện Tuần 7.md`) |
-| Tuần 8 | 09/12 - 15/12 | Tham gia buổi hướng dẫn trình bày báo cáo và slide (09/12); đóng hộp gắn ghi-đông thử nghiệm thực tế, quay video demo; hoàn thiện Báo cáo đồ án, slide và mã nguồn | Dự kiến |
-| Tuần 9 | 16/12/2026 | Báo cáo và bảo vệ nghiệm thu đồ án (đợt 1 lịch báo cáo 16/12, 23/12, 30/12); nộp báo cáo Word/PDF, slide và mã nguồn | Dự kiến |
+|  Tuần  |   Thời gian   | Nội dung trọng tâm                                                                                                                                                   | Trạng thái                                                                                                                                                                                                                                                                              |
+| :----: | :-----------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tuần 3 | 04/11 - 10/11 | Chốt đề tài, nộp Đề cương chi tiết và bảng kế hoạch tiến độ                                                                                                          | Hoàn thành (đã nộp giảng viên)                                                                                                                                                                                                                                                          |
+| Tuần 4 | 11/11 - 17/11 | Dựng khung dự án song song: danh mục 12 lớp, pipeline mẫu, driver ngoại vi và BOM phần cứng                                                                          | Hoàn thành                                                                                                                                                                                                                                                                              |
+| Tuần 5 | 18/11 - 24/11 | Dataset thật >= 1.000 ảnh, script PTQ INT8, firmware cảnh báo và mô phỏng Wokwi, Báo cáo Tuần 5                                                                      | Hoàn thành (đã lập `Báo cáo Tuần 5 CE340.docx`)                                                                                                                                                                                                                                         |
+| Tuần 6 | 25/11 - 01/12 | Kiểm tra bo mạch thật `[D5]`, Dataset v2 (3.295 ảnh), script Pruning/Pareto `[S6]`, bàn giao gói `Week6_T5_T6` và Báo cáo Tuần 6                                     | Hoàn thành (đã lập `Báo cáo Tuần 6 CE340.docx` và nhận gói weights thật trên Drive ngày 02/12)                                                                                                                                                                                          |
+| Tuần 7 | 02/12 - 08/12 | Đo bo thật & soak test 30 phút (`[D6]`), Pruning/Pareto (`[S6]`), YOLO 640 (`[T7]`), chốt 10 lớp biển + Dataset v3, ROI Classifier 11 lớp (`[K4][T8][S7][D7]`), Báo cáo Tuần 7 | Cập nhật 06/12: `[T6-PR]`, `[K3]`, `[K4]` hoàn tất; ROI Classifier 13 lớp (bộ crop v1) test 80,00% Top-1 / 77,76% Macro-F1, chưa đạt mục tiêu 85%. Đã chốt 10 lớp biển (bỏ R.301a/W.209, giữ P.111 trong lớp 4): cần train lại ROI Classifier 11 lớp trên `ce340_roi_cls_v2`. Chưa có minh chứng trong repo cho YOLO 640, INT8 classifier, pruning/Pareto, đo/soak test model thật hoặc báo cáo tuần đã hoàn chỉnh (xem [Kế hoạch Tuần 7](./Kế%20hoạch%20thực%20hiện%20Tuần%207.md)). |
+| Tuần 8 | 09/12 - 15/12 | Nhận góp ý buổi hướng dẫn 09/12; khóa phạm vi demo; hoàn tất tích hợp/đo kiểm trên bo, đóng gói demo và video; hoàn thiện Báo cáo đồ án, slide và mã nguồn | Dự kiến; xem [Kế hoạch thực hiện Tuần 8](./Kế%20hoạch%20thực%20hiện%20Tuần%208.md) |
+| Tuần 9 |  16/12/2026   | Báo cáo và bảo vệ nghiệm thu đồ án (đợt 1 lịch báo cáo 16/12, 23/12, 30/12); nộp báo cáo Word/PDF, slide và mã nguồn                                                 | Dự kiến                                                                                                                                                                                                                                                                                 |

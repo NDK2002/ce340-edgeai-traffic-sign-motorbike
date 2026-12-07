@@ -1,5 +1,7 @@
 # traffic_sign_alert - Firmware cảnh báo biển báo (bản demo)
 
+> Nhánh tìm ROI tự động hiện là **thử nghiệm, chưa đạt recall và chưa đo trên bo**. Xem [phương án tìm/cắt biển và kết quả validation](./roi_localization_plan.md). Môi trường mặc định bên dưới vẫn cắt cố định góc trên phải; không phải detector toàn cảnh.
+
 Chương trình chạy thật trên bo **ESP32-S3-CAM N16R8**: nhìn biển báo → báo cho người lái. Khác với `mock_inference_test/` (chỉ để đo số liệu), đây là firmware dùng khi demo.
 
 ```

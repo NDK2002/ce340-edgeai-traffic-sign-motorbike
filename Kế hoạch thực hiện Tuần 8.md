@@ -1,0 +1,120 @@
+# Kế hoạch thực hiện Đồ án Tuần 8 (09/12 - 15/12/2026)
+
+Môn: **Trí tuệ nhân tạo cho Hệ thống nhúng (CE340.G12.LT.TTNT)** - **Nhóm 007**  
+Mục tiêu tuần: tiếp nhận góp ý buổi hướng dẫn ngày 09/12, chốt phạm vi demo dựa trên bằng chứng, hoàn thiện tích hợp phần cứng và đóng gói báo cáo/slide/mã nguồn trước đợt bảo vệ dự kiến ngày 16/12.
+
+Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20cương%20chi%20tiết%20Đồ%20án%20CE340.md) | [Kế hoạch thực hiện Tuần 7.md](./Kế%20hoạch%20thực%20hiện%20Tuần%207.md) | [README.md](./README.md) | [roi_classifier_report.md](./03_models_benchmark/roi_classifier_report.md) | [roi_localization_plan.md](./05_firmware_esp32s3/traffic_sign_alert/roi_localization_plan.md)
+
+## 1. Điểm xuất phát và nguyên tắc tuần 8
+
+- Đã có ROI Classifier MobileNetV2 α=0,50, 128×128: validation 86,75% Top-1 / 83,35% Macro-F1; test 80,00% / 77,76%. Kết quả test chưa đạt mục tiêu 85%, và đo trên crop đã có sẵn chứ không đo khả năng tự tìm biển trong toàn khung hình.
+- Chưa có trong repo minh chứng classifier Full INT8 chạy trên ESP32-S3, log đo model thật/soak test, hoặc kết quả YOLO 640 và Pareto pruning. Đây là việc cần xác minh/đóng trước khi khẳng định demo hoặc báo cáo đã hoàn tất.
+- Lớp `huong_di_thang` chưa có mẫu; lớp `giao_nhau_den_tin_hieu` chưa có val/test. Không suy diễn độ chính xác cho các lớp không có dữ liệu đánh giá độc lập.
+- Tìm ROI bằng màu chỉ đạt recall proposal 6,69% trên validation và chưa chạy trên bo thật; không sử dụng như một giải pháp định vị đã đạt yêu cầu ngoài đường.
+- Mọi số liệu báo cáo phải truy ra được log, CSV, checkpoint hoặc phép đo có ngày tháng. Phân biệt rõ kết quả crop, kết quả mô hình, kết quả trên bo và kết quả toàn pipeline.
+
+## 2. Mục tiêu và đầu ra nghiệm thu
+
+| Mã | Mục tiêu | Đầu ra | Tiêu chí nghiệm thu |
+| :--- | :--- | :--- | :--- |
+| `[H11]` | Chốt phạm vi sau góp ý giảng viên, điều phối và kiểm tra chéo | Biên bản góp ý/việc cần sửa; checklist phạm vi demo; nhánh `main` ổn định | Mỗi yêu cầu có người phụ trách, thời hạn và minh chứng; không ghi việc chưa đo thành kết quả đạt |
+| `[S8]` | Hoàn tất đường lượng tử hóa model được chọn | `.tflite`, header C/C++ và metadata; báo cáo sai lệch FP32/INT8 | Batch 1, shape/chuẩn hóa/lớp đúng; ghi kích thước, toán tử và sai lệch trên cùng tập validation; xác nhận runtime thực tế |
+| `[D8]` | Chạy luồng demo có thể tái lập trên ESP32-S3-CAM | Firmware, log benchmark, ảnh/video kiểm thử và cấu hình nguồn/phần cứng | Build/test đạt; model nạp và suy luận không lỗi; log FPS/latency/arena/RAM/dòng điện. Chạy soak 30 phút nếu cấu hình model ổn định; nêu rõ thiết bị và điều kiện đo |
+| `[T9][K5]` | Đánh giá giới hạn tự định vị và dữ liệu camera | Kết quả thử detector/ROI hoặc tập ảnh camera độc lập đã gán nhãn | Không dùng test để train/chọn ngưỡng; báo cáo rõ số ảnh, split và recall. Chỉ đưa detector vào demo khi qua cổng khả thi ở mục 5 |
+| `[H12]` | Hoàn thiện bộ hồ sơ bảo vệ và phát hành bản mã nguồn | Báo cáo đồ án Word/PDF, slide, video demo 1–2 phút, README hướng dẫn chạy | Số liệu nhất quán với artefact; nêu giới hạn dữ liệu/runtime; mã nguồn có hướng dẫn build và không kèm weights/tệp nặng ngoài quy ước repo |
+
+## 3. Kế hoạch chi tiết từng thành viên
+
+Các mốc dưới đây là kế hoạch đề xuất, được chốt lại sau buổi hướng dẫn ngày 09/12. Mỗi đầu việc cần lưu artefact vào repo hoặc ghi rõ vị trí lưu ngoài repo để người khác kiểm tra được.
+
+### 3.1. Trần Hoàng Hôn (`26410046`) - Trưởng nhóm, tích hợp và báo cáo
+
+| Thời hạn | Mã việc | Công việc chi tiết | Bàn giao và tiêu chí hoàn thành |
+| :--- | :--- | :--- | :--- |
+| 09/12 | `[H11]` | Ghi lại góp ý của giảng viên, hạn nộp, tiêu chí demo và các nội dung cần sửa; tổ chức chốt phạm vi demo cùng nhóm, không đưa tính năng chưa kiểm chứng vào cam kết | Checklist có đầu việc, người phụ trách, thời hạn, trạng thái và bằng chứng cần nộp; cả nhóm xác nhận phạm vi |
+| 10/12 | `[H11]` | Lập bảng truy vết cho số liệu đang dùng: tên chỉ số, tập đánh giá, model/checkpoint, tệp nguồn, ngày đo và người cung cấp; yêu cầu cập nhật các mục thiếu bằng chứng tuần 7 | Bảng nguồn số liệu AI/TinyML/firmware; các số liệu không truy được nguồn được đánh dấu chưa xác minh |
+| 11–12/12 | `[H12]` | Sửa khung Báo cáo đồ án theo góp ý; đồng bộ phương pháp, kết quả, giới hạn dữ liệu, phần tự định vị và thử nghiệm trên thiết bị với artefact thực tế | Bản báo cáo ứng viên không còn placeholder cũ; số liệu và kết luận khớp báo cáo chuyên môn, phân biệt rõ kết quả crop và toàn pipeline |
+| 13–14/12 | `[H12]` | Hoàn thiện slide, lời trình bày và video demo 1–2 phút cùng nhóm; rà chính tả, hình/bảng, trích dẫn và nội dung có thể chứng minh | Slide có luồng bài toán → phương pháp → kết quả → giới hạn; video thể hiện đúng cấu hình demo đã khóa |
+| 15/12 | `[H12]` | Review phát hành: kiểm tra Word/PDF/slide, hướng dẫn chạy, trạng thái mã nguồn, backup checkpoint/log; chốt bản nộp cùng xác nhận của thành viên | Bộ hồ sơ mở được, nhất quán phiên bản; checklist phát hành được đánh dấu; giữ bản backup ngoài Git cho tệp lớn |
+
+### 3.2. Nguyễn Duy Khang (`26410055`) - Dữ liệu và tăng cường ảnh
+
+| Thời hạn | Mã việc | Công việc chi tiết | Bàn giao và tiêu chí hoàn thành |
+| :--- | :--- | :--- | :--- |
+| 09–10/12 | `[K5]` | Chốt danh sách lớp có/không có mẫu ở từng split; rà lại phạm vi kết luận cho 11 lớp có test và lớp 5/lớp 10 còn thiếu dữ liệu đánh giá độc lập | Bảng phân bố train/val/test mới nhất và ghi chú lớp không thể đánh giá; không suy rộng kết quả sang lớp thiếu mẫu |
+| 10–11/12 | `[K5]` | Nếu được phép thu ảnh, lập quy tắc chụp ảnh OV3660/camera thật: khoảng cách, góc, ánh sáng, nền; lưu ảnh kiểm tra riêng, không đưa vào train/test hiện hữu | Thư mục/tệp manifest ghi nguồn, thời gian, thiết bị và nhãn; tách riêng dữ liệu mới khỏi các split dùng báo cáo |
+| 11–12/12 | `[K5]` | Rà nhãn các ảnh mới và kiểm tra trùng lặp/frame gần giống; phối hợp Trung chỉ dùng bộ này cho đánh giá camera độc lập nếu số lượng và chất lượng đủ | Báo cáo kiểm tra nhãn, ảnh lỗi/không rõ được loại có lý do; không chỉnh nhãn test dựa trên dự đoán của model |
+| 13/12 | `[K5]` | Tổng hợp lỗi theo lớp, điều kiện chụp và trường hợp nền; đề xuất các ảnh đại diện đưa vào demo có kiểm soát | CSV/Markdown ngắn, có số mẫu và cách chọn; cảnh báo rõ nếu tập nhỏ, thiên lệch hoặc chưa đủ để kết luận |
+| 14–15/12 | `[K5]` | Cung cấp phần dữ liệu và giới hạn cho báo cáo/slide; hỗ trợ diễn tập nhận diện các mẫu đã chọn | Bảng và chú thích ảnh được kiểm tra bởi trưởng nhóm; ảnh đưa vào slide không chứa nhãn/metadata mâu thuẫn |
+
+### 3.3. Phạm Thành Trung (`26410141`) - Huấn luyện và đánh giá mô hình
+
+| Thời hạn | Mã việc | Công việc chi tiết | Bàn giao và tiêu chí hoàn thành |
+| :--- | :--- | :--- | :--- |
+| 09–10/12 | `[T9]` | Đồng bộ checkpoint, cấu hình, thứ tự lớp, chuẩn hóa và script của ROI Classifier tham chiếu; xác nhận hash của gói chuyển cho Sơn và Duy | Gói model có README/metadata batch 1, shape đầu vào/đầu ra, preprocessing, class order và checksum; chỉ định rõ đây là bản tham chiếu FP32 |
+| 10–11/12 | `[T9]` | Chốt trạng thái YOLO 640: nếu có checkpoint thì chạy/evaluate clean và các weather set bằng ngưỡng đã chọn từ validation; nếu chưa có thì ghi lý do và giữ kết quả 320ft làm mốc hiện có | CSV kết quả, cấu hình và đường dẫn checkpoint; không báo cáo YOLO 640 hoàn tất khi thiếu checkpoint/log |
+| 10–12/12 | `[T9]` | Cùng Khang đánh giá khả năng dùng detector định vị một lớp chỉ khi nhóm/giảng viên chốt cần; tách chỉ số proposal/detector khỏi classifier và kiểm tra trên validation | Báo cáo recall/precision theo định nghĩa rõ ràng, kích thước ảnh và số vùng; không dùng dữ liệu test để chọn ngưỡng hoặc tinh chỉnh |
+| 12/12 | `[T9]` | Cùng Duy kiểm tra tương thích model với decoder/luồng camera trước khi khóa lựa chọn demo | Xác nhận bằng build/smoke test, hoặc ghi rõ điểm nghẽn và phương án fallback; không coi SavedModel/ONNX là đã chạy trên ESP32 |
+| 13–14/12 | `[T9]` | Cung cấp số liệu, confusion matrix và giới hạn mô hình cho báo cáo/slide; rà các tuyên bố về độ chính xác, thời tiết và lớp thiếu mẫu | Mỗi chỉ số có split, tập mẫu, metric và nguồn; test tái sử dụng được ghi chú rõ, không gọi là holdout mới |
+
+### 3.4. Hoàng Cao Sơn (`25730061`) - Tối ưu hóa TinyML
+
+| Thời hạn | Mã việc | Công việc chi tiết | Bàn giao và tiêu chí hoàn thành |
+| :--- | :--- | :--- | :--- |
+| 09/12 | `[S8]` | Nhận model đã khóa từ Trung; kiểm tra version, lớp, input range, batch và chữ ký đầu ra trước khi chuyển đổi | Biên bản đầu vào model và checksum; dừng chuyển đổi nếu metadata không khớp hoặc thiếu calibration đại diện |
+| 10–11/12 | `[S8]` | Chạy Full INT8 PTQ cho classifier với calibration chỉ lấy từ train; kiểm tra input/output dtype, quantization scale/zero-point và toán tử | `.tflite` INT8, metadata I/O, danh sách ops, checksum và script/lệnh tái lập; không dùng validation/test làm calibration |
+| 11–12/12 | `[S8]` | So sánh FP32/INT8 trên cùng validation; kiểm tra accuracy/Macro-F1, confusion và sai khác đầu ra; bàn giao model cho Duy | Báo cáo sai lệch và model header nếu pipeline xuất thành công; nếu conversion/runtime không tương thích, gửi log lỗi và phương án giữ model FP32 ngoài thiết bị |
+| 12–13/12 | `[S8]` | Phối hợp Duy xác nhận model có thể được nạp và toán tử được runtime nhận; hỗ trợ giảm kích thước/đổi cấu hình chỉ khi có đo kiểm | Kết quả runtime chỉ được đánh dấu đạt khi có log build/nạp/invoke; phân biệt kiểm tra converter với kiểm tra trên bo |
+| 14/12 | `[S8]` | Cập nhật phần TinyML và đánh đổi trong báo cáo; nếu chưa đủ dữ liệu pruning/Pareto thì ghi rõ là chưa thực hiện/không dùng để kết luận | Bảng kích thước, độ chính xác và giới hạn tương thích có nguồn; không điền số ước lượng vào cột đo thật |
+
+### 3.5. Vũ Văn Duy (`26410031`) - Firmware, phần cứng và demo
+
+| Thời hạn | Mã việc | Công việc chi tiết | Bàn giao và tiêu chí hoàn thành |
+| :--- | :--- | :--- | :--- |
+| 09–10/12 | `[D8]` | Kiểm tra board ESP32-S3-CAM, camera OV3660, nguồn, dây nối, OLED/LED/buzzer và firmware hiện có; build sạch baseline trước khi thay model | Log build, cấu hình board/partition và ảnh setup; xác nhận firmware baseline phục hồi được |
+| 10–11/12 | `[D8]` | Nhận model/header từ Sơn, tích hợp đúng decoder và preprocessing; chạy smoke test nạp model, cấp phát tensor và invoke | Log Serial có model/shape/AllocateTensors/inference; nếu lỗi, lưu nguyên log và báo Sơn/Trung, không trình bày là đã chạy thành công |
+| 11–12/12 | `[D8]` | Tích hợp đầu ra cảnh báo OLED/LED/buzzer, mute và điều kiện xác nhận nhiều khung hình; kiểm tra với crop/biển tĩnh trong môi trường bàn | Video/ảnh và log các tình huống đúng/sai; ghi rõ việc phát hiện ROI tự động có hay không |
+| 12–13/12 | `[D8]` | Đo FPS, latency, Tensor Arena, heap/PSRAM và dòng điện theo điều kiện cố định; chạy soak 30 phút nếu cấu hình ổn định | CSV có timestamp/cấu hình; ghi thiết bị đo, nguồn và thời lượng; không điền số đo thiếu bằng kết quả model mẫu |
+| 13–14/12 | `[D8]` | Hoàn thiện giá đỡ/hộp bảo vệ cho demo bàn hoặc gắn tĩnh; cố định dây, kiểm tra nhiệt và khởi động lại sau lỗi | Ảnh/video lắp ráp và checklist an toàn; không chạy thử trên đường công cộng trong khuôn khổ demo |
+| 14–15/12 | `[D8]` | Diễn tập demo từ lúc cấp nguồn đến kết quả cảnh báo; chuẩn bị firmware/model dự phòng và hướng dẫn nạp lại | Kịch bản thao tác ngắn, thời gian demo ổn định; lưu bản firmware đã kiểm tra và mô tả fallback |
+
+### 3.6. Phối hợp và bàn giao liên thành viên
+
+| Bàn giao | Người giao → người nhận | Hạn | Điều kiện nhận |
+| :--- | :--- | :--- | :--- |
+| Model ROI tham chiếu và metadata | Trung → Sơn, Duy | 10/12 | Có checksum, class order, input normalization, batch/shape và license/nguồn checkpoint nếu áp dụng |
+| Tập camera độc lập (nếu thu được) | Khang → Trung, Hôn | 12/12 | Có manifest/nhãn, nguồn ảnh, số lượng theo lớp; không trộn vào split train/test cũ |
+| Model INT8 và báo cáo conversion | Sơn → Duy, Trung | 12/12 | Có file, checksum, dtype/scale I/O, danh sách ops và kết quả so sánh validation |
+| Log tích hợp/đo bo | Duy → Hôn, Sơn, Trung | 13/12 | Có firmware/model hash, thông tin bo, cấu hình, timestamp và tệp log gốc |
+| Bảng số liệu và giới hạn cuối | Trung, Sơn, Duy, Khang → Hôn | 14/12 | Chỉ số có nguồn truy vết; trường thiếu dữ liệu đánh dấu N/A/chưa đo, không tự ước lượng |
+
+## 4. Lịch thực hiện theo ngày
+
+| Ngày | Công việc và mốc kiểm tra |
+| :--- | :--- |
+| Thứ Tư (09/12) | Cả nhóm dự buổi hướng dẫn; `[H11]` ghi góp ý, yêu cầu nộp và tiêu chí demo. Cuối ngày chốt model/luồng demo, danh sách việc còn thiếu, phân công và tiêu chí chấp nhận; không cam kết ngoài năng lực đã đo. |
+| Thứ Năm (10/12) | `[S8][D8]` xác minh trạng thái classifier INT8 và chạy smoke test trên bo. Nếu chưa có model chạy được, ưu tiên hoàn tất một cấu hình nhỏ, ghi log lỗi/phụ thuộc và báo nhóm ngay; `[T9]` xác định lựa chọn định vị khả thi. |
+| Thứ Sáu (11/12) | `[D8]` tích hợp camera, classifier và OLED/LED/buzzer trên bàn; `[K5]` chuẩn bị tập kiểm tra camera có nhãn; `[T9]` benchmark detector/định vị trên validation nếu được duyệt. |
+| Thứ Bảy (12/12) | Cổng quyết định định vị: kiểm tra recall/độ trễ/tài nguyên và khả năng tích hợp thực tế. Chỉ giữ detector cho demo nếu có bằng chứng validation và runtime; nếu không, khóa demo ở phạm vi phân loại crop/khung hình kiểm soát và nêu giới hạn rõ ràng. |
+| Chủ Nhật (13/12) | `[D8]` chạy test tích hợp và soak 30 phút với cấu hình ổn định; chụp log dòng điện, RAM/PSRAM, arena, FPS và latency. `[H12]` hoàn thiện nội dung kết quả, giới hạn và phụ lục tái lập. |
+| Thứ Hai (14/12) | Cả nhóm chạy diễn tập demo, kiểm tra dây/nguồn/camera/ngoại vi và khôi phục cấu hình; hoàn tất video 1–2 phút, slide và rà trích dẫn/số liệu báo cáo. |
+| Thứ Ba (15/12) | Đóng băng nội dung và mã nguồn sau review; build/test trên bản sạch, xuất Word/PDF và slide; sao lưu weights/log theo quy định; lập phương án dự phòng cho ngày bảo vệ 16/12. |
+
+## 5. Cổng quyết định phạm vi demo và phương án dự phòng
+
+1. **Cổng tự định vị (chốt muộn nhất 12/12):** không dùng kết quả crop classifier làm bằng chứng tự nhận diện toàn khung hình. Không dùng màu segmentation hiện tại làm detector đã đạt yêu cầu. Detector mới chỉ được tích hợp nếu có đánh giá validation độc lập, đo được thời gian/tài nguyên trên thiết bị và không làm mất ổn định phần cảnh báo.
+2. **Nếu chưa có định vị tự động đáng tin cậy:** demo classifier trên crop/biển được đặt trước camera trong môi trường bàn test có kiểm soát; nói rõ đây là minh họa phân loại, không phải nhận diện biển tự động khi xe đang chạy. Ghi giới hạn và công việc cần tiếp tục trong báo cáo.
+3. **Nếu model INT8 chưa chạy được trên bo:** không thay bằng kết quả mô phỏng; giữ bản demo firmware đã build được, trình bày lỗi/phụ thuộc và báo cáo model/metrics offline tách biệt. Ưu tiên sửa compile/runtime và thu log trước khi tiếp tục thêm tính năng.
+4. **Nếu không hoàn thành soak test hoặc hộp gắn xe:** demo tĩnh trên bàn, nguồn ổn định và có dây cố định; không thử nghiệm trên đường giao thông công cộng. Ghi chính xác thời lượng test và điều kiện môi trường.
+5. **Nếu dữ liệu camera ít hoặc thiếu lớp:** công bố số mẫu và lớp được đánh giá; không mở rộng kết luận ra 13 lớp. Không đưa ảnh test vào huấn luyện hoặc chọn ngưỡng.
+
+## 6. Danh mục kiểm tra trước khi phát hành
+
+- [ ] Góp ý buổi hướng dẫn 09/12 được chuyển thành checklist có người phụ trách và hạn.
+- [ ] Model được chọn có file nguồn, checksum, preprocessing, class order, shape và metadata lưu cùng nhau.
+- [ ] Kết quả FP32/INT8 và số đo bo được tách riêng, có cấu hình và ngày đo.
+- [ ] Firmware build sạch; unit/host tests hiện có chạy đạt; có log trên bo cho chức năng được trình diễn.
+- [ ] Soak test, dòng điện, FPS, latency, RAM/PSRAM và Tensor Arena chỉ được đánh dấu hoàn tất khi có log tương ứng.
+- [ ] Demo phân biệt rõ phân loại crop với định vị biển toàn khung; có phương án dự phòng đã diễn tập.
+- [ ] Báo cáo Word/PDF, slide, video, README và mã nguồn đồng bộ cùng số liệu; các lớp thiếu mẫu và kết quả chưa đạt được nêu minh bạch.
+- [ ] Bản phát hành được review bởi ít nhất một thành viên khác; lưu một bản sao dự phòng của mã nguồn và artefact nặng ngoài Git.

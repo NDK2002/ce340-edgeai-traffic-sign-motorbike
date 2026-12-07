@@ -1,0 +1,101 @@
+{
+  "split": "val",
+  "frames": 659,
+  "max_inferences_per_frame": 3,
+  "grid": [
+    160,
+    120
+  ],
+  "frame": [
+    640,
+    480
+  ],
+  "mean_proposals": 2.9939301972685888,
+  "all_signs": {
+    "signs": 852,
+    "recall_iou50": 0.06690140845070422,
+    "usable_crop_recall": 0.11502347417840375,
+    "fixed_crop_usable_recall": 0.007042253521126761
+  },
+  "eligible_signs": {
+    "signs": 792,
+    "recall_iou50": 0.07196969696969698,
+    "usable_crop_recall": 0.12373737373737374,
+    "fixed_crop_usable_recall": 0.007575757575757576
+  },
+  "per_class": {
+    "0": {
+      "signs": 142,
+      "recall_iou50": 0.056338028169014086,
+      "usable_crop_recall": 0.09154929577464789,
+      "fixed_crop_usable_recall": 0.0
+    },
+    "1": {
+      "signs": 52,
+      "recall_iou50": 0.057692307692307696,
+      "usable_crop_recall": 0.34615384615384615,
+      "fixed_crop_usable_recall": 0.0
+    },
+    "2": {
+      "signs": 54,
+      "recall_iou50": 0.018518518518518517,
+      "usable_crop_recall": 0.09259259259259259,
+      "fixed_crop_usable_recall": 0.0
+    },
+    "3": {
+      "signs": 45,
+      "recall_iou50": 0.13333333333333333,
+      "usable_crop_recall": 0.15555555555555556,
+      "fixed_crop_usable_recall": 0.08888888888888889
+    },
+    "4": {
+      "signs": 111,
+      "recall_iou50": 0.0,
+      "usable_crop_recall": 0.036036036036036036,
+      "fixed_crop_usable_recall": 0.0
+    },
+    "5": {
+      "signs": 0,
+      "recall_iou50": null,
+      "usable_crop_recall": null,
+      "fixed_crop_usable_recall": null
+    },
+    "6": {
+      "signs": 18,
+      "recall_iou50": 0.1111111111111111,
+      "usable_crop_recall": 0.3333333333333333,
+      "fixed_crop_usable_recall": 0.0
+    },
+    "7": {
+      "signs": 70,
+      "recall_iou50": 0.014285714285714285,
+      "usable_crop_recall": 0.014285714285714285,
+      "fixed_crop_usable_recall": 0.014285714285714285
+    },
+    "8": {
+      "signs": 85,
+      "recall_iou50": 0.09411764705882353,
+      "usable_crop_recall": 0.09411764705882353,
+      "fixed_crop_usable_recall": 0.0
+    },
+    "9": {
+      "signs": 171,
+      "recall_iou50": 0.10526315789473684,
+      "usable_crop_recall": 0.10526315789473684,
+      "fixed_crop_usable_recall": 0.0
+    },
+    "10": {
+      "signs": 0,
+      "recall_iou50": null,
+      "usable_crop_recall": null,
+      "fixed_crop_usable_recall": null
+    },
+    "11": {
+      "signs": 104,
+      "recall_iou50": 0.09615384615384616,
+      "usable_crop_recall": 0.17307692307692307,
+      "fixed_crop_usable_recall": 0.009615384615384616
+    }
+  },
+  "definition": "Usable crop: covers >=80% of GT with crop area <=4x GT area. Recall@IoU.5 also reported. No classifier accuracy or board performance measured."
+}

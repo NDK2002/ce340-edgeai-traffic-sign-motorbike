@@ -1,11 +1,27 @@
 # Kế hoạch thực hiện Đồ án Tuần 7 (02/12 - 08/12/2026)
 
 Môn: **Trí tuệ nhân tạo cho Hệ thống nhúng (CE340.G12.LT.TTNT)** - **Nhóm 007**  
-Trạng thái (cập nhật 02/12/2026): Đã tiếp nhận và kiểm tra toàn vẹn gói bàn giao `Week6_T5_T6` từ Phạm Thành Trung trên Google Drive (295/295 tệp khớp SHA256), gồm 4 mô hình huấn luyện thật trên Dataset v2 (`batch = 1`), 150 ảnh hiệu chuẩn, 4 tập kiểm thử thời tiết (1.316 ảnh) và bản `traffic_sign_model_int8.h` của `MobileNetV2-SSD` (1,85 MB, giảm 72,78%, 6 toán tử chuẩn khớp `models.h` và `model_output.h`). Nút thắt ở Tuần 6 đã được tháo gỡ để mở khóa ngay `[S5]`, `[S6]` và `[D6]`. Điểm cần xử lý trọng tâm trong Tuần 7 là độ chính xác nhận diện còn thấp (`YOLOv5u-nano 320ft`: 49,06% val / 34,90% test; `SSD`: 11,52% val / 2,29% test) do biển báo quá nhỏ khi resize full-frame (60,5% < 4% khung ảnh) và anchor SSD lệch kích thước (87,7% nhỏ hơn anchor tối thiểu 0,08). Nhóm thống nhất chiến lược 2 nhánh trên Issue #11: nâng độ phân giải YOLO (640×640 + trộn thời tiết) cho benchmark GPU và huấn luyện **ROI Classifier 13 lớp (kiến trúc P1)** để chạy thật trên ESP32-S3.
+Trạng thái (cập nhật 06/12/2026): Đã tiếp nhận và kiểm tra toàn vẹn gói bàn giao `Week6_T5_T6` (295/295 SHA256); PR #15 và các hạng mục dữ liệu `[K3]`, `[K4]` đã hoàn thành. Nhánh ROI Classifier đã có kết quả tham chiếu: val 86,75% Top-1 / 83,35% Macro-F1; test 80,00% / 77,76%, chưa đạt mục tiêu 85%. Các thử nghiệm thêm dữ liệu nền/tốc độ và hiệu chỉnh ngưỡng chưa tạo được ứng viên tốt hơn theo tiêu chí đã chọn nên giữ nguyên bản tham chiếu. Chưa có minh chứng trong repo cho YOLO 640, Full INT8 của ROI Classifier, đo/soak test model thật trên ESP32-S3 hoặc Pareto pruning; các việc này vẫn mở, không ghi nhận là đã hoàn thành.
 
 Cập nhật 06/12/2026 (chốt danh mục lớp): bỏ lớp `R.301a` (đi thẳng, 0 mẫu) và `W.209` (đèn tín hiệu, 18 biển từ 1 cảnh, val/test trống) → **10 lớp biển**, đánh số lại `0..9` trong `01_dataset/classes.yaml`; giữ `P.111` trong lớp 4 `cam_xe_mo_to` cùng `P.104`. Đã dựng lại **Dataset v3** (3.275 ảnh) và **ROI Crop v2** (`ce340_roi_cls_v2.zip`, 11 lớp = 10 biển + `10_background`); firmware đổi sang 10 lớp. Các việc `[T8]`, `[S7]`, `[D7]` dùng đầu ra **`[1, 11]`**.
 
 Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20cương%20chi%20tiết%20Đồ%20án%20CE340.md) | [Kế hoạch thực hiện Tuần 6.md](./Kế%20hoạch%20thực%20hiện%20Tuần%206.md) | [dataset_summary.md](./01_dataset/dataset_summary.md) | [quantization_tradeoff_report.md](./04_tinyml_optimization/quantization_tradeoff_report.md) | [bom_and_hardware_specs.md](./05_firmware_esp32s3/bom_and_hardware_specs.md) | [Issue #11](https://github.com/mrkiss-it/ce340-edgeai-traffic-sign-motorbike/issues/11)
+
+## Cập nhật tiến độ đến 06/12/2026
+
+Trạng thái dưới đây dựa trên nội dung đang có trong repo; thiếu artefact chỉ có nghĩa là **chưa có minh chứng được đồng bộ**, không khẳng định nhóm chưa làm trên Drive hoặc thiết bị khác.
+
+| Hạng mục | Tiến độ có thể xác nhận |
+| :--- | :--- |
+| Bàn giao Tuần 6 và `[T6-PR]` | Gói bàn giao đã được kiểm tra 295/295 SHA256; PR #15 đã vào `main`. YOLOv5u-nano 320ft có benchmark trên 4 weather set, mAP@0.5 16,34–21,29% (329 ảnh/set, confidence 0,319 chọn từ validation). |
+| Dữ liệu `[K3][K4]` | Đã hoàn tất phân tích thời tiết và bộ ROI 13 lớp; PR #14/#13 đã merge, 38/38 test pass. Gói ROI có 6.004 crop 128×128. Lớp 5 chưa có mẫu; lớp 10 có 18 mẫu train, không có val/test → 06/12 đã chốt bỏ 2 lớp này: Dataset v3 + ROI crop v2 (10 lớp biển + nền). |
+| ROI Classifier `[T8]` | Bản tham chiếu MobileNetV2 α=0,50, 128×128: val 86,75% Top-1 / 83,35% Macro-F1; test 80,00% / 77,76%. Chưa đạt mục tiêu 85%. Với ngưỡng 0,6, test 80,50% / 77,66%; đây là thống kê trên crop, không phải tỷ lệ cảnh báo thực tế. Các thử nghiệm nền khó, chữ số tốc độ và temperature chưa cho lý do thay bản tham chiếu. |
+| YOLO 640 `[T7]` | Chưa thấy checkpoint, benchmark clean/weather hoặc kết quả trong repo; chưa thể xác nhận hoàn thành. |
+| TinyML `[S5][S6][S7]` | Có metadata SSD INT8 và script pruning, nhưng `tflm_device_verified` vẫn là `false`; bảng Pareto còn `*TBD*`. Chưa có artefact classifier INT8. |
+| Bo thật `[D6][D7]` | `[D6]` đã có log model SSD thật và soak 30 phút trên ESP32-S3 ([`d6_2026-12-04_ssd.md`](./05_firmware_esp32s3/mock_inference_test/results/d6_2026-12-04_ssd.md)): 1,3 FPS, không đạt < 150 ms. Chưa có kết quả classifier `[D7]`. |
+| Báo cáo Tuần 7 | File Word hiện là bản nháp có chỗ giữ chỗ `[CẬP NHẬT TUẦN 7]`; chưa có bản hoàn chỉnh/PDF hoặc minh chứng đã nộp. Cần thay các câu dự kiến bằng kết quả thực tế trước khi nộp. |
+
+**Ưu tiên còn lại trước hạn 08/12:** đồng bộ kết quả thực nghiệm nếu đang lưu ngoài repo; ưu tiên xác nhận một luồng model chạy được trên bo, chốt số liệu TinyML có thể kiểm chứng, rồi sửa báo cáo Tuần 7 theo đúng bằng chứng. Không gộp kết quả classifier trên crop với khả năng tự tìm biển trong toàn khung hình: thử nghiệm định vị bằng màu hiện có chỉ đạt recall proposal 6,69% trên validation và chưa được xác nhận trên camera/bo thật.
 
 Mục tiêu chính Tuần 7 (tuần nghỉ học làm đồ án, chuẩn bị bước sang Tuần 8 đóng gói demo và buổi hướng dẫn 09/12):
 1. Thực nghiệm phần cứng thật với mô hình thật: nạp ngay `traffic_sign_model_int8.h` (SSD 1,85 MB) đo Tensor Arena, FPS, độ trễ, RAM/PSRAM, dòng điện (mA) và chạy **soak test 30 phút**, chốt phương án vận hành C (VGA crop) hay B (QVGA) (Duy, Hôn).
@@ -53,15 +69,15 @@ flowchart TD
     H9 --> H10
 ```
 
-## II. Ma trận phụ thuộc và tiến độ (02/12/2026)
+## II. Ma trận phụ thuộc và tiến độ (cập nhật 06/12/2026)
 
-| Thành viên | MSSV | Đầu việc làm ngay (02/12 - 04/12) | Đầu việc phụ thuộc (04/12 - 07/12) | Đầu ra cho bước sau | Trạng thái (02/12/2026) |
+| Thành viên | MSSV | Đầu việc làm ngay (02/12 - 04/12) | Đầu việc phụ thuộc (04/12 - 07/12) | Đầu ra cho bước sau | Trạng thái (06/12/2026) |
 | :--- | :---: | :--- | :--- | :--- | :--- |
-| Trần Hoàng Hôn (Trưởng nhóm, ngoại vi) | `26410046` | `[H9]`: rà soát PR Tuần 6 của Trung, dọn tệp `.zip` lớn khỏi repo, đóng Issue cũ | `[H9]`: đối chiếu chéo số liệu thật AI vs TinyML vs Nhúng; `[H10]`: lập Báo cáo Tuần 7 & khung Slide | Bảo đảm `main` sạch, đồng bộ số liệu và sẵn sàng cho buổi hướng dẫn 09/12 | Đã kiểm tra gói Drive của Trung và cập nhật phương án 2 nhánh trên Issue #11 |
-| Nguyễn Duy Khang (Dữ liệu và tăng cường ảnh) | `26410055` | `[K3]`: hoàn thiện `weather_test_analysis.md`; `[K4]`: cắt bộ **ROI Crop 13 lớp** từ Dataset v2 + ảnh nền | Rà soát nhãn lớp `cam_quay_dau` và kiểm tra bổ sung lớp 5, lớp 10 (nếu có nguồn sạch) | Cung cấp tập ROI Crop 13 lớp không rò rỉ frame cho `[T8]` | Sẵn sàng triển khai ngay từ Dataset v2 đã merge |
-| Phạm Thành Trung (Huấn luyện và benchmark) | `26410141` | `[T6-PR]`: mở PR code/báo cáo Tuần 6 & bổ sung weather cho `320ft`; `[T7]`: chạy YOLO `640×640` | `[T8]`: chờ bộ ROI Crop 11 lớp từ `[K4]` để train `MobileNetV2` Classifier (`batch = 1`) | Cung cấp bảng mAP cải thiện (`[T7]`) và weights ROI Classifier cho `[S7]` | Đã bàn giao gói `Week6_T5_T6` trên Drive; cần mở PR và chạy cải thiện mAP |
-| Hoàng Cao Sơn (Tối ưu hóa TinyML) | `25730061` | `[S5]`: xác nhận SSD INT8/TFLM; `[S6]`: chạy Pruning 20% - 40% & Pareto trên `mobilenetv2_ssd.keras` thật | `[S7]`: chờ weights ROI Classifier từ `[T8]` để nén Full INT8 xuất `.h` mới | Điền kín `quantization_tradeoff_report.md` và bàn giao ROI Classifier `.h` cho `[D7]` | Vừa được mở khóa từ gói Drive của Trung |
-| Vũ Văn Duy (Nhúng và thực nghiệm) | `26410031` | `[D6]`: nạp SSD `traffic_sign_model_int8.h` (1,85 MB), đo Arena/FPS/mA và chạy **soak test 30 phút** | `[D7]`: chờ ROI Classifier `.h` từ `[S7]` để thay nóng và test nhận diện thật trên bàn | Cung cấp `bench.csv`, bảng/biểu đồ `bench_report.py`, chốt cấu hình C/B và chuẩn bị hộp gắn xe | Vừa được mở khóa; firmware `models.h` / `model_output.h` đã sẵn sàng nhận cả SSD và Classifier |
+| Trần Hoàng Hôn (Trưởng nhóm, ngoại vi) | `26410046` | `[H9]`: rà soát PR Tuần 6 của Trung, dọn tệp `.zip` lớn khỏi repo, đóng Issue cũ | `[H9]`: đối chiếu chéo số liệu thật AI vs TinyML vs Nhúng; `[H10]`: lập Báo cáo Tuần 7 & khung Slide | Bảo đảm `main` sạch, đồng bộ số liệu và sẵn sàng cho buổi hướng dẫn 09/12 | PR #15 đã vào `main`; gói bàn giao Tuần 6 được kiểm tra. Báo cáo Word Tuần 7 còn placeholder; cần hoàn tất sau khi đồng bộ số đo `[D6][S6]` và ghi rõ các hạng mục chưa có minh chứng. |
+| Nguyễn Duy Khang (Dữ liệu và tăng cường ảnh) | `26410055` | `[K3]`: hoàn thiện `weather_test_analysis.md`; `[K4]`: cắt bộ **ROI Crop 13 lớp** từ Dataset v2 + ảnh nền | Rà soát nhãn lớp `cam_quay_dau` và kiểm tra bổ sung lớp 5, lớp 10 (nếu có nguồn sạch) | Cung cấp tập ROI Crop 13 lớp không rò rỉ frame cho `[T8]` | **Đã xong phần chính `[K3]` & `[K4]`:** đã merge PR #14, PR #13 (`38/38` test pass) và bàn giao `ce340_roi_cls_v1.zip` (`6.004` crop `128×128`); lớp 5 vẫn `0` mẫu, lớp 10 có `18` mẫu ở `train`. Ngày 06/12 chốt 10 lớp biển: dựng lại Dataset v3 (3.275 ảnh, 10/10 lớp có mẫu ở cả 3 split) và `ce340_roi_cls_v2` (5.977 crop, 11 lớp). |
+| Phạm Thành Trung (Huấn luyện và benchmark) | `26410141` | `[T6-PR]`: mở PR code/báo cáo Tuần 6 & bổ sung weather cho `320ft`; `[T7]`: chạy YOLO `640×640` | `[T8]`: MobileNetV2 ROI 128×128 `alpha=0.50`, batch 1; thử tăng cường nền/tốc độ chỉ từ train | Cung cấp bảng mAP (`[T7]`) và weights ROI Classifier cho `[S7]` | `[T6-PR]` đã merge; benchmark 320ft đủ 4 weather set (mAP@0.5 16,34–21,29%). `[T8]` có model/report; kết quả test 80,00% / 77,76%, chưa đạt mục tiêu 85%. Thử nghiệm tiếp chưa thay bản tham chiếu; model này là 13 lớp (bộ crop v1), cần train lại 11 lớp trên `ce340_roi_cls_v2`. `[T7]` YOLO 640 chưa có minh chứng trong repo. |
+| Hoàng Cao Sơn (Tối ưu hóa TinyML) | `25730061` | `[S5]`: xác nhận SSD INT8/TFLM; `[S6]`: chạy Pruning 20% - 40% & Pareto trên `mobilenetv2_ssd.keras` thật | `[S7]`: nén Full INT8 ROI Classifier sau `[T8]` | Điền số liệu kiểm chứng vào `quantization_tradeoff_report.md` và bàn giao classifier `.h` cho `[D7]` | Script và metadata SSD có trong repo; chưa thấy log xác nhận `AllocateTensors()` trên bo, kết quả pruning/Pareto hoặc classifier INT8. |
+| Vũ Văn Duy (Nhúng và thực nghiệm) | `26410031` | `[D6]`: nạp SSD INT8, đo Arena/FPS/mA và chạy **soak test 30 phút** | `[D7]`: nạp ROI Classifier INT8 và kiểm thử trên bàn | Cung cấp `bench.csv`, bảng/biểu đồ `bench_report.py`, chốt cấu hình và chuẩn bị hộp gắn xe | `[D6]` xong 04/12: SSD035 arena 657 KB (PSRAM), 719 ms/`Invoke`, pipeline B 1,3 FPS, soak 30 phút 0 lỗi, chốt B. Chưa đo mA. Xem [`d6_2026-12-04_ssd.md`](./05_firmware_esp32s3/mock_inference_test/results/d6_2026-12-04_ssd.md). `[D7]` chờ classifier INT8 `.h` từ `[S7]`. |
 
 ## III. Kế hoạch chi tiết từng thành viên
 
@@ -87,6 +103,10 @@ flowchart TD
 | `[T7]` (03/12 - 05/12) | **Nhánh A (GPU Detection):** Train lại `YOLOv5u-nano` / `YOLOv8n` từ pretrained COCO gốc ở `imgsz = 640` trên Colab GPU | Checkpoint `best.pt`/`best.onnx` (`batch = 1`) trên Drive; bảng so sánh cập nhật trong `03_models_benchmark/benchmark_real_summary.csv` (clean + 4 weather). | Tắt `erasing = 0.0`, `fliplr = 0.0`, `flipud = 0.0`, bật `cos_lr = True`, `scale = 0.25`, trộn 30% - 50% ảnh thời tiết; cải thiện mạnh so với mốc 49,06% val / 34,90% test (hướng tới >= 75% trên các lớp có mẫu). |
 | `[T8]` (05/12 - 06/12) | **Nhánh B (ESP32-S3 P1):** Huấn luyện `MobileNetV2` ROI Classifier 11 lớp (`alpha = 0,35` hoặc `0,50`, `96×96` / `128×128`) | `mobilenetv2_roi_cls.keras` và `saved_model/` (`batch = 1`, đầu vào `[-1, 1]`, đầu ra `[1, 11]`) trên Drive + báo cáo Accuracy/Macro-F1 và confusion matrix trên val/test. | Đạt Top-1 Accuracy / Macro-F1 >= 85% trên các lớp có mẫu, tỷ lệ báo nhầm nền `background` thấp; xuất tĩnh `batch = 1` sẵn sàng cho `[S7]`. |
 
+> Cập nhật thử nghiệm T8 ngày 06/12: ứng viên thêm chữ số tổng hợp đạt raw test 80,33% Top-1 / 79,39% Macro-F1; lớp tốc độ 50 đúng 13/43 thay vì 6/43. Sau ngưỡng 0,6, accuracy/F1 giảm so với bản tham chiếu nên **chưa thay bản tham chiếu và chưa áp dụng các ngưỡng mới**. Gói riêng tại `runs/week7_roi_speed_candidate_20261206/week7_roi_speed_candidate.zip`; xem `03_models_benchmark/roi_speed_optimization_report.md` để đối chiếu đánh đổi. Chưa INT8/chưa thử trên bo.
+
+> Thử tiếp với 382 crop nền khó đã rà từ train: fine-tune backbone và train riêng head đều chưa vượt validation của bản tham chiếu sau cùng ngưỡng 0,6. Hiệu chỉnh temperature cũng giảm F1 test do bỏ sót thêm biển, nên giữ nguyên weights/policy; xem `03_models_benchmark/roi_hard_background_report.md`. Chưa có model mới được xác nhận để thay gói tham chiếu.
+
 ### 4. Hoàng Cao Sơn (`25730061`) - Tối ưu hóa TinyML
 
 | Mã CV và hạn | Công việc | Sản phẩm bàn giao | Tiêu chí kiểm tra |
@@ -104,6 +124,8 @@ flowchart TD
 
 ## IV. Lịch trình thực hiện trong Tuần 7
 
+Lịch dưới đây là kế hoạch ban đầu; trạng thái thực tế được tổng hợp ở mục II. Các công việc trong lịch không được xem là đã hoàn thành nếu chưa có minh chứng tương ứng.
+
 | Ngày | Công việc chính |
 | :--- | :--- |
 | Thứ Tư (02/12) | `[H9]` Phản hồi Issue #11, chốt phương án 2 nhánh; `[T6-PR]` mở PR code Tuần 6; `[S5]` xác nhận SSD INT8; `[D6]` nạp thử SSD INT8 lên bo ESP32-S3 |
@@ -117,19 +139,20 @@ flowchart TD
 ## V. Danh mục kiểm tra nghiệm thu Tuần 7
 
 - [ ] **1. Phần cứng thật & thực nghiệm (`[D6]`, `[D7]`):**
-  - [ ] Đã nạp `traffic_sign_model_int8.h` (SSD 1,85 MB) chạy thành công trên `ESP32-S3-CAM N16R8`, xác nhận `AllocateTensors()` và đo đủ Tensor Arena, FPS, latency (ms), SRAM/PSRAM, dòng điện (mA).
-  - [ ] Hoàn thành **soak test 30 phút** không crash, không tràn bộ nhớ; xuất bảng Markdown và biểu đồ từ `bench_report.py`.
+  - [x] Đã nạp `traffic_sign_model_int8.h` (SSD 1,85 MB) chạy thành công trên `ESP32-S3-CAM N16R8`, xác nhận `AllocateTensors()` và đo đủ Tensor Arena, FPS, latency (ms), SRAM/PSRAM. *Dòng điện (mA) chưa đo do chưa có USB tester.*
+  - [x] Hoàn thành **soak test 30 phút** không crash, không tràn bộ nhớ; xuất bảng Markdown và biểu đồ từ `bench_report.py`.
   - [ ] Nạp bản **ROI Classifier 11 lớp INT8**, tự nhận layout `classifier` qua `model_output.h`, đạt >= 5 - 10 FPS, độ trễ < 150 ms và nhận diện ổn định trên bàn test.
 - [ ] **2. Tối ưu hóa TinyML & Pareto (`[S5]`, `[S6]`, `[S7]`):**
   - [ ] Hoàn tất bảng thực nghiệm thật (hết ô `*TBD*`) và biểu đồ `pareto_tradeoff.png` cho FP32, INT8 và Structured Pruning 20% - 40%.
   - [ ] Xuất `traffic_sign_model_int8.h` (ROI Classifier, `alignas(16)`) nén >= 70%, suy giảm Accuracy/F1 <= 3,0%, 100% ops hỗ trợ TFLM / ESP-NN.
-- [ ] **3. Dữ liệu & độ chính xác 2 nhánh (`[K3]`, `[K4]`, `[T6-PR]`, `[T7]`, `[T8]`):**
-  - [ ] Đã hợp nhất PR mã nguồn Tuần 6 và đủ số liệu 4 kịch bản thời tiết cho `yolov5u-nano-320ft`.
-  - [ ] Có kết quả cải thiện rõ rệt từ **Nhánh A** (YOLO `640×640` + trộn weather) so với mốc 49,06% val / 34,90% test.
-  - [ ] Hoàn thiện bộ **ROI Crop 11 lớp** (giữ nguyên split chống rò rỉ), `01_dataset/weather_test_analysis.md`, và mô hình **Nhánh B** (`MobileNetV2` ROI Classifier >= 85% Top-1/Macro-F1 trên các lớp có mẫu).
-- [ ] **4. Quản trị & Báo cáo Tuần 7 (`[H9]`, `[H10]`):**
-  - [ ] Nhánh `main` sạch (đã loại bỏ tệp `.zip` nặng khỏi thư mục Git), toàn bộ unit test và build PlatformIO đều PASS.
-  - [ ] Hoàn thiện và nộp `06_reports_slides/Báo cáo Tuần 7 CE340.docx` (và PDF) trước 23h59 ngày 08/12/2026; sẵn sàng dàn ý cho buổi hướng dẫn 09/12.
+- [x] **3. Dữ liệu và huấn luyện đã có kết quả (`[T6-PR]`, `[K3]`, `[K4]`, `[T8]`):**
+  - [x] PR #15 đã merge; benchmark 320ft có đủ 4 weather set; phân tích thời tiết và bộ ROI 13 lớp đã bàn giao.
+  - [x] ROI Classifier đã được huấn luyện và có report validation/test; kết quả test là 80,00% Top-1 / 77,76% Macro-F1, dưới mục tiêu 85%.
+  - [x] Chốt 10 lớp biển (06/12): Dataset v3 và `ce340_roi_cls_v2` (11 lớp); model ROI 13 lớp ở trên cần train lại trên bộ mới.
+- [ ] **4. Việc còn mở về mô hình (`[T7]`):** chưa có kết quả YOLO 640 clean/weather được đồng bộ để xác nhận.
+- [ ] **5. Quản trị & Báo cáo Tuần 7 (`[H9]`, `[H10]`):**
+  - [ ] Báo cáo Word còn placeholder; cần hoàn thiện, xuất PDF và xác nhận nộp trước hạn 08/12.
+  - [ ] Chưa có minh chứng kiểm tra toàn bộ unit test/build PlatformIO trên phiên bản phát hành cuối.
 
 ## VI. Rủi ro kỹ thuật và chuyển tiếp sang Tuần 8 - Tuần 9
 

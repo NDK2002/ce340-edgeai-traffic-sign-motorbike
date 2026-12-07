@@ -1,0 +1,26 @@
+{
+  "source": "ce340_roi_cls_v1",
+  "output": "01_dataset/processed/roi_context_aug_v2",
+  "seed": 42,
+  "original_rows": 6004,
+  "augmented_rows": 2764,
+  "generated_per_class": {
+    "0": 300,
+    "1": 300,
+    "2": 300,
+    "3": 216,
+    "4": 300,
+    "6": 112,
+    "7": 300,
+    "8": 300,
+    "9": 300,
+    "10": 36,
+    "11": 300
+  },
+  "mask_methods": {
+    "colour_hull": 1575,
+    "annotated_rectangle": 1189
+  },
+  "unchanged_val_test_images": 1838,
+  "note": "Only training foregrounds and training scene backgrounds used. No new real-world/camera observations. Original labels/splits retained."
+}

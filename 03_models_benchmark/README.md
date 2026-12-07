@@ -71,3 +71,107 @@ Kết quả benchmark gồm `benchmark_metrics.json`, `benchmark_summary.csv` v�
 
 API train, validation và export dựa trên [tài liệu Python của Ultralytics](https://docs.ultralytics.com/usage/python/) và [tài liệu YOLOv5 của Ultralytics](https://docs.ultralytics.com/models/yolov5/).
 
+## Tuần 6: weights thật và đối chứng FP32/INT8
+
+Dùng `data.yaml` nằm **trong dataset đã giải nén**, ví dụ `01_dataset/processed/data.yaml`; file ở gốc `01_dataset/data.yaml` trỏ tới `/content/ce340_v2` trên Colab. Dataset v2 có 2.307/659/329 ảnh train/val/test; lớp 5 chưa có mẫu và lớp 10 chưa có val/test. Điểm mAP hiện chỉ đại diện các lớp có ground truth; số lớp thiếu được lưu trong JSON. Giữ nguyên ánh xạ dataset v2 đã merge, ghi rõ P.111 đang chờ nhóm quyết định; không tự đổi nhãn giữa các lượt so sánh.
+
+Chạy trọn `[T5]` (audit ảnh/nhãn, phát hiện ảnh trùng pixel giữa split, train, validation và ZIP batch 1):
+
+```powershell
+python 03_models_benchmark/run_real_training.py `
+  --data 01_dataset/processed/data.yaml --model yolov8n `
+  --imgsz 160 --epochs 50 --batch 16 --device 0 `
+  --project 03_models_benchmark/runs/week6 --name real-yolov8n-160
+
+python 03_models_benchmark/run_real_training.py `
+  --data 01_dataset/processed/data.yaml --model mobilenetv2-ssd `
+  --alpha 0.35 --imgsz 160 --epochs 30 --batch 16 `
+  --project 03_models_benchmark/runs/week6 --name real-ssd035-160
+```
+
+Chọn tên run mới mỗi lần. Trên Colab, đặt `--project` trên Drive đã mount để checkpoint sống qua lần ngắt runtime; ảnh dataset vẫn đọc từ `/content`. Script không tự khởi tạo hoặc đăng nhập Colab. MobileNet lưu `last.keras` mỗi epoch, `mobilenetv2_ssd.keras` theo validation loss tốt nhất và snapshot mỗi 5 epoch; `--weights` mở một lượt warm start với optimizer mới. YOLO hỗ trợ `--resume --weights path/to/last.pt` để khôi phục epoch/optimizer; mặc định `workers=0` để ổn định RAM Windows. Tắt lật ngang/dọc YOLO vì lật ảnh làm đổi nghĩa biển rẽ trái/phải.
+
+`export_handoff.py` nhận checkpoint có sẵn, xuất ONNX hoặc Keras/SavedModel có batch cố định 1, kiểm tra shape và đối chiếu số với checkpoint gốc, tạo ZIP cùng manifest SHA-256:
+
+```powershell
+python 03_models_benchmark/export_handoff.py `
+  --weights path/to/mobilenetv2_ssd.keras --imgsz 160 `
+  --output 03_models_benchmark/runs/week6/handoff-ssd `
+  --evidence path/to/training_log.json path/to/benchmark_metrics.json
+```
+
+Gửi ZIP và số liệu validation cho Sơn trước; `manifest.json` ghi rõ tiền xử lý, tensor I/O và trạng thái chưa kiểm tra trên TFLM thật. Handoff tự động lưu `handoff_status.json` cho biết có đạt mục tiêu validation mAP@0.5 75% hay chưa, không tự đánh dấu đạt. Kiểm tra ảnh trùng không chứng minh mọi clip đã chia nhóm đúng; provenance nhóm/video vẫn cần giữ từ Khang.
+
+`prepare_calibration.py --data <data.yaml> --output <thư-mục-mới> --samples 150` chọn ảnh **chỉ từ train**, ưu tiên phủ các lớp có mẫu rồi lấy ngẫu nhiên với seed 42; kèm manifest SHA-256 để Sơn tái tạo đúng tập hiệu chuẩn. Notebook `week6_real_training.ipynb` nhận `week6_training_code.zip` và dataset từ Drive để chạy cùng bộ mã trên Colab; chưa tự đăng nhập hoặc khởi chạy Colab từ máy này.
+
+Chạy `[T6]` sau khi có SSD INT8 và tập thời tiết độc lập từ Khang:
+
+Có thể tái tạo tập thời tiết bằng chính `02_augmentation/augment_weather.py` qua wrapper dưới đây. Wrapper chỉ đọc split test đã audit, tạo 329 ảnh cho mỗi kịch bản, kèm SHA-256 ảnh nguồn/ảnh sinh/nhãn và preview để kiểm tra:
+
+```powershell
+python 03_models_benchmark/prepare_weather_test.py `
+  --data 01_dataset/processed/data.yaml `
+  --audit path/to/dataset_audit.json `
+  --output 01_dataset/processed/test_weather
+```
+
+```powershell
+python 03_models_benchmark/compare_fp32_int8.py `
+  --fp32 path/to/mobilenetv2_ssd.keras `
+  --int8 path/to/traffic_sign_model_int8.tflite `
+  --validation-metrics path/to/validation/benchmark_metrics.json `
+  --data 01_dataset/processed/data.yaml `
+  --weather rain=path/to/rain/data.yaml `
+  --weather motion_blur=path/to/motion_blur/data.yaml `
+  --weather occlusion=path/to/occlusion/data.yaml `
+  --weather night=path/to/night/data.yaml `
+  --output 03_models_benchmark/runs/week6/comparison
+```
+
+Weather YAML giữ cùng `names`, có `test` trỏ đến ảnh đã tăng cường **từ clean test** và nhãn tương ứng (cấu trúc `images/` ↔ `labels/`), `source_split: test` và `source_manifest` là đường dẫn JSON do wrapper sinh. Evaluator kiểm tra ảnh nguồn thuộc clean test và SHA-256 ảnh/nhãn weather trước khi chấm. Đây là thời tiết mô phỏng, không chứng minh hiệu năng ngoài đường trong mưa/đêm thật. So sánh dùng đúng checkpoint FP32 theo SHA-256 và ngưỡng chốt trên validation; không tune lại trên test hay INT8. CSV ghi suy giảm mAP theo điểm phần trăm. Chưa có weather thì bỏ `--weather`; đầu ra ghi phần thời tiết còn thiếu. TFLite evaluator hiện nhận đúng hợp đồng SSD hai output, kiểm tra scale/zero-point và giải lượng tử; không dùng detection mAP cho classifier ROI.
+
+File JSON bên cạnh INT8 phải có `source_model_sha256` và `quantized_sha256` (do `quantize_real_model.py` ghi) để chứng minh đúng cặp model; dùng `--int8-metadata` nếu JSON nằm chỗ khác. Kiểu làm tròn input int8 của evaluator khớp `lroundf(x/scale) + zero_point` trong firmware.
+
+Evaluator mới dùng cùng phép tính AP nội suy 101 điểm, P/R/F1 từ TP/FP thực tế cho YOLO và SSD; confusion matrix dùng cùng ngưỡng confidence và IoU 0.5. Số liệu mock trong báo cáo Tuần 4 là lịch sử của evaluator cũ, không dùng thay số liệu thật. `latency_ms_host_pipeline` là thời gian máy chủ, không phải FPS/latency ESP32; Duy vẫn phải đo model thật trên bo.
+
+Kiểm tra phần xử lý dữ liệu, metrics và I/O bằng `python -m pytest 03_models_benchmark/tests -q`.
+
+## ROI Classifier Tuần 7 (T8)
+
+Kết quả và giới hạn: [roi_classifier_report.md](roi_classifier_report.md), [kiểm tra gói bàn giao](roi_verification_report.json). Bản tối ưu `MobileNetV2 alpha=0.50, 128×128` đạt val **86,75% Top-1 / 83,35% Macro-F1**, test **80,00% / 77,76%**; chưa đạt đầy đủ mục tiêu 85%. Chỉ đánh giá trên crop, 11 lớp có mẫu val/test (gồm nền). Model chưa INT8/chưa đo trên bo. So với bản fine-tune trước, raw background→sign tăng từ 15% lên 18%; cần đo lại sau ngưỡng và lọc theo thời gian trên thiết bị.
+
+Để lặp lại lần fine-tune tối ưu từ checkpoint baseline đã train (chọn thư mục output mới):
+
+```sh
+python 03_models_benchmark/train_roi_classifier.py --alpha 0.5 --imgsz 128 --warm-start runs/roi_classifier_a050_128/best.keras --head-epochs 0 --fine-tune-epochs 16 --fine-tune-layers 90 --fine-tune-lr 0.00003 --camera-augmentation --output runs/roi_classifier_repeat --threads 4
+```
+
+Checkpoint được chọn theo Macro-F1 validation; EarlyStopping và learning rate cũng theo chỉ số đó. Giữ BatchNormalization ở inference theo [hướng dẫn TensorFlow](https://www.tensorflow.org/guide/keras/transfer_learning). Biến đổi ảnh train không lật biển trái/phải. Test là benchmark đã được quan sát từ các thử nghiệm trước, không phải holdout mới.
+
+Lần tối ưu tiếp thêm 2.764 ảnh ghép từ foreground/nền train và giảm mức cân bằng loss (`class-weight-power=0.25`). Không thêm ảnh camera thật; 1.838 ảnh val/test giữ nguyên. [Rà dữ liệu và lệch bối cảnh](roi_data_audit/README.md), [thống kê tăng cường](roi_context_augmentation_summary.json). Có thể lặp lại với các thư mục output mới:
+
+```sh
+python 03_models_benchmark/augment_roi_backgrounds.py --output 01_dataset/processed/roi_context_repeat
+python 03_models_benchmark/train_roi_classifier.py --dataset 01_dataset/processed/roi_context_repeat --alpha 0.5 --imgsz 128 --warm-start runs/roi_classifier_a050_128_deep/best.keras --head-epochs 0 --fine-tune-epochs 14 --fine-tune-layers 90 --fine-tune-lr 0.00002 --class-weight-power 0.25 --output runs/roi_context_repeat --threads 4
+```
+
+Gói mới tại `runs/week7_roi_context_handoff_20261206/week7_roi_optimized_handoff.zip`: Keras và SavedModel batch 1, input `[-1,1]`, 13 xác suất, 150 crop calibration **chỉ từ train**, mapping lớp, CSV, báo cáo, source và SHA256. Đã bỏ optimizer khỏi artifact inference; việc giảm dung lượng này **không phải INT8**. Dùng SavedModel khi chuyển qua script quantization legacy Keras của Sơn. Dataset và weights không đưa vào Git.
+
+Thử nghiệm tiếp về tốc độ/confidence: [roi_speed_optimization_report.md](roi_speed_optimization_report.md). Ứng viên thêm chữ số tổng hợp đạt raw test **80,33% Top-1 / 79,39% Macro-F1**, nhưng tại ngưỡng 0,6 đạt **78,83% / 76,80%**, thấp hơn tham chiếu sau cùng ngưỡng (**80,50% / 77,66%**). Ngưỡng mới giảm nhầm nền nhưng tăng bỏ sót; chưa áp dụng vào firmware và chưa thay các báo cáo tham chiếu. Gói thử nghiệm riêng: `runs/week7_roi_speed_candidate_20261206/week7_roi_speed_candidate.zip`. Đây vẫn là MobileNetV2 cùng kiến trúc; chưa đạt target 85%, chưa INT8/chưa có ảnh OV3660 để xác nhận.
+
+Lượt bổ sung nền khó: [roi_hard_background_report.md](roi_hard_background_report.md). Đã rà 400 crop lỗi từ ảnh train, giữ 382 crop; hai cách train chưa vượt Macro-F1 validation **82,71% sau ngưỡng 0,6** nên weights tham chiếu được giữ nguyên. Hiệu chỉnh temperature giảm nhầm nền nhưng tăng bỏ sót trên test; không áp dụng. Bộ crop bổ sung và mã review ở `runs/roi_hard_background_experiment_20261206/roi_hard_background_review.zip`, không kèm model thay thế. Dùng `--selection-confidence 0.6` nếu chọn checkpoint theo pipeline này; không so trực tiếp cột `val_macro_f1` của run đó với run chọn bằng raw argmax.
+
+Tự tìm vùng biển là việc riêng với phân loại crop. Xem [phương án định vị, phép đo và chế độ firmware thử nghiệm](../05_firmware_esp32s3/traffic_sign_alert/roi_localization_plan.md). Cách tìm bằng màu mới đạt 11,50% crop phù hợp trên validation nên **không chọn làm giải pháp nhận diện ngoài đường**. Đã chuẩn bị dataset một lớp để thử detector nhỏ; chưa train detector đó.
+
+## Báo cáo và đóng gói kết quả Tuần 6
+
+Kết quả chạy thật, các điểm yếu của dataset, đối chứng INT8 và giới hạn chưa kiểm tra trên bo được ghi ở [`06_reports_slides/week6_ai_real_report.md`](../06_reports_slides/week6_ai_real_report.md). Bản minh chứng gọn được theo dõi bằng Git: [`benchmark_real_summary.csv`](benchmark_real_summary.csv), [`comparison/benchmark_comparison_report.csv`](comparison/benchmark_comparison_report.csv), [`test_weather_yolov5u_nano_320ft.csv`](test_weather_yolov5u_nano_320ft.csv), confusion matrices trong `comparison/` và `confusion_matrices/week6/yolov5u_nano_320ft/`, cùng metadata [`traffic_sign_model_int8.json`](../04_tinyml_optimization/traffic_sign_model_int8.json). Weights, dataset, `.tflite` và file header `.h` vẫn được bàn giao qua Drive, không qua Git.
+
+Sau khi có đủ đầu ra trong `runs/week6/`, đóng gói mã nguồn/notebook, checkpoints batch 1, metrics, confusion matrices và model INT8 bằng:
+
+```powershell
+python 03_models_benchmark/package_week6_delivery.py
+```
+
+Mặc định ZIP được tạo trong `03_models_benchmark/runs/week6/delivery/`, thư mục này bị Git ignore cùng model và run artifacts. `ce340_week6_real_handoff.zip` là gói weights + bằng chứng; `ce340_week6_test_weather.zip` là tập thời tiết độc lập để chuyển riêng. `delivery_checksums.txt` ghi SHA-256 của từng gói. ZIP yêu cầu thư mục đầu ra mới/trống để tránh ghi đè bản đã tạo.
+
