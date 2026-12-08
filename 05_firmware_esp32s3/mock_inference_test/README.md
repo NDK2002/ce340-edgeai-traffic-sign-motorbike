@@ -131,3 +131,5 @@ pio device monitor
 3. Build và nạp lại. Model nào thiếu op thì log báo lỗi `AllocateTensors()` kèm tên op → thêm vào hàm `resolver()` trong `main.cpp`.
 
 Model đứng đầu `kModels` (`kPipelineModel = 0`) được dùng cho bước `pipeline` và `soak`.
+
+Env `roi_sweep` đo 4 cấu hình ROI Classifier (alpha 0,5/0,35 × ảnh 128/96, trọng số ngẫu nhiên) để biết arena và `Invoke()` trước khi có model thật. Sinh header bằng `python3 05_firmware_esp32s3/tools/make_roi_sweep_models.py`, rồi `./05_firmware_esp32s3/pio.sh mock_inference_test run -e roi_sweep -t upload`. Kết quả trên máy tính: [`results/d8_2026-12-08_roi_precheck.md`](results/d8_2026-12-08_roi_precheck.md).
