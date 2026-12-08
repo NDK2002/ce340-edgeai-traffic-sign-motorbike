@@ -1,0 +1,73 @@
+# Kế hoạch công việc còn lại — Hoàng Cao Sơn (`25730061`)
+
+- **Vai trò:** Tối ưu hóa TinyML (`04_tinyml_optimization/`: PTQ Full INT8, Structured Pruning 20%–40% và phân tích Pareto).
+- **Thời gian thực hiện:** `08/12/2026` → `16/12/2026` (Bảo vệ Đợt 1).
+- **Trạng thái hiện tại (08/12):**
+  - Đã hoàn tất script `quantize_real_model.py`, `prune_and_tradeoff.py`, `tinyml_toolchain_notes.md` và unit tests; bản `SSD INT8` (`1,85 MB`, giảm `72,78%`, 6 ops) đã được Duy chạy thành công trên bo thật ở `[D6]` (`04/12`).
+  - **Việc còn tồn đọng từ Tuần 7 chuyển sang Tuần 8:** đồng bộ cờ `tflm_device_verified` trong JSON, chạy thực nghiệm **Structured Pruning 20%–40% / Pareto** thay thế các ô `*TBD*`, và nén **Full INT8 cho ROI Classifier 11 lớp** sau khi Trung train xong `[T9]-1`.
+
+---
+
+## 1. Danh sách công việc còn lại
+
+> **Làm NGAY (`08–09/12`, KHÔNG chờ ai):** Mở PR cập nhật `"tflm_device_verified": true` (`[S5]`) và chạy Structured Pruning `20/30/40%` trên `mobilenetv2_ssd.keras` thật (`[S6]`). Chỉ bước nén ROI Classifier 11 lớp (`[S8]`) mới phải chờ Trung.
+
+| Ưu tiên | Mã CV | Hạn chót | Đầu việc chi tiết | Cần chờ ai không? | Ai đang chờ mình? | Sản phẩm & Tiêu chí hoàn thành (DoD) |
+| :-: | :---: | :---: | :--- | :--- | :--- | :--- |
+| **P0** | `[S5]` | **09/12** *(Làm ngay)* | Đồng bộ trạng thái xác minh bo cho SSD INT8 | **Không chờ ai — làm ngay** (log `[D6]` `d6_2026-12-04_ssd.md` khớp `8aab8e5c...` đã có sẵn trên `main`) | **Hôn** (review PR & đóng mục `[S5]` trong `bang_truy_vet_so_lieu.md`) | Cập nhật `"tflm_device_verified": true` trong `04_tinyml_optimization/traffic_sign_model_int8.json` (kèm ghi chú kiểm chứng `[D6]` ngày `04/12/2026`, `ESP32-S3-CAM N16R8`) và mở PR. |
+| **P1** | `[S6]` | **09–11/12** | Chạy **Structured Pruning (20%, 30%, 40%)** trên `mobilenetv2_ssd.keras` thật & dựng khung Pareto | **Không chờ ai để chạy Pruning & đo mAP** (`mobilenetv2_ssd.keras` đã có trong `Week6_T5_T6`; số đo bo `[D6]` đã có).<br>**Riêng cột dòng `mA` trên bo: chờ Duy** đo bằng USB tester (`09–13/12`). | **Hôn** (điền các ô `[CẬP NHẬT]` dòng `SSD Pruned + INT8` ở Bảng 4.2 Báo cáo) | Chạy `prune_and_tradeoff.py prune --ratios 0.2 0.3 0.4` đo độ nhạy `mAP@0.5` (và thu gọn `alpha`/fine-tune nếu làm bước vật lý), lập `tradeoff_results.csv`, chạy `pareto` xuất `pareto_tradeoff.png`, `pareto_summary.json` và điền kín bảng trong `quantization_tradeoff_report.md` (cột chưa đo thật ghi rõ `N/A`, không bịa số). |
+| **P0** | `[S8]` | **10–12/12** | Nén **Full INT8 cho ROI Classifier 11 lớp** từ Trung & đối chiếu FP32/INT8 | **Có — CHỜ TRUNG** (`[T9]-1`, hạn `10/12`) bàn giao gói `saved_model/` (`batch=1`, `[1, 11]`) + `calibration/` 150 ảnh từ `train`. *(Bị chặn hoàn toàn nếu chưa có model 11 lớp từ Trung)*. | **Duy** (`[D8]-2` bị chặn 100% đến khi Sơn giao `traffic_sign_model_int8.h`) | Kiểm tra đầu vào (`SHA256SUMS.txt`, `classes.txt` 11 lớp, input `[-1, 1]`, `batch=1`, output `[1, 11]`). Chạy `quantize_real_model.py --branch tf` với **`saved_model/`** và **`calibration/`**. Kiểm tra: nén `>= 70%`, `100%` ops TFLM/ESP-NN, `dtype=int8`. Đánh giá **FP32 vs INT8 trên tập `val` của `ce340_roi_cls_v2`** (Top-1, Macro-F1, `Δ`, nhầm nền) & test bằng `tflite-micro` Python nếu có. Giao `.tflite`, `.h` (`alignas(16)`), `.json` + báo cáo sai lệch val cho Duy chậm nhất **12/12**. |
+| **P1** | `[S8]` | **12–13/12** | Hỗ trợ Duy nạp & xác minh runtime trên ESP32-S3 thật | **Có — chờ Duy** nạp file `.h` lên bo thật và gửi log Serial `AllocateTensors()` / `Invoke()` (`[D8]-2`). Nếu Arena > 512 KB SRAM hoặc latency `>= 150 ms`, phối hợp **Trung** lấy bản nhẹ hơn (`α=0,35` hoặc `96×96`). | **Duy** (để chạy soak 30 phút & demo) & **Hôn** | Xác nhận bo thật cấp phát & `Invoke()` thành công, không lỗi op/shape; nếu phải đổi sang bản nhẹ hơn (`α=0,35` / `96×96`), nén lại và xuất `.h` kịp trong ngày. |
+| **P2** | `[S8]` | **13–14/12** | Hoàn thiện bảng Pareto cuối, `quantization_tradeoff_report.md` & số liệu Báo cáo | **Có — chờ Duy** chốt xong số đo thật cuối (`FPS`, `Latency`, `Arena`, `mA`) của ROI Classifier 11 lớp INT8 (`[D8]-2`, `13/12`) | **Hôn** (điền kín Bảng 4.2 Báo cáo & Slide 11 trước `15/12`) | Cập nhật `tradeoff_results.csv` với đủ điểm thật, chạy lại `prune_and_tradeoff.py pareto` xuất `pareto_tradeoff.png` bản cuối; cập nhật `"tflm_device_verified": true`; gửi số liệu Bảng 4.2 cho Hôn; pass `pytest 04_tinyml_optimization/tests -v`. |
+
+---
+
+## 2. Lịch thực hiện theo ngày
+
+- **Thứ Tư `09/12`:** Ngay đầu ngày sửa `"tflm_device_verified": true` trong `04_tinyml_optimization/traffic_sign_model_int8.json` (theo `[D6]`) và mở PR `[S5]`. Tham dự buổi học MS Teams nghe hướng dẫn trình bày báo cáo/slide. Chiều/tối giải nén `mobilenetv2_ssd.keras` trong `Week6_T5_T6` và chạy `prune_and_tradeoff.py prune` (mức 20%, 30%, 40%) trên Colab.
+- **Thứ Năm `10/12`:** Đo `mAP@0.5` của các bản SSD Pruned 20/30/40% (chú thích rõ mức nào đo sensitivity masking trên host, mức nào thu hẹp kênh vật lý); nhận gói **ROI Classifier 11 lớp FP32** từ Trung và kiểm tra checksum/metadata đầu vào.
+- **Thứ Sáu `11/12`:** Chạy `quantize_real_model.py` nén Full INT8 cho ROI Classifier 11 lớp; đánh giá chéo **FP32 vs INT8 trên tập `val` của `ce340_roi_cls_v2`** (Top-1, Macro-F1, nhầm nền→biển, bỏ sót biển→nền) và kiểm tra `tflite-micro` trên Python. Tổng hợp bước đầu bảng `quantization_tradeoff_report.md` (xóa `*TBD*`).
+- **Thứ Bảy `12/12`:** Chốt bàn giao `traffic_sign_model_int8.h` (`alignas(16)`), `.tflite`, `.json` và báo cáo sai lệch val cho **Duy** (hạn chót `12/12`). Theo dõi cùng Duy lúc nạp thử lên bo ESP32-S3; nếu cần nén thêm cấu hình nhẹ (`96×96` / `α=0,35`), thực hiện ngay trong tối `12/12`.
+- **Chủ Nhật `13/12`:** Nhận số đo thật từ Duy (`Arena`, `Latency`, `FPS`, `mA` của SSD & ROI Classifier INT8) → cập nhật `tradeoff_results.csv` và xuất lại `pareto_tradeoff.png` + `pareto_summary.json` bản cuối.
+- **Thứ Hai `14/12`:** Hoàn thiện `04_tinyml_optimization/quantization_tradeoff_report.md`, mở PR đồng bộ lên `main` (chỉ đưa `.json`, `.md`, `.png`, `.csv`; giữ `.tflite` lớn nếu nặng hoặc theo quy ước repo), gửi Hôn số liệu điền Bảng 4.2 Báo cáo & Slide 11.
+- **Thứ Ba `15/12`:** Chạy `pytest 04_tinyml_optimization/tests -v`, kiểm tra lại SHA256 của file `.h` đang nằm trong firmware khớp bản đo cuối của Duy, diễn tập bảo vệ.
+- **Thứ Tư `16/12`:** Bảo vệ Đợt 1 (chuẩn bị sẵn giải thích vì sao Unstructured Pruning không tăng tốc trên SIMD `ESP-NN`, cơ chế PTQ Full INT8 `scale/zero_point` và đánh đổi Size – Accuracy – Latency – `mA`).
+
+---
+
+## 3. Lệnh thực thi chuẩn trong repo (chạy trên Colab / Linux khuyến nghị)
+
+```bash
+# 1. [S6] Chạy khảo sát Structured Pruning (20%, 30%, 40%) trên mobilenetv2_ssd.keras
+python 04_tinyml_optimization/prune_and_tradeoff.py prune \
+  --model path/to/mobilenetv2_ssd.keras \
+  --ratios 0.2 0.3 0.4 \
+  --out-dir 04_tinyml_optimization/pruned_models
+
+# 2. [S8] Nén Full INT8 cho ROI Classifier 11 lớp (LƯU Ý: dùng saved_model/ và calibration/ từ gói handoff của Trung!)
+python 04_tinyml_optimization/quantize_real_model.py \
+  --branch tf \
+  --model path/to/week8_roi_v2_handoff/saved_model \
+  --calib-dir path/to/week8_roi_v2_handoff/calibration \
+  --imgsz 128 \
+  --max-calib 150 \
+  --output-tflite 04_tinyml_optimization/traffic_sign_model_int8.tflite \
+  --output-header 04_tinyml_optimization/traffic_sign_model_int8.h
+
+# 3. [S6][S8] Sinh biểu đồ Pareto và tóm tắt JSON sau khi đủ số đo CSV thật
+python 04_tinyml_optimization/prune_and_tradeoff.py pareto \
+  --csv 04_tinyml_optimization/tradeoff_results.csv \
+  --out-png 04_tinyml_optimization/pareto_tradeoff.png \
+  --out-json 04_tinyml_optimization/pareto_summary.json
+
+# 4. Kiểm tra unit test TinyML
+python -m pytest 04_tinyml_optimization/tests -v
+```
+
+> **Lưu ý kỹ thuật quan trọng:** Không trỏ `--calib-dir` thẳng vào toàn bộ thư mục `ce340_roi_cls_v2/train` vì `quantize_real_model.py` lấy theo thứ tự sắp xếp `[:150]` sẽ chỉ lấy ảnh ở lớp `00_cam_di_nguoc_chieu`. Hãy dùng thư mục `calibration/` do `package_roi_handoff.py` tạo (đã lấy đều `150` ảnh theo từng lớp từ `train`).
+
+- [ ] PR cập nhật `tflm_device_verified: true` cho SSD INT8 (`09/12`).
+- [ ] Hoàn thành Structured Pruning 20%–40% & bảng khung Pareto (`11/12`).
+- [ ] Hoàn thành Full INT8 ROI Classifier 11 lớp + đối chứng FP32/INT8 trên val + xuất `.h` giao Duy (`12/12`).
+- [ ] Chốt `pareto_tradeoff.png` & `quantization_tradeoff_report.md` (hết `*TBD*`) gửi Hôn (`14/12`).
+- [ ] `pytest 04_tinyml_optimization/tests` pass 100%, đồng bộ SHA256 cuối với firmware (`15/12`).

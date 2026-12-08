@@ -1,9 +1,9 @@
 # Kế hoạch thực hiện Đồ án Tuần 8 (09/12 - 15/12/2026)
 
 Môn: **Trí tuệ nhân tạo cho Hệ thống nhúng (CE340.G12.LT.TTNT)** - **Nhóm 007**  
-Mục tiêu tuần: tiếp nhận góp ý buổi hướng dẫn ngày 09/12, chốt phạm vi demo dựa trên bằng chứng, hoàn thiện tích hợp phần cứng và đóng gói báo cáo/slide/mã nguồn trước đợt bảo vệ dự kiến ngày 16/12.
+Mục tiêu tuần: tự chốt phạm vi thực tế 10 lớp + demo ROI 11 lớp INT8 ngay từ tối 08/12 (không chờ xác nhận giảng viên; ghi dự kiến 12 lớp và đưa R.301a, W.209 vào hướng phát triển), dự buổi hướng dẫn cách trình bày báo cáo & slide ngày 09/12 để căn chỉnh định dạng và đăng ký đợt bảo vệ (16/12, 23/12 hoặc 30/12), hoàn thiện tích hợp phần cứng và đóng gói báo cáo/slide/mã nguồn.
 
-Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20cương%20chi%20tiết%20Đồ%20án%20CE340.md) | [Kế hoạch thực hiện Tuần 7.md](./Kế%20hoạch%20thực%20hiện%20Tuần%207.md) | [README.md](./README.md) | [roi_classifier_report.md](./03_models_benchmark/roi_classifier_report.md) | [roi_localization_plan.md](./05_firmware_esp32s3/traffic_sign_alert/roi_localization_plan.md)
+Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20cương%20chi%20tiết%20Đồ%20án%20CE340.md) | [Kế hoạch thực hiện Tuần 7.md](./Kế%20hoạch%20thực%20hiện%20Tuần%207.md) | [Kế hoạch cá nhân từng thành viên](./ke_hoach_ca_nhan/README.md) | [README.md](./README.md) | [roi_classifier_report.md](./03_models_benchmark/roi_classifier_report.md) | [roi_localization_plan.md](./05_firmware_esp32s3/traffic_sign_alert/roi_localization_plan.md)
 
 ## 1. Điểm xuất phát và nguyên tắc tuần 8
 
@@ -19,7 +19,7 @@ Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20
 
 | Mã | Mục tiêu | Đầu ra | Tiêu chí nghiệm thu |
 | :--- | :--- | :--- | :--- |
-| `[H11]` | Chốt phạm vi sau góp ý giảng viên, điều phối và kiểm tra chéo | Biên bản góp ý/việc cần sửa; checklist phạm vi demo; nhánh `main` ổn định | Mỗi yêu cầu có người phụ trách, thời hạn và minh chứng; không ghi việc chưa đo thành kết quả đạt |
+| `[H11]` | Tự chốt phạm vi nội bộ (10 lớp + ROI 11 lớp INT8), theo dõi format buổi 09/12, điều phối và kiểm tra chéo | Checklist phạm vi demo và phân công cá nhân; đăng ký lịch báo cáo (16/12, 23/12 hoặc 30/12); nhánh `main` ổn định | Mỗi yêu cầu có người phụ trách, thời hạn và minh chứng; không ghi việc chưa đo thành kết quả đạt |
 | `[S8]` | Hoàn tất đường lượng tử hóa model được chọn | `.tflite`, header C/C++ và metadata; báo cáo sai lệch FP32/INT8 | Batch 1, shape/chuẩn hóa/lớp đúng; ghi kích thước, toán tử và sai lệch trên cùng tập validation; xác nhận runtime thực tế |
 | `[D8]` | Chạy luồng demo có thể tái lập trên ESP32-S3-CAM | Firmware, log benchmark, ảnh/video kiểm thử và cấu hình nguồn/phần cứng | Build/test đạt; model nạp và suy luận không lỗi; log FPS/latency/arena/RAM/dòng điện. Chạy soak 30 phút nếu cấu hình model ổn định; nêu rõ thiết bị và điều kiện đo |
 | `[T9][K5]` | Đánh giá giới hạn tự định vị và dữ liệu camera | Kết quả thử detector/ROI hoặc tập ảnh camera độc lập đã gán nhãn | Không dùng test để train/chọn ngưỡng; báo cáo rõ số ảnh, split và recall. Chỉ đưa detector vào demo khi qua cổng khả thi ở mục 5 |
@@ -27,15 +27,15 @@ Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20
 
 ## 3. Kế hoạch chi tiết từng thành viên
 
-Các mốc dưới đây là kế hoạch đề xuất, được chốt lại sau buổi hướng dẫn ngày 09/12. Mỗi đầu việc cần lưu artefact vào repo hoặc ghi rõ vị trí lưu ngoài repo để người khác kiểm tra được.
+Các mốc dưới đây là kế hoạch triển khai tự chốt của nhóm từ 08/12 (căn chỉnh thêm định dạng theo buổi học trình bày báo cáo/slide ngày 09/12; chi tiết phụ thuộc từng người xem [`ke_hoach_ca_nhan/`](./ke_hoach_ca_nhan/README.md)). Mỗi đầu việc cần lưu artefact vào repo hoặc ghi rõ vị trí lưu ngoài repo để người khác kiểm tra được.
 
 ### 3.1. Trần Hoàng Hôn (`26410046`) - Trưởng nhóm, tích hợp và báo cáo
 
 | Thời hạn | Mã việc | Công việc chi tiết | Bàn giao và tiêu chí hoàn thành |
 | :--- | :--- | :--- | :--- |
-| 09/12 | `[H11]` | Ghi lại góp ý của giảng viên, hạn nộp, tiêu chí demo và các nội dung cần sửa; tổ chức chốt phạm vi demo cùng nhóm, không đưa tính năng chưa kiểm chứng vào cam kết | Checklist có đầu việc, người phụ trách, thời hạn, trạng thái và bằng chứng cần nộp; cả nhóm xác nhận phạm vi |
-| 10/12 | `[H11]` | Lập bảng truy vết cho số liệu đang dùng: tên chỉ số, tập đánh giá, model/checkpoint, tệp nguồn, ngày đo và người cung cấp; yêu cầu cập nhật các mục thiếu bằng chứng tuần 7 | Bảng nguồn số liệu AI/TinyML/firmware; các số liệu không truy được nguồn được đánh dấu chưa xác minh |
-| 11–12/12 | `[H12]` | Sửa khung Báo cáo đồ án theo góp ý; đồng bộ phương pháp, kết quả, giới hạn dữ liệu, phần tự định vị và thử nghiệm trên thiết bị với artefact thực tế | Bản báo cáo ứng viên không còn placeholder cũ; số liệu và kết luận khớp báo cáo chuyên môn, phân biệt rõ kết quả crop và toàn pipeline |
+| 08–09/12 | `[H11]` | Tự chốt phạm vi nội bộ (thực tế 10 lớp, nhánh demo ROI 11 lớp, ưu tiên P0 không chờ hỏi thầy); dự buổi 09/12 nghe hướng dẫn cách trình bày báo cáo/slide và điền link đăng ký ngày báo cáo (16/12, 23/12 hoặc 30/12) | Checklist cá nhân có người phụ trách, trạng thái chờ và bằng chứng cần nộp; cả nhóm xác nhận ngày đăng ký bảo vệ |
+| 10/12 | `[H11]` | Cập nhật bảng truy vết số liệu: tên chỉ số, tập đánh giá, model/checkpoint, tệp nguồn, ngày đo và người cung cấp; đôn đốc hoàn tất các mục thiếu tuần 7 | `06_reports_slides/bang_truy_vet_so_lieu.md` đầy đủ nguồn AI/TinyML/firmware; số liệu thiếu nguồn được đánh dấu chưa xác minh |
+| 11–12/12 | `[H12]` | Chỉnh khung Báo cáo đồ án theo hướng dẫn trình bày 09/12 (ghi dự kiến 12 lớp, thực tế 10 lớp và đưa R.301a, W.209 vào hướng phát triển); đồng bộ kết quả, giới hạn tự định vị và đo bo với artefact thực tế | Bản báo cáo ứng viên không còn placeholder cũ; số liệu và kết luận khớp báo cáo chuyên môn, phân biệt rõ kết quả crop và toàn pipeline |
 | 13–14/12 | `[H12]` | Hoàn thiện slide, lời trình bày và video demo 1–2 phút cùng nhóm; rà chính tả, hình/bảng, trích dẫn và nội dung có thể chứng minh | Slide có luồng bài toán → phương pháp → kết quả → giới hạn; video thể hiện đúng cấu hình demo đã khóa |
 | 15/12 | `[H12]` | Review phát hành: kiểm tra Word/PDF/slide, hướng dẫn chạy, trạng thái mã nguồn, backup checkpoint/log; chốt bản nộp cùng xác nhận của thành viên | Bộ hồ sơ mở được, nhất quán phiên bản; checklist phát hành được đánh dấu; giữ bản backup ngoài Git cho tệp lớn |
 
@@ -54,8 +54,8 @@ Các mốc dưới đây là kế hoạch đề xuất, được chốt lại sa
 | Thời hạn | Mã việc | Công việc chi tiết | Bàn giao và tiêu chí hoàn thành |
 | :--- | :--- | :--- | :--- |
 | 09–10/12 | `[T9]` | Train lại ROI Classifier 11 lớp trên `ce340_roi_cls_v2` (script đã tự đọc số lớp từ `classes.txt`); đồng bộ checkpoint, cấu hình, thứ tự lớp, chuẩn hóa và xác nhận hash của gói chuyển cho Sơn và Duy | Gói model có README/metadata batch 1, shape đầu vào/đầu ra `[1, 11]`, preprocessing, class order và checksum; chỉ định rõ đây là bản tham chiếu FP32 |
-| 10–11/12 | `[T9]` | Chốt trạng thái YOLO 640: nếu có checkpoint thì chạy/evaluate clean và các weather set bằng ngưỡng đã chọn từ validation; nếu chưa có thì ghi lý do và giữ kết quả 320ft làm mốc hiện có | CSV kết quả, cấu hình và đường dẫn checkpoint; không báo cáo YOLO 640 hoàn tất khi thiếu checkpoint/log |
-| 10–12/12 | `[T9]` | Cùng Khang đánh giá khả năng dùng detector định vị một lớp chỉ khi nhóm/giảng viên chốt cần; tách chỉ số proposal/detector khỏi classifier và kiểm tra trên validation | Báo cáo recall/precision theo định nghĩa rõ ràng, kích thước ảnh và số vùng; không dùng dữ liệu test để chọn ngưỡng hoặc tinh chỉnh |
+| 10–11/12 | `[T9]` | Xử lý trạng thái YOLO 640 (tùy chọn sau ROI 11 lớp): nếu còn quota GPU và kịp hạn thì chạy/evaluate clean và các weather set bằng ngưỡng từ validation; nếu không kịp thì khóa mốc GPU tại `320ft` | CSV kết quả, cấu hình và đường dẫn checkpoint hoặc ghi chú khóa scope tại `320ft` |
+| 10–12/12 | `[T9]` | Cùng Khang đánh giá khả năng dùng detector định vị một lớp hoặc tập `OV3660` (tùy chọn); tách chỉ số proposal/detector khỏi classifier và kiểm tra trên validation | Báo cáo recall/precision theo định nghĩa rõ ràng, kích thước ảnh và số vùng; không dùng dữ liệu test để chọn ngưỡng hoặc tinh chỉnh |
 | 12/12 | `[T9]` | Cùng Duy kiểm tra tương thích model với decoder/luồng camera trước khi khóa lựa chọn demo | Xác nhận bằng build/smoke test, hoặc ghi rõ điểm nghẽn và phương án fallback; không coi SavedModel/ONNX là đã chạy trên ESP32 |
 | 13–14/12 | `[T9]` | Cung cấp số liệu, confusion matrix và giới hạn mô hình cho báo cáo/slide; rà các tuyên bố về độ chính xác, thời tiết và lớp thiếu mẫu | Mỗi chỉ số có split, tập mẫu, metric và nguồn; test tái sử dụng được ghi chú rõ, không gọi là holdout mới |
 
@@ -94,9 +94,9 @@ Các mốc dưới đây là kế hoạch đề xuất, được chốt lại sa
 
 | Ngày | Công việc và mốc kiểm tra |
 | :--- | :--- |
-| Thứ Tư (09/12) | Cả nhóm dự buổi hướng dẫn; `[H11]` ghi góp ý, yêu cầu nộp và tiêu chí demo. Cuối ngày chốt model/luồng demo, danh sách việc còn thiếu, phân công và tiêu chí chấp nhận; không cam kết ngoài năng lực đã đo. |
+| Thứ Tư (09/12) | Cả nhóm dự buổi học cách trình bày báo cáo & slide và nhận link đăng ký đợt bảo vệ (`16/12`, `23/12`, `30/12`); `[K5]-1` đóng Issue #19; `[T9]-1` khởi chạy train ROI 11 lớp v2; `[S5]`/`[S6]` sửa JSON và chạy Pruning SSD; `[D8]-1` chuẩn bị USB tester & build sạch baseline. |
 | Thứ Năm (10/12) | `[S8][D8]` xác minh trạng thái classifier INT8 và chạy smoke test trên bo. Nếu chưa có model chạy được, ưu tiên hoàn tất một cấu hình nhỏ, ghi log lỗi/phụ thuộc và báo nhóm ngay; `[T9]` xác định lựa chọn định vị khả thi. |
-| Thứ Sáu (11/12) | `[D8]` tích hợp camera, classifier và OLED/LED/buzzer trên bàn; `[K5]` chuẩn bị tập kiểm tra camera có nhãn; `[T9]` benchmark detector/định vị trên validation nếu được duyệt. |
+| Thứ Sáu (11/12) | `[D8]` tích hợp camera, classifier và OLED/LED/buzzer trên bàn; `[K5]` chuẩn bị tập kiểm tra camera có nhãn (nếu thu); `[T9]` đánh giá detector/định vị trên validation (tùy chọn). |
 | Thứ Bảy (12/12) | Cổng quyết định định vị: kiểm tra recall/độ trễ/tài nguyên và khả năng tích hợp thực tế. Chỉ giữ detector cho demo nếu có bằng chứng validation và runtime; nếu không, khóa demo ở phạm vi phân loại crop/khung hình kiểm soát và nêu giới hạn rõ ràng. |
 | Chủ Nhật (13/12) | `[D8]` chạy test tích hợp và soak 30 phút với cấu hình ổn định; chụp log dòng điện, RAM/PSRAM, arena, FPS và latency. `[H12]` hoàn thiện nội dung kết quả, giới hạn và phụ lục tái lập. |
 | Thứ Hai (14/12) | Cả nhóm chạy diễn tập demo, kiểm tra dây/nguồn/camera/ngoại vi và khôi phục cấu hình; hoàn tất video 1–2 phút, slide và rà trích dẫn/số liệu báo cáo. |
@@ -112,7 +112,7 @@ Các mốc dưới đây là kế hoạch đề xuất, được chốt lại sa
 
 ## 6. Danh mục kiểm tra trước khi phát hành
 
-- [ ] Góp ý buổi hướng dẫn 09/12 được chuyển thành checklist có người phụ trách và hạn.
+- [ ] Yêu cầu trình bày từ buổi 09/12 và lịch đăng ký bảo vệ (`16/12`, `23/12` hoặc `30/12`) được cập nhật vào kế hoạch của nhóm.
 - [ ] Model được chọn có file nguồn, checksum, preprocessing, class order, shape và metadata lưu cùng nhau.
 - [ ] Kết quả FP32/INT8 và số đo bo được tách riêng, có cấu hình và ngày đo.
 - [ ] Firmware build sạch; unit/host tests hiện có chạy đạt; có log trên bo cho chức năng được trình diễn.
