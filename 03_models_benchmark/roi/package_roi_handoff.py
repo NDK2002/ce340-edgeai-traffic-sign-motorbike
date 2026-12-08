@@ -155,7 +155,7 @@ def main():
                  'package_roi_handoff.py','augment_roi_backgrounds.py','audit_roi_dataset.py',
                  'build_roi_speed_curriculum.py','calibrate_roi_confidence.py'):
         dest=out/'source'/name;dest.parent.mkdir(exist_ok=True);shutil.copy2(Path(__file__).parent/name,dest)
-    repo = Path(__file__).resolve().parents[1]
+    repo = Path(__file__).resolve().parents[2]
     evidence = [
         repo/'05_firmware_esp32s3/traffic_sign_alert/roi_localization_plan.md',
         repo/'runs/roi_proposals_val/proposal_metrics.json',
@@ -178,7 +178,8 @@ def main():
     with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED) as z:
         for path in sorted(out.rglob('*')):
             if path.is_file() and path != archive: z.write(path,path.relative_to(out))
-    tracked = Path(__file__).parent
+    tracked = Path(__file__).resolve().parents[1] / 'roi_classifier'
+    tracked.mkdir(exist_ok=True)
     if not args.candidate:
         for name in ('roi_classifier_report.md','roi_classifier_metrics.json'):
             shutil.copy2(out/name,tracked/name)

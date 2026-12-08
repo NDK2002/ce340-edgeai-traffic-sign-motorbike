@@ -86,8 +86,8 @@ flowchart LR
 
 | Mã CV và hạn | Công việc | Trạng thái | Sản phẩm bàn giao |
 | :--- | :--- | :---: | :--- |
-| `[T1]` (12/11 - 14/11) | Dựng khung huấn luyện 3 kiến trúc (`YOLOv8n`, `YOLOv5u nano`, `MobileNetV2-SSD`) với kích thước ảnh phù hợp Edge | Hoàn thành (`0dc8d64`) | [03_models_benchmark/train_baseline.py](./03_models_benchmark/train_baseline.py); [03_models_benchmark/mobilenetv2_ssd.py](./03_models_benchmark/mobilenetv2_ssd.py) (tự tạo anchor, đọc nhãn YOLO, xuất `.keras` và SavedModel với `TF_USE_LEGACY_KERAS=1`); hỗ trợ `--imgsz 160/192/320`. |
-| `[T2]` (14/11 - 16/11) | Chạy thử pipeline huấn luyện mẫu, script đánh giá và kiểm tra export | Hoàn thành (`0dc8d64`) | [03_models_benchmark/evaluate_benchmark.py](./03_models_benchmark/evaluate_benchmark.py) (đo macro P/R/F1, mAP@0.5, mAP@0.5:0.95, ma trận nhầm lẫn); export thử ONNX YOLOv8n (`12.63 MB`), YOLOv5u (`10.62 MB`) và SavedModel/Keras cho MobileNetV2-SSD; báo cáo [06_reports_slides/week4_ai_smoke_report.md](./06_reports_slides/week4_ai_smoke_report.md). |
+| `[T1]` (12/11 - 14/11) | Dựng khung huấn luyện 3 kiến trúc (`YOLOv8n`, `YOLOv5u nano`, `MobileNetV2-SSD`) với kích thước ảnh phù hợp Edge | Hoàn thành (`0dc8d64`) | [03_models_benchmark/detection/train_baseline.py](./03_models_benchmark/detection/train_baseline.py); [03_models_benchmark/detection/mobilenetv2_ssd.py](./03_models_benchmark/detection/mobilenetv2_ssd.py) (tự tạo anchor, đọc nhãn YOLO, xuất `.keras` và SavedModel với `TF_USE_LEGACY_KERAS=1`); hỗ trợ `--imgsz 160/192/320`. |
+| `[T2]` (14/11 - 16/11) | Chạy thử pipeline huấn luyện mẫu, script đánh giá và kiểm tra export | Hoàn thành (`0dc8d64`) | [03_models_benchmark/detection/evaluate_benchmark.py](./03_models_benchmark/detection/evaluate_benchmark.py) (đo macro P/R/F1, mAP@0.5, mAP@0.5:0.95, ma trận nhầm lẫn); export thử ONNX YOLOv8n (`12.63 MB`), YOLOv5u (`10.62 MB`) và SavedModel/Keras cho MobileNetV2-SSD; báo cáo [06_reports_slides/week4_ai_smoke_report.md](./06_reports_slides/week4_ai_smoke_report.md). |
 
 ### 4. Hoàng Cao Sơn (`25730061`) - Tối ưu hóa TinyML
 

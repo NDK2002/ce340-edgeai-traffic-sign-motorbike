@@ -85,7 +85,7 @@ flowchart TD
 | Mã CV và hạn | Công việc | Trạng thái | Sản phẩm bàn giao | Tiêu chí kiểm tra |
 | :--- | :--- | :---: | :--- | :--- |
 | `[T3]` (20/11 - 22/11) | Huấn luyện 3 kiến trúc (`YOLOv8n`, `YOLOv5u nano`, `MobileNetV2-SSD`) | Đang chạy GPU | Checkpoint `best.pt`, `mobilenetv2_ssd.keras` trên Drive; log `loss_curves.png`, `train_log.csv`. | Huấn luyện hội tụ (>= 50 epoch YOLO, >= 30 epoch MobileNet), hỗ trợ `--imgsz 160` và `192`. |
-| `[T4]` (21/11 - 22/11) | Đo mAP benchmark, chốt ngưỡng và xuất mô hình trung gian | Chuẩn bị export | `03_models_benchmark/benchmark_real_summary.csv`, `confusion_matrix_real.png`, file `yolov8n.onnx`, `yolov5u.onnx`, `mobilenetv2_savedmodel/`. | Đạt mAP@0.5 >= 75% trên validation; export cố định `batch = 1` cho nhánh TinyML. |
+| `[T4]` (21/11 - 22/11) | Đo mAP benchmark, chốt ngưỡng và xuất mô hình trung gian | Chuẩn bị export | `03_models_benchmark/week6_detection/benchmark_real_summary.csv`, `confusion_matrix_real.png`, file `yolov8n.onnx`, `yolov5u.onnx`, `mobilenetv2_savedmodel/`. | Đạt mAP@0.5 >= 75% trên validation; export cố định `batch = 1` cho nhánh TinyML. |
 
 ### 4. Hoàng Cao Sơn (`25730061`) - Tối ưu hóa TinyML
 

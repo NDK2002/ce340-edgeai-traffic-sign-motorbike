@@ -6,7 +6,7 @@ import unittest
 
 import numpy as np
 
-PARENT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(PARENT))
+PARENT=Path(__file__).resolve().parents[1]/'roi';sys.path.insert(0,str(PARENT))
 spec=importlib.util.spec_from_file_location('calibrate_roi_temperature',PARENT/'calibrate_roi_temperature.py')
 cal=importlib.util.module_from_spec(spec);spec.loader.exec_module(cal)
 

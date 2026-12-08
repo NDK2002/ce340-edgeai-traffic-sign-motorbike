@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 
-MODULE=Path(__file__).resolve().parents[1]/'calibrate_roi_confidence.py'
+MODULE=Path(__file__).resolve().parents[1]/'roi'/'calibrate_roi_confidence.py'
 spec=importlib.util.spec_from_file_location('calibrate_roi_confidence',MODULE)
 cal=importlib.util.module_from_spec(spec);spec.loader.exec_module(cal)
 

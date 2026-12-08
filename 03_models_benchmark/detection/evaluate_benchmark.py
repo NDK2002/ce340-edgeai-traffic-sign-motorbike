@@ -1,7 +1,7 @@
 """Evaluate one or more Ultralytics detection checkpoints and save comparable metrics.
 
 Example:
-    python 03_models_benchmark/evaluate_benchmark.py \
+    python 03_models_benchmark/detection/evaluate_benchmark.py \
         --weights 03_models_benchmark/runs/week4-yolov8n-160/weights/best.pt \
         --data 01_dataset/mock_assets/data_mock.yaml --imgsz 160
 """
@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 
-SCRIPT_DIR = Path(__file__).resolve().parent
+BENCHMARK_DIR = Path(__file__).resolve().parents[1]
 
 
 def parse_args() -> argparse.Namespace:
@@ -32,7 +32,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--imgsz", type=int, choices=(160, 192, 320), default=320)
     parser.add_argument("--device", default=None, help="Ví dụ: 0 hoặc cpu; mặc định để Ultralytics tự chọn.")
     parser.add_argument("--batch", type=int, choices=(1,), default=1, help="Benchmark inference batch cố định 1.")
-    parser.add_argument("--output", type=Path, default=SCRIPT_DIR / "runs" / "benchmark")
+    parser.add_argument("--output", type=Path, default=BENCHMARK_DIR / "runs" / "benchmark")
     return parser.parse_args()
 
 

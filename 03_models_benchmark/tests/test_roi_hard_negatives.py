@@ -4,7 +4,7 @@ import sys
 import unittest
 from pathlib import Path
 
-PARENT=Path(__file__).resolve().parents[1]
+PARENT=Path(__file__).resolve().parents[1]/'roi'
 sys.path.insert(0,str(PARENT))
 spec=importlib.util.spec_from_file_location('mine_roi_hard_negatives',PARENT/'mine_roi_hard_negatives.py')
 mine=importlib.util.module_from_spec(spec);spec.loader.exec_module(mine)

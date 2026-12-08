@@ -24,7 +24,7 @@ Firmware tự nhận loại model theo shape đầu ra lúc khởi động và i
 | Loại | Đầu ra | Cách lấy kết quả |
 |---|---|---|
 | Classifier (đề xuất P1) | 1 tensor `[1, 10]`, hoặc `[1, 11]` nếu có lớp nền "không phải biển" (ROI Classifier dùng `[1, 11]`) | Lớp điểm cao nhất (tự softmax nếu là logits) |
-| MobileNetV2-SSD (`03_models_benchmark/mobilenetv2_ssd.py`) | 2 tensor `[1, A, 11]` logits + `[1, A, 4]` offset, lớp 10 là nền | Sinh anchor giống `build_anchors()`, softmax bằng bảng tra, lấy phát hiện điểm cao nhất + khung |
+| MobileNetV2-SSD (`03_models_benchmark/detection/mobilenetv2_ssd.py`) | 2 tensor `[1, A, 11]` logits + `[1, A, 4]` offset, lớp 10 là nền | Sinh anchor giống `build_anchors()`, softmax bằng bảng tra, lấy phát hiện điểm cao nhất + khung |
 
 Model thật của Sơn: chỉ cần đặt `04_tinyml_optimization/traffic_sign_model_int8.h` (định dạng của `quantize_real_model.py`). `models.h` tự đưa model đó lên đầu danh sách, cả firmware này lẫn `mock_inference_test` dùng nó, không cần sửa code. **Lần đầu thêm (hoặc xoá) file model phải build sạch một lần**, vì PlatformIO không tự thấy header mới xuất hiện qua `__has_include`:
 

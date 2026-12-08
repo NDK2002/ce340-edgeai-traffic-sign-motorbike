@@ -48,7 +48,7 @@ Sau khi nhận góp ý bàn giao, checkpoint tốt nhất 320×320 được ch�
 | Che khuất mô phỏng | 0,3460 | 0,1902 | 0,2348 | 21,29% | 10,84% |
 | Đêm mô phỏng | 0,4810 | 0,0904 | 0,1460 | 16,34% | 10,42% |
 
-Kết quả chi tiết và confusion matrix được lưu ở [`test_weather_yolov5u_nano_320ft.csv`](../03_models_benchmark/test_weather_yolov5u_nano_320ft.csv) và [`confusion_matrices/week6/yolov5u_nano_320ft/`](../03_models_benchmark/confusion_matrices/week6/yolov5u_nano_320ft/). Các weather set là ảnh biến đổi tổng hợp từ clean test, không phải ghi hình thời tiết ngoài thực tế.
+Kết quả chi tiết và confusion matrix được lưu ở [`test_weather_yolov5u_nano_320ft.csv`](../03_models_benchmark/week6_detection/test_weather_yolov5u_nano_320ft.csv) và [`confusion_matrices/week6/yolov5u_nano_320ft/`](../03_models_benchmark/confusion_matrices/week6/yolov5u_nano_320ft/). Các weather set là ảnh biến đổi tổng hợp từ clean test, không phải ghi hình thời tiết ngoài thực tế.
 
 ## 4. Hạn chế và bước tiếp theo
 
@@ -60,7 +60,7 @@ Kết quả chi tiết và confusion matrix được lưu ở [`test_weather_yol
 
 ## 5. Gói bàn giao
 
-Gói `ce340_week6_real_handoff.zip` đã được nhóm tải và xác nhận đủ **295/295 SHA-256**, không lỗi hoặc thiếu file; gói chứa checkpoint/export batch=1 cho ba baseline và YOLOv5u nano fine-tune 320×320, SSD INT8/header, cấu hình/metric/confusion matrix, calibration subset và checksum. Gói `ce340_week6_test_weather.zip` có đủ bốn tập weather, mỗi tập 329 ảnh (1.316 ảnh tổng). Export YOLO 320×320 có input tĩnh `[1,3,320,320]`; kiểm tra parity số học ONNX đạt. Các artifact gọn để review trong PR gồm [`benchmark_real_summary.csv`](../03_models_benchmark/benchmark_real_summary.csv), [`comparison/benchmark_comparison_report.csv`](../03_models_benchmark/comparison/benchmark_comparison_report.csv), [`traffic_sign_model_int8.json`](../04_tinyml_optimization/traffic_sign_model_int8.json) và CSV/confusion matrix weather ở trên. Sơn vẫn cần xác nhận model/ops chạy trên TFLM; firmware hiện chưa có YOLO decoder, Duy cần đo FPS/RAM/dòng điện và soak test trên bo thật.
+Gói `ce340_week6_real_handoff.zip` đã được nhóm tải và xác nhận đủ **295/295 SHA-256**, không lỗi hoặc thiếu file; gói chứa checkpoint/export batch=1 cho ba baseline và YOLOv5u nano fine-tune 320×320, SSD INT8/header, cấu hình/metric/confusion matrix, calibration subset và checksum. Gói `ce340_week6_test_weather.zip` có đủ bốn tập weather, mỗi tập 329 ảnh (1.316 ảnh tổng). Export YOLO 320×320 có input tĩnh `[1,3,320,320]`; kiểm tra parity số học ONNX đạt. Các artifact gọn để review trong PR gồm [`benchmark_real_summary.csv`](../03_models_benchmark/week6_detection/benchmark_real_summary.csv), [`comparison/benchmark_comparison_report.csv`](../03_models_benchmark/comparison/benchmark_comparison_report.csv), [`traffic_sign_model_int8.json`](../04_tinyml_optimization/traffic_sign_model_int8.json) và CSV/confusion matrix weather ở trên. Sơn vẫn cần xác nhận model/ops chạy trên TFLM; firmware hiện chưa có YOLO decoder, Duy cần đo FPS/RAM/dòng điện và soak test trên bo thật.
 
 ## 6. Nội dung cập nhật nhóm có thể gửi
 

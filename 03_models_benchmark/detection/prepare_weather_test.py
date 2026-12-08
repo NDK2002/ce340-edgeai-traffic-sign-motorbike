@@ -36,7 +36,7 @@ def main():
     # augment_weather.py accepts one flat input directory; current dataset v2 follows this layout.
     if len({p.parent for p in sources}) != 1 or len({_label_path(p).parent for p in sources}) != 1:
         raise ValueError("Weather generation expects one flat test image/label directory")
-    script = Path(__file__).resolve().parents[1] / "02_augmentation/augment_weather.py"
+    script = Path(__file__).resolve().parents[2] / "02_augmentation/augment_weather.py"
     for scenario in ("rain", "motion_blur", "occlusion", "night"):
         output = args.output.resolve() / scenario
         subprocess.run([sys.executable, str(script), "--images", str(sources[0].parent),

@@ -1,7 +1,7 @@
 # PHÂN TÍCH CA KHÓ TRÊN 4 TẬP KIỂM THỬ THỜI TIẾT — CE340 ([K3])
 
 - Phụ trách: Nguyễn Duy Khang (`26410055`) — cập nhật 06/12/2026
-- Nguồn số liệu: gói bàn giao `Week6_T5_T6` của Phạm Thành Trung (`ce340_week6_real_handoff.zip` → `week6_real_outputs/test-baselines/`, `comparison/`; `ce340_week6_test_weather.zip`) và kết quả bổ sung PR #15 trong `03_models_benchmark/test_weather_yolov5u_nano_320ft.csv`.
+- Nguồn số liệu: gói bàn giao `Week6_T5_T6` của Phạm Thành Trung (`ce340_week6_real_handoff.zip` → `week6_real_outputs/test-baselines/`, `comparison/`; `ce340_week6_test_weather.zip`) và kết quả bổ sung PR #15 trong `03_models_benchmark/week6_detection/test_weather_yolov5u_nano_320ft.csv`.
 - Mô hình phân tích ban đầu: `YOLOv8n` và `YOLOv5u nano` (160×160, 50 epoch); PR #15 đã bổ sung đủ 4 weather set cho `YOLOv5u-nano 320ft` (mAP@0.5 test clean 34,90%). `MobileNetV2-SSD` chỉ đạt 1,2% – 2,6% mAP@0.5 trên các tập, nên chênh lệch giữa các kịch bản nằm trong mức nhiễu và không được dùng để rút ra kết luận.
 
 ## 1. Tập kiểm thử thời tiết
@@ -39,7 +39,7 @@ PR #15 đã chạy checkpoint 320×320 trên cùng các test set, mỗi weather 
 | occlusion   |    0,3460 | 0,1902 | 0,2348 |  21,29% |       10,84% |
 | night       |    0,4810 | 0,0904 | 0,1460 |  16,34% |       10,42% |
 
-Nguồn: [`test_weather_yolov5u_nano_320ft.csv`](../03_models_benchmark/test_weather_yolov5u_nano_320ft.csv). Kết quả này mở rộng benchmark, nhưng không thay đổi kết luận về thời tiết thật vì dữ liệu vẫn là tổng hợp.
+Nguồn: [`test_weather_yolov5u_nano_320ft.csv`](../03_models_benchmark/week6_detection/test_weather_yolov5u_nano_320ft.csv). Kết quả này mở rộng benchmark, nhưng không thay đổi kết luận về thời tiết thật vì dữ liệu vẫn là tổng hợp.
 
 Thứ tự độ khó giống nhau ở cả 2 mô hình: **night > rain > occlusion > motion_blur**. Night làm mất khoảng một nửa mAP@0.5. Nếu chỉ xét 3 lớp mà mô hình đã nhận khá trên tập clean (`cam_re_trai`, `cam_xe_mo_to`, `toc_do_60`), mức giảm trung bình là:
 

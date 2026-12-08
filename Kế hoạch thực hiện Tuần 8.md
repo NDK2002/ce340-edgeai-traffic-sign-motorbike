@@ -3,7 +3,7 @@
 Môn: **Trí tuệ nhân tạo cho Hệ thống nhúng (CE340.G12.LT.TTNT)** - **Nhóm 007**  
 Mục tiêu tuần: tự chốt phạm vi thực tế 10 lớp + demo ROI 11 lớp INT8 ngay từ tối 08/12 (không chờ xác nhận giảng viên; ghi dự kiến 12 lớp và đưa R.301a, W.209 vào hướng phát triển), dự buổi hướng dẫn cách trình bày báo cáo & slide ngày 09/12 để căn chỉnh định dạng và đăng ký đợt bảo vệ (16/12, 23/12 hoặc 30/12), hoàn thiện tích hợp phần cứng và đóng gói báo cáo/slide/mã nguồn.
 
-Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20cương%20chi%20tiết%20Đồ%20án%20CE340.md) | [Kế hoạch thực hiện Tuần 7.md](./Kế%20hoạch%20thực%20hiện%20Tuần%207.md) | [Kế hoạch cá nhân từng thành viên](./ke_hoach_ca_nhan/README.md) | [README.md](./README.md) | [roi_classifier_report.md](./03_models_benchmark/roi_classifier_report.md) | [roi_localization_plan.md](./05_firmware_esp32s3/traffic_sign_alert/roi_localization_plan.md)
+Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20cương%20chi%20tiết%20Đồ%20án%20CE340.md) | [Kế hoạch thực hiện Tuần 7.md](./Kế%20hoạch%20thực%20hiện%20Tuần%207.md) | [Kế hoạch cá nhân từng thành viên](./ke_hoach_ca_nhan/README.md) | [README.md](./README.md) | [roi_classifier_report.md](./03_models_benchmark/roi_classifier/roi_classifier_report.md) | [roi_localization_plan.md](./05_firmware_esp32s3/traffic_sign_alert/roi_localization_plan.md)
 
 ## 1. Điểm xuất phát và nguyên tắc tuần 8
 

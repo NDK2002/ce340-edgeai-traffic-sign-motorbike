@@ -42,7 +42,7 @@ Ngưỡng chung không đạt đồng thời hai giới hạn đề xuất trên
 ## Bàn giao và bước tiếp theo
 
 - Gói `runs/week7_roi_speed_candidate_20261206/week7_roi_speed_candidate.zip` là **ứng viên FP32 để review**, không ghi đè gói tham chiếu trước. Có Keras/SavedModel batch 1, mapping lớp, calibration chỉ từ train và số liệu các thử nghiệm.
-- Giữ các báo cáo tham chiếu `roi_classifier_report.md` / `roi_classifier_metrics.json`; kết quả mới nằm ở `roi_speed_candidate_metrics.json`, `roi_speed_confidence_analysis.json` và CSV liên quan.
+- Giữ các báo cáo tham chiếu `roi_classifier/roi_classifier_report.md` / `roi_classifier/roi_classifier_metrics.json`; kết quả mới nằm ở `roi_speed_candidate_metrics.json`, `roi_speed_confidence_analysis.json` và CSV liên quan trong cùng thư mục `roi_experiments/speed_curriculum/`.
 - Cần đánh giá lại ngưỡng bằng **model INT8** và ảnh camera OV3660 thật. Chưa có dữ liệu này, chưa lượng tử hóa và chưa đo trên bo.
 - Lớp 5 vẫn không có mẫu; lớp 10 gốc chỉ có 18 ảnh train và không có val/test. Ảnh tăng cường không tạo ra bằng chứng độc lập cho các lớp này.
 - Tự tìm vị trí/cắt biển vẫn là bước riêng của luồng camera; cải thiện phân loại crop không chứng minh khả năng nhận diện toàn khung hình.

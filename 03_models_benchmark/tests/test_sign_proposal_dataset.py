@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-MODULE = Path(__file__).resolve().parents[1]/'prepare_sign_proposal_dataset.py'
+MODULE = Path(__file__).resolve().parents[1]/'roi'/'prepare_sign_proposal_dataset.py'
 spec = importlib.util.spec_from_file_location('prepare_sign_proposal_dataset', MODULE)
 builder = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builder)

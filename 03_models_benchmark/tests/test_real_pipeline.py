@@ -10,7 +10,7 @@ from PIL import Image
 import pytest
 import yaml
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "detection"))
 from dataset_audit import audit_dataset
 from detection_metrics import calculate_metrics, match_class
 from inference_benchmark import _runtime_device, quantize_tensor, dequantize_tensor

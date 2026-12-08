@@ -9,7 +9,7 @@
 
 ## Đo riêng bước tìm vùng biển
 
-Đo bằng chính header C++ của firmware qua `host_tests/roi_proposals_runner.cpp`, với `03_models_benchmark/evaluate_roi_proposals.py`. Ảnh toàn cảnh Dataset v2 resize 640×480 để mô phỏng kích thước VGA; đây không phải luồng camera thật và cách resize này có thể khác camera.
+Đo bằng chính header C++ của firmware qua `host_tests/roi_proposals_runner.cpp`, với `03_models_benchmark/roi/evaluate_roi_proposals.py`. Ảnh toàn cảnh Dataset v2 resize 640×480 để mô phỏng kích thước VGA; đây không phải luồng camera thật và cách resize này có thể khác camera.
 
 | Validation | Giá trị |
 |---|---:|
@@ -22,7 +22,7 @@
 
 Định nghĩa **crop dùng được**: chứa ít nhất 80% diện tích bbox nhãn và diện tích crop không vượt 4 lần bbox nhãn. Đây là tiêu chí đề xuất để tránh tính một vùng nền rất lớn là đã cắt đúng biển. Mốc cố định 0,70% dùng cùng tiêu chí này; **không phải accuracy 0,70% của firmware**. Không lấy recall proposal hay accuracy ảnh crop để gọi là độ chính xác toàn hệ thống.
 
-Nguyên nhân quan sát được: vùng màu của quần áo, xe, cây/biển quảng cáo chiếm các ứng viên đầu; biển nhỏ chỉ còn vài ô khi quét 160×120; vòng màu mờ/bị che dễ đứt. Kết quả lưu trong `03_models_benchmark/roi_proposal_metrics_val.json` và CSV theo từng biển.
+Nguyên nhân quan sát được: vùng màu của quần áo, xe, cây/biển quảng cáo chiếm các ứng viên đầu; biển nhỏ chỉ còn vài ô khi quét 160×120; vòng màu mờ/bị che dễ đứt. Kết quả lưu trong `03_models_benchmark/roi_localization/roi_proposal_metrics_val.json` và CSV theo từng biển (`roi_proposal_per_sign_val.csv`).
 
 ## Giải pháp đề xuất cho tự định vị biển
 
@@ -34,7 +34,7 @@ Luồng mục tiêu: **camera → detector nhỏ định vị biển → cắt v
 4. Sau khi detector đạt recall phù hợp trên validation, đánh giá classifier trên **crop detector tạo ra**, không chỉ crop từ nhãn. Có thể phải bổ sung crop lỗi và nền từ train để huấn luyện lại classifier; không đưa crop val/test vào train.
 5. Đo tổng thời gian `camera + detector + crop + classifier + quyết định`, Tensor Arena/PSRAM, dòng mA và soak 30 phút. Hai model có thể vượt ngân sách độ trễ; nếu vậy so detector 10 lớp chạy một lần với luồng hai bước và chọn theo số đo.
 
-Đã chuẩn bị dữ liệu định vị một lớp tại `01_dataset/processed/sign_localizer/` bằng `03_models_benchmark/prepare_sign_proposal_dataset.py`: train 2.307 ảnh / 2.920 bbox, val 659 / 852, test 329 / 423. ID 0..11 được gộp thành `traffic_sign=0`; giữ ảnh âm tính. Đã kiểm tra SHA256 không có ảnh giống hệt qua các split, nhưng điều này không thay thế kiểm tra nhóm video của Dataset v2. **Chuẩn bị dataset không có nghĩa đã train detector.**
+Đã chuẩn bị dữ liệu định vị một lớp tại `01_dataset/processed/sign_localizer/` bằng `03_models_benchmark/roi/prepare_sign_proposal_dataset.py`: train 2.307 ảnh / 2.920 bbox, val 659 / 852, test 329 / 423. ID 0..11 được gộp thành `traffic_sign=0`; giữ ảnh âm tính. Đã kiểm tra SHA256 không có ảnh giống hệt qua các split, nhưng điều này không thay thế kiểm tra nhóm video của Dataset v2. **Chuẩn bị dataset không có nghĩa đã train detector.**
 
 ## Phân công cần nhóm chốt
 
@@ -51,7 +51,7 @@ Chỉ dùng để đo/so sánh, không tuyên bố đã giải quyết tự tìm
 
 ```sh
 g++ -std=c++11 -O2 -Wall -Wextra 05_firmware_esp32s3/traffic_sign_alert/host_tests/roi_proposals_runner.cpp -o runs/roi_proposals_runner
-python 03_models_benchmark/evaluate_roi_proposals.py --runner runs/roi_proposals_runner --split val
+python 03_models_benchmark/roi/evaluate_roi_proposals.py --runner runs/roi_proposals_runner --split val
 ```
 
 Windows có thể dùng đuôi `.exe`; MinGW cũ cần thư mục `bin` trong PATH. Header chạy được với C++11; các host test decoder cũ của repo cần thư viện chuẩn C++17 đầy đủ.

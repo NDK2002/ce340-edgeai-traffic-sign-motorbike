@@ -18,7 +18,7 @@
 | **P0** | `[T9]-1` | **09–10/12** | Train lại **ROI Classifier 11 lớp** trên `ce340_roi_cls_v2` & đóng gói bàn giao cho Sơn | **Phần train & đóng gói: Không chờ ai — làm ngay** (`ce340_roi_cls_v2` đã có sẵn từ PR #18).<br>**Chỉ bước tách điểm riêng `P.104`: chờ Khang** gửi danh sách ảnh `P.104` ở `val/test` (Issue #19, `09–10/12`). | **Sơn** (`[S8]` bị chặn 100% đến khi có `saved_model/` 11 lớp), **Duy** (gián tiếp chờ Sơn), **Khang** (`[K5]-3`) & **Hôn** (Bảng 4.1) | Train `MobileNetV2` (`128×128`, `alpha=0.50`, có thể thử thêm `alpha=0.35` / `96×96` dự phòng tốc độ) bằng `train_roi_classifier.py` (**không `--warm-start`** từ bản 13 lớp `v1`). Thử `augment_roi_backgrounds.py` (chỉ từ `train`); báo cáo riêng điểm trên ảnh **`P.104`**. Đóng gói bằng `package_roi_handoff.py` tạo `mobilenetv2_roi_cls.keras`, `saved_model/` (`batch=1`, input `[-1,1]`, output `[1,11]`), `calibration/` (`150` crop từ `train`), `classes.txt`, `SHA256SUMS.txt` & metrics val/test. |
 | **P1** | `[T9]-2` | **10–11/12** | Chốt trạng thái **YOLO `640×640`** (`[T7]`, Nhánh A — làm sau khi xong ROI 11 lớp) | **Không chờ thầy — tự làm sau khi giao xong `[T9]-1` cho Sơn.** Nếu còn quota GPU Colab & kịp trước `11/12` thì chạy/eval `640×640`; nếu không kịp, khóa mốc GPU tại `YOLOv5u-nano 320ft` | **Hôn** (điền hoặc đóng ô `[CẬP NHẬT]` ở Bảng 4.1 & Slide 10) | Nếu chạy `YOLO 640`: train/evaluate `YOLOv5u-nano` hoặc `YOLOv8n` ở `imgsz=640` (`erasing=0.0, fliplr=0.0, flipud=0.0, cos_lr=True, scale=0.25`, trộn thời tiết) trên clean + 4 tập thời tiết bằng `conf` chọn trên val, xuất CSV & confusion matrix. Nếu khóa scope tại `320ft`: ghi rõ lý do ưu tiên ROI/bo thật với Hôn. |
 | **P1** | `[T9]-3` | **10–12/12** *(Cổng kỹ thuật)* | Đánh giá giới hạn **tự định vị** & tập camera `OV3660` độc lập *(tùy chọn)* | **Không chờ thầy.** Phần test tập `OV3660` **chờ Khang/Duy** (nếu thu thêm); phần tương thích runtime trên bo phối hợp **Duy** | **Hôn & Duy** (chốt cổng `12/12` để khóa kịch bản demo) | Chỉ đưa detector 1 lớp (`01_dataset/processed/sign_localizer/` hoặc `ESPDet-Pico`) vào demo nếu đạt đồng thời validation và `< 150 ms` trên chip. Nếu có tập `OV3660` mới, đánh giá bằng ngưỡng đóng băng từ val. Nếu chưa đạt, cùng Duy khóa demo ROI vùng kiểm soát + log `CSV,alert`. |
-| **P2** | `[T9]-4` | **13–14/12** | Chốt toàn bộ bảng số liệu AI, confusion matrix & giới hạn mô hình cho Báo cáo/Slide | **Không chờ ai** sau khi chính Trung xong `[T9]-1..3` (riêng số đo sai lệch INT8 đối chiếu cùng **Sơn** `11–12/12`) | **Hôn** (cập nhật Bảng 4.1, Mục 4–5 Báo cáo & Slide 10) & **Khang** (`[K5]-3`) | Cập nhật `03_models_benchmark/roi_classifier_report.md`, `roi_classifier_metrics.json`, `benchmark_real_summary.csv` (hoặc CSV đối chứng mới); ghi rõ split, số mẫu, `conf`, lưu ý test tái sử dụng; pass `pytest 03_models_benchmark/tests`; diễn tập & bảo vệ. |
+| **P2** | `[T9]-4` | **13–14/12** | Chốt toàn bộ bảng số liệu AI, confusion matrix & giới hạn mô hình cho Báo cáo/Slide | **Không chờ ai** sau khi chính Trung xong `[T9]-1..3` (riêng số đo sai lệch INT8 đối chiếu cùng **Sơn** `11–12/12`) | **Hôn** (cập nhật Bảng 4.1, Mục 4–5 Báo cáo & Slide 10) & **Khang** (`[K5]-3`) | Cập nhật `03_models_benchmark/roi_classifier/roi_classifier_report.md`, `roi_classifier/roi_classifier_metrics.json`, `week6_detection/benchmark_real_summary.csv` (hoặc CSV đối chứng mới); ghi rõ split, số mẫu, `conf`, lưu ý test tái sử dụng; pass `pytest 03_models_benchmark/tests`; diễn tập & bảo vệ. |
 
 ---
 
@@ -39,12 +39,12 @@
 
 ```powershell
 # 1. (Tùy chọn) Tạo bản ghép nền chỉ từ train của ce340_roi_cls_v2 (script tự đọc classes.txt 11 lớp)
-python 03_models_benchmark/augment_roi_backgrounds.py `
+python 03_models_benchmark/roi/augment_roi_backgrounds.py `
   --dataset ce340_roi_cls_v2 `
   --output 01_dataset/processed/roi_context_v2
 
 # 2. Train ROI Classifier 11 lớp (KHÔNG dùng --warm-start từ checkpoint 13 lớp v1!)
-python 03_models_benchmark/train_roi_classifier.py `
+python 03_models_benchmark/roi/train_roi_classifier.py `
   --dataset 01_dataset/processed/roi_context_v2 `
   --alpha 0.5 --imgsz 128 `
   --head-epochs 12 --fine-tune-epochs 16 --fine-tune-layers 90 --fine-tune-lr 0.00002 `
@@ -55,7 +55,7 @@ python 03_models_benchmark/train_roi_classifier.py `
 # --alpha 0.35 --imgsz 96 --output runs/roi_v2_a035_96
 
 # 3. Đóng gói handoff chuẩn (tự kiểm tra split SHA256, xuất saved_model batch=1 + calibration 150 ảnh train)
-python 03_models_benchmark/package_roi_handoff.py `
+python 03_models_benchmark/roi/package_roi_handoff.py `
   --candidates runs/roi_v2_a050_128 `
   --dataset ce340_roi_cls_v2 `
   --output runs/week8_roi_v2_handoff

@@ -3,7 +3,7 @@
 //
 // Hai loại model được nhận tự động theo shape đầu ra (detect_layout):
 //   - Classifier (đề xuất P1): 1 đầu ra [1, N], N = 10 lớp biển, hoặc 11 nếu có lớp nền "không phải biển".
-//   - MobileNetV2-SSD (03_models_benchmark/mobilenetv2_ssd.py): 2 đầu ra [1, A, 11] logits lớp và
+//   - MobileNetV2-SSD (03_models_benchmark/detection/mobilenetv2_ssd.py): 2 đầu ra [1, A, 11] logits lớp và
 //     [1, A, 4] offset khung. Lớp cuối (10) là nền. Anchor sinh y hệt build_anchors() trong Python.
 // Thứ tự 2 đầu ra SSD đổi giữa các lần export, nên nhận theo chiều cuối (11 hay 4), không theo thứ tự.
 #pragma once

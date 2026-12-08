@@ -1,6 +1,6 @@
 """Sinh dữ liệu đối chiếu cho host_tests/test_model_output.cpp.
 
-Lấy shape 6 feature map từ model Keras thật (03_models_benchmark/mobilenetv2_ssd.py), sinh anchor bằng
+Lấy shape 6 feature map từ model Keras thật (03_models_benchmark/detection/mobilenetv2_ssd.py), sinh anchor bằng
 build_anchors() của dự án, tạo đầu ra INT8 giả lập có 1 biển được cài sẵn, rồi giải mã bằng numpy theo
 đúng công thức _decode_predictions(). File C header đầu ra là kết quả tham chiếu cho bản giải mã C++.
 
@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO / "03_models_benchmark"))
+sys.path.insert(0, str(REPO / "03_models_benchmark/detection"))
 import mobilenetv2_ssd as ssd  # noqa: E402
 
 NUM_CLASSES = 10  # số lớp biển trong 01_dataset/classes.yaml (SSD thêm 1 lớp nền ở cuối)

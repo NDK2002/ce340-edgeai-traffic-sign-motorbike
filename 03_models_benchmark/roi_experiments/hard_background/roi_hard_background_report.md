@@ -53,8 +53,8 @@ Giảm nhầm nền nhưng bỏ sót nhiều hơn và giảm điểm tổng: **k
 Tạo lại phần nền bổ sung (dùng output mới; cần dữ liệu train và checkpoint tham chiếu):
 
 ```sh
-python 03_models_benchmark/mine_roi_hard_negatives.py --output 01_dataset/processed/roi_hard_background_repeat --exclude-review-csv 03_models_benchmark/roi_hard_background_exclusions.csv
-python 03_models_benchmark/train_roi_classifier.py --dataset 01_dataset/processed/roi_hard_background_repeat --alpha 0.5 --imgsz 128 --warm-start runs/roi_classifier_context_balanced/best.keras --head-epochs 0 --fine-tune-epochs 12 --fine-tune-layers 90 --fine-tune-lr 0.000005 --class-weight-power 0.25 --selection-confidence 0.6 --output runs/roi_hard_background_repeat
+python 03_models_benchmark/roi/mine_roi_hard_negatives.py --output 01_dataset/processed/roi_hard_background_repeat --exclude-review-csv 03_models_benchmark/roi_experiments/hard_background/roi_hard_background_exclusions.csv
+python 03_models_benchmark/roi/train_roi_classifier.py --dataset 01_dataset/processed/roi_hard_background_repeat --alpha 0.5 --imgsz 128 --warm-start runs/roi_classifier_context_balanced/best.keras --head-epochs 0 --fine-tune-epochs 12 --fine-tune-layers 90 --fine-tune-lr 0.000005 --class-weight-power 0.25 --selection-confidence 0.6 --output runs/roi_hard_background_repeat
 ```
 
 Danh sách loại thủ công gắn với thứ tự ứng viên của đúng dữ liệu/model trong lần này; nếu đổi đầu vào, cần rà lại ảnh thay vì dùng mù danh sách cũ.

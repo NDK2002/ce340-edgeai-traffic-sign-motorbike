@@ -8,7 +8,7 @@ import shutil
 import sys
 import zipfile
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 BASE=ROOT/'03_models_benchmark/runs/week6'
 DELIVERY=BASE/'delivery'
 
@@ -99,9 +99,11 @@ def main():
     summary.write_text('\n'.join(lines)+'\n',encoding='utf-8')
     source=[ROOT/'requirements.txt',ROOT/'.gitignore',ROOT/'01_dataset/classes.yaml',
             ROOT/'02_augmentation/augment_weather.py',ROOT/'04_tinyml_optimization/quantize_real_model.py']
-    source+=list((ROOT/'03_models_benchmark').glob('*.py'))
+    source+=[ROOT/'03_models_benchmark/__init__.py']
+    source+=list((ROOT/'03_models_benchmark/detection').glob('*.py'))
+    source+=list((ROOT/'03_models_benchmark/roi').glob('*.py'))
     source+=list((ROOT/'03_models_benchmark/tests').glob('*.py'))
-    source+=[ROOT/'03_models_benchmark/README.md',ROOT/'03_models_benchmark/week6_real_training.ipynb']
+    source+=[ROOT/'03_models_benchmark/README.md',ROOT/'03_models_benchmark/week6_detection/week6_real_training.ipynb']
     if (ROOT/'04_tinyml_optimization/README.md').is_file(): source.append(ROOT/'04_tinyml_optimization/README.md')
     archive([(p,p.relative_to(ROOT).as_posix()) for p in source],DELIVERY/'week6_training_code.zip')
     entries=[]

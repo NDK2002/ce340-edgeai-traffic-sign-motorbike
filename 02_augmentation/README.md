@@ -3,7 +3,8 @@
 - Phụ trách chính: Nguyễn Duy Khang (`[K2]`)
 - Các file chính:
   - `augment_weather.py`: 4 kịch bản `Albumentations 2.x` với `BboxParams(format='yolo', label_fields=['class_labels'], min_visibility=0.4)`
-  - `preview_samples/`: 20 ảnh vẽ bounding box kiểm chứng và `_grid_overview.jpg` (cột: gốc | mưa | mờ | che | đêm)
+  - `preview_samples/`: 20 ảnh vẽ bounding box kiểm chứng và `_grid_overview.jpg` (cột: gốc | mưa | mờ | che | đêm) theo danh mục **10 lớp** hiện hành (lưu ý ảnh nền `mock_01..05.jpg` vẫn là hình khối giả lập Tuần 4 nên ký hiệu số/hình trên ảnh gốc giữ nguyên theo `01_dataset/mock_assets/README.md`)
+  - `preview_samples/old/`: bản lưu lịch sử 21 ảnh preview theo danh mục **12 lớp cũ** (PR #5, `19/11/2026`; không bị ghi đè khi chạy lại `--preview` vì script chỉ xóa `*.jpg` ở cấp gốc `preview_samples/`)
   - `tests/test_augment_weather.py`
 
 ## Các kịch bản thời tiết

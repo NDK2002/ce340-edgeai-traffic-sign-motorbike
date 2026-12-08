@@ -11,7 +11,7 @@ from unittest.mock import patch
 import cv2
 import numpy as np
 
-MODULE=Path(__file__).resolve().parents[1]/'augment_roi_backgrounds.py'
+MODULE=Path(__file__).resolve().parents[1]/'roi'/'augment_roi_backgrounds.py'
 spec=importlib.util.spec_from_file_location('augment_roi_backgrounds',MODULE)
 aug=importlib.util.module_from_spec(spec);spec.loader.exec_module(aug)
 

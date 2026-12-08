@@ -1,7 +1,7 @@
 """Train CE340 traffic-sign baselines with Ultralytics YOLO or TensorFlow SSD.
 
 Run from the repository root, for example:
-    python 03_models_benchmark/train_baseline.py --data 01_dataset/mock_assets/data_mock.yaml \
+    python 03_models_benchmark/detection/train_baseline.py --data 01_dataset/mock_assets/data_mock.yaml \
         --model yolov8n --imgsz 160 --epochs 3 --batch 4 --device cpu --export onnx
 """
 
@@ -17,7 +17,7 @@ from typing import Any
 import yaml
 
 
-SCRIPT_DIR = Path(__file__).resolve().parent
+BENCHMARK_DIR = Path(__file__).resolve().parents[1]
 MODEL_WEIGHTS = {
     "yolov8n": "yolov8n.pt",
     # Ultralytics' maintained YOLOv5 implementation is the anchor-free YOLOv5u
@@ -58,7 +58,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--device", default=None, help="YOLO: ví dụ 0 hoặc cpu; TensorFlow tự chọn thiết bị khả dụng.")
     parser.add_argument("--workers", type=int, default=0, help="Mặc định 0 để chạy ổn định trên Windows.")
     parser.add_argument("--cache", choices=("none", "ram", "disk"), default="none", help="YOLO image cache.")
-    parser.add_argument("--project", type=Path, default=SCRIPT_DIR / "runs")
+    parser.add_argument("--project", type=Path, default=BENCHMARK_DIR / "runs")
     parser.add_argument("--name", help="Tên thư mục kết quả; mặc định tự tạo theo model và kích thước ảnh.")
     parser.add_argument("--export", choices=("none", "onnx", "saved_model", "both"), default="none")
     parser.add_argument("--exist-ok", action="store_true", help="YOLO only: ghi vào run có sẵn; MobileNet cần --name mới.")

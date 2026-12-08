@@ -31,7 +31,7 @@ Keras Model (.keras / SavedModel, TF_USE_LEGACY_KERAS=1)
   -> model_int8.tflite -> model_int8.h (alignas(16))
 ```
 
-Quy ước theo `03_models_benchmark/mobilenetv2_ssd.py`:
+Quy ước theo `03_models_benchmark/detection/mobilenetv2_ssd.py`:
 1. Đặt `os.environ["TF_USE_LEGACY_KERAS"] = "1"` trước khi `import tensorflow as tf` để dùng Keras 2 API tương thích `tfmot`.
 2. Dải chuẩn hóa `representative_dataset` cho `MobileNetV2-SSD` là RGB float32 thuộc `[-1, 1]` (`(img / 127.5) - 1.0`), không dùng `[0, 1]`.
 3. Đầu ra `MobileNetV2-SSD` (160x160) gồm 2 tensor: `class_logits (1, 3752, 13)` và `box_offsets (1, 3752, 4)`. Bước giải mã anchor và NMS thực hiện ngoài đồ thị bằng C++.
