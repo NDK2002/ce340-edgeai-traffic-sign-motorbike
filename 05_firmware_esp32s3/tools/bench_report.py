@@ -120,7 +120,11 @@ def report(run, idx, total):
     if run["pipeline"]:
         rows = [[r["model"], r["cfg"], r["frame"], r["roi"], num(r["capture_ms"]), num(r["preproc_ms"]),
                  num(r["invoke_ms"]), num(r["total_ms"]), num(r["fps"])] for r in run["pipeline"]]
-        best = max(run["pipeline"], key=lambda r: num(r["fps"], 0))
+        for r in run["pipeline"]:
+            latency = num(r["total_ms"])
+            if not math.isfinite(latency) or latency <= 0:
+                raise ValueError(f"Pipeline {r['cfg']}: total_ms không hợp lệ: {r['total_ms']!r}")
+        best = min(run["pipeline"], key=lambda r: num(r["total_ms"]))
         md += ["## Pipeline đầu-cuối (chụp → cắt ROI + resize → Invoke → argmax)", ""]
         md.append(table(["Model", "Phương án", "Frame", "Vùng cắt", "Chụp (ms)", "Tiền xử lý (ms)", "Invoke (ms)",
                          "Tổng (ms)", "FPS"], rows))

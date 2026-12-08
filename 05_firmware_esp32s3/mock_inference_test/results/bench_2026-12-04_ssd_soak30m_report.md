@@ -38,7 +38,7 @@ Ghi tuần tự 512 KB: 1646.6 KB/s.
 | traffic_sign_int8 | C_vga_roi160 | VGA | 160x160 | 0.0 | 6.4 | 809.5 | 815.9 | 1.2 |
 | traffic_sign_int8 | C2_vga_roi320 | VGA | 320x320 | 0.0 | 6.8 | 809.5 | 816.4 | 1.2 |
 
-Nhanh nhất: **A_qvga_full** - 1.3 FPS (767.9 ms/khung).
+Nhanh nhất: **B_qvga_roi160** - 1.3 FPS (767.1 ms/khung).
 
 ## Soak (chạy liên tục)
 
@@ -53,4 +53,3 @@ Nhanh nhất: **A_qvga_full** - 1.3 FPS (767.9 ms/khung).
 ![pipeline_breakdown](charts_2026-12-04_ssd/pipeline_breakdown.png)
 
 ![soak](charts_2026-12-04_ssd/soak.png)
-

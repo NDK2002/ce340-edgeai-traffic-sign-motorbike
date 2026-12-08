@@ -1,13 +1,13 @@
 # Kế hoạch thực hiện Đồ án Tuần 7 (02/12 - 08/12/2026)
 
 Môn: **Trí tuệ nhân tạo cho Hệ thống nhúng (CE340.G12.LT.TTNT)** - **Nhóm 007**  
-Trạng thái (cập nhật 07/12/2026): Đã tiếp nhận và kiểm tra toàn vẹn gói bàn giao `Week6_T5_T6` (295/295 SHA256); PR #15, PR #16 và các hạng mục dữ liệu `[K3]`, `[K4]` đã merge. ROI Classifier tham chiếu đạt val 86,75% Top-1 / 83,35% Macro-F1; test 80,00% / 77,76% trên crop, chưa đạt mục tiêu 85%. PR #17 bổ sung kết quả `[D6]`: SSD INT8 chạy trên ESP32-S3, pipeline B khoảng 767 ms/khung, 1,3 FPS và soak 30 phút không ghi nhận lỗi/reset; chưa đo mA. Chưa có minh chứng trong repo cho YOLO 640, Full INT8 của ROI Classifier, kết quả classifier trên bo hoặc Pareto pruning; các việc này vẫn mở.
+Trạng thái (cập nhật 08/12/2026): Đã tiếp nhận và kiểm tra toàn vẹn gói bàn giao `Week6_T5_T6` (295/295 SHA256); PR #15, PR #16, PR #17, PR #18 và các hạng mục dữ liệu `[K3]`, `[K4]` đã merge. ROI Classifier tham chiếu (13 lớp trên `v1`) đạt val 86,75% Top-1 / 83,35% Macro-F1; test 80,00% / 77,76% trên crop, chưa đạt mục tiêu 85% và cần train lại bản 11 lớp trên `ce340_roi_cls_v2`. PR #17 bổ sung kết quả `[D6]`: SSD INT8 chạy trên ESP32-S3, pipeline B khoảng 767 ms/khung, 1,3 FPS và soak 30 phút không ghi nhận lỗi/reset; chưa đo mA. `Báo cáo Tuần 7 CE340.docx` đã được cập nhật số liệu xác nhận đến 08/12 (cần xuất PDF nộp). Chưa có minh chứng trong repo cho YOLO 640, bản ROI Classifier 11 lớp, Full INT8 của ROI Classifier, kết quả classifier trên bo hoặc Pareto pruning; các việc này chuyển tiếp sang Tuần 8.
 
 Cập nhật 06/12/2026 (chốt danh mục lớp): bỏ lớp `R.301a` (đi thẳng, 0 mẫu) và `W.209` (đèn tín hiệu, 18 biển từ 1 cảnh, val/test trống) → **10 lớp biển**, đánh số lại `0..9` trong `01_dataset/classes.yaml`; giữ `P.111` trong lớp 4 `cam_xe_mo_to` cùng `P.104`. Đã dựng lại **Dataset v3** (3.275 ảnh) và **ROI Crop v2** (`ce340_roi_cls_v2.zip`, 11 lớp = 10 biển + `10_background`); firmware đổi sang 10 lớp. Các việc `[T8]`, `[S7]`, `[D7]` dùng đầu ra **`[1, 11]`**.
 
 Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20cương%20chi%20tiết%20Đồ%20án%20CE340.md) | [Kế hoạch thực hiện Tuần 6.md](./Kế%20hoạch%20thực%20hiện%20Tuần%206.md) | [dataset_summary.md](./01_dataset/dataset_summary.md) | [quantization_tradeoff_report.md](./04_tinyml_optimization/quantization_tradeoff_report.md) | [bom_and_hardware_specs.md](./05_firmware_esp32s3/bom_and_hardware_specs.md) | [Issue #11](https://github.com/mrkiss-it/ce340-edgeai-traffic-sign-motorbike/issues/11)
 
-## Cập nhật tiến độ đến 07/12/2026
+## Cập nhật tiến độ đến 08/12/2026
 
 Trạng thái dưới đây dựa trên nội dung đang có trong repo; thiếu artefact chỉ có nghĩa là **chưa có minh chứng được đồng bộ**, không khẳng định nhóm chưa làm trên Drive hoặc thiết bị khác.
 
@@ -19,7 +19,7 @@ Trạng thái dưới đây dựa trên nội dung đang có trong repo; thiếu
 | YOLO 640 `[T7]` | Chưa thấy checkpoint, benchmark clean/weather hoặc kết quả trong repo; chưa thể xác nhận hoàn thành. |
 | TinyML `[S5][S6][S7]` | Có metadata SSD INT8 và script pruning; log `[D6]` ghi nhận SSD chạy trên bo nhưng metadata `tflm_device_verified` vẫn là `false` và cần đối chiếu/cập nhật. Bảng Pareto còn `*TBD*`; chưa có artefact classifier INT8. |
 | Bo thật `[D6][D7]` | `[D6]` đã có log model SSD thật và soak 30 phút trên ESP32-S3 ([`d6_2026-12-04_ssd.md`](./05_firmware_esp32s3/mock_inference_test/results/d6_2026-12-04_ssd.md)): 1,3 FPS, không đạt < 150 ms. Chưa có kết quả classifier `[D7]`. |
-| Báo cáo Tuần 7 | File Word hiện là bản nháp có chỗ giữ chỗ `[CẬP NHẬT TUẦN 7]`; chưa có bản hoàn chỉnh/PDF hoặc minh chứng đã nộp. Cần thay các câu dự kiến bằng kết quả thực tế trước khi nộp. |
+| Báo cáo Tuần 7 | Đã cập nhật `06_reports_slides/Báo cáo Tuần 7 CE340.docx` ngày 08/12/2026 với số liệu thực tế (`[T6-PR]`, `[K3]`, `[K4]`, Dataset v3/ROI v2, `[T8]` ROI v1, `[D6]` SSD INT8 + soak 30 phút) và ghi rõ các mục chưa đo/chuyển Tuần 8; cần xuất PDF và xác nhận nộp đúng hạn. |
 
 **Ưu tiên còn lại trước hạn 08/12:** đồng bộ kết quả thực nghiệm nếu đang lưu ngoài repo; ưu tiên xác nhận một luồng model chạy được trên bo, chốt số liệu TinyML có thể kiểm chứng, rồi sửa báo cáo Tuần 7 theo đúng bằng chứng. Không gộp kết quả classifier trên crop với khả năng tự tìm biển trong toàn khung hình: thử nghiệm định vị bằng màu hiện có chỉ đạt recall proposal 6,69% trên validation và chưa được xác nhận trên camera/bo thật.
 
@@ -69,11 +69,11 @@ flowchart TD
     H9 --> H10
 ```
 
-## II. Ma trận phụ thuộc và tiến độ (cập nhật 07/12/2026)
+## II. Ma trận phụ thuộc và tiến độ (cập nhật 08/12/2026)
 
-| Thành viên | MSSV | Đầu việc làm ngay (02/12 - 04/12) | Đầu việc phụ thuộc (04/12 - 07/12) | Đầu ra cho bước sau | Trạng thái (07/12/2026) |
+| Thành viên | MSSV | Đầu việc làm ngay (02/12 - 04/12) | Đầu việc phụ thuộc (04/12 - 07/12) | Đầu ra cho bước sau | Trạng thái (08/12/2026) |
 | :--- | :---: | :--- | :--- | :--- | :--- |
-| Trần Hoàng Hôn (Trưởng nhóm, ngoại vi) | `26410046` | `[H9]`: rà soát PR Tuần 6 của Trung, dọn tệp `.zip` lớn khỏi repo, đóng Issue cũ | `[H9]`: đối chiếu chéo số liệu thật AI vs TinyML vs Nhúng; `[H10]`: lập Báo cáo Tuần 7 & khung Slide | Bảo đảm `main` sạch, đồng bộ số liệu và sẵn sàng cho buổi hướng dẫn 09/12 | PR #15 đã vào `main`; gói bàn giao Tuần 6 được kiểm tra. Báo cáo Word Tuần 7 còn placeholder; cần hoàn tất sau khi đồng bộ số đo `[D6][S6]` và ghi rõ các hạng mục chưa có minh chứng. |
+| Trần Hoàng Hôn (Trưởng nhóm, ngoại vi) | `26410046` | `[H9]`: rà soát PR Tuần 6 của Trung, dọn tệp `.zip` lớn khỏi repo, đóng Issue cũ | `[H9]`: đối chiếu chéo số liệu thật AI vs TinyML vs Nhúng; `[H10]`: lập Báo cáo Tuần 7 & khung Slide | Bảo đảm `main` sạch, đồng bộ số liệu và sẵn sàng cho buổi hướng dẫn 09/12 | PR #13–#18 đã vào `main`; gói bàn giao Tuần 6 được kiểm tra; đã mở Issue #19 xác minh `P.104`/`P.111`. Đã cập nhật `Báo cáo Tuần 7 CE340.docx` và bảng tiến độ Excel (08/12); cần xuất PDF nộp trước 23h59. |
 | Nguyễn Duy Khang (Dữ liệu và tăng cường ảnh) | `26410055` | `[K3]`: hoàn thiện `weather_test_analysis.md`; `[K4]`: cắt bộ **ROI Crop 13 lớp** từ Dataset v2 + ảnh nền | Rà soát nhãn lớp `cam_quay_dau` và kiểm tra bổ sung lớp 5, lớp 10 (nếu có nguồn sạch) | Cung cấp tập ROI Crop 13 lớp không rò rỉ frame cho `[T8]` | **Đã xong phần chính `[K3]` & `[K4]`:** đã merge PR #14, PR #13 (`38/38` test pass) và bàn giao `ce340_roi_cls_v1.zip` (`6.004` crop `128×128`); lớp 5 vẫn `0` mẫu, lớp 10 có `18` mẫu ở `train`. Ngày 06/12 chốt 10 lớp biển: dựng lại Dataset v3 (3.275 ảnh, 10/10 lớp có mẫu ở cả 3 split) và `ce340_roi_cls_v2` (5.977 crop, 11 lớp). |
 | Phạm Thành Trung (Huấn luyện và benchmark) | `26410141` | `[T6-PR]`: mở PR code/báo cáo Tuần 6 & bổ sung weather cho `320ft`; `[T7]`: chạy YOLO `640×640` | `[T8]`: MobileNetV2 ROI 128×128 `alpha=0.50`, batch 1; thử tăng cường nền/tốc độ chỉ từ train | Cung cấp bảng mAP (`[T7]`) và weights ROI Classifier cho `[S7]` | `[T6-PR]` đã merge; benchmark 320ft đủ 4 weather set (mAP@0.5 16,34–21,29%). `[T8]` có model/report; kết quả test 80,00% / 77,76%, chưa đạt mục tiêu 85%. Thử nghiệm tiếp chưa thay bản tham chiếu; model này là 13 lớp (bộ crop v1), cần train lại 11 lớp trên `ce340_roi_cls_v2`. `[T7]` YOLO 640 chưa có minh chứng trong repo. |
 | Hoàng Cao Sơn (Tối ưu hóa TinyML) | `25730061` | `[S5]`: xác nhận SSD INT8/TFLM; `[S6]`: chạy Pruning 20% - 40% & Pareto trên `mobilenetv2_ssd.keras` thật | `[S7]`: nén Full INT8 ROI Classifier sau `[T8]` | Điền số liệu kiểm chứng vào `quantization_tradeoff_report.md` và bàn giao classifier `.h` cho `[D7]` | `[D6]` đã ghi nhận SSD INT8 chạy trên bo; cần đối chiếu metadata xác minh thiết bị. Chưa thấy kết quả pruning/Pareto hoặc classifier INT8 trong repo. |
@@ -151,8 +151,8 @@ Lịch dưới đây là kế hoạch ban đầu; trạng thái thực tế đư
   - [x] Chốt 10 lớp biển (06/12): Dataset v3 và `ce340_roi_cls_v2` (11 lớp); model ROI 13 lớp ở trên cần train lại trên bộ mới.
 - [ ] **4. Việc còn mở về mô hình (`[T7]`):** chưa có kết quả YOLO 640 clean/weather được đồng bộ để xác nhận.
 - [ ] **5. Quản trị & Báo cáo Tuần 7 (`[H9]`, `[H10]`):**
-  - [ ] Báo cáo Word còn placeholder; cần hoàn thiện, xuất PDF và xác nhận nộp trước hạn 08/12.
-  - [ ] Chưa có minh chứng kiểm tra toàn bộ unit test/build PlatformIO trên phiên bản phát hành cuối.
+  - [x] Đã cập nhật `Báo cáo Tuần 7 CE340.docx` và bảng tiến độ Excel theo số liệu thực tế đến 08/12 (thay thế placeholder, ghi rõ các mục chuyển tiếp Tuần 8).
+  - [ ] Xuất bản PDF Báo cáo Tuần 7, xác nhận nộp trước 23h59 ngày 08/12 và kiểm tra lại toàn bộ unit test/build PlatformIO trên bản phát hành cuối.
 
 ## VI. Rủi ro kỹ thuật và chuyển tiếp sang Tuần 8 - Tuần 9
 
