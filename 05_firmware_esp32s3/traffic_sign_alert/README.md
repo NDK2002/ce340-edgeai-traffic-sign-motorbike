@@ -95,6 +95,8 @@ Khung xanh lá là vùng đầu vào của model; khung đỏ nét đứt (nếu
 ./05_firmware_esp32s3/pio.sh traffic_sign_alert device monitor | tee alert_log.txt
 ```
 
+Env `esp32s3_qvga` chụp QVGA 320×240 (phương án B) thay cho VGA mặc định (phương án C), để so hai phương án trên cùng model: `./05_firmware_esp32s3/pio.sh traffic_sign_alert run -e esp32s3_qvga -t upload`. Dòng `CSV,cfg` đầu log ghi cấu hình đang chạy.
+
 Build đã kiểm chứng: **SUCCESS**, RAM 8,9%, Flash ~577 KB / 6 MB. **Đã chạy thực nghiệm trên bo thật `ESP32-S3-CAM N16R8` ngày 28/11** với model giả (OLED `0x3C` hiển thị màn hình chờ & cảnh báo "CAMERA BI CHE", ~5,6 FPS - xem [kết quả](../mock_inference_test/results/smoke_2026-11-28.md)); chờ `traffic_sign_model_int8.h` thật từ Sơn.
 
 ## Log để đánh giá demo
@@ -107,7 +109,7 @@ Build đã kiểm chứng: **SUCCESS**, RAM 8,9%, Flash ~577 KB / 6 MB. **Đã c
 | `CSV,alert,...` | mỗi lần cảnh báo | `t_ms, class, qcvn, score` |
 | `CSV,blocked,...` | khi camera bị che / hết che | `t_ms, state` |
 
-Khi phát lại video đường phố trước camera (Mục 7.1 file tình huống), đối chiếu thời điểm các dòng `CSV,alert` với các biển có trong video để đếm **báo đúng / bỏ sót / báo nhầm**.
+Khi phát lại video đường phố trước camera (Mục 7.1 file tình huống), đối chiếu thời điểm các dòng `CSV,alert` với các biển có trong video để đếm **báo đúng / bỏ sót / báo nhầm**. Kịch bản kiểm thử bàn, cách đếm tự động bằng `tools/alert_report.py` và cách nạp firmware dự phòng: [`demo_runbook.md`](./demo_runbook.md).
 
 ## Mô phỏng khi chưa có bo
 
