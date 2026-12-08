@@ -83,3 +83,7 @@ sdkconfig.old
 sdkconfig.*
 !sdkconfig.defaults
 05_firmware_esp32s3/**/.vscode/
+
+# Local-only notes and guides (never push to GitHub)
+*.local.md
+
