@@ -8,8 +8,10 @@ Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20
 ## 1. Điểm xuất phát và nguyên tắc tuần 8
 
 - Đã có ROI Classifier MobileNetV2 α=0,50, 128×128: validation 86,75% Top-1 / 83,35% Macro-F1; test 80,00% / 77,76%. Kết quả test chưa đạt mục tiêu 85%, và đo trên crop đã có sẵn chứ không đo khả năng tự tìm biển trong toàn khung hình. Bản này là 13 lớp, train trên `ce340_roi_cls_v1`; từ 06/12 phạm vi đã chốt 10 lớp biển nên phải train lại bản 11 lớp (10 biển + nền) trên `ce340_roi_cls_v2` trước khi lượng tử hóa và nạp bo (firmware từ chối model 13 lớp).
-- Chưa có trong repo minh chứng classifier Full INT8 chạy trên ESP32-S3, log đo model thật/soak test, hoặc kết quả YOLO 640 và Pareto pruning. Đây là việc cần xác minh/đóng trước khi khẳng định demo hoặc báo cáo đã hoàn tất.
 - Đã chốt 10 lớp biển (06/12): bỏ `huong_di_thang` (R.301a, 0 mẫu) và `giao_nhau_den_tin_hieu` (W.209, 18 mẫu một cảnh, không có val/test); hai biển này thành mẫu âm của lớp nền. Dataset v3 có đủ 10/10 lớp ở cả train/val/test. P.111 vẫn gộp trong lớp 4 (`cam_xe_mo_to`); báo cáo riêng độ chính xác trên ảnh P.104.
+- Đến 07/12, `[D6]` đã có [log đo SSD INT8 trên ESP32-S3 và soak 30 phút](./05_firmware_esp32s3/mock_inference_test/results/d6_2026-12-04_ssd.md): pipeline B khoảng 767 ms/khung, 1,3 FPS, chưa đạt mục tiêu; chưa đo dòng điện. Đây không phải kết quả classifier.
+- Chưa có trong repo minh chứng classifier Full INT8 chạy trên ESP32-S3, hoặc kết quả YOLO 640 và Pareto pruning. Đây là việc cần xác minh/đóng trước khi khẳng định demo hoặc báo cáo đã hoàn tất.
+- Đề cương dự kiến 12 lớp; phiên bản 10 lớp không đánh giá R.301a và W.209. Tiếp tục khảo sát thêm dữ liệu theo cảnh độc lập để có thể huấn luyện và đánh giá lại đủ 12 lớp; không suy diễn độ chính xác cho hai lớp này.
 - Tìm ROI bằng màu chỉ đạt recall proposal 6,69% trên validation và chưa chạy trên bo thật; không sử dụng như một giải pháp định vị đã đạt yêu cầu ngoài đường.
 - Mọi số liệu báo cáo phải truy ra được log, CSV, checkpoint hoặc phép đo có ngày tháng. Phân biệt rõ kết quả crop, kết quả mô hình, kết quả trên bo và kết quả toàn pipeline.
 
