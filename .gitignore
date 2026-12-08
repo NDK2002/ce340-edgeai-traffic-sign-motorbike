@@ -71,6 +71,7 @@ ce340_roi_cls_v*/
 04_tinyml_optimization/pruned_models/
 04_tinyml_optimization/calibration/
 04_tinyml_optimization/models/
+04_tinyml_optimization/roi_sweep/
 saved_model/
 runs/
 weights/

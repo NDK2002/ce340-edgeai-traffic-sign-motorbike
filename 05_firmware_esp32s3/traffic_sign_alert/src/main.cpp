@@ -56,6 +56,10 @@
 #ifndef CE340_AUTO_ROI
 #define CE340_AUTO_ROI 0
 #endif
+// 1 = chụp QVGA 320×240 (phương án B, env esp32s3_qvga). 0 = VGA 640×480 (phương án C, mặc định).
+#ifndef CE340_FRAME_QVGA
+#define CE340_FRAME_QVGA 0
+#endif
 
 namespace {
 
@@ -63,7 +67,7 @@ const char *TAG = "alert";
 
 // Cấu hình
 constexpr size_t kAppModel = 0;               // chỉ số trong kModels (models.h)
-constexpr framesize_t kFrame = FRAMESIZE_VGA; // phương án C: cắt ROI từ VGA
+constexpr framesize_t kFrame = CE340_FRAME_QVGA ? FRAMESIZE_QVGA : FRAMESIZE_VGA;  // B hoặc C
 constexpr int kRoiSide = 160;                 // 0 = dùng cả khung hình rồi thu nhỏ (phương án A)
 constexpr uint32_t kAlertShowMs = 3000;       // giữ màn hình cảnh báo bao lâu
 constexpr int64_t kStatusPeriodUs = 1000000;  // in CSV,status và cập nhật FPS mỗi giây
@@ -793,6 +797,8 @@ extern "C" void app_main(void) {
     ESP_LOGE(TAG, "kAppModel vượt quá số model trong models.h");
     return;
   }
+  std::printf("CSV,#cfg,frame,roi_side,auto_roi\n");
+  std::printf("CSV,cfg,%s,%d,%d\n", CE340_FRAME_QVGA ? "QVGA" : "VGA", kRoiSide, CE340_AUTO_ROI);
   std::printf("CSV,#model,name,kind,input,anchors,size_bytes\n");
   tflite::MicroInterpreter *interp = load_model(kModels[kAppModel]);
   if (!interp || !setup_decoder(interp, kModels[kAppModel])) {

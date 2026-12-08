@@ -9,7 +9,19 @@
 // Model thật của Sơn ([S4]): khi file 04_tinyml_optimization/traffic_sign_model_int8.h xuất hiện thì tự được
 // đưa lên đầu danh sách (cả 2 firmware dùng model đầu tiên), không cần sửa code. Bản mô phỏng Wokwi
 // (CE340_SIM, không có PSRAM) luôn dùng model mock.
-#if __has_include("traffic_sign_model_int8.h") && !(defined(CE340_SIM) && CE340_SIM)
+// Env "roi_sweep": đo arena và Invoke() của 4 cấu hình ROI Classifier (trọng số ngẫu nhiên, chỉ để đo tốc độ
+// và bộ nhớ, không đo độ chính xác). Sinh header bằng 05_firmware_esp32s3/tools/make_roi_sweep_models.py.
+#ifndef CE340_ROI_SWEEP
+#define CE340_ROI_SWEEP 0
+#endif
+#if CE340_ROI_SWEEP
+#include "roi_sweep/roi_a050_128.h"
+#include "roi_sweep/roi_a035_128.h"
+#include "roi_sweep/roi_a050_96.h"
+#include "roi_sweep/roi_a035_96.h"
+#endif
+
+#if !CE340_ROI_SWEEP && __has_include("traffic_sign_model_int8.h") && !(defined(CE340_SIM) && CE340_SIM)
 #include "traffic_sign_model_int8.h"
 #define CE340_HAS_REAL_MODEL 1
 #endif
@@ -36,6 +48,12 @@ struct ModelEntry {
 #endif
 
 static const ModelEntry kModels[] = {
+#if CE340_ROI_SWEEP
+    {"roi_a050_128", g_roi_a050_128, g_roi_a050_128_len, NORM_MINUS1_TO_1},
+    {"roi_a035_128", g_roi_a035_128, g_roi_a035_128_len, NORM_MINUS1_TO_1},
+    {"roi_a050_96", g_roi_a050_96, g_roi_a050_96_len, NORM_MINUS1_TO_1},
+    {"roi_a035_96", g_roi_a035_96, g_roi_a035_96_len, NORM_MINUS1_TO_1},
+#endif
 #ifdef CE340_HAS_REAL_MODEL
     {"traffic_sign_int8", g_traffic_sign_model_int8, g_traffic_sign_model_int8_len, CE340_REAL_MODEL_NORM},
 #endif
