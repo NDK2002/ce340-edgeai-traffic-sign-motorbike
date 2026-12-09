@@ -3,7 +3,7 @@
 - **Dự án:** Nhận diện biển báo giao thông Việt Nam cho xe máy trên Edge AI (CE340 — Nhóm 007)
 - **Phụ trách:** Hoàng Cao Sơn (`25730061`)
 - **Phần cứng mục tiêu:** `ESP32-S3-CAM N16R8` (16 MB Flash, 8 MB OPI PSRAM, cảm biến `OV3660`, nhân tăng tốc vector `ESP-NN` qua `tflite-micro`)
-- **Trạng thái (cập nhật 09/12/2026):** Đã hoàn thành khảo sát thực nghiệm **`[S6]`** trên `mobilenetv2_ssd.keras` thật (`α=0,35`, `160×160`, SHA-256 `87628033...` từ gói `ce340_week6_real_handoff.zip`) và `Dataset v2` (`val` 659 ảnh, `test` 329 ảnh, cố định ngưỡng `conf=0,144`), tổng hợp với số đo bo thật **`[D6]`** (`04/12/2026`, SHA-256 `8aab8e5c...`). Cột dòng điện (`mA`) trên bo đang ghi `N/A` do chưa đo bằng USB tester (chờ `[D8]`); bản **ROI Classifier 11 lớp INT8 (`[S8]`)** sẽ được bổ sung sau khi Trung bàn giao `[T9]-1`.
+- **Trạng thái (cập nhật 09/12/2026):** Đã hoàn thành khảo sát thực nghiệm **`[S6]`** trên `mobilenetv2_ssd.keras` thật (`α=0,35`, `160×160`, SHA-256 `87628033...` từ gói `ce340_week6_real_handoff.zip`) và `Dataset v2` (`val` 659 ảnh, `test` 329 ảnh, cố định ngưỡng `conf=0,144`), tổng hợp với số đo bo thật **`[D6]`** (`04/12/2026`, SHA-256 `8aab8e5c...`). Cột dòng điện (`mA`) trên bo đang ghi `N/A` do chưa đo bằng USB tester (chờ `[D8]`); bản **ROI Classifier 11 lớp INT8 (`[S8]`)** đã được hoàn thành sau khi nhận gói `[T9]-1` (xem chi tiết tại [`roi_int8_validation_report.md`](./roi_int8_validation_report.md) và [`roi_classifier_model_int8.json`](./roi_classifier_model_int8.json)).
 
 ## 1. Cấu hình lượng tử hóa Full Integer (PTQ INT8)
 
