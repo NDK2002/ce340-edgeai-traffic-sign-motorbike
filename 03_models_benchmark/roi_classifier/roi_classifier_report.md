@@ -1,4 +1,4 @@
-# Báo cáo train ROI Classifier MobileNetV2 (T9, 11 l?p)
+# Báo cáo train ROI Classifier MobileNetV2 (T9, 11 lớp)
 
 - Thời điểm: 2026-12-08T17:52:53+00:00
 - Cấu hình: MobileNetV2 alpha=0.5, input 128×128, 11 đầu ra.

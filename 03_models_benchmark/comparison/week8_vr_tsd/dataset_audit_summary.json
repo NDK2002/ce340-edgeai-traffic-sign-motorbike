@@ -46,5 +46,5 @@
   "heldout_fingerprint_manifest_sha256": "58ad878852a6c9e1d79015b2c6f0fa5f2c0bd2348d9d16b9a329ed1b7a1bc943",
   "official_dataset_v3_zip_sha256": "25e8789f32f6da9a4f68c9064da0def17f7c931568de325674762500b6cac368",
   "official_roi_v2_zip_sha256": "214a837786ab6a3aab3e4198e911c6eeb9fdcc8075154d7c457002264eb8b274",
-  "protocol": "??i chi?u SHA256 to?n b? ?nh/nh?n val/test tr??c v? sau train; test kh?ng d?ng ch?n epoch ho?c confidence."
+  "protocol": "Đối chiếu SHA256 toàn bộ ảnh/nhãn val/test trước và sau train; test không dùng chọn epoch hoặc confidence."
 }
