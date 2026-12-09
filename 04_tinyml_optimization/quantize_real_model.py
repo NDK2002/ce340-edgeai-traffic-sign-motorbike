@@ -314,6 +314,12 @@ def parse_args() -> argparse.Namespace:
         default=Path("04_tinyml_optimization/traffic_sign_model_int8.h"),
         help="Đường dẫn file C-array .h đầu ra",
     )
+    parser.add_argument(
+        "--output-json",
+        type=Path,
+        default=None,
+        help="Đường dẫn file metadata .json đầu ra (mặc định theo --output-header với đuôi .json)",
+    )
     return parser.parse_args()
 
 
@@ -353,7 +359,8 @@ def main() -> None:
         guard_name="CE340_TRAFFIC_SIGN_MODEL_INT8_H_",
     )
 
-    meta_json_path = args.output_header.with_suffix(".json")
+    meta_json_path = args.output_json or args.output_header.with_suffix(".json")
+    meta_json_path.parent.mkdir(parents=True, exist_ok=True)
     quant_params.update(preprocessing=norm_mode, ops=ops, unsupported_ops=unsupported,
                         tflm_device_verified=False,
                         quantized_sha256=hashlib.sha256(int8_bytes).hexdigest())

@@ -1,6 +1,6 @@
 # 04_tinyml_optimization - Tối ưu hóa TinyML (Pruning và Quantization INT8)
 
-- Phụ trách chính: Hoàng Cao Sơn (`[S1]` - `[S6]`)
+- Phụ trách chính: Hoàng Cao Sơn (`[S1]` - `[S8]`)
 - Môi trường khuyến nghị: Google Colab (Linux) để chạy `tfmot`, `onnx2tf`, `TFLiteConverter` (tránh xung đột thư viện trên Windows).
 
 ## Danh sách file
@@ -10,10 +10,17 @@
 | `tinyml_toolchain_notes.md` | Tách 2 luồng toolchain (TF/Keras và PyTorch/ONNX) và bảng kiểm toán tử tương thích ESP-NN / TFLM trên ESP32-S3 | Hoàn thành |
 | `quantize_int8_mock.py` | Script PTQ Full INT8 trên model mẫu, tạo file `.h` ban đầu cho firmware | Hoàn thành Tuần 4 |
 | `mock_model_int8.h` | Mảng C-array model mẫu (`alignas(16)`) phục vụ thử nghiệm pipeline | Hoàn thành Tuần 4 |
-| `quantize_real_model.py` | Script lượng tử hóa Full INT8 cho mô hình thật: hỗ trợ 2 nhánh TF và ONNX, xuất `.tflite`, C-array `.h` và metadata `.json` | Hoàn thành Tuần 5 |
-| `prune_and_tradeoff.py` | Script khảo sát Structured Pruning (20% - 40%) và phân tích Pareto (`Accuracy vs Size vs Latency`) | Hoàn thành Tuần 6 (`[S6]`) |
-| `quantization_tradeoff_report.md` | Báo cáo phân tích INT8, so sánh Structured và Unstructured Pruning trên ESP32-S3 và bảng đối chiếu số liệu | Khung sẵn sàng (`[S4]`/`[S6]`) |
-| `tests/test_prune_and_tradeoff.py` | Bộ unit test kiểm tra logic Pareto, đọc CSV và filter masking | Hoàn thành Tuần 6 |
+| `quantize_real_model.py` | Script lượng tử hóa Full INT8 cho mô hình thật: hỗ trợ 2 nhánh TF (`from_concrete_functions` cho SavedModel) và ONNX, xuất `.tflite`, C-array `.h` và metadata `.json` (`--output-json`) | Hoàn thành Tuần 8 (`[S8]`) |
+| `traffic_sign_model_int8.json` | Metadata I/O, ops và xác nhận chạy bo `[D6]` (`tflm_device_verified: true`) cho SSD INT8 | Hoàn thành (`[S5]`) |
+| `roi_classifier_model_int8.json` | Metadata I/O, SHA-256 và đối chứng `val` FP32/INT8 cho ROI Classifier 11 lớp INT8 | Hoàn thành (`[S8]`) |
+| `roi_int8_validation_report.md` | Báo cáo nén Full INT8 ROI Classifier 11 lớp và đánh giá khả thi YOLOv8n VR-TSD trên ESP32-S3 | Hoàn thành (`[S8]`) |
+| `prune_and_tradeoff.py` | Script khảo sát Structured Pruning (20% - 40%) và phân tích Pareto (`Accuracy vs Size vs Latency`) | Hoàn thành Tuần 8 (`[S6]`) |
+| `tradeoff_results.csv` | Dữ liệu thực nghiệm FP32 / INT8 / L1 masking 20%–40% trên `MobileNetV2-SSD α=0,35` kèm kết quả `[D6]` | Hoàn thành (`[S6]`) |
+| `pareto_summary.json` | Tóm tắt biên Pareto (kèm `latency_label`, `esp32_latency_ms`, `esp32_fps`, `timing_source`) | Hoàn thành (`[S6]`) |
+| `pareto_tradeoff.png` | Biểu đồ Pareto Trade-off sinh từ `tradeoff_results.csv` | Hoàn thành (`[S6]`) |
+| `quantization_tradeoff_report.md` | Báo cáo phân tích INT8, so sánh Structured và Unstructured Pruning trên ESP32-S3 và bảng đối chiếu số liệu `[S6]` | Hoàn thành (`[S6]`) |
+| `tests/test_prune_and_tradeoff.py` | Bộ unit test kiểm tra logic Pareto, đọc CSV và filter masking | Hoàn thành (`[S6]`) |
+| `tests/test_quantize_real_model.py` | Bộ unit test kiểm tra mặc định và cờ `--output-json` của `quantize_real_model.py` | Hoàn thành |
 
 ## Hướng dẫn lượng tử hóa mô hình thật (`quantize_real_model.py`)
 
@@ -61,7 +68,7 @@ python 04_tinyml_optimization/quantize_real_model.py \
 
 - Tỷ lệ nén dung lượng: >= 70% so với bản FP32.
 - Toán tử TFLM / ESP-NN: 100% toán tử nằm trong danh sách hỗ trợ của `tflite-micro` trên ESP32-S3.
-- File C-array đầu ra: căn chỉnh 16 bytes (`alignas(16)`), kèm `traffic_sign_model_int8_len` và file metadata `traffic_sign_model_int8.json` chứa scale và zero-point.
+- File C-array đầu ra: căn chỉnh 16 bytes (`alignas(16)`), kèm `traffic_sign_model_int8_len` và file metadata `.json` chứa scale và zero-point (dùng `--output-json` nếu muốn tách riêng metadata như `roi_classifier_model_int8.json` để không ghi đè `traffic_sign_model_int8.json`).
 - Tích hợp firmware: khi có file `04_tinyml_optimization/traffic_sign_model_int8.h`, firmware `05_firmware_esp32s3/` tự ưu tiên nạp mô hình thật này lên đầu danh sách.
 
 ## Hướng dẫn khảo sát Structured Pruning và Pareto (`prune_and_tradeoff.py`)
@@ -85,6 +92,7 @@ Bước trên dùng L1-norm filter masking (giữ nguyên các head dự đoán 
 # Cột tùy chọn: pruning_ratio (0.0-1.0),quantized,arena_kb,current_ma
 python 04_tinyml_optimization/prune_and_tradeoff.py pareto \
   --csv 04_tinyml_optimization/tradeoff_results.csv \
+  --latency-label "ms trên Host CPU" \
   --out-png 04_tinyml_optimization/pareto_tradeoff.png \
   --out-json 04_tinyml_optimization/pareto_summary.json
 

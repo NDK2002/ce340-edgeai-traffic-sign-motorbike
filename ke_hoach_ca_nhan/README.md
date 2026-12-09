@@ -1,7 +1,9 @@
 # Kế hoạch công việc còn lại theo từng thành viên (08/12 – 16/12/2026)
 
 - **Đề tài:** Hệ thống nhận diện biển báo giao thông đường bộ Việt Nam cho xe máy trong điều kiện thời tiết phức tạp dựa trên Edge AI & TinyML (`CE340.G12.LT.TTNT` — Nhóm 007)
-- **Mốc lập kế hoạch:** Chiều `08/12/2026` (cuối Tuần 7, sau PR #15–#18)
+- **Mốc lập kế hoạch:** Chiều `08/12/2026` (cuối Tuần 7, sau PR #15–#18); **cập nhật tiến độ tối `09/12/2026`** (sau PR #20–#24, #26, #27):
+  - **Đã xong trong ngày `09/12`:** `[T9]-1` ROI Classifier 11 lớp FP32 + `YOLOv8n VR-TSD 640` (**PR #21**), `[S5]` `tflm_device_verified=true` (**PR #20**), `[S6]` Pruning/Pareto SSD (**PR #22**), `[S8]` Full INT8 ROI 11 lớp (**PR #23**) — đều đã merge `main`; `[K5]-1` hoàn tất rà nhãn lớp 4 & mở Issue #25 rò rỉ cảnh `vn_dashcam` (**PR #24**); `[K5]-3` mở bản đầu phân tích chuỗi lỗi (**PR #26**); `[H11]` cập nhật bảng truy vết, Báo cáo Word & Slide (**PR #27**).
+  - **Đường găng tiếp theo:** Merge PR #24 & PR #27, nhóm chốt hướng xử lý **Issue #25** (A + B), Trung xuất CSV dự đoán từng crop cho `[K5]-3`, Duy đo bo thật ROI 11 lớp INT8 + `mA` + soak 30 phút (`[D8]-2`), và đóng băng hồ sơ `[H12]`.
 - **Các mốc cứng toàn nhóm:**
   - **23h59 ngày 08/12/2026:** Nộp `Báo cáo Tuần 7 CE340.pdf` và **tự chốt phạm vi nội bộ ngay** (không chờ hỏi thầy: thực tế chạy **10 lớp**, nhánh demo chính **ROI Classifier 11 lớp INT8**, lấy log bo + `CSV,alert` làm bằng chứng; báo/cập nhật lại Đề cương nếu cần)
   - **09/12/2026:** Tham dự buổi học về **cách trình bày báo cáo & slide** cùng ThS. Phan Đình Duy, lấy form đăng ký đợt báo cáo (`16/12`, `23/12`, `30/12`)

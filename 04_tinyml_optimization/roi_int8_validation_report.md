@@ -55,7 +55,7 @@ Phản hồi đề xuất của Phạm Thành Trung (PR #21) về việc so sán
 
 | Tiêu chí kỹ thuật | `ROI Classifier 11 lớp INT8` (`128×128`) | `MobileNetV2-SSD α=0,35 INT8` (`160×160`, `[D6]`) | `YOLOv8n VR-TSD` (`640×640`, PR #21) |
 | :--- | :---: | :---: | :---: |
-| **Kích thước INT8 (`.tflite`)** | **`1,01 MB`** *(đã nén)* | `1,85 MB` *(đã nén)* | Ước tính `~3,1–3,4 MB` *(từ ONNX `11,68 MB`)* |
+| **Kích thước INT8 (`.tflite`)** | **`0,99 MB`** *(đã nén, `1.014,4 KB`)* | `1,85 MB` *(đã nén)* | Ước tính `~3,1–3,4 MB` *(từ ONNX `11,68 MB`)* |
 | **Tensor đầu vào (INT8)** | `128×128×3` = **`48 KB`** | `160×160×3` = `75 KB` | `640×640×3` = **`1.200 KB` (`1,17 MB`)** |
 | **Tensor đầu ra** | `[1, 11]` (`11 B`) | `[1, 3752, 4] + [1, 3752, 13]` | `[1, 14, 8400]` (`117.600` phần tử) |
 | **Khối lượng tính toán (MACs)** | **`31,9 M` MACs** | `~70–100 M` MACs | **`~4.350 M` MACs** *(gấp `~136×` ROI!)* |
@@ -80,5 +80,8 @@ python 04_tinyml_optimization/quantize_real_model.py \
   --imgsz 128 \
   --max-calib 150 \
   --output-tflite 04_tinyml_optimization/traffic_sign_model_int8.tflite \
-  --output-header 04_tinyml_optimization/traffic_sign_model_int8.h
+  --output-header 04_tinyml_optimization/traffic_sign_model_int8.h \
+  --output-json 04_tinyml_optimization/roi_classifier_model_int8.json
 ```
+
+> Lưu ý: Truyền `--output-json` riêng để không ghi đè file `traffic_sign_model_int8.json` của nhánh SSD; khối `val_comparison` trong `roi_classifier_model_int8.json` được ghi bổ sung từ bước đối chứng trên tập `val`/`test`.

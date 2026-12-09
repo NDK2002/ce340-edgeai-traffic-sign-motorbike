@@ -2,10 +2,9 @@
 
 - **Vai trò:** Huấn luyện và đánh giá mô hình AI (`03_models_benchmark/`).
 - **Thời gian thực hiện:** `08/12/2026` → `16/12/2026` (Bảo vệ Đợt 1).
-- **Trạng thái hiện tại (08/12):**
-  - Đã xong `[T6-PR]` (PR #15: `YOLOv5u-nano 320ft` đạt `49,06%` val / `34,90%` test `mAP@0.5`; 4 tập thời tiết đạt `16,34–21,29%` tại `conf=0,319`).
-  - Đã xong `[T8]` (PR #16): `MobileNetV2 α=0,50, 128×128` bản **v1 (13 lớp)** đạt val `86,75%` Top-1 / `83,35%` Macro-F1 và test `80,00%` / `77,76%` trên crop (chưa đạt `85%`); `evaluate_roi_proposals.py` cho thấy proposal màu đạt recall@IoU0.5 `6,69%`.
-  - **Khoảng trống cần đóng ngay:** Firmware mới yêu cầu đầu ra **`[1, 11]`** (10 lớp biển + nền), nên bắt buộc phải train lại **ROI Classifier 11 lớp** trên `ce340_roi_cls_v2` (`[T9]-1`), đồng thời chốt trạng thái **YOLO `640×640`** (`[T7]`/`[T9]-2`) và cổng tự định vị (`[T9]-3`).
+- **Trạng thái hiện tại (cập nhật 09/12):**
+  - Đã xong `[T6-PR]` (PR #15), `[T8]` (PR #16), và **`[T9]-1` + `[T9]-2` clean (PR #21, đã merge `origin/main`)**: hoàn tất **ROI Classifier 11 lớp** trên `ce340_roi_cls_v2` (val `88,04%` / test `81,89%` Top-1), đóng gói `ROI_MobileNetV2_11classes_v2.zip` cho Sơn/Duy, và fine-tune **`YOLOv8n VR-TSD 640×640`** (test mAP@0.5 `73,69%`).
+  - **Việc còn lại:** không báo số riêng `P.104` độc lập theo kết luận Issue #19 (PR #24 chỉ còn 1 biển val / 1 biển test), xuất `roi_classifier_predictions_val/test.csv` cho Khang hoàn thiện `[K5]-3` (PR #26), phối hợp xử lý tập sạch Issue #25 (nếu chốt phương án B), chốt cổng `[T9]-3` và rà cuối `[T9]-4`.
 
 ---
 
@@ -64,8 +63,8 @@ python 03_models_benchmark/roi/package_roi_handoff.py `
 python -m pytest 03_models_benchmark/tests -q
 ```
 
-- [ ] Hoàn thành train ROI Classifier 11 lớp trên `ce340_roi_cls_v2` + đánh giá riêng `P.104`.
-- [ ] Bàn giao gói handoff từ `package_roi_handoff.py` (`runs/week8_roi_v2_handoff/week7_roi_optimized_handoff.zip`, chứa `saved_model/` batch=1 + `calibration/` train) cho Sơn chậm nhất `10/12`.
-- [ ] Chốt trạng thái `YOLO 640×640` (có CSV/checkpoint hoặc biên bản khóa scope) trước `11/12`.
+- [x] Hoàn thành train ROI Classifier 11 lớp trên `ce340_roi_cls_v2` (PR #21; còn tách điểm riêng `P.104` chờ Issue #19).
+- [x] Bàn giao gói handoff (`ROI_MobileNetV2_11classes_v2.zip` + `YOLOv8n_VRTSD_10classes_v3.zip`, chứa `saved_model/` batch=1 + `calibration/` 150 ảnh train) cho Sơn (`09/12`).
+- [ ] Chốt trạng thái `YOLO 640×640` (đã có benchmark clean ở PR #21; bổ sung 4 tập weather nếu chạy tiếp hoặc khóa mốc).
 - [ ] Chốt cổng tự định vị `12/12` và hỗ trợ phương án nhẹ hơn nếu firmware cần.
 - [ ] Đẩy PR CSV/báo cáo cuối, `pytest` pass, sẵn sàng bảo vệ `16/12`.

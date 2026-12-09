@@ -2,9 +2,9 @@
 
 - **Vai trò:** Tối ưu hóa TinyML (`04_tinyml_optimization/`: PTQ Full INT8, Structured Pruning 20%–40% và phân tích Pareto).
 - **Thời gian thực hiện:** `08/12/2026` → `16/12/2026` (Bảo vệ Đợt 1).
-- **Trạng thái hiện tại (08/12):**
-  - Đã hoàn tất script `quantize_real_model.py`, `prune_and_tradeoff.py`, `tinyml_toolchain_notes.md` và unit tests; bản `SSD INT8` (`1,85 MB`, giảm `72,78%`, 6 ops) đã được Duy chạy thành công trên bo thật ở `[D6]` (`04/12`).
-  - **Việc còn tồn đọng từ Tuần 7 chuyển sang Tuần 8:** đồng bộ cờ `tflm_device_verified` trong JSON, chạy thực nghiệm **Structured Pruning 20%–40% / Pareto** thay thế các ô `*TBD*`, và nén **Full INT8 cho ROI Classifier 11 lớp** sau khi Trung train xong `[T9]-1`.
+- **Trạng thái hiện tại (cập nhật 09/12):**
+  - Đã mở đủ 3 PR Tuần 8: **`[S5]` (PR #20)** đồng bộ `tflm_device_verified: true` cho SSD INT8 theo `[D6]`; **`[S6]` (PR #22)** hoàn thành khảo sát Structured Pruning 20%–40% và Pareto trên `mobilenetv2_ssd.keras` thật; **`[S8]` (PR #23)** nén Full INT8 cho ROI Classifier 11 lớp (`0,99 MB`, giảm `70,07%` vs `.keras`, `6/6` ops ESP-NN, val Top-1 `86,40%`, test `77,57%`) kèm đánh giá khả thi YOLOv8n VR-TSD.
+  - **Việc còn lại:** chờ merge PR #20/#22/#23, phối hợp Duy nạp đo bo thật `[D8]-2` cho ROI 11 lớp INT8 và lấy dòng `mA` để cập nhật bảng Pareto cuối cùng.
 
 ---
 
@@ -66,8 +66,8 @@ python -m pytest 04_tinyml_optimization/tests -v
 
 > **Lưu ý kỹ thuật quan trọng:** Không trỏ `--calib-dir` thẳng vào toàn bộ thư mục `ce340_roi_cls_v2/train` vì `quantize_real_model.py` lấy theo thứ tự sắp xếp `[:150]` sẽ chỉ lấy ảnh ở lớp `00_cam_di_nguoc_chieu`. Hãy dùng thư mục `calibration/` do `package_roi_handoff.py` tạo (đã lấy đều `150` ảnh theo từng lớp từ `train`).
 
-- [ ] PR cập nhật `tflm_device_verified: true` cho SSD INT8 (`09/12`).
-- [ ] Hoàn thành Structured Pruning 20%–40% & bảng khung Pareto (`11/12`).
-- [ ] Hoàn thành Full INT8 ROI Classifier 11 lớp + đối chứng FP32/INT8 trên val + xuất `.h` giao Duy (`12/12`).
-- [ ] Chốt `pareto_tradeoff.png` & `quantization_tradeoff_report.md` (hết `*TBD*`) gửi Hôn (`14/12`).
+- [x] PR cập nhật `tflm_device_verified: true` cho SSD INT8 (`09/12`, PR #20).
+- [x] Hoàn thành Structured Pruning 20%–40% & bảng khung Pareto trên SSD (`09/12`, PR #22).
+- [x] Hoàn thành Full INT8 ROI Classifier 11 lớp + đối chứng FP32/INT8 trên val/test + xuất `.h` giao Duy (`09/12`, PR #23).
+- [ ] Bổ sung số đo bo thật ROI 11 lớp INT8 + `mA` vào `pareto_tradeoff.png` & `quantization_tradeoff_report.md` khi Duy xong `[D8]-2` (`13–14/12`).
 - [ ] `pytest 04_tinyml_optimization/tests` pass 100%, đồng bộ SHA256 cuối với firmware (`15/12`).
