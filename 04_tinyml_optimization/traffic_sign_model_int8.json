@@ -44,7 +44,23 @@
     "RESHAPE"
   ],
   "unsupported_ops": [],
-  "tflm_device_verified": false,
+  "tflm_device_verified": true,
+  "device_verification": {
+    "task_id": "[D6]",
+    "verified_date": "2026-12-04",
+    "verified_by": "Vũ Văn Duy",
+    "board": "ESP32-S3-CAM N16R8",
+    "camera": "OV3660",
+    "firmware": "05_firmware_esp32s3/mock_inference_test",
+    "tensor_arena_kb": 657.3,
+    "arena_memory": "PSRAM",
+    "pipeline_b_latency_ms": 767.1,
+    "pipeline_b_fps": 1.3,
+    "soak_test_minutes": 30,
+    "soak_test_errors": 0,
+    "evidence_log": "05_firmware_esp32s3/mock_inference_test/results/d6_2026-12-04_ssd.md",
+    "note": "Verified on ESP32-S3-CAM N16R8 (100% ops supported by TFLM/ESP-NN, SHA256 matched 8aab8e5c..., 0 errors in 30-min soak test); current (mA) not yet measured."
+  },
   "quantized_sha256": "8aab8e5c1cf9c7b019c2b79c4de93328ee0fe55e3f10f0b17b892bb85604a74d",
   "source_model_sha256": "87628033eea812aab44a15535cd9e727cbd5811bce517bf3ad8db117b5e56e65"
 }
