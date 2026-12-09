@@ -2,9 +2,9 @@
 
 - **Vai trò:** Dữ liệu (`01_dataset/`) và tăng cường ảnh thời tiết (`02_augmentation/`).
 - **Thời gian thực hiện:** `08/12/2026` → `16/12/2026` (Bảo vệ Đợt 1).
-- **Trạng thái hiện tại (08/12):**
-  - Đã hoàn thành `[K3]` (PR #14 `weather_test_analysis.md`), `[K4]` (PR #13, `38/38` unit test pass) và PR #18 chốt **10 lớp biển** (`01_dataset/classes.yaml`): dựng **Dataset v3** (`3.275` ảnh / `4.177` biển / `349` nhóm cảnh) và **ROI Crop v2** (`ce340_roi_cls_v2`: `5.977` crop `128×128`, 11 lớp = 10 biển + `10_background`).
-  - Còn mở: **Issue #19** xác minh nhãn `P.104` / `P.111` trong lớp 4 (`cam_xe_mo_to`), bảng phân bố cuối theo split, kiểm chứng dữ liệu camera thật (nếu buổi 09/12 duyệt) và rà ca lỗi hỗ trợ demo/báo cáo.
+- **Trạng thái hiện tại (cập nhật 10/12):**
+  - Đã hoàn thành `[K3]` (PR #14 `weather_test_analysis.md`), `[K4]` (PR #13), PR #18 chốt **10 lớp biển** (Dataset v3 `3.275` ảnh / `4.177` biển; ROI Crop v2 `5.977` crop 11 lớp), và **`[K5]-1` (PR #24, đã merge & đóng Issue #19)**: xác minh lớp 4 gồm `84` `P.104` + `465` biển ghép (`P.111`, không có `P.111a` đơn) và phát hiện rò rỉ cảnh `vn_dashcam` (**Issue #25**). Đã mở **PR #26 (Draft)** cho `[K5]-3`.
+  - **Việc còn lại (đã chốt Issue #25 phương án A + B ngày 10/12):** (1) thực hiện bước B của Issue #25 — gom nhóm toàn cục cho `vn_dashcam`, kiểm tra bằng mắt các nhóm val/test nghi trùng, xuất `clean_val.csv` / `clean_test.csv` (danh sách ảnh & crop ROI kèm số ảnh/bbox theo lớp); (2) nhận `roi_classifier_predictions_val/test.csv` từ Trung/Sơn để kiểm chứng `H1–H5`, chốt bộ mẫu bàn test cho Duy và bỏ Draft PR #26 trước `13/12`; (3) rà phần Dữ liệu & Giới hạn trong Báo cáo/Slide (`[K5]-4`).
 
 ---
 
@@ -49,8 +49,9 @@ python 01_dataset/build_roi_classifier_dataset.py --zip 01_dataset/ce340_roi_cls
 
 > **Nguyên tắc dữ liệu bắt buộc:** Mọi ảnh chụp mới từ `OV3660` hoặc video thu thêm tuyệt đối **không trộn vào `train/val/test`** của `Dataset v3` / `ce340_roi_cls_v2`; không tự ý sửa nhãn tập `test` dựa trên dự đoán sai của mô hình.
 
-- [x] Đóng Issue #19 (`P.104` / `P.111`) và gửi Trung danh sách mẫu `P.104` trước `10/12`. *(09/12: PR #24 kèm `audit/class4/bbox_provenance.csv`; Issue #19 tự đóng khi merge PR #24.)*
+- [x] Đóng Issue #19 (`P.104` / `P.111`) và gửi Trung danh sách mẫu `P.104` trước `10/12`. *(09–10/12: PR #24 đã merge lên `main`, kèm `audit/class4/bbox_provenance.csv` và đóng Issue #19.)*
+- [ ] Thực hiện bước B **Issue #25** (đã chốt A + B ngày 10/12): gom nhóm toàn cục `vn_dashcam`, kiểm tra bằng mắt nhóm nghi trùng và xuất `clean_val.csv` / `clean_test.csv` (ảnh + crop ROI, kèm số ảnh/bbox theo lớp).
 - [ ] Bảng phân bố `Dataset v3` & `ce340_roi_cls_v2` đã cập nhật cho Hôn.
 - [ ] Tập kiểm tra `OV3660` độc lập (nếu chốt làm) có manifest đầy đủ trước `12/12`.
-- [ ] Danh sách ca lỗi & mẫu demo bàn test gửi Duy trước `13/12`.
+- [ ] Hoàn thiện PR #26 (`[K5]-3`, kiểm chứng `H1–H5`) và gửi danh sách ca lỗi + mẫu demo bàn test cho Duy trước `13/12`.
 - [ ] `pytest 01_dataset/tests 02_augmentation/tests` pass 100%, hoàn thiện phần Dữ liệu trong Báo cáo/Slide trước `15/12`.

@@ -2,9 +2,9 @@
 
 - **Vai trò:** Tối ưu hóa TinyML (`04_tinyml_optimization/`: PTQ Full INT8, Structured Pruning 20%–40% và phân tích Pareto).
 - **Thời gian thực hiện:** `08/12/2026` → `16/12/2026` (Bảo vệ Đợt 1).
-- **Trạng thái hiện tại (cập nhật 09/12):**
-  - Đã mở đủ 3 PR Tuần 8: **`[S5]` (PR #20)** đồng bộ `tflm_device_verified: true` cho SSD INT8 theo `[D6]`; **`[S6]` (PR #22)** hoàn thành khảo sát Structured Pruning 20%–40% và Pareto trên `mobilenetv2_ssd.keras` thật; **`[S8]` (PR #23)** nén Full INT8 cho ROI Classifier 11 lớp (`0,99 MB`, giảm `70,07%` vs `.keras`, `6/6` ops ESP-NN, val Top-1 `86,40%`, test `77,57%`) kèm đánh giá khả thi YOLOv8n VR-TSD.
-  - **Việc còn lại:** chờ merge PR #20/#22/#23, phối hợp Duy nạp đo bo thật `[D8]-2` cho ROI 11 lớp INT8 và lấy dòng `mA` để cập nhật bảng Pareto cuối cùng.
+- **Trạng thái hiện tại (cập nhật 10/12):**
+  - Đã hoàn tất và merge đủ 3 PR Tuần 8 lên `main`: **`[S5]` (PR #20)** đồng bộ `tflm_device_verified: true` cho SSD INT8 theo `[D6]`; **`[S6]` (PR #22)** hoàn thành khảo sát Structured Pruning 20%–40% và Pareto trên `mobilenetv2_ssd.keras` thật; **`[S8]` (PR #23)** nén Full INT8 cho ROI Classifier 11 lớp (`0,99 MB`, giảm `70,07%` vs `.keras`, `6/6` ops ESP-NN, val Top-1 `86,40%`, test `77,57%`) kèm đánh giá khả thi YOLOv8n VR-TSD.
+  - **Việc còn lại:** phối hợp Duy nạp đo bo thật `[D8]-2` cho ROI 11 lớp INT8 và lấy dòng `mA` để cập nhật bảng Pareto cuối cùng; xuất CSV dự đoán từng crop bản INT8 cho `[K5]-3` (PR #26) và chấm lại ROI 11 lớp INT8 trên `clean_val.csv` / `clean_test.csv` theo **Issue #25 phương án B** (đã chốt ngày 10/12; giữ nguyên model và ngưỡng).
 
 ---
 
