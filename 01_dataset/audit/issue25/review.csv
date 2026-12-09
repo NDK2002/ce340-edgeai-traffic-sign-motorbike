@@ -1,0 +1,108 @@
+split,scene_group,verdict,train_group,train_image,best_inliers,note
+test,roboflow_vn:roboflow_vn/IMG_4010,clean,,,14,Các cặp SIFT mạnh nhất là cảnh khác
+test,roboflow_vn:roboflow_vn/IMG_4012,clean,,,9,Các cặp SIFT mạnh nhất là cảnh khác
+test,roboflow_vn:roboflow_vn/IMG_4019,unsure,roboflow_vn:roboflow_vn/IMG_4028,roboflow_vn__IMG_4028-MOV_out0014_png.rf.bd61952b3ab1183c3371558d16dbad82,92,"Cụm biển 80/60 + biển phụ + cấm dừng đỗ giống hệt train IMG_4028; cụm này lặp lại dọc tuyến, không xác định được có phải cùng cột"
+test,roboflow_vn:roboflow_vn/IMG_4087,clean,,,35,Các cặp SIFT mạnh nhất là cảnh khác
+test,roboflow_vn:roboflow_vn/IMG_4092,clean,,,14,Các cặp SIFT mạnh nhất là cảnh khác
+test,roboflow_vn:roboflow_vn/IMG_4101,clean,,,10,Các cặp SIFT mạnh nhất là cảnh khác
+test,roboflow_vn:roboflow_vn/IMG_4108,clean,,,12,Các cặp SIFT mạnh nhất là cảnh khác
+test,roboflow_vn:roboflow_vn/IMG_4150,clean,,,15,Các cặp SIFT mạnh nhất là cảnh khác
+test,roboflow_vn:roboflow_vn/IMG_4162,clean,,,26,Các cặp SIFT mạnh nhất là cảnh khác
+test,roboflow_vn:roboflow_vn/IMG_4163,clean,,,17,Các cặp SIFT mạnh nhất là cảnh khác
+test,roboflow_vn:roboflow_vn/IMG_4166,clean,,,46,Các cặp SIFT mạnh nhất là cảnh khác
+test,roboflow_vn:roboflow_vn/IMG_4188,clean,,,14,Các cặp SIFT mạnh nhất là cảnh khác
+test,roboflow_vn:roboflow_vn/IMG_4190,clean,,,32,Các cặp SIFT mạnh nhất là cảnh khác
+test,roboflow_vn:roboflow_vn/IMG_4194,clean,,,15,Các cặp SIFT mạnh nhất là cảnh khác
+test,roboflow_vn:roboflow_vn/IMG_4204,clean,,,16,Các cặp SIFT mạnh nhất là cảnh khác
+test,roboflow_vn:roboflow_vn/image_71,clean,,,15,Các cặp SIFT mạnh nhất là cảnh khác
+test,vn_dashcam:vn_dashcam/0123,clean,,,9,Cặp SIFT mạnh nhất khác cảnh; frame train liền trước (0118) và sau (0151) khác vị trí
+test,vn_dashcam:vn_dashcam/0499,leak,vn_dashcam:vn_dashcam/0501,vn_dashcam__0501,7,Cùng cột biển cảnh báo và cùng xe buýt đỏ với train 0501
+test,vn_dashcam:vn_dashcam/0530,leak,vn_dashcam:vn_dashcam/0508,vn_dashcam__0528,181,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+test,vn_dashcam:vn_dashcam/0670,leak,vn_dashcam:vn_dashcam/0680,vn_dashcam__0680,24,Biển cấm đỗ + cấm rẽ trái trên cột xanh ở test 0670-0679 chính là biển ở train 0680-0686
+test,vn_dashcam:vn_dashcam/0751,leak,vn_dashcam:vn_dashcam/0793,vn_dashcam__0793,31,Cùng cổng/cột cờ và biển P.111 với train 0793-0799; cùng xe chở hàng phủ bạt xanh
+test,vn_dashcam:vn_dashcam/0910,leak,vn_dashcam:vn_dashcam/0862,vn_dashcam__0871,330,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+test,vn_dashcam:vn_dashcam/0920,leak,vn_dashcam:vn_dashcam/0923,vn_dashcam__0923,151,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+test,vn_dashcam:vn_dashcam/0950,leak,vn_dashcam:vn_dashcam/1012,vn_dashcam__1012,120,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+test,vn_dashcam:vn_dashcam/1300,leak,vn_dashcam:vn_dashcam/1222,vn_dashcam__1255,290,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+test,vn_dashcam:vn_dashcam/1537,leak,vn_dashcam:vn_dashcam/1622,vn_dashcam__1622,320,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+test,vn_dashcam:vn_dashcam/2046,leak,vn_dashcam:vn_dashcam/2043,vn_dashcam__2043,24,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+test,vn_dashcam:vn_dashcam/2051,leak,vn_dashcam:vn_dashcam/2015,vn_dashcam__2029,181,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+test,vn_dashcam:vn_dashcam/2104,leak,vn_dashcam:vn_dashcam/2093,vn_dashcam__2102,310,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+test,vn_dashcam:vn_dashcam/2112,leak,vn_dashcam:vn_dashcam/2122,vn_dashcam__2122,331,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+test,vn_dashcam:vn_dashcam/2144,leak,vn_dashcam:vn_dashcam/2155,vn_dashcam__2155,329,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+test,vn_dashcam:vn_dashcam/2177,leak,vn_dashcam:vn_dashcam/2165,vn_dashcam__2165,320,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+test,vn_dashcam:vn_dashcam/2188,leak,vn_dashcam:vn_dashcam/2178,vn_dashcam__2186,335,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+test,vn_dashcam:vn_dashcam/2310,leak,vn_dashcam:vn_dashcam/2321,vn_dashcam__2321,334,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+test,vn_dashcam:vn_dashcam/2487,leak,vn_dashcam:vn_dashcam/2479,vn_dashcam__2486,258,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+test,vn_dashcam:vn_dashcam/3191,clean,,,22,Cặp SIFT mạnh nhất khác cảnh; frame train liền trước (3163) khác vị trí
+val,roboflow_vn:roboflow_vn/IMG_4005,unsure,roboflow_vn:roboflow_vn/IMG_4006,roboflow_vn__IMG_4006-MOV_out0002_png.rf.960c5908dc3dbfcf2dd8f05e1f85930e,16,"Cùng đại lộ (hàng rào xanh, vỉa hè) với train IMG_4006 (clip kế tiếp); biển trong hai clip khác nhau"
+val,roboflow_vn:roboflow_vn/IMG_4014,clean,,,17,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4022,unsure,roboflow_vn:roboflow_vn/IMG_4020,roboflow_vn__IMG_4020-MOV_out0014_png.rf.9e48c29ac1aaaa73ad4bb6be62d5be13,68,"Cùng tuyến đường dưới cầu metro với train IMG_4020/IMG_4028, có biển ĐI CHẬM cùng loại; không xác định được có phải cùng biển"
+val,roboflow_vn:roboflow_vn/IMG_4025,clean,,,18,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4031,clean,,,12,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4032,clean,,,18,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4037,clean,,,17,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4043,clean,,,20,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4048,clean,,,12,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4051,clean,,,44,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4054,clean,,,27,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4055,clean,,,68,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4061,clean,,,10,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4067,clean,,,12,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4074,clean,,,21,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4081,clean,,,30,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4088,clean,,,30,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4097,clean,,,12,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4110,leak,roboflow_vn:roboflow_vn/IMG_4112,roboflow_vn__IMG_4112-MOV_out0061_png.rf.4df73b0227ed3e224b10d41cfcdb2ba9,146,"Cùng một giá long môn (biển làn xe, 80/60, 50) với train IMG_4112"
+val,roboflow_vn:roboflow_vn/IMG_4123,clean,,,17,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4130,clean,,,21,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4145,clean,,,34,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4151,unsure,roboflow_vn:roboflow_vn/IMG_4149,roboflow_vn__IMG_4149-MOV_out0005_png.rf.15f31b066043b66604f13c48b0aaf21d,40,"Cụm 50 + cấm xe tải + biển phụ giờ giống hệt train IMG_4149 (clip kế bên); nền khác nhau, có thể là cột lặp lại"
+val,roboflow_vn:roboflow_vn/IMG_4159,clean,,,20,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4160,unsure,roboflow_vn:roboflow_vn/IMG_4161,roboflow_vn__IMG_4161-MOV_out0014_png.rf.d264e77b7787a0079eabe9639716b1a8,15,Cụm cấm dừng đỗ + cấm xe máy + biển CẤM giống train IMG_4161 (clip kế tiếp); không có bbox
+val,roboflow_vn:roboflow_vn/IMG_4165,clean,,,20,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4167,clean,,,15,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4182,clean,,,17,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4184,clean,,,22,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4198,clean,,,16,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4200,clean,,,12,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4202,clean,,,7,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4208,clean,,,23,Các cặp SIFT mạnh nhất là cảnh khác
+val,roboflow_vn:roboflow_vn/IMG_4225,clean,,,17,Các cặp SIFT mạnh nhất là cảnh khác
+val,vn_dashcam:vn_dashcam/0488,leak,vn_dashcam:vn_dashcam/0501,vn_dashcam__0501,13,"Cùng xe buýt đỏ, cùng cột biển cảnh báo với train 0501"
+val,vn_dashcam:vn_dashcam/0491,leak,vn_dashcam:vn_dashcam/0501,vn_dashcam__0501,14,"Cùng xe buýt đỏ, cùng cột biển cảnh báo với train 0501"
+val,vn_dashcam:vn_dashcam/0507,leak,vn_dashcam:vn_dashcam/0508,vn_dashcam__0518,82,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/0551,clean,,,24,Cặp SIFT mạnh nhất khác cảnh; frame train liền trước (0550) và sau (0598) khác vị trí
+val,vn_dashcam:vn_dashcam/0741,leak,vn_dashcam:vn_dashcam/0720,vn_dashcam__0729,275,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/0773,leak,vn_dashcam:vn_dashcam/0793,vn_dashcam__0793,206,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/0807,leak,vn_dashcam:vn_dashcam/0797,vn_dashcam__0806,204,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/0836,leak,vn_dashcam:vn_dashcam/0720,vn_dashcam__0729,68,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/0922,leak,vn_dashcam:vn_dashcam/0923,vn_dashcam__0923,251,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/1011,leak,vn_dashcam:vn_dashcam/1012,vn_dashcam__1012,184,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/1291,leak,vn_dashcam:vn_dashcam/1274,vn_dashcam__1290,213,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/1294,leak,vn_dashcam:vn_dashcam/1293,vn_dashcam__1293,38,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/1340,unsure,vn_dashcam:vn_dashcam/1222,vn_dashcam__1237,57,"Ảnh dọc, cùng kiểu tường và biển chỉ dẫn với train 1331 (ảnh xoay); không có bbox"
+val,vn_dashcam:vn_dashcam/1383,leak,vn_dashcam:vn_dashcam/1365,vn_dashcam__1379,35,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/1388,leak,vn_dashcam:vn_dashcam/1389,vn_dashcam__1389,206,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/1461,leak,vn_dashcam:vn_dashcam/1450,vn_dashcam__1460,318,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/1469,leak,vn_dashcam:vn_dashcam/1470,vn_dashcam__1470,308,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/1681,leak,vn_dashcam:vn_dashcam/1622,vn_dashcam__1631,320,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/1739,clean,,,11,Cặp SIFT mạnh nhất khác cảnh; frame train liền trước (1680) và sau (1822) khác vị trí
+val,vn_dashcam:vn_dashcam/1777,unsure,vn_dashcam:vn_dashcam/2533,vn_dashcam__2580,16,"Cùng vị trí (khung trang trí trắng, quán ven đường) với train 1822-1826 ngay sau; biển P.123a của nhóm không có trong train"
+val,vn_dashcam:vn_dashcam/1853,leak,vn_dashcam:vn_dashcam/1820,vn_dashcam__1850,13,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/1860,leak,vn_dashcam:vn_dashcam/1915,vn_dashcam__1915,231,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/1952,leak,vn_dashcam:vn_dashcam/1915,vn_dashcam__1937,282,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/2032,leak,vn_dashcam:vn_dashcam/2043,vn_dashcam__2043,16,Biển 40 bên bờ sông ở cuối nhóm (2042) là biển 40 của train 2043
+val,vn_dashcam:vn_dashcam/2044,leak,vn_dashcam:vn_dashcam/2043,vn_dashcam__2043,101,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/2068,leak,vn_dashcam:vn_dashcam/2081,vn_dashcam__2081,340,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/2103,leak,vn_dashcam:vn_dashcam/2092,vn_dashcam__2092,321,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/2133,leak,vn_dashcam:vn_dashcam/2122,vn_dashcam__2122,302,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/2166,leak,vn_dashcam:vn_dashcam/2178,vn_dashcam__2178,328,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/2176,leak,vn_dashcam:vn_dashcam/2259,vn_dashcam__2259,309,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/2187,leak,vn_dashcam:vn_dashcam/2198,vn_dashcam__2198,339,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/2221,leak,vn_dashcam:vn_dashcam/2210,vn_dashcam__2219,362,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/2678,leak,vn_dashcam:vn_dashcam/2637,vn_dashcam__2677,269,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/2688,leak,vn_dashcam:vn_dashcam/2637,vn_dashcam__2672,57,"Gần như cùng khung hình với ảnh train (cùng biển, cùng xe/người)"
+val,vn_dashcam:vn_dashcam/2724,unsure,vn_dashcam:vn_dashcam/2637,vn_dashcam__2666,27,"Cùng chuyến đi và cùng nhóm người mặc áo mưa vàng với train 2655-2677, vài giây sau; biển W.245a của nhóm không thấy trong train"
+val,vn_dashcam:vn_dashcam/2834,unsure,vn_dashcam:vn_dashcam/2793,vn_dashcam__2822,20,"Cùng hai người đi xe máy (áo sọc, thùng hồng) với train 2816-2822 ngay trước đó; biển ở trạm xe buýt không thấy trong train"
+val,vn_dashcam:vn_dashcam/3166,clean,,,21,Cặp SIFT mạnh nhất khác cảnh; frame train liền trước (3163) khác vị trí

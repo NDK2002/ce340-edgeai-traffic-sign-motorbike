@@ -50,7 +50,7 @@ python 01_dataset/build_roi_classifier_dataset.py --zip 01_dataset/ce340_roi_cls
 > **Nguyên tắc dữ liệu bắt buộc:** Mọi ảnh chụp mới từ `OV3660` hoặc video thu thêm tuyệt đối **không trộn vào `train/val/test`** của `Dataset v3` / `ce340_roi_cls_v2`; không tự ý sửa nhãn tập `test` dựa trên dự đoán sai của mô hình.
 
 - [x] Đóng Issue #19 (`P.104` / `P.111`) và gửi Trung danh sách mẫu `P.104` trước `10/12`. *(09–10/12: PR #24 đã merge lên `main`, kèm `audit/class4/bbox_provenance.csv` và đóng Issue #19.)*
-- [ ] Thực hiện bước B **Issue #25** (đã chốt A + B ngày 10/12): gom nhóm toàn cục `vn_dashcam`, kiểm tra bằng mắt nhóm nghi trùng và xuất `clean_val.csv` / `clean_test.csv` (ảnh + crop ROI, kèm số ảnh/bbox theo lớp).
+- [x] Thực hiện bước B **Issue #25** (đã chốt A + B ngày 10/12): gom nhóm toàn cục `vn_dashcam`, kiểm tra bằng mắt nhóm nghi trùng và xuất `clean_val.csv` / `clean_test.csv` (ảnh + crop ROI, kèm số ảnh/bbox theo lớp). *(10/12: xem cả 107 nhóm val/test; tập sạch giữ `185/814` crop biển val và `150/401` crop biển test; `cam_re_trai` không còn mẫu sạch; xem [`01_dataset/issue25_tap_val_test_sach.md`](../01_dataset/issue25_tap_val_test_sach.md))*
 - [x] Bảng phân bố `Dataset v3` & `ce340_roi_cls_v2` đã cập nhật cho Hôn (`dataset_summary.md`, `bang_truy_vet_so_lieu.md`, Hình 4.1).
 - [ ] Tập kiểm tra `OV3660` độc lập (nếu chốt làm) có manifest đầy đủ trước `12/12`.
 - [ ] Hoàn thiện PR #26 (`[K5]-3`, kiểm chứng `H1–H5`) và gửi danh sách ca lỗi + mẫu demo bàn test cho Duy trước `13/12`.
