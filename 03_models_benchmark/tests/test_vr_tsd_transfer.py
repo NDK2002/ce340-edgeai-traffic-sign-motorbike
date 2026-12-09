@@ -27,7 +27,8 @@ def test_selection_ties_use_ap95_then_earliest_epoch():
 
 
 def test_semantic_transfer_retains_nine_class_rows_and_train_checkpoint():
-    import torch
+    torch = pytest.importorskip("torch")
+    pytest.importorskip("ultralytics")
     from ultralytics.nn.tasks import DetectionModel
     torch.set_num_threads(2)
     torch.manual_seed(42)

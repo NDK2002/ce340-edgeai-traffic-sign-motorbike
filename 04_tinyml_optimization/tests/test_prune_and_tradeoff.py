@@ -41,9 +41,9 @@ def test_compute_pareto_frontier_3d_and_2d():
 def test_load_tradeoff_csv_supports_utf8_bom_and_optional_columns(tmp_path: Path):
     csv_path = tmp_path / "bench_bom.csv"
     csv_path.write_text(
-        "variant,model_size_kb,map_05,latency_ms,pruning_ratio,quantized,arena_kb,current_ma\n"
-        "fp32,4200,81.5,320,0.0,FP32,2048,260\n"
-        "int8,1080,80.1,118,0.0,INT8,980,235\n",
+        "variant,model_size_kb,map_05,latency_ms,pruning_ratio,quantized,arena_kb,current_ma,esp32_latency_ms,esp32_fps,timing_source\n"
+        "fp32,4200,81.5,320,0.0,FP32,2048,260,,,host CPU\n"
+        "int8,1080,80.1,118,0.0,INT8,980,235,767.1,1.3,host CPU + ESP32\n",
         encoding="utf-8-sig",
     )
     pts = pat.load_tradeoff_csv(csv_path)
@@ -51,7 +51,13 @@ def test_load_tradeoff_csv_supports_utf8_bom_and_optional_columns(tmp_path: Path
     assert pts[0].variant == "fp32"
     assert pts[0].arena_kb == 2048.0
     assert pts[0].current_ma == 260.0
-    assert pts[1].to_dict()["fps"] == round(1000.0 / 118.0, 2)
+    assert pts[0].timing_source == "host CPU"
+    int8_dict = pts[1].to_dict(latency_label="ms trên Host CPU")
+    assert int8_dict["fps"] == round(1000.0 / 118.0, 2)
+    assert int8_dict["latency_label"] == "ms trên Host CPU"
+    assert int8_dict["esp32_latency_ms"] == 767.1
+    assert int8_dict["esp32_fps"] == 1.3
+    assert int8_dict["timing_source"] == "host CPU + ESP32"
 
 
 def test_load_tradeoff_csv_validates_bad_values(tmp_path: Path):
@@ -146,7 +152,7 @@ def test_plot_pareto_chart_and_cli_pareto_windows_encoding(tmp_path: Path):
     assert out_png.is_file() and out_png.stat().st_size > 0
     saved = json.loads(out_json.read_text(encoding="utf-8"))
     assert [row["variant"] for row in saved] == ["m_int8", "m_fp32"]
-    assert all("fps" in row for row in saved)
+    assert all("fps" in row and "latency_label" in row for row in saved)
 
 
 def test_structured_filter_masking_preserves_ssd_heads_and_zeros_bn():

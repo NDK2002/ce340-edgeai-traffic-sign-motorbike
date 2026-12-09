@@ -59,12 +59,15 @@ class TradeoffPoint:
     quantized: str = "FP32"
     arena_kb: float | None = None
     current_ma: float | None = None
+    esp32_latency_ms: float | None = None
+    esp32_fps: float | None = None
+    timing_source: str | None = None
 
     @property
     def fps(self) -> float:
         return 1000.0 / self.latency_ms if self.latency_ms > 0 else 0.0
 
-    def to_dict(self) -> dict[str, object]:
+    def to_dict(self, latency_label: str | None = None) -> dict[str, object]:
         data: dict[str, object] = {
             "variant": self.variant,
             "model_size_kb": self.model_size_kb,
@@ -74,10 +77,18 @@ class TradeoffPoint:
             "pruning_ratio": self.pruning_ratio,
             "quantized": self.quantized,
         }
+        if latency_label:
+            data["latency_label"] = latency_label
         if self.arena_kb is not None:
             data["arena_kb"] = self.arena_kb
         if self.current_ma is not None:
             data["current_ma"] = self.current_ma
+        if self.esp32_latency_ms is not None:
+            data["esp32_latency_ms"] = self.esp32_latency_ms
+        if self.esp32_fps is not None:
+            data["esp32_fps"] = self.esp32_fps
+        if self.timing_source:
+            data["timing_source"] = self.timing_source
         return data
 
 
@@ -177,6 +188,9 @@ def load_tradeoff_csv(csv_path: Path) -> list[TradeoffPoint]:
 
             arena_kb = _parse_optional_float(row.get("arena_kb"), "arena_kb", row_num)
             current_ma = _parse_optional_float(row.get("current_ma"), "current_ma", row_num)
+            esp32_latency_ms = _parse_optional_float(row.get("esp32_latency_ms"), "esp32_latency_ms", row_num)
+            esp32_fps = _parse_optional_float(row.get("esp32_fps"), "esp32_fps", row_num)
+            timing_source = (row.get("timing_source") or "").strip() or None
             points.append(
                 TradeoffPoint(
                     variant=variant,
@@ -187,6 +201,9 @@ def load_tradeoff_csv(csv_path: Path) -> list[TradeoffPoint]:
                     quantized=quantized,
                     arena_kb=arena_kb,
                     current_ma=current_ma,
+                    esp32_latency_ms=esp32_latency_ms,
+                    esp32_fps=esp32_fps,
+                    timing_source=timing_source,
                 )
             )
     if not points:
@@ -287,6 +304,57 @@ def format_markdown_table(
     return "\n".join(lines)
 
 
+def _annotate_points_non_overlapping(ax: object, points: list[TradeoffPoint], x_attr: str) -> None:
+    """Đặt nhãn điểm tránh tràn biên phải, tránh đè dấu chấm và tránh chồng chữ khi nhiều điểm cụm sát nhau."""
+    if not points:
+        return
+    xs = [float(getattr(p, x_attr)) for p in points]
+    ys = [float(p.map_05) for p in points]
+    x_min, x_max = min(xs), max(xs)
+    y_min, y_max = min(ys), max(ys)
+    x_span = max(x_max - x_min, 1e-6)
+    y_span = max(y_max - y_min, 1e-6)
+
+    norm_pts = [((float(getattr(p, x_attr)) - x_min) / x_span, (float(p.map_05) - y_min) / y_span) for p in points]
+
+    # Sắp theo trục y tăng dần để khi các điểm đứng gần nhau, nhãn trên được đẩy lên tuần tự.
+    ordered = sorted(points, key=lambda p: (float(p.map_05), float(getattr(p, x_attr))))
+    placed: list[tuple[float, float, str]] = []
+    for p in ordered:
+        px = float(getattr(p, x_attr))
+        py = float(p.map_05)
+        nx = (px - x_min) / x_span
+        ny = (py - y_min) / y_span
+
+        ha = "right" if nx >= 0.68 else "left"
+        dx = -8 if ha == "right" else 6
+        dy = 4
+
+        # Đẩy lên nếu vùng nhãn có khả năng đè lên dấu chấm của điểm khác cùng phía.
+        for ox, oy in norm_pts:
+            in_text_x = (nx - 0.35 <= ox < nx - 0.01) if ha == "right" else (nx + 0.01 < ox <= nx + 0.35)
+            if in_text_x and abs((ny + dy / 180.0) - oy) < 0.06:
+                dy = max(dy, int(round((oy - ny + 0.085) * 180.0)))
+
+        # Đẩy dần offset theo trục y nếu trùng vùng với nhãn đã đặt cùng phía.
+        for prev_nx, prev_ny, prev_ha in placed:
+            if prev_ha == ha and abs(nx - prev_nx) < 0.28 and abs((ny + dy / 180.0) - prev_ny) < 0.085:
+                dy = max(dy + 14, int(round((prev_ny - ny + 0.09) * 180.0)))
+
+        placed.append((nx, ny + dy / 180.0, ha))
+        arrow = {"arrowstyle": "-", "color": "0.6", "lw": 0.7} if abs(dy) > 10 else None
+        ax.annotate(
+            p.variant,
+            (px, py),
+            xytext=(dx, dy),
+            textcoords="offset points",
+            ha=ha,
+            va="center",
+            fontsize=8,
+            arrowprops=arrow,
+        )
+
+
 def plot_pareto_chart(
     points: list[TradeoffPoint],
     frontier: list[TradeoffPoint],
@@ -352,14 +420,7 @@ def plot_pareto_chart(
                 zorder=3,
                 label="Dominated",
             )
-        for p in points:
-            ax.annotate(
-                p.variant,
-                (getattr(p, x_attr), p.map_05),
-                xytext=(5, 4),
-                textcoords="offset points",
-                fontsize=8,
-            )
+        _annotate_points_non_overlapping(ax, points, x_attr)
         if f_2d:
             ax.plot(
                 [getattr(p, x_attr) for p in f_2d],
@@ -369,6 +430,7 @@ def plot_pareto_chart(
                 zorder=2,
                 label="2D Pareto Frontier",
             )
+        ax.margins(x=0.10, y=0.12)
         ax.set_title(title)
         ax.set_xlabel(xlabel)
         ax.set_ylabel("mAP@0.5 (%) - cao hơn là tốt")
@@ -692,7 +754,7 @@ def main() -> None:
             print(f"[Done] Saved chart: {args.out_png}")
         args.out_json.parent.mkdir(parents=True, exist_ok=True)
         args.out_json.write_text(
-            json.dumps([p.to_dict() for p in frontier], indent=2, ensure_ascii=False),
+            json.dumps([p.to_dict(latency_label=args.latency_label) for p in frontier], indent=2, ensure_ascii=False),
             encoding="utf-8",
         )
         print(f"[Done] Saved Pareto JSON: {args.out_json}")

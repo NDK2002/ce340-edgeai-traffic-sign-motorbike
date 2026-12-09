@@ -7,6 +7,10 @@
     "fps": 63.78,
     "pruning_ratio": 0.0,
     "quantized": "INT8",
-    "arena_kb": 657.3
+    "latency_label": "ms trên Host CPU",
+    "arena_kb": 657.3,
+    "esp32_latency_ms": 767.1,
+    "esp32_fps": 1.3,
+    "timing_source": "host CPU TFLite (ESP32-S3 [D6]: 767.1 ms / 1.3 FPS / Arena 657.3 KB PSRAM)"
   }
 ]
