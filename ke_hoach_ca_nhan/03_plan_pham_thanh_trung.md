@@ -10,7 +10,7 @@
 
 ## 1. Danh sách công việc còn lại
 
-> **Làm NGAY (`08–09/12`, KHÔNG chờ ai):** Khởi chạy huấn luyện **ROI Classifier 11 lớp** trên `ce340_roi_cls_v2` (gói `v2` đã chốt từ `06/12`). Chỉ bước tách điểm `P.104` mới cần chờ danh sách của Khang.
+> **Làm NGAY (`10/12`, KHÔNG chờ ai):** `[T9]-1` & `[T9]-2` clean (PR #21) đã merge `main`! Việc làm ngay bây giờ là xuất `roi_classifier_predictions_val/test.csv` (bản FP32) cho **Khang** hoàn thiện **PR #26** (`[K5]-3`), và quyết định khóa mốc hay chạy thêm 4 tập thời tiết cho `YOLOv8n VR-TSD 640`. Khi Khang giao `clean_val.csv`/`clean_test.csv` (Issue #25 B), chấm lại ROI FP32 & YOLO (giữ nguyên checkpoint/ngưỡng).
 
 | Ưu tiên | Mã CV | Hạn chót | Đầu việc chi tiết | Cần chờ ai không? | Ai đang chờ mình? | Sản phẩm & Tiêu chí hoàn thành (DoD) |
 | :-: | :---: | :---: | :--- | :--- | :--- | :--- |
@@ -63,8 +63,10 @@ python 03_models_benchmark/roi/package_roi_handoff.py `
 python -m pytest 03_models_benchmark/tests -q
 ```
 
-- [x] Hoàn thành train ROI Classifier 11 lớp trên `ce340_roi_cls_v2` (PR #21; còn tách điểm riêng `P.104` chờ Issue #19).
+- [x] Hoàn thành train ROI Classifier 11 lớp trên `ce340_roi_cls_v2` (PR #21 đã merge; theo kết luận Issue #19 / PR #24, không báo cáo riêng chỉ số `P.104` vì phần độc lập chỉ còn 1 biển val và 1 biển test).
 - [x] Bàn giao gói handoff (`ROI_MobileNetV2_11classes_v2.zip` + `YOLOv8n_VRTSD_10classes_v3.zip`, chứa `saved_model/` batch=1 + `calibration/` 150 ảnh train) cho Sơn (`09/12`).
+- [ ] Xuất `roi_classifier_predictions_val/test.csv` (FP32) gửi Khang kiểm chứng `H1–H5` và bỏ Draft PR #26 (`[K5]-3`).
+- [ ] Chấm lại ROI 11 lớp FP32 & `YOLOv8n VR-TSD` trên `clean_val.csv` / `clean_test.csv` từ Khang theo **Issue #25 bước B** (giữ nguyên checkpoint & ngưỡng, không chọn lại trên tập sạch).
 - [ ] Chốt trạng thái `YOLO 640×640` (đã có benchmark clean ở PR #21; bổ sung 4 tập weather nếu chạy tiếp hoặc khóa mốc).
 - [ ] Chốt cổng tự định vị `12/12` và hỗ trợ phương án nhẹ hơn nếu firmware cần.
 - [ ] Đẩy PR CSV/báo cáo cuối, `pytest` pass, sẵn sàng bảo vệ `16/12`.

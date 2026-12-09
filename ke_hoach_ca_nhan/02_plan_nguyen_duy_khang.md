@@ -10,7 +10,7 @@
 
 ## 1. Danh sách công việc còn lại
 
-> **Làm NGAY (`08–09/12`, KHÔNG chờ ai):** Rà ảnh gốc lớp 4 (`P.104`/`P.111`) để đóng **Issue #19**, xuất danh sách ảnh `P.104` ở `val/test` và chốt bảng phân bố `Dataset v3` / `ROI Crop v2`.
+> **Làm NGAY (`10/12`, KHÔNG chờ ai):** `[K5]-1` (PR #24) đã merge & đóng **Issue #19**. Việc làm ngay bây giờ là **bước B của Issue #25** (đã chốt A + B ngày `10/12`): gom nhóm toàn cục cho `vn_dashcam`, rà bằng mắt các nhóm val/test nghi trùng và xuất `clean_val.csv` / `clean_test.csv` cho Trung & Sơn. Song song chờ CSV dự đoán từng crop từ Trung/Sơn để hoàn thiện & bỏ Draft **PR #26** (`[K5]-3`).
 
 | Ưu tiên | Mã CV | Hạn chót | Đầu việc chi tiết | Cần chờ ai không? | Ai đang chờ mình? | Sản phẩm & Tiêu chí hoàn thành (DoD) |
 | :-: | :---: | :---: | :--- | :--- | :--- | :--- |
@@ -51,7 +51,7 @@ python 01_dataset/build_roi_classifier_dataset.py --zip 01_dataset/ce340_roi_cls
 
 - [x] Đóng Issue #19 (`P.104` / `P.111`) và gửi Trung danh sách mẫu `P.104` trước `10/12`. *(09–10/12: PR #24 đã merge lên `main`, kèm `audit/class4/bbox_provenance.csv` và đóng Issue #19.)*
 - [ ] Thực hiện bước B **Issue #25** (đã chốt A + B ngày 10/12): gom nhóm toàn cục `vn_dashcam`, kiểm tra bằng mắt nhóm nghi trùng và xuất `clean_val.csv` / `clean_test.csv` (ảnh + crop ROI, kèm số ảnh/bbox theo lớp).
-- [ ] Bảng phân bố `Dataset v3` & `ce340_roi_cls_v2` đã cập nhật cho Hôn.
+- [x] Bảng phân bố `Dataset v3` & `ce340_roi_cls_v2` đã cập nhật cho Hôn (`dataset_summary.md`, `bang_truy_vet_so_lieu.md`, Hình 4.1).
 - [ ] Tập kiểm tra `OV3660` độc lập (nếu chốt làm) có manifest đầy đủ trước `12/12`.
 - [ ] Hoàn thiện PR #26 (`[K5]-3`, kiểm chứng `H1–H5`) và gửi danh sách ca lỗi + mẫu demo bàn test cho Duy trước `13/12`.
 - [ ] `pytest 01_dataset/tests 02_augmentation/tests` pass 100%, hoàn thiện phần Dữ liệu trong Báo cáo/Slide trước `15/12`.

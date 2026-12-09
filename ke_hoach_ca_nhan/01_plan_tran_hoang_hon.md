@@ -10,7 +10,7 @@
 
 ## 1. Danh sách công việc còn lại
 
-> **Làm NGAY hôm nay (`08/12`, KHÔNG chờ ai):** Nộp `Báo cáo Tuần 7 CE340.pdf` trước `23h59`; tự chốt phạm vi nội bộ (thực tế chạy **10 lớp**, 2 lớp thiếu đưa vào hướng phát triển; nhánh demo chính là **ROI Classifier 11 lớp INT8** + log thực nghiệm) và cập nhật lại Đề cương nếu nhóm thống nhất nộp lại. **Không cần chờ thầy xác nhận mới làm tiếp.**
+> **Làm NGAY (`10/12`, KHÔNG chờ ai):** Đôn đốc đường găng `[D8]-2` (Duy đã nhận xong INT8 từ PR #23), theo sát **Issue #25 bước B** (Khang → Trung/Sơn) và hoàn thiện **PR #26** (`[K5]-3`); cập nhật ghi chú buổi `09/12` & xác nhận lịch bảo vệ đã đăng ký; chuẩn bị kịch bản quay video demo 1–2 phút và rà sạch câu chữ Báo cáo/Slide trước khi nhận log cuối từ Duy.
 
 | Ưu tiên | Mã CV | Hạn chót | Đầu việc chi tiết | Cần chờ ai không? | Ai đang chờ mình? | Sản phẩm & Tiêu chí hoàn thành (DoD) |
 | :-: | :---: | :---: | :--- | :--- | :--- | :--- |

@@ -49,7 +49,7 @@ from google.colab import drive; drive.mount('/content/drive')
 | `v3` (06/12) | `roboflow_vn` + `vn_dashcam` | 3275 (2293/655/327) | 4177 | **10 lớp, đánh số lại** (bỏ `R.301a`, `W.209`); mọi lớp đều có mẫu ở cả 3 split. Không dùng lẫn nhãn với v1/v2 |
 
 Lưu ý cho bản v2/v3:
-- **`P.111` gộp vào lớp 4 (đã chốt 06/12/2026):** biển "Cấm xe hai và ba bánh" của `vn_dashcam` cùng cấm xe máy như `P.104`, nên 465/549 biển lớp 4 là hình `P.111`, chỉ 84 biển là `P.104`. Khi train nên cân bằng mẫu `P.104` (weighted sampler hoặc nhân bản + augment); khi đánh giá báo cáo riêng độ chính xác trên ảnh `P.104`.
+- **`P.111` gộp vào lớp 4 (chốt 06/12/2026; đã xác minh Issue #19 ngày 09–10/12, PR #24):** kết quả rà trực quan toàn bộ `549` bbox lớp 4 (xem [`issue19_xac_minh_p104_p111.md`](./issue19_xac_minh_p104_p111.md)) xác nhận gồm `84` `P.104` (tối đa `4` biển vật lý) và `465` biển ghép cấm xe hai bánh và xe ba bánh có động cơ (nhãn nguồn `vn_dashcam`: `P.111`, không có biển `P.111a` đơn). Phần `P.104` độc lập với train chỉ còn `1` biển val (`14` crop) và `1` biển test (`10` crop), nên không báo cáo chỉ số riêng cho `P.104`. Đồng thời ghi nhận rò rỉ cảnh chéo split ở `vn_dashcam` (**Issue #25**, đã chốt phương án **A + B** ngày `10/12/2026`).
 - **Biển rất nhỏ:** ảnh dashcam độ phân giải 960x540 / 1920x1080 nên bề rộng bbox trung vị chỉ khoảng 2 - 8 px ở `imgsz 160` (xem `dataset_summary.md`). Vì vậy mAP ở 160x160 giữa v1 và v2 không so sánh trực tiếp được.
 - **Đồng bộ `data.yaml`:** `01_dataset/data.yaml` hiện trỏ mặc định sang `/content/ce340_v3` (10 lớp). Model đã train trên v1/v2 (12 lớp) dùng `data.yaml` có sẵn trong zip tương ứng, không dùng chung với v3 vì `class_id` đã đổi.
 

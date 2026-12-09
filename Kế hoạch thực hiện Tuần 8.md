@@ -3,9 +3,26 @@
 Môn: **Trí tuệ nhân tạo cho Hệ thống nhúng (CE340.G12.LT.TTNT)** - **Nhóm 007**  
 Mục tiêu tuần: tự chốt phạm vi thực tế 10 lớp + demo ROI 11 lớp INT8 ngay từ tối 08/12 (không chờ xác nhận giảng viên; ghi dự kiến 12 lớp và đưa R.301a, W.209 vào hướng phát triển), dự buổi hướng dẫn cách trình bày báo cáo & slide ngày 09/12 để căn chỉnh định dạng và đăng ký đợt bảo vệ (16/12, 23/12 hoặc 30/12), hoàn thiện tích hợp phần cứng và đóng gói báo cáo/slide/mã nguồn.
 
-Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20cương%20chi%20tiết%20Đồ%20án%20CE340.md) | [Kế hoạch thực hiện Tuần 7.md](./Kế%20hoạch%20thực%20hiện%20Tuần%207.md) | [Kế hoạch cá nhân từng thành viên](./ke_hoach_ca_nhan/README.md) | [README.md](./README.md) | [roi_classifier_report.md](./03_models_benchmark/roi_classifier/roi_classifier_report.md) | [roi_localization_plan.md](./05_firmware_esp32s3/traffic_sign_alert/roi_localization_plan.md)
+Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20cương%20chi%20tiết%20Đồ%20án%20CE340.md) | [Kế hoạch thực hiện Tuần 7.md](./Kế%20hoạch%20thực%20hiện%20Tuần%207.md) | [Kế hoạch cá nhân từng thành viên](./ke_hoach_ca_nhan/README.md) | [README.md](./README.md) | [bang_truy_vet_so_lieu.md](./06_reports_slides/bang_truy_vet_so_lieu.md) | [roi_classifier_report.md](./03_models_benchmark/roi_classifier/roi_classifier_report.md) | [roi_int8_validation_report.md](./04_tinyml_optimization/roi_int8_validation_report.md) | [roi_localization_plan.md](./05_firmware_esp32s3/traffic_sign_alert/roi_localization_plan.md)
 
-## 1. Điểm xuất phát và nguyên tắc tuần 8
+## Cập nhật tiến độ đến 10/12/2026 (~55% Tuần 8)
+
+> Mốc đối chiếu: nhánh `main` sau khi hợp nhất **PR #20–#24 & PR #27**, đóng **Issue #19**, mở **PR #26 (Draft)** và chốt **Issue #25 theo phương án A + B** (đưa phương án C — Dataset v4 vào Hướng phát triển).
+
+| Hạng mục / Mã CV | Phụ trách | Trạng thái (`10/12/2026`) | Bằng chứng / Ghi chú |
+| :--- | :---: | :--- | :--- |
+| **`[T9]-1` ROI Classifier 11 lớp FP32** | Phạm Thành Trung | **Hoàn thành** (PR #21 đã merge) | `MobileNetV2 α=0,50, 128×128` trên `ce340_roi_cls_v2`: val `88,04%` Top-1 / `87,17%` Macro-F1; test `81,89%` / `77,37%`. Đã bàn giao gói `ROI_MobileNetV2_11classes_v2.zip` (`165/165` SHA-256). |
+| **`[T9]-2` `YOLOv8n VR-TSD 640×640`** | Phạm Thành Trung | **Hoàn thành phần clean** (PR #21 đã merge) | Val `71,13%` / Test **`73,69%`** `mAP@0.5` (`conf=0,531`, 10 lớp Dataset v3). Đánh giá `[S8]` xác nhận `~4,35 G MACs` không khả thi real-time trên ESP32-S3 (giữ làm mốc GPU/Edge mạnh). 4 tập thời tiết là tùy chọn phụ. |
+| **`[S5]` Xác minh bo SSD INT8** | Hoàng Cao Sơn | **Hoàn thành** (PR #20 đã merge) | Cập nhật `tflm_device_verified: true` trong `04_tinyml_optimization/traffic_sign_model_int8.json` khớp log `[D6]`. |
+| **`[S6]` Pruning 20%–40% & Pareto SSD** | Hoàng Cao Sơn | **Hoàn thành trên host** (PR #22 đã merge) | One-shot L1 masking (`587/888/1191` kênh) tụt val mAP `11,52% → 0,47% / 0,19% / 0,01%`; `ssd035_int8` là điểm Pareto duy nhất; đã xuất `tradeoff_results.csv`, `pareto_tradeoff.png`, `pareto_summary.json`. Còn chờ bổ sung cột `mA` và điểm ROI 11 lớp từ `[D8]-2`. |
+| **`[S8]` Nén Full INT8 ROI 11 lớp** | Hoàng Cao Sơn | **Hoàn thành conversion & host** (PR #23 đã merge) | `0,99 MB` (`1.014,4 KB`, giảm `70,07%` vs `.keras`), `6/6` ops ESP-NN, `.h` `alignas(16)` output `[1, 11]`; val `86,40%` (`-1,40 pp`) / test `77,57%` (`-4,32 pp`). **`tflm_device_verified: false` — sẵn sàng giao Duy nạp bo `[D8]-2` ngay.** |
+| **`[K5]-1` Xác minh `P.104`/`P.111` (Issue #19)** | Nguyễn Duy Khang | **Hoàn thành & đã đóng Issue #19** (PR #24 đã merge) | `549` bbox lớp 4 = `84` `P.104` (tối đa `4` biển vật lý) + `465` biển ghép xe 2 & 3 bánh (`P.111`, không có `P.111a` đơn). Phần `P.104` độc lập chỉ còn `1` biển val (`14` crop) và `1` biển test (`10` crop) → không báo điểm riêng `P.104`. |
+| **Issue #25 Rò rỉ cảnh `vn_dashcam` (A + B)** | Khang → Trung/Sơn → Hôn | **Đang triển khai** (chốt A + B ngày `10/12`) | Phần **A** (ghi giới hạn trong Báo cáo/Slide) đã xong (PR #27). Phần **B** chờ Khang gom nhóm toàn cục + rà mắt xuất `clean_val.csv`/`clean_test.csv`, Trung/Sơn chấm lại giữ nguyên checkpoint/ngưỡng, Hôn cập nhật song song. Phần **C** (Dataset v4) đưa vào Hướng phát triển. |
+| **`[K5]-3` Phân tích lỗi ROI theo chuỗi** | Nguyễn Duy Khang | **Đang mở PR #26 (Draft)** | Đã dựng `sign_sequences.csv` (`1.215` crop val/test) và rà confusion matrix (`53/109` lỗi test là nhầm `40/50/60`); chờ Trung/Sơn xuất `roi_classifier_predictions_val/test.csv` để kiểm chứng H1–H5 và chọn bộ mẫu test bàn cho Duy. |
+| **`[H11]` Truy vết, Báo cáo & Slide đợt 1** | Trần Hoàng Hôn | **Hoàn thành đợt 1** (PR #27 đã merge) | Đã cập nhật `bang_truy_vet_so_lieu.md`, `Báo cáo Đồ án CE340 Nhóm 007.docx` (`Bảng 1.1, 4.1, 4.2`, Giới hạn) và `15` Slide (`3, 9, 10–12, 15`); còn chờ số tập sạch (Issue #25 B), số đo `[D8]-2` và video/ảnh demo `[H12]`. |
+| **`[D8]` Đo bo thật ROI INT8, `mA`, soak 30p & video** | Vũ Văn Duy | **Đường găng số 1 — bắt đầu ngay `10/12`** | Đã gỡ chặn từ `[S8]` (PR #23): cần đo bù `mA` cho SSD (`[D6]`), nạp đo bo thật ROI 11 lớp INT8 (`Arena`, `Invoke`, `FPS`, `mA`, soak 30 phút), kiểm thử `traffic_sign_alert` (`CSV,alert`) và quay video demo 1–2 phút (`13–14/12`). |
+
+## 1. Điểm xuất phát (mốc 08/12) và nguyên tắc tuần 8
 
 - Đã có ROI Classifier MobileNetV2 α=0,50, 128×128: validation 86,75% Top-1 / 83,35% Macro-F1; test 80,00% / 77,76%. Kết quả test chưa đạt mục tiêu 85%, và đo trên crop đã có sẵn chứ không đo khả năng tự tìm biển trong toàn khung hình. Bản này là 13 lớp, train trên `ce340_roi_cls_v1`; từ 06/12 phạm vi đã chốt 10 lớp biển nên phải train lại bản 11 lớp (10 biển + nền) trên `ce340_roi_cls_v2` trước khi lượng tử hóa và nạp bo (firmware từ chối model 13 lớp).
 - Đã chốt 10 lớp biển (06/12): bỏ `huong_di_thang` (R.301a, 0 mẫu) và `giao_nhau_den_tin_hieu` (W.209, 18 mẫu một cảnh, không có val/test); hai biển này thành mẫu âm của lớp nền. Dataset v3 có đủ 10/10 lớp ở cả train/val/test. P.111 vẫn gộp trong lớp 4 (`cam_xe_mo_to`); báo cáo riêng độ chính xác trên ảnh P.104.
@@ -113,10 +130,10 @@ Các mốc dưới đây là kế hoạch triển khai tự chốt của nhóm t
 ## 6. Danh mục kiểm tra trước khi phát hành
 
 - [ ] Yêu cầu trình bày từ buổi 09/12 và lịch đăng ký bảo vệ (`16/12`, `23/12` hoặc `30/12`) được cập nhật vào kế hoạch của nhóm.
-- [ ] Model được chọn có file nguồn, checksum, preprocessing, class order, shape và metadata lưu cùng nhau.
-- [ ] Kết quả FP32/INT8 và số đo bo được tách riêng, có cấu hình và ngày đo.
-- [ ] Firmware build sạch; unit/host tests hiện có chạy đạt; có log trên bo cho chức năng được trình diễn.
-- [ ] Soak test, dòng điện, FPS, latency, RAM/PSRAM và Tensor Arena chỉ được đánh dấu hoàn tất khi có log tương ứng.
+- [x] Model được chọn (`ROI Classifier 11 lớp` FP32 & Full INT8) có file nguồn, checksum (`165/165` SHA-256), preprocessing `[-1, 1]`, class order (`11` lớp), shape `[1, 128, 128, 3] → [1, 11]` và metadata lưu cùng nhau (PR #21, PR #23).
+- [ ] Kết quả FP32/INT8 và số đo bo được tách riêng, có cấu hình và ngày đo *(đã hoàn tất FP32/INT8 host ở PR #21/#23 và SSD bo thật `[D6]`; còn chờ số đo bo ROI 11 lớp INT8 `[D8]-2` và tập sạch Issue #25 B)*.
+- [ ] Firmware build sạch; unit/host tests hiện có chạy đạt; có log trên bo cho chức năng được trình diễn *(unit test Python `01/03/04` đạt `81 passed, 1 skipped`; chờ log bo thật ROI 11 lớp INT8 `[D8]-2` và `CSV,alert`)*.
+- [ ] Soak test, dòng điện, FPS, latency, RAM/PSRAM và Tensor Arena chỉ được đánh dấu hoàn tất khi có log tương ứng *(SSD `[D6]` thiếu `mA`; ROI 11 lớp INT8 chờ `[D8]-2`)*.
 - [ ] Demo phân biệt rõ phân loại crop với định vị biển toàn khung; có phương án dự phòng đã diễn tập.
-- [ ] Báo cáo Word/PDF, slide, video, README và mã nguồn đồng bộ cùng số liệu; các lớp thiếu mẫu và kết quả chưa đạt được nêu minh bạch.
+- [ ] Báo cáo Word/PDF, slide, video, README và mã nguồn đồng bộ cùng số liệu; các lớp thiếu mẫu và kết quả chưa đạt được nêu minh bạch *(đã đồng bộ đến PR #20–#24/#27 và Issue #19/#25 phần A; chờ `[D8]-2`, Issue #25 B và video demo)*.
 - [ ] Bản phát hành được review bởi ít nhất một thành viên khác; lưu một bản sao dự phòng của mã nguồn và artefact nặng ngoài Git.

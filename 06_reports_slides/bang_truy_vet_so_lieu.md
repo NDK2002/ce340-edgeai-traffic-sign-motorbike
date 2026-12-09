@@ -1,12 +1,12 @@
 # Bảng truy vết số liệu AI – TinyML – Nhúng (`[H11]`)
 
 - **Phụ trách đối chiếu:** Trần Hoàng Hôn (`26410046` — Trưởng nhóm)
-- **Mốc cập nhật:** 09/12/2026 (sau PR #21 đã merge và đối chiếu PR #20, #22, #23 trên nhánh tích hợp)
+- **Mốc cập nhật:** 10/12/2026 (sau khi merge PR #20–#24, #27 lên `main`, đóng Issue #19 và chốt Issue #25 phương án A + B)
 - **Nguyên tắc:** Mọi số liệu đưa vào [`Báo cáo Đồ án CE340 Nhóm 007.docx`](./B%C3%A1o%20c%C3%A1o%20%C4%90%E1%BB%93%20%C3%A1n%20CE340%20Nh%C3%B3m%20007.docx) và [`Slide Báo cáo Đồ án CE340 Nhóm 007.pptx`](./Slide%20B%C3%A1o%20c%C3%A1o%20%C4%90%E1%BB%93%20%C3%A1n%20CE340%20Nh%C3%B3m%20007.pptx) phải truy được về tệp nguồn, tập đánh giá, ngày đo và người cung cấp. Không gộp số liệu mock, số liệu crop hoặc số liệu host với số đo thực tế trên bo ESP32-S3.
 
 ---
 
-## 1. Số liệu đã xác minh trong repo (đến 09/12/2026)
+## 1. Số liệu đã xác minh trong repo (đến 10/12/2026)
 
 ### 1.1 Dữ liệu (`[K1]`, `[K4]`, PR #13, PR #18)
 
@@ -47,7 +47,7 @@
 
 > **Lưu ý cho các thành viên:** Các mục dưới đây **chưa được phép điền số ước lượng** vào Báo cáo Đồ án hoặc Slide cho đến khi có tệp log/CSV/JSON nguồn hợp lệ.
 
-| Hạng mục / Chỉ số thiếu nguồn | Hiện trạng 09/12/2026 | Vị trí đang để trống / chờ | Người cần cung cấp | Hạn hoàn thành |
+| Hạng mục / Chỉ số thiếu nguồn | Hiện trạng 10/12/2026 | Vị trí đang để trống / chờ | Người cần cung cấp | Hạn hoàn thành |
 | :--- | :--- | :--- | :---: | :---: |
 | **Dòng tiêu thụ (`mA`) trên bo thật** | Chưa đo do chưa gắn USB tester khi chạy `[D6]` | Bảng 4.2 Báo cáo Đồ án, [`tradeoff_results.csv`](../04_tinyml_optimization/tradeoff_results.csv), [`quantization_tradeoff_report.md`](../04_tinyml_optimization/quantization_tradeoff_report.md) | **Vũ Văn Duy** (`[D8]`) | 10–13/12 |
 | **Đo bo thật ROI Classifier 11 lớp INT8 (`[D8]-2`)** | Đã có file `.tflite`/`.h`/JSON từ `[S8]` (`tflm_device_verified: false`), chờ nạp ESP32-S3 để đo Arena (SRAM/PSRAM), Latency, FPS, `mA` và soak 30 phút | Bảng 4.2 Báo cáo Đồ án, Slide 11–12, [`roi_classifier_model_int8.json`](../04_tinyml_optimization/roi_classifier_model_int8.json) | **Vũ Văn Duy** (`[D8]-2`) | 10–13/12 |
