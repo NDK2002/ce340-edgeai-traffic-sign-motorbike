@@ -1,0 +1,12 @@
+[
+  {
+    "variant": "ssd035_int8",
+    "model_size_kb": 1889.8,
+    "map_05": 11.63,
+    "latency_ms": 15.68,
+    "fps": 63.78,
+    "pruning_ratio": 0.0,
+    "quantized": "INT8",
+    "arena_kb": 657.3
+  }
+]
