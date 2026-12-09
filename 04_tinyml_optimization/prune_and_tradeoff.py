@@ -287,7 +287,12 @@ def format_markdown_table(
     return "\n".join(lines)
 
 
-def plot_pareto_chart(points: list[TradeoffPoint], frontier: list[TradeoffPoint], out_png: Path) -> bool:
+def plot_pareto_chart(
+    points: list[TradeoffPoint],
+    frontier: list[TradeoffPoint],
+    out_png: Path,
+    latency_label: str = "ms trên ESP32-S3",
+) -> bool:
     """Vẽ biểu đồ Pareto Trade-off (Accuracy vs Model Size vs Latency)."""
     try:
         import matplotlib
@@ -319,8 +324,8 @@ def plot_pareto_chart(points: list[TradeoffPoint], frontier: list[TradeoffPoint]
             "latency_ms",
             frontier_lat_2d,
             "tab:green",
-            "mAP@0.5 vs Latency (ms trên ESP32-S3)",
-            "Latency (ms) - nhỏ hơn là tốt",
+            f"mAP@0.5 vs Latency ({latency_label})",
+            f"Latency ({latency_label}) - nhỏ hơn là tốt",
         ),
     ]
 
@@ -638,6 +643,12 @@ def parse_args() -> argparse.Namespace:
         help="Đường dẫn ảnh biểu đồ Pareto đầu ra",
     )
     p_pareto.add_argument(
+        "--latency-label",
+        type=str,
+        default="ms trên ESP32-S3",
+        help="Nhãn đơn vị/nguồn đo cho trục Latency (ví dụ: 'ms trên ESP32-S3' hoặc 'ms trên Host CPU')",
+    )
+    p_pareto.add_argument(
         "--out-json",
         type=Path,
         default=Path("04_tinyml_optimization/pareto_summary.json"),
@@ -676,7 +687,7 @@ def main() -> None:
     print(f"\n[Pareto Frontier] {len(frontier)} cấu hình tối ưu: {[p.variant for p in frontier]}")
 
     if not args.demo:
-        plotted = plot_pareto_chart(points, frontier, args.out_png)
+        plotted = plot_pareto_chart(points, frontier, args.out_png, latency_label=args.latency_label)
         if plotted:
             print(f"[Done] Saved chart: {args.out_png}")
         args.out_json.parent.mkdir(parents=True, exist_ok=True)
