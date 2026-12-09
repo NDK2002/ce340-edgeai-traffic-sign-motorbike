@@ -66,6 +66,7 @@ class Box:
     cy: float
     w: float
     h: float
+    source_class: str = ""  # nhãn gốc của nguồn (sau label_overrides) - chỉ để truy vết, không ghi ra file
 
 
 @dataclass
@@ -374,6 +375,7 @@ def collect(
                 if box is None:
                     st.warnings.append(f"{image_path.name}: bbox '{source_class}' rỗng sau khi cắt biên")
                     continue
+                box.source_class = source_class
                 sample.boxes.append(box)
                 st.mapped[f"{source_class} -> {class_names[target]}"] += 1
             st.dropped.update(sample.dropped)

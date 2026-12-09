@@ -49,7 +49,7 @@ python 01_dataset/build_roi_classifier_dataset.py --zip 01_dataset/ce340_roi_cls
 
 > **Nguyên tắc dữ liệu bắt buộc:** Mọi ảnh chụp mới từ `OV3660` hoặc video thu thêm tuyệt đối **không trộn vào `train/val/test`** của `Dataset v3` / `ce340_roi_cls_v2`; không tự ý sửa nhãn tập `test` dựa trên dự đoán sai của mô hình.
 
-- [ ] Đóng Issue #19 (`P.104` / `P.111`) và gửi Trung danh sách mẫu `P.104` trước `10/12`.
+- [x] Đóng Issue #19 (`P.104` / `P.111`) và gửi Trung danh sách mẫu `P.104` trước `10/12`. *(09/12: PR #24 kèm `audit/class4/bbox_provenance.csv`; Issue #19 tự đóng khi merge PR #24.)*
 - [ ] Bảng phân bố `Dataset v3` & `ce340_roi_cls_v2` đã cập nhật cho Hôn.
 - [ ] Tập kiểm tra `OV3660` độc lập (nếu chốt làm) có manifest đầy đủ trước `12/12`.
 - [ ] Danh sách ca lỗi & mẫu demo bàn test gửi Duy trước `13/12`.
