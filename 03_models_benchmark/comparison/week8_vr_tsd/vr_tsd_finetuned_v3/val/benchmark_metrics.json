@@ -1,0 +1,136 @@
+{
+  "precision": 0.7517578766693234,
+  "recall": 0.6528790337307944,
+  "f1": 0.6786588865724029,
+  "map50": 0.7112751569084436,
+  "map50_95": 0.5450427859684085,
+  "confidence": 0.531,
+  "confidence_source": "validation_max_macro_f1",
+  "num_images": 655,
+  "class_metrics": [
+    {
+      "class_id": 0,
+      "name": "cam_di_nguoc_chieu",
+      "support": 141,
+      "map50": 0.8483758979100904,
+      "map50_95": 0.577924555168782,
+      "precision": 0.9655172413793104,
+      "recall": 0.5957446808510638,
+      "f1": 0.7368421052631579
+    },
+    {
+      "class_id": 1,
+      "name": "cam_re_trai",
+      "support": 52,
+      "map50": 0.842272678207498,
+      "map50_95": 0.5254792892064326,
+      "precision": 0.918918918918919,
+      "recall": 0.6538461538461539,
+      "f1": 0.7640449438202248
+    },
+    {
+      "class_id": 2,
+      "name": "cam_re_phai",
+      "support": 56,
+      "map50": 0.8193553823467453,
+      "map50_95": 0.6917494871586648,
+      "precision": 0.6865671641791045,
+      "recall": 0.8214285714285714,
+      "f1": 0.7479674796747967
+    },
+    {
+      "class_id": 3,
+      "name": "cam_quay_dau",
+      "support": 45,
+      "map50": 0.012376237623762377,
+      "map50_95": 0.010325318246110325,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "class_id": 4,
+      "name": "cam_xe_mo_to",
+      "support": 109,
+      "map50": 0.8368723132981697,
+      "map50_95": 0.6428129350809065,
+      "precision": 0.9459459459459459,
+      "recall": 0.6422018348623854,
+      "f1": 0.7650273224043717
+    },
+    {
+      "class_id": 5,
+      "name": "vong_xuyen",
+      "support": 18,
+      "map50": 1.0,
+      "map50_95": 0.8875423542354236,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "class_id": 6,
+      "name": "toc_do_40",
+      "support": 70,
+      "map50": 0.300607308188498,
+      "map50_95": 0.22890141085844737,
+      "precision": 0.6923076923076923,
+      "recall": 0.2571428571428571,
+      "f1": 0.37499999999999994
+    },
+    {
+      "class_id": 7,
+      "name": "toc_do_50",
+      "support": 86,
+      "map50": 0.9136355971003848,
+      "map50_95": 0.7471712569147153,
+      "precision": 0.7894736842105263,
+      "recall": 0.872093023255814,
+      "f1": 0.8287292817679558
+    },
+    {
+      "class_id": 8,
+      "name": "toc_do_60",
+      "support": 167,
+      "map50": 0.6880142131427871,
+      "map50_95": 0.5009822662258483,
+      "precision": 0.5983935742971888,
+      "recall": 0.8922155688622755,
+      "f1": 0.7163461538461537
+    },
+    {
+      "class_id": 9,
+      "name": "di_cham",
+      "support": 102,
+      "map50": 0.8512419412665003,
+      "map50_95": 0.637538986588754,
+      "precision": 0.9204545454545454,
+      "recall": 0.7941176470588235,
+      "f1": 0.8526315789473684
+    }
+  ],
+  "missing_classes": [],
+  "metric_averaging": "macro over classes with ground truth; absent classes reported as null",
+  "ap_method": "101-point interpolated precision envelope, IoU 0.50:0.05:0.95",
+  "iou_threshold_pr": 0.5,
+  "model": "vr_tsd_finetuned_v3",
+  "split": "val",
+  "imgsz": 640,
+  "images": 655,
+  "shared_9_map50": 0.6973199173095851,
+  "shared_9_map50_95": 0.5341794360670198,
+  "fixed_025": {
+    "precision": 0.6304076380503536,
+    "recall": 0.7091403843818458,
+    "f1": 0.6471609997338732
+  },
+  "latency_ms_host_pipeline": 42.01815389323347,
+  "timing_note": "CPU batch=1 including image load/pre/postprocess; NOT ESP32 FPS",
+  "nms_iou": 0.7,
+  "score_floor": 0.001,
+  "max_det": 300,
+  "rect": false,
+  "external_pretraining_overlap_verified": false,
+  "confusion_matrix": "runs/vr_tsd_v3_finetune_640/vr_tsd_finetuned_v3/val/confusion_matrix.png",
+  "results_dir": "runs/vr_tsd_v3_finetune_640/vr_tsd_finetuned_v3/val"
+}
