@@ -1,0 +1,76 @@
+{
+  "inputs": [
+    {
+      "name": "serving_default_images:0",
+      "shape": [
+        1,
+        128,
+        128,
+        3
+      ],
+      "scale": 0.007843137718737125,
+      "zero_point": -1
+    }
+  ],
+  "outputs": [
+    {
+      "name": "StatefulPartitionedCall:0",
+      "shape": [
+        1,
+        11
+      ],
+      "scale": 0.00390625,
+      "zero_point": -128
+    }
+  ],
+  "preprocessing": "minus_one_to_one",
+  "ops": [
+    "ADD",
+    "CONV_2D",
+    "DEPTHWISE_CONV_2D",
+    "FULLY_CONNECTED",
+    "MEAN",
+    "SOFTMAX"
+  ],
+  "unsupported_ops": [],
+  "tflm_device_verified": false,
+  "quantized_sha256": "8400f48a34ba4e07510359de775f36e4246b88b9a706599ee981534f333af1ad",
+  "model_name": "mobilenetv2_roi_cls_11_int8",
+  "task_id": "[S8]",
+  "num_classes": 11,
+  "classes": [
+    "cam_di_nguoc_chieu",
+    "cam_re_trai",
+    "cam_re_phai",
+    "cam_quay_dau",
+    "cam_xe_mo_to",
+    "vong_xuyen",
+    "toc_do_40",
+    "toc_do_50",
+    "toc_do_60",
+    "di_cham",
+    "background"
+  ],
+  "calibration_samples": 150,
+  "calibration_source": "roi_11cls_handoff/calibration (train split only)",
+  "fp32_keras_bytes": 3470542,
+  "fp32_tflite_bytes": 2880452,
+  "int8_tflite_bytes": 1038768,
+  "int8_header_bytes": 6493105,
+  "reduction_vs_keras_pct": 70.07,
+  "reduction_vs_fp32_tflite_pct": 63.94,
+  "header_sha256": "6a44f2c9958374b68b5ae2ee78d5df6699d035f74ced4cacad908ddf91d4919d",
+  "source_keras_sha256": "cd93e2b5562fe5933f604f556c4088acfd7fc9bcca56e992143be66b3135855d",
+  "source_saved_model_pb_sha256": "c0dbe2ecd9ac61108ce788e2f488a84fe5e90e6559fae27a6b167859dcf48625",
+  "val_comparison": {
+    "split": "ce340_roi_cls_v2/val",
+    "num_images": 1221,
+    "fp32_top1_pct": 87.8,
+    "int8_top1_pct": 86.4,
+    "delta_top1_pp": -1.4,
+    "fp32_macro_f1_pct": 86.85,
+    "int8_macro_f1_pct": 84.01,
+    "delta_macro_f1_pp": -2.84,
+    "argmax_agreement_pct": 92.38
+  }
+}

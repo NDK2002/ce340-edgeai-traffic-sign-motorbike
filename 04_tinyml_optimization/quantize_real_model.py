@@ -88,9 +88,20 @@ def _convert_tf_branch(model_path: Path, calib_batch: "np.ndarray") -> tuple[byt
 
     def make_converter():
         if model_path.is_dir():
-            return tf.lite.TFLiteConverter.from_saved_model(str(model_path))
+            loaded = tf.saved_model.load(str(model_path))
+            signatures = getattr(loaded, "signatures", {})
+            if "serving_default" in signatures:
+                conv = tf.lite.TFLiteConverter.from_concrete_functions(
+                    [signatures["serving_default"]], loaded
+                )
+            else:
+                conv = tf.lite.TFLiteConverter.from_saved_model(str(model_path))
+            conv.experimental_enable_resource_variables = False
+            return conv
         model = tf.keras.models.load_model(str(model_path), compile=False)
-        return tf.lite.TFLiteConverter.from_keras_model(model)
+        conv = tf.lite.TFLiteConverter.from_keras_model(model)
+        conv.experimental_enable_resource_variables = False
+        return conv
 
     fp32_bytes = make_converter().convert()
 
