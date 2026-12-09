@@ -4,7 +4,7 @@
 - **Thời gian thực hiện:** `08/12/2026` → `16/12/2026` (Bảo vệ Đợt 1).
 - **Trạng thái hiện tại (cập nhật 09/12):**
   - Đã xong `[T6-PR]` (PR #15), `[T8]` (PR #16), và **`[T9]-1` + `[T9]-2` clean (PR #21, đã merge `origin/main`)**: hoàn tất **ROI Classifier 11 lớp** trên `ce340_roi_cls_v2` (val `88,04%` / test `81,89%` Top-1), đóng gói `ROI_MobileNetV2_11classes_v2.zip` cho Sơn/Duy, và fine-tune **`YOLOv8n VR-TSD 640×640`** (test mAP@0.5 `73,69%`).
-  - **Việc còn lại:** phối hợp tách điểm riêng `P.104` sau khi Khang đóng Issue #19, chốt cổng tự định vị `[T9]-3` (và 4 tập weather nếu chạy thêm), rà cuối `[T9]-4`.
+  - **Việc còn lại:** không báo số riêng `P.104` độc lập theo kết luận Issue #19 (PR #24 chỉ còn 1 biển val / 1 biển test), xuất `roi_classifier_predictions_val/test.csv` cho Khang hoàn thiện `[K5]-3` (PR #26), phối hợp xử lý tập sạch Issue #25 (nếu chốt phương án B), chốt cổng `[T9]-3` và rà cuối `[T9]-4`.
 
 ---
 

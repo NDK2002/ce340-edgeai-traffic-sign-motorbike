@@ -4,7 +4,7 @@
 - **Thời gian thực hiện:** `08/12/2026` → `16/12/2026` (Bảo vệ Đợt 1).
 - **Trạng thái hiện tại (cập nhật tối 09/12):**
   - Đã xong `[H9]`, `[H10]`: kiểm tra `295/295` SHA256 gói Tuần 6, hợp nhất PR #13–#18 lên `main`, mở Issue #19 (`P.104`/`P.111`), dựng khung `Báo cáo Đồ án CE340 Nhóm 007.docx` (~65–70%), bộ `15` Slide thuyết trình, các biểu đồ 300 DPI, lập `bang_truy_vet_so_lieu.md` và xuất bản `Báo cáo Tuần 7 CE340.docx` / `.pdf`.
-  - Đã xong trong ngày `09/12` (`[H11]` đợt 1): hợp nhất PR #21, review kỹ PR #20/#22/#23, cập nhật `bang_truy_vet_so_lieu.md` và điền số liệu đã xác minh từ PR #20–#23 vào Bảng 4.1, Bảng 4.2 của Báo cáo Word và Slide 10–12 (giữ nguyên các mục chờ `[D8]`).
+  - Đã xong trong ngày `09/12` (`[H11]`): hợp nhất PR #20–#23, review kỹ PR #24 & #26, cập nhật `bang_truy_vet_so_lieu.md` và đồng bộ số liệu + giới hạn Issue #19 / Issue #25 vào Báo cáo Word (`Bảng 4.1`, `Bảng 4.2`, `Bảng 1.1`, mục Giới hạn) và Slide (`3, 9, 10–12, 15`), giữ nguyên các mục chờ `[D8]`.
 
 ---
 
