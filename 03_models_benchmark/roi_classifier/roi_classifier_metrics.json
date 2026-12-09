@@ -1,15 +1,17 @@
 {
-  "created_utc": "2026-12-06T07:44:42+00:00",
+  "created_utc": "2026-12-08T17:52:53+00:00",
   "tensorflow_version": "2.17.1",
   "architecture": "MobileNetV2",
   "alpha": 0.5,
   "image_size": 128,
   "batch_size": 32,
+  "head_epochs_requested": 12,
+  "head_lr": 0.001,
   "seed": 42,
-  "warm_start": "runs\\roi_classifier_a050_128_deep\\best.keras",
+  "warm_start": null,
   "fine_tune_layers": 90,
   "fine_tune_lr": 2e-05,
-  "camera_augmentation": false,
+  "camera_augmentation": true,
   "grayscale_probability": 0.0,
   "input_dtype": "float32",
   "input_range": [
@@ -19,7 +21,7 @@
   "saved_model_batch_size": 1,
   "output_shape": [
     1,
-    13
+    11
   ],
   "class_names": [
     "cam_di_nguoc_chieu",
@@ -27,205 +29,89 @@
     "cam_re_phai",
     "cam_quay_dau",
     "cam_xe_mo_to",
-    "huong_di_thang",
     "vong_xuyen",
     "toc_do_40",
     "toc_do_50",
     "toc_do_60",
-    "giao_nhau_den_tin_hieu",
     "di_cham",
     "background"
   ],
   "class_weights": [
-    0.9977642893791199,
-    1.0837066173553467,
-    1.0781346559524536,
-    1.1955997943878174,
-    0.9922403693199158,
-    0.0,
-    1.408947229385376,
-    1.0517747402191162,
-    1.0305345058441162,
-    0.9292205572128296,
-    1.871214747428894,
-    1.0015337467193604,
-    0.8308956623077393
+    1.0029619932174683,
+    1.0913848876953125,
+    1.0868842601776123,
+    1.2040706872940063,
+    0.9985402822494507,
+    1.4189298152923584,
+    1.059226632118225,
+    1.0382784605026245,
+    0.9347532987594604,
+    1.0078647136688232,
+    0.8373861908912659
   ],
   "class_weight_power": 0.25,
-  "dataset": "01_dataset/processed/roi_context_aug_v2",
+  "class_weight_multipliers": {},
+  "dataset": "01_dataset/processed/roi_context_v2",
   "dataset_counts": {
     "train": {
-      "cam_di_nguoc_chieu": 668,
+      "cam_di_nguoc_chieu": 673,
       "cam_re_trai": 480,
-      "cam_re_phai": 490,
+      "cam_re_phai": 488,
       "cam_quay_dau": 324,
-      "cam_xe_mo_to": 683,
-      "huong_di_thang": 0,
+      "cam_xe_mo_to": 685,
       "vong_xuyen": 168,
       "toc_do_40": 541,
-      "toc_do_50": 587,
-      "toc_do_60": 888,
-      "giao_nhau_den_tin_hieu": 54,
-      "di_cham": 658,
-      "background": 1389
+      "toc_do_50": 586,
+      "toc_do_60": 892,
+      "di_cham": 660,
+      "background": 1385
     },
     "val": {
-      "cam_di_nguoc_chieu": 130,
+      "cam_di_nguoc_chieu": 124,
       "cam_re_trai": 52,
-      "cam_re_phai": 49,
+      "cam_re_phai": 51,
       "cam_quay_dau": 45,
-      "cam_xe_mo_to": 111,
-      "huong_di_thang": 0,
+      "cam_xe_mo_to": 109,
       "vong_xuyen": 18,
       "toc_do_40": 67,
-      "toc_do_50": 85,
-      "toc_do_60": 171,
-      "giao_nhau_den_tin_hieu": 0,
-      "di_cham": 97,
-      "background": 413
+      "toc_do_50": 86,
+      "toc_do_60": 167,
+      "di_cham": 95,
+      "background": 407
     },
     "test": {
-      "cam_di_nguoc_chieu": 49,
+      "cam_di_nguoc_chieu": 50,
       "cam_re_trai": 26,
       "cam_re_phai": 27,
       "cam_quay_dau": 22,
       "cam_xe_mo_to": 52,
-      "huong_di_thang": 0,
       "vong_xuyen": 13,
       "toc_do_40": 34,
       "toc_do_50": 43,
       "toc_do_60": 83,
-      "giao_nhau_den_tin_hieu": 0,
       "di_cham": 51,
-      "background": 200
+      "background": 201
     }
   },
-  "selection_metric": "maximum validation Macro-F1 across classes with validation samples",
+  "selection_metric": "maximum validation Macro-F1 across supported classes after confidence 0",
+  "selection_confidence": 0.0,
   "metrics": {
     "val": {
-      "samples": 1238,
-      "top1_accuracy": 0.8675282714054927,
-      "macro_f1_supported_classes": 0.833505864323001,
+      "samples": 1221,
+      "top1_accuracy": 0.8804258804258804,
+      "macro_f1_supported_classes": 0.8716789712849914,
       "supported_class_count": 11,
-      "background_false_alarm_rate": 0.09200968523002422,
-      "signs_missed_as_background_rate": 0.06060606060606061
+      "background_false_alarm_rate": 0.11547911547911548,
+      "signs_missed_as_background_rate": 0.06388206388206388
     },
     "test": {
-      "samples": 600,
-      "top1_accuracy": 0.8,
-      "macro_f1_supported_classes": 0.7775918944651662,
+      "samples": 602,
+      "top1_accuracy": 0.8189368770764119,
+      "macro_f1_supported_classes": 0.7736591066162642,
       "supported_class_count": 11,
-      "background_false_alarm_rate": 0.18,
-      "signs_missed_as_background_rate": 0.08
+      "background_false_alarm_rate": 0.11442786069651742,
+      "signs_missed_as_background_rate": 0.04987531172069826
     }
   },
-  "note": "Checkpoint selected by validation Macro-F1; test is a previously observed benchmark, not a fresh holdout.",
-  "candidate_comparison": [
-    {
-      "label": "Bản gốc",
-      "run": "runs/roi_classifier_a050_128",
-      "alpha": 0.5,
-      "image_size": 128,
-      "top1_accuracy": 0.8166397415185783,
-      "macro_f1": 0.7533290796065928,
-      "test_top1_accuracy": 0.7233333333333334,
-      "test_macro_f1": 0.6222818055849263,
-      "settings": {
-        "warm_start": null,
-        "fine_tune_layers": null,
-        "fine_tune_lr": null,
-        "class_weight_power": null,
-        "camera_augmentation": null,
-        "grayscale_probability": null,
-        "dataset": null
-      }
-    },
-    {
-      "label": "Fine-tune sâu",
-      "run": "runs/roi_classifier_a050_128_deep",
-      "alpha": 0.5,
-      "image_size": 128,
-      "top1_accuracy": 0.8529886914378029,
-      "macro_f1": 0.7984813621002149,
-      "test_top1_accuracy": 0.7583333333333333,
-      "test_macro_f1": 0.675097230561543,
-      "settings": {
-        "warm_start": "runs\\roi_classifier_a050_128\\best.keras",
-        "fine_tune_layers": 90,
-        "fine_tune_lr": 3e-05,
-        "class_weight_power": null,
-        "camera_augmentation": true,
-        "grayscale_probability": null,
-        "dataset": null
-      }
-    },
-    {
-      "label": "Ghép nền và cân bằng loss",
-      "run": "runs/roi_classifier_context_balanced",
-      "alpha": 0.5,
-      "image_size": 128,
-      "top1_accuracy": 0.8675282714054927,
-      "macro_f1": 0.833505864323001,
-      "test_top1_accuracy": 0.8,
-      "test_macro_f1": 0.7775918944651662,
-      "settings": {
-        "warm_start": "runs\\roi_classifier_a050_128_deep\\best.keras",
-        "fine_tune_layers": 90,
-        "fine_tune_lr": 2e-05,
-        "class_weight_power": 0.25,
-        "camera_augmentation": false,
-        "grayscale_probability": 0.0,
-        "dataset": "01_dataset/processed/roi_context_aug_v2"
-      }
-    },
-    {
-      "label": "ImageNet mới và ghép nền",
-      "run": "runs/roi_classifier_context_fresh",
-      "alpha": 0.5,
-      "image_size": 128,
-      "top1_accuracy": 0.8659127625201939,
-      "macro_f1": 0.8333719312477824,
-      "test_top1_accuracy": 0.775,
-      "test_macro_f1": 0.7383492532734472,
-      "settings": {
-        "warm_start": null,
-        "fine_tune_layers": 90,
-        "fine_tune_lr": 3e-05,
-        "class_weight_power": 0.5,
-        "camera_augmentation": false,
-        "grayscale_probability": 0.0,
-        "dataset": "01_dataset/processed/roi_context_aug_v2"
-      }
-    }
-  ],
-  "selected_run": "runs/roi_classifier_context_balanced",
-  "evaluation_split_sha256": "c2b44a7d09c7afa76f34e469fbbf7636ce5f208cfe8d9019ff0fae94103c71f1",
-  "test_protocol_note": "Test đã được quan sát ở các lần thử trước; đây là benchmark tái sử dụng, không phải holdout mới. Cần tập camera/độc lập mới để xác nhận.",
-  "augmentation_summary": {
-    "source": "ce340_roi_cls_v1",
-    "output": "01_dataset/processed/roi_context_aug_v2",
-    "seed": 42,
-    "original_rows": 6004,
-    "augmented_rows": 2764,
-    "generated_per_class": {
-      "0": 300,
-      "1": 300,
-      "2": 300,
-      "3": 216,
-      "4": 300,
-      "6": 112,
-      "7": 300,
-      "8": 300,
-      "9": 300,
-      "10": 36,
-      "11": 300
-    },
-    "mask_methods": {
-      "colour_hull": 1575,
-      "annotated_rectangle": 1189
-    },
-    "unchanged_val_test_images": 1838,
-    "note": "Only training foregrounds and training scene backgrounds used. No new real-world/camera observations. Original labels/splits retained."
-  },
-  "optimization_notes": "Bản được chọn: roi_classifier_context_balanced; fine-tune 90 layer cuối, learning rate 2e-05, class-weight power 0.25; giữ BatchNormalization ở inference. Có 2764 ảnh ghép thêm từ foreground/nền train; 1838 ảnh val/test được giữ nguyên. Ảnh tăng cường không phải quan sát độc lập hoặc ảnh OV3660 mới. Các run warm-start giữ checkpoint đầu vào nếu không vượt Macro-F1 validation; những dòng điểm bằng nhau có thể là cùng checkpoint được giữ lại, không phải kết quả train độc lập."
+  "note": "Checkpoint selected by validation Macro-F1; test is a previously observed benchmark, not a fresh holdout."
 }

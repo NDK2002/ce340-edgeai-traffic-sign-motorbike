@@ -1,5 +1,15 @@
 # 03_models_benchmark - Huấn luyện đa mô hình và Benchmark
 
+## Cập nhật Tuần 8 — ROI 11 lớp và YOLOv8n VR-TSD
+
+- [Kết quả, cách chạy lại và link bàn giao Drive](comparison/week8_vr_tsd/README.md).
+- ROI mới: 10 loại biển + nền, test crop Top-1 **81,89%**, Macro-F1 **77,37%**.
+- YOLOv8n VR-TSD fine-tune đủ 20 epoch trên Dataset v3, chọn epoch 17 theo validation mAP50; benchmark test mAP50 **73,69%**, macro Precision **85,23%**, Recall **59,60%**.
+- Các checkpoint YOLO cũ đã được đánh giá lại cùng Dataset v3 và ảnh 640×640; xem [CSV so sánh](comparison/week8_vr_tsd/before_after_benchmark.csv).
+- Chưa nén INT8/đo trên ESP32-S3 cho hai model mới; không so Top-1 crop với mAP detector. Các gói weights/calibration lưu Drive, Git chỉ chứa code và báo cáo nhẹ.
+
+## Cấu trúc và quy trình hiện có
+
 - Phụ trách chính: Phạm Thành Trung (`[T1]`, `[T2]`)
 - Thư mục mã nguồn & kiểm thử:
   - `detection/`: 12 script pipeline Detection Tuần 4–6 (`train_baseline.py`, `evaluate_benchmark.py`, `mobilenetv2_ssd.py`, `run_real_training.py`, `compare_fp32_int8.py`, `package_week6_delivery.py`, ...).

@@ -1,0 +1,12 @@
+true/predicted,cam_di_nguoc_chieu,cam_re_trai,cam_re_phai,cam_quay_dau,cam_xe_mo_to,vong_xuyen,toc_do_40,toc_do_50,toc_do_60,di_cham,background
+cam_di_nguoc_chieu,35,0,0,0,0,0,0,0,0,0,35
+cam_re_trai,0,16,0,0,0,0,0,0,0,0,10
+cam_re_phai,0,0,24,0,0,0,0,0,0,0,3
+cam_quay_dau,0,0,0,18,0,0,0,0,0,0,4
+cam_xe_mo_to,0,0,0,1,42,0,0,0,0,0,11
+vong_xuyen,0,0,0,0,0,4,0,0,0,0,9
+toc_do_40,0,0,0,0,0,0,7,0,1,0,26
+toc_do_50,0,0,0,0,0,0,0,28,0,0,15
+toc_do_60,0,0,0,0,0,0,0,0,78,0,5
+di_cham,0,0,0,0,0,0,0,0,0,13,38
+background,2,0,5,0,0,1,3,0,3,24,0
