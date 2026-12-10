@@ -35,6 +35,8 @@ __pycache__/
 01_dataset/roi_cls/
 01_dataset/drive/
 01_dataset/**/*.zip
+# Issue #25: 1,2 MB, sinh lại bằng 01_dataset/tools/scene_leak_candidates.py
+01_dataset/audit/issue25/candidates.csv
 /ce340_dataset_v*.zip
 01_dataset/overrides/**/sheet_*.jpg
 02_augmentation/**/*.zip
