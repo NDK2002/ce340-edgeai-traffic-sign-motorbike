@@ -15,6 +15,7 @@
 | `tools/audit_class_provenance.py` | Truy vết nhãn gốc từng bbox của một lớp (ví dụ lớp 4: `P.104`/`P.111`) qua `processed/` và `manifest.csv` của ROI Crop, xuất CSV + bảng tổng hợp theo nguồn/split/nhóm cảnh; xem [`issue19_xac_minh_p104_p111.md`](./issue19_xac_minh_p104_p111.md) |
 | `tools/scene_leak_candidates.py` | Tìm ảnh val/test có thể trùng cảnh với train bằng so khớp SIFT + kiểm tra hình học (không giới hạn theo số thứ tự ảnh), gom theo nhóm cảnh, xuất ảnh ghép để kiểm tra bằng mắt; xem [`issue25_tap_val_test_sach.md`](./issue25_tap_val_test_sach.md) |
 | `tools/build_clean_split.py` | Từ kết luận kiểm tra bằng mắt (`review.csv`) xuất `clean_val.csv` / `clean_test.csv` (ảnh + crop ROI) và bảng số liệu tập sạch so với tập đầy đủ (Issue #25) |
+| `tools/demo_bench_set.py` | Từ `audit/demo_bench/selection.csv` xuất bộ mẫu demo bàn test (`demo_samples.csv`, ảnh xem nhanh; có `--export` thì thêm ảnh phóng to + video trình chiếu), chỉ nhận crop thuộc tập val/test sạch; xem [`k5_3_bo_mau_demo_ban_test.md`](./k5_3_bo_mau_demo_ban_test.md) |
 | `overrides/` | Nhãn sửa tay có kiểm chứng: `p127/track_labels.yaml` (383 track) -> `roboflow_vn_p127.csv` |
 | `data.yaml` | (Tạo tự động) cấu hình Ultralytics với `path: /content/ce340_v3` (nơi giải nén trên Colab, đổi bằng `--dataset-path`); trong file zip có bản không ghi `path` để dùng ở mọi máy |
 | `dataset_summary.md` | (Tạo tự động) phân bố ảnh/biển theo split và lớp, kích thước bbox, lớp bị bỏ, cảnh báo |

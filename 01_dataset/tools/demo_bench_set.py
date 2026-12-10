@@ -1,0 +1,224 @@
+"""Build the bench demo sample set ([K5]-3) from the leak-free val/test lists.
+
+The hand-curated ``selection.csv`` names, for each demo sample, either a sign
+sequence (``sequence_id`` + optional frame range + number of frames) or one
+background crop (``file``). This script expands it to concrete ROI crops,
+checks every crop belongs to the clean val/test set of Issue #25, and writes:
+
+- ``demo_samples.csv``: one row per crop, in playback order;
+- ``contact_sheet.jpg``: thumbnails of every crop, for review;
+- optionally (``--export``) enlarged images and a slideshow video to play on a
+  screen in front of the ESP32-S3 camera.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+CASES = ("de", "kho", "nen")
+CASE_LABEL = {"de": "DE", "kho": "KHO", "nen": "NEN"}
+SAMPLE_FIELDS = [
+    "order", "sample_id", "case", "class_id", "class_name", "split",
+    "sequence_id", "frame", "box_w_px", "scene_group", "file", "image",
+    "video_start_s", "video_end_s", "reason",
+]
+
+
+def read_csv(path: Path) -> list[dict]:
+    with path.open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def load_clean_crops(clean_dir: Path) -> dict[str, dict]:
+    """ROI crops of the clean val/test lists, keyed by manifest ``file``."""
+    crops = {}
+    for split in ("val", "test"):
+        for row in read_csv(clean_dir / f"clean_{split}.csv"):
+            if row["type"] == "roi":
+                crops[row["path"]] = {**row, "split": split}
+    return crops
+
+
+def load_selection(path: Path) -> list[dict]:
+    rows = read_csv(path)
+    seen = set()
+    for row in rows:
+        sid = row["sample_id"]
+        if sid in seen:
+            raise ValueError(f"duplicate sample_id {sid}")
+        seen.add(sid)
+        if row["case"] not in CASES:
+            raise ValueError(f"{sid}: case must be one of {CASES}")
+        if row["case"] == "nen":
+            if not row["file"]:
+                raise ValueError(f"{sid}: background row needs file")
+        elif not row["sequence_id"] or int(row["n"] or 0) < 1:
+            raise ValueError(f"{sid}: sign row needs sequence_id and n >= 1")
+    return rows
+
+
+def _frame(row: dict) -> int:
+    return int(row["frame"]) if row["frame"] else 0
+
+
+def evenly_spaced(items: list, n: int) -> list:
+    if n >= len(items):
+        return list(items)
+    idx = np.linspace(0, len(items) - 1, n).round().astype(int)
+    return [items[i] for i in idx]
+
+
+def expand(selection: list[dict], sequences: list[dict], clean: dict[str, dict]) -> list[dict]:
+    by_seq: dict[str, list[dict]] = {}
+    for row in sequences:
+        by_seq.setdefault(row["sequence_id"], []).append(row)
+
+    out = []
+    for sel in selection:
+        sid = sel["sample_id"]
+        if sel["case"] == "nen":
+            crop = clean.get(sel["file"])
+            if crop is None:
+                raise ValueError(f"{sid}: {sel['file']} is not in the clean val/test set")
+            if crop["kind"] == "sign":
+                raise ValueError(f"{sid}: {sel['file']} is a sign crop, not background")
+            picked = [{"file": sel["file"], "sequence_id": "", "frame": "", "box_w_px": ""}]
+        else:
+            members = by_seq.get(sel["sequence_id"])
+            if not members:
+                raise ValueError(f"{sid}: unknown sequence {sel['sequence_id']}")
+            lo = int(sel["frame_from"]) if sel["frame_from"] else None
+            hi = int(sel["frame_to"]) if sel["frame_to"] else None
+            in_range = sorted(
+                (m for m in members
+                 if (lo is None or _frame(m) >= lo) and (hi is None or _frame(m) <= hi)),
+                key=lambda m: (_frame(m), m["file"]),
+            )
+            if not in_range:
+                raise ValueError(f"{sid}: no crop of {sel['sequence_id']} in frame range")
+            leaked = [m["file"] for m in in_range if m["file"] not in clean]
+            if leaked:
+                raise ValueError(f"{sid}: {len(leaked)} crop(s) are not in the clean set, e.g. {leaked[0]}")
+            picked = evenly_spaced(in_range, int(sel["n"]))
+
+        for item in picked:
+            crop = clean[item["file"]]
+            class_id = crop["class_id"] or "10"
+            class_name = crop["class_name"] or crop["kind"]
+            out.append({
+                "order": len(out) + 1,
+                "sample_id": sid,
+                "case": sel["case"],
+                "class_id": class_id,
+                "class_name": class_name,
+                "split": crop["split"],
+                "sequence_id": item["sequence_id"],
+                "frame": item["frame"],
+                "box_w_px": item["box_w_px"],
+                "scene_group": crop["scene_group"],
+                "file": item["file"],
+                "image": f"{len(out) + 1:02d}_{sid}_{class_name}.jpg",
+                "reason": sel["reason"],
+            })
+    return out
+
+
+def write_samples(rows: list[dict], path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=SAMPLE_FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def _caption(row: dict) -> str:
+    return f"{row['order']:>2} {row['sample_id']} {CASE_LABEL[row['case']]}"
+
+
+def contact_sheet(rows: list[dict], roi_dir: Path, path: Path, thumb: int = 112, cols: int = 10) -> None:
+    pad = 30
+    n_rows = (len(rows) + cols - 1) // cols
+    sheet = np.full((n_rows * (thumb + pad), cols * thumb, 3), 255, np.uint8)
+    for i, row in enumerate(rows):
+        y, x = divmod(i, cols)
+        img = cv2.resize(cv2.imread(str(roi_dir / row["file"])), (thumb, thumb), interpolation=cv2.INTER_AREA)
+        top = y * (thumb + pad)
+        sheet[top:top + thumb, x * thumb:(x + 1) * thumb] = img
+        cv2.putText(sheet, _caption(row), (x * thumb + 2, top + thumb + 12), 0, 0.38, (0, 0, 160), 1)
+        cv2.putText(sheet, row["class_name"][:16], (x * thumb + 2, top + thumb + 25), 0, 0.36, (0, 0, 0), 1)
+    cv2.imwrite(str(path), sheet, [cv2.IMWRITE_JPEG_QUALITY, 85])
+
+
+def slide(img: np.ndarray, row: dict, size: tuple[int, int] = (1280, 720), side: int = 600) -> np.ndarray:
+    """Grey 16:9 frame: crop on the right, ground truth text on the left.
+
+    The background is grey, not black: the firmware raises "CAMERA BI CHE"
+    when mean frame brightness drops below ``dark_below`` (frame_quality.h).
+    """
+    w, h = size
+    frame = np.full((h, w, 3), 64, np.uint8)
+    x0, y0 = w - side - 40, (h - side) // 2
+    frame[y0:y0 + side, x0:x0 + side] = cv2.resize(img, (side, side), interpolation=cv2.INTER_CUBIC)
+    lines = [
+        f"{row['order']:02d}  {row['sample_id']}  {CASE_LABEL[row['case']]}",
+        f"class {row['class_id']}: {row['class_name']}",
+        f"{row['split']} {row['sequence_id']} f{row['frame']}".strip(),
+    ]
+    for i, text in enumerate(lines):
+        cv2.putText(frame, text, (30, 80 + 50 * i), 0, 0.9, (255, 255, 255), 2)
+    return frame
+
+
+def export(rows: list[dict], roi_dir: Path, out: Path, side: int, fps: int, hold: float) -> None:
+    images = out / "images"
+    images.mkdir(parents=True, exist_ok=True)
+    video = cv2.VideoWriter(str(out / "demo_bench.mp4"), cv2.VideoWriter_fourcc(*"mp4v"), fps, (1280, 720))
+    try:
+        for row in rows:
+            img = cv2.imread(str(roi_dir / row["file"]))
+            big = cv2.resize(img, (side, side), interpolation=cv2.INTER_CUBIC)
+            cv2.imwrite(str(images / row["image"]), big, [cv2.IMWRITE_JPEG_QUALITY, 92])
+            frame = slide(img, row)
+            for _ in range(max(1, round(hold * fps))):  # same count as video_start_s/end_s in main()
+                video.write(frame)
+    finally:
+        video.release()
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    root = Path(__file__).resolve().parents[1]
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--selection", type=Path, default=root / "audit/demo_bench/selection.csv")
+    p.add_argument("--sequences", type=Path, default=root / "audit/roi_sequences/sign_sequences.csv")
+    p.add_argument("--clean", type=Path, default=root / "audit/issue25")
+    p.add_argument("--roi-dir", type=Path, default=root / "roi_cls")
+    p.add_argument("--out", type=Path, default=root / "audit/demo_bench")
+    p.add_argument("--export", type=Path, help="folder for enlarged images + demo_bench.mp4")
+    p.add_argument("--side", type=int, default=512, help="exported image side in px")
+    p.add_argument("--fps", type=int, default=10)
+    p.add_argument("--hold", type=float, default=3.0, help="seconds each crop stays on screen")
+    return p.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = parse_args(argv)
+    rows = expand(load_selection(args.selection), read_csv(args.sequences), load_clean_crops(args.clean))
+    hold_frames = max(1, round(args.hold * args.fps))
+    for row in rows:  # where each crop sits in demo_bench.mp4, to match CSV,alert lines
+        row["video_start_s"] = f"{(row['order'] - 1) * hold_frames / args.fps:g}"
+        row["video_end_s"] = f"{row['order'] * hold_frames / args.fps:g}"
+    write_samples(rows, args.out / "demo_samples.csv")
+    contact_sheet(rows, args.roi_dir, args.out / "contact_sheet.jpg")
+    if args.export:
+        export(rows, args.roi_dir, args.export, args.side, args.fps, args.hold)
+    counts = {c: sum(r["case"] == c for r in rows) for c in CASES}
+    print(f"{len(rows)} crops ({counts}); wrote {args.out / 'demo_samples.csv'}")
+
+
+if __name__ == "__main__":
+    main()

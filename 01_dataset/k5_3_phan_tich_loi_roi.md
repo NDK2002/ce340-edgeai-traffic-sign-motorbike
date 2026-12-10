@@ -76,25 +76,9 @@ Cột "Lỗi tối thiểu trong chuỗi lớn nhất" suy ra từ số đếm: 
 | H4 | `cam_re_phai → nền` đến từ `02-test-01` (bị che) và `02-test-03` (mờ) | Đếm lỗi theo chuỗi |
 | H5 | 8 lỗi val `cam_xe_mo_to → 50` nằm ở `04-val-05` (cột `P.104` + 50 + 60). Crop có lề 15–25% nên có thể lẫn một phần biển 50 bên cạnh | Đếm lỗi theo chuỗi; xem crop |
 
-## 5. Bộ mẫu demo (bản nháp, chờ dự đoán từng crop)
+## 5. Bộ mẫu demo
 
-Nguyên tắc:
-- Chỉ lấy từ val/test, không lấy từ train.
-- Ghi rõ mẫu nào là ca dễ, mẫu nào là ca khó có chủ đích. Không chọn ảnh theo dự đoán để làm đẹp kết quả.
-
-| Loại | Chuỗi | Lý do chọn |
-| :--- | :--- | :--- |
-| Dễ | `00-test-08` (`cam_di_nguoc_chieu`, `vn_dashcam__3191`–`3216`) | Lớp đạt recall test 100%, nên mọi crop đều đúng (argmax) |
-| Dễ | `01-test-03` (`cam_re_trai`, `vn_dashcam__1313`–`1318`) | Recall test 100%; biển to (75–84 px) |
-| Dễ | `05-test-01` (`vong_xuyen`, `vn_dashcam__1300`–`1312`) | Recall test 100% |
-| Khó | `03-test-01` `out0020`–`out0034` (`cam_quay_dau` ngược sáng) | Điều kiện ánh sáng khó |
-| Khó | `07-test-02` (`toc_do_50`, `IMG_4166`) | Nhầm sang 40 |
-| Khó | `06-test-02` + `08-test-03` (giá long môn 40 + 60 + cấm xe hai và ba bánh, `vn_dashcam__0751`–`0772`) | Nhiều biển trong một khung hình, nhầm 40/60; hợp để thử cách firmware xử lý nhiều biển cùng lúc |
-| Khó | `09-test-03` đầu chuỗi (`di_cham`, `vn_dashcam__0961`–`0975`) | Biển xa, nhỏ, mờ |
-
-Lưu ý:
-- Các mẫu "dễ" đều từ `vn_dashcam`. Theo Issue #25, có thể chúng trùng cảnh với train, nên "dễ" một phần là do model đã thấy cảnh tương tự.
-- Khi có dự đoán từng crop, em sẽ thêm một mẫu dễ từ `roboflow_vn` (nguồn này gom nhóm theo clip, chưa thấy rò rỉ), ví dụ `04-test-01` (`P.104`, `IMG_4010`).
+> **Cập nhật 10/12:** bản nháp cũ ở mục này đã được thay bằng [`k5_3_bo_mau_demo_ban_test.md`](./k5_3_bo_mau_demo_ban_test.md). Bộ mẫu mới gồm 63 crop: 27 ca dễ, 24 ca khó và 12 crop nền, tất cả lấy từ tập val/test sạch của Issue #25. Lý do thay: 5 chuỗi của bản nháp cũ (`01-test-03`, `05-test-01`, `06-test-02`, `08-test-03`, `09-test-03`) nằm trong nhóm cảnh trùng với train.
 
 ## 6. Cần từ Trung (`[T9]`) để hoàn thành `[K5]-3`
 
@@ -105,7 +89,7 @@ Lưu ý:
 Khi có file, em sẽ:
 1. Nối file dự đoán với `sign_sequences.csv` theo cột `file`, tính accuracy theo chuỗi.
 2. Kiểm tra H1–H5.
-3. Chốt danh sách crop cụ thể (`CSV` + ảnh) cho bộ test bàn của Duy, trước `13/12`.
+3. Thêm dự đoán vào bộ mẫu demo (`k5_3_bo_mau_demo_ban_test.md`) và báo anh Duy những ca model chắc chắn sai, trước `13/12`.
 
 ## 7. Gợi ý cho báo cáo và slide (`[K5]-4`, Hôn)
 
