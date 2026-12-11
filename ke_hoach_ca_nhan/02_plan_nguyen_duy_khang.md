@@ -2,15 +2,16 @@
 
 - **Vai trò:** Dữ liệu (`01_dataset/`) và tăng cường ảnh thời tiết (`02_augmentation/`).
 - **Thời gian thực hiện:** `08/12/2026` → `16/12/2026` (Bảo vệ Đợt 1).
-- **Trạng thái hiện tại (cập nhật 10/12):**
-  - Đã hoàn thành `[K3]` (PR #14 `weather_test_analysis.md`), `[K4]` (PR #13), PR #18 chốt **10 lớp biển** (Dataset v3 `3.275` ảnh / `4.177` biển; ROI Crop v2 `5.977` crop 11 lớp), và **`[K5]-1` (PR #24, đã merge & đóng Issue #19)**: xác minh lớp 4 gồm `84` `P.104` + `465` biển ghép (`P.111`, không có `P.111a` đơn) và phát hiện rò rỉ cảnh `vn_dashcam` (**Issue #25**). Đã mở **PR #26 (Draft)** cho `[K5]-3`.
-  - **Việc còn lại (đã chốt Issue #25 phương án A + B ngày 10/12):** (1) thực hiện bước B của Issue #25 — gom nhóm toàn cục cho `vn_dashcam`, kiểm tra bằng mắt các nhóm val/test nghi trùng, xuất `clean_val.csv` / `clean_test.csv` (danh sách ảnh & crop ROI kèm số ảnh/bbox theo lớp); (2) nhận `roi_classifier_predictions_val/test.csv` từ Trung/Sơn để kiểm chứng `H1–H5`, chốt bộ mẫu bàn test cho Duy và bỏ Draft PR #26 trước `13/12`; (3) rà phần Dữ liệu & Giới hạn trong Báo cáo/Slide (`[K5]-4`).
+- **Trạng thái hiện tại (cập nhật 11/12):**
+  - Đã hoàn thành và merge lên `main`: `[K3]` (PR #14 `weather_test_analysis.md`), `[K4]` (PR #13), PR #18 chốt **10 lớp biển** (Dataset v3 `3.275` ảnh / `4.177` biển; ROI Crop v2 `5.977` crop 11 lớp), **`[K5]-1` (PR #24, đóng Issue #19)**: xác minh lớp 4 gồm `84` `P.104` + `465` biển ghép (`P.111`, không có `P.111a` đơn), và **Issue #25 bước B phần dữ liệu (PR #29, merge `11/12`)**: rà mắt toàn bộ `107` nhóm cảnh val/test xuất `clean_val.csv` / `clean_test.csv` (`32%` ảnh val / `46%` ảnh test sạch) kèm `43` unit test ở `01_dataset/tests`.
+  - **Đã gỡ chặn PR #26 từ commit `1817477` (`11/12`):** đủ 4 tệp CSV dự đoán từng crop FP32 & INT8 (`03_models_benchmark/roi_classifier/roi_classifier_predictions_{val,test}.csv` và `04_tinyml_optimization/roi_classifier_int8_predictions_{val,test}.csv`) đã có sẵn trên `main` (và PR #30 đã chấm sạch xong khớp 100%).
+  - **Việc còn lại (`11–15/12`):** (1) hoàn thiện kiểm chứng giả thuyết `H1–H5`, chốt bộ mẫu test bàn đại diện (ca dễ + ca khó) gửi Duy và bỏ Draft **PR #26** (`[K5]-3`) trước `13/12`; (2) rà khớp phần Dữ liệu & Giới hạn trong Báo cáo Word / Slide 9 cùng Hôn (`[K5]-4`, `14–15/12`).
 
 ---
 
 ## 1. Danh sách công việc còn lại
 
-> **Làm NGAY (`10/12`, KHÔNG chờ ai):** `[K5]-1` (PR #24) đã merge & đóng **Issue #19**. Việc làm ngay bây giờ là **bước B của Issue #25** (đã chốt A + B ngày `10/12`): gom nhóm toàn cục cho `vn_dashcam`, rà bằng mắt các nhóm val/test nghi trùng và xuất `clean_val.csv` / `clean_test.csv` cho Trung & Sơn. Song song chờ CSV dự đoán từng crop từ Trung/Sơn để hoàn thiện & bỏ Draft **PR #26** (`[K5]-3`).
+> **Làm NGAY (`11/12`, KHÔNG chờ ai):** PR #24, PR #29 và commit `1817477` đều đã merge lên `main`! Khang hãy kéo `main` mới nhất về nhánh PR #26 (`[K5]-3`), chạy kiểm chứng `H1–H5` trên 4 file CSV dự đoán FP32/INT8, chốt danh sách mẫu biển test bàn cho Duy và bỏ Draft **PR #26** trước `13/12`.
 
 | Ưu tiên | Mã CV | Hạn chót | Đầu việc chi tiết | Cần chờ ai không? | Ai đang chờ mình? | Sản phẩm & Tiêu chí hoàn thành (DoD) |
 | :-: | :---: | :---: | :--- | :--- | :--- | :--- |

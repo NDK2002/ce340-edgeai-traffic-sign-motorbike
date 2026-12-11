@@ -80,3 +80,18 @@ Thực hiện đủ 7 bước dưới đây trước khi bấm ghi hình hoặc 
 1. **Dự phòng mất ổn định nguồn/mạch:** Mang theo ít nhất `2` cáp USB truyền dữ liệu tốt, `1` pin dự phòng `5V/2A` đã sạc đầy, tua-vít/dây jumper dự phòng và file binary firmware đã build sạch (`traffic_sign_alert`) sẵn trên laptop.
 2. **Dự phòng ánh sáng phòng học / góc camera khó:** Mang theo cả **bộ biển báo in màu trên giấy nhám (chống lóa)** bên cạnh màn hình phát video/ảnh.
 3. **Dự phòng phần cứng sự cố đột xuất:** Mở sẵn **video demo 1–2 phút** kèm file log `CSV,alert` gốc trong cùng thư mục slide để chiếu ngay mà không gián đoạn phần bảo vệ.
+
+---
+
+## 6. Dự thảo Checklist chốt Cổng kỹ thuật `12/12/2026` (`[H11]` + `[T9]-3` + `[D8]-2`)
+
+> Áp dụng cho buổi chốt nội bộ ngày `12/12/2026` giữa Hôn, Duy, Sơn, Trung và Khang (xem Mục 5 của [`Kế hoạch thực hiện Tuần 8.md`](../Kế%20hoạch%20thực%20hiện%20Tuần%208.md)). Các quyết định có đủ bằng chứng đến `11/12` được đề xuất chốt sẵn; riêng cấu hình chạy trên bo sẽ khóa ngay sau khi có log `[D8]-2`.
+
+| Hạng mục cổng kỹ thuật | Bằng chứng đến `11/12/2026` | Quyết định đề xuất tại cổng `12/12` | Điều kiện xác nhận / Người chốt |
+| :--- | :--- | :--- | :--- |
+| **1. Phạm vi lớp biển** | Dataset v3 (`3.275` ảnh / `4.177` biển, PR #18) có đủ `10/10` lớp ở 3 split; `R.301a` (`0` mẫu) và `W.209` (`18` mẫu 1 cảnh) đã loại sang lớp nền | **Khóa 10 lớp biển + 1 lớp nền (`[1, 11]`)**; ghi rõ `12` lớp dự kiến và đưa `R.301a`, `W.209` vào Hướng phát triển | Đã thống nhất toàn nhóm (`Hôn`, `Khang`) |
+| **2. Mô hình chạy trên ESP32-S3** | `ROI Classifier 11 lớp Full INT8` (`0,99 MB`, `6/6` ops ESP-NN, SHA-256 `.h: 6a44f2c9...`, PR #23); `YOLOv8n VR-TSD 640` tốn `~4,35 G MACs` / `1,17 MB` input | **Khóa demo ESP32-S3 bằng `ROI Classifier 11 lớp INT8`**; giữ `YOLOv8n VR-TSD 640` làm đối chứng GPU/Edge mạnh | Chờ log `AllocateTensors()` + `Invoke()` + FPS `< 150 ms` từ `Duy` (`[D8]-2`); nếu vượt SRAM/`>= 150 ms`, `Trung` + `Sơn` xuất bản `α=0,35` hoặc `96×96` trong tối `12/12` |
+| **3. Nhánh tự định vị (`esp32s3_auto_roi` / `ESPDet-Pico`)** | `roi_proposals.h` chỉ đạt `recall@IoU0.5 = 6,69%` trên val (`roi_proposal_metrics_val.json`); `ESPDet-Pico` mới đạt `18,71%` test mAP@0.5 và chưa đo bo | **KHÔNG bật tự định vị khi bảo vệ**; khóa demo ở phân loại vùng ROI kiểm soát trên bàn + `CSV,alert` và nêu minh bạch giới hạn | Chốt `12/12` (`Hôn`, `Trung`, `Duy`) |
+| **4. Cấu hình camera (`kFrame` / `kRoiSide`)** | `[D6]` đã chốt Phương án B (`FRAMESIZE_QVGA`, `28 ms/frame` vs `119 ms` VGA); tuy nhiên `traffic_sign_alert/src/main.cpp` đang để `kFrame = FRAMESIZE_VGA` | Đối chiếu kết quả đo A/B/C/C2 của ROI INT8 ở `[D8]-2` rồi khóa `kFrame` (`FRAMESIZE_QVGA` nếu VGA kéo tụt FPS/tranh PSRAM) | Xác nhận bằng log `mock_inference_test` (`Duy`) |
+| **5. Số liệu tập sạch & thời tiết (Issue #25 B)** | PR #29 (`clean_val`/`clean_test`) & PR #30 (ROI sạch + YOLO sạch + 4 weather) đã merge và khớp `0,00 pp` | **Đóng nhánh đánh giá tập sạch & thời tiết** (không train/tune lại); báo cáo song song tập đầy đủ và tập sạch trong Word/Slide | Đã hoàn tất (`Khang`, `Trung`, `Hôn`); riêng chạy lại `rain` sau vá `BGR→RGB` là tùy chọn |
+| **6. Thủ tục buổi hướng dẫn `09/12` & ngày bảo vệ** | Chưa điền ghi chú buổi `09/12` và đợt bảo vệ đã đăng ký (`16/12`, `23/12` hay `30/12`) vào checklist phát hành | Hôn cập nhật ghi chú `09/12` + ngày bảo vệ chính thức và chốt lịch diễn tập `14–15/12` | `Trần Hoàng Hôn` (`[H11]`) |

@@ -2,16 +2,16 @@
 
 - **Vai trò:** Phần cứng, firmware `ESP32-S3-CAM N16R8` (`05_firmware_esp32s3/`) và thực nghiệm bo thật / demo.
 - **Thời gian thực hiện:** `08/12/2026` → `16/12/2026` (Bảo vệ Đợt 1).
-- **Trạng thái hiện tại (cập nhật 10/12):**
+- **Trạng thái hiện tại (cập nhật 11/12):**
   - Đã xong `[D5]` và `[D6]` (PR #17, log `04/12`): nạp `SSD INT8` (`1,85 MB`) trên `ESP32-S3-CAM N16R8 + OV3660`, đo `Arena 657 KB` (PSRAM), `Invoke 719 ms`, Pipeline B `767 ms` (`1,3 FPS`), soak test 30 phút đạt `180` mốc, `0` lỗi, `0` reset, `38,8–39,8 °C`, PSRAM trống `7.142 KB`; đã chốt `CE340_SOAK_CFG = 1` (Phương án B: QVGA + ROI 160).
-  - **Đã gỡ chặn từ `[S8]` (PR #23, merge `09/12`):** Sơn đã hoàn tất nén Full INT8 cho **ROI Classifier 11 lớp** (`0,99 MB` / `1.014,4 KB`, `6/6` ops ESP-NN, `.h` `alignas(16)` output `[1, 11]`, SHA-256 `.tflite: 8400f48a...`, `.h: 6a44f2c9...`; xem `04_tinyml_optimization/roi_int8_validation_report.md`).
-  - **Đường găng số 1 của cả nhóm (`10–14/12`):** (1) gắn **USB tester** đo bù dòng `mA` cho `SSD INT8` (`[D6]`); (2) nạp ngay `traffic_sign_model_int8.h` của **ROI Classifier 11 lớp INT8** để đo `[D8]-2` (Arena SRAM/PSRAM, `Invoke`, FPS, RAM, `mA`, soak 30 phút); (3) hoàn thiện giá đỡ/hộp bảo vệ, xuất log `CSV,alert`, ảnh OLED/mạch và quay **video demo 1–2 phút** (`[D8]-3`).
+  - **Đã gỡ chặn từ `[S8]` (PR #23, merge `09/12`):** Sơn đã hoàn tất nén Full INT8 cho **ROI Classifier 11 lớp** (`0,99 MB` / `1.014,4 KB`, `6/6` ops ESP-NN, `.h` `alignas(16)` output `[1, 11]`, SHA-256 `.tflite: 8400f48a...`, `.h: 6a44f2c9...`; xem `04_tinyml_optimization/roi_int8_validation_report.md`). Ngoài ra, Hôn đã chuẩn bị sẵn kịch bản quay video 1–2 phút, checklist 7 bước bàn test và danh sách 4 ảnh bắt buộc tại [`06_reports_slides/kich_ban_demo_va_thuyet_trinh.md`](../06_reports_slides/kich_ban_demo_va_thuyet_trinh.md).
+  - **Đường găng số 1 của cả nhóm (`11–14/12`):** (1) gắn **USB tester** đo bù dòng `mA` cho `SSD INT8` (`[D6]`); (2) nạp ngay `traffic_sign_model_int8.h` của **ROI Classifier 11 lớp INT8** (nhớ chạy `-t clean`) để đo `[D8]-2` (Arena SRAM/PSRAM, `Invoke`, FPS, RAM, `mA`, soak 30 phút); (3) kiểm tra `kFrame` trong `traffic_sign_alert/src/main.cpp` (đang là `FRAMESIZE_VGA` so với Phương án B `FRAMESIZE_QVGA`), hoàn thiện giá đỡ/hộp bảo vệ, xuất log `CSV,alert`, chụp 4 ảnh thực tế và quay **video demo 1–2 phút** (`[D8]-3`).
 
 ---
 
 ## 1. Danh sách công việc còn lại
 
-> **Làm NGAY (`10/12`, KHÔNG chờ ai — đường găng số 1 toàn nhóm):** `[S8]` (PR #23) **đã bàn giao xong ROI Classifier 11 lớp Full INT8 (`0,99 MB`)**! Duy chuẩn bị **USB tester**, rà dây breadboard, đo bù `mA` cho `SSD INT8` (`[D6]`), sau đó **nạp đo ngay `[D8]-2` cho ROI Classifier 11 lớp INT8** (`Arena`, `Invoke`, `FPS`, `mA`, soak 30 phút) và dựng giá đỡ/hộp demo. Chỉ khâu chọn bộ mẫu test cuối để quay video mới cần đồng bộ với Khang (`[K5]-3`, PR #26).
+> **Làm NGAY (`11/12`, KHÔNG chờ ai — đường găng số 1 toàn nhóm):** Toàn bộ phần AI & TinyML (PR #20–#24, #29, #30) đã hoàn tất và đồng bộ vào Báo cáo/Slide — cả nhóm chỉ còn chờ số đo bo thật `[D8]-2` của Duy! Duy ưu tiên: (1) đo bù `mA` cho `SSD INT8` (`[D6]`), (2) nạp đo ngay **ROI Classifier 11 lớp INT8** (`Arena`, `Invoke`, `FPS`, `mA`, soak 30 phút), và (3) đối chiếu checklist quay video + 4 ảnh bắt buộc ở [`kich_ban_demo_va_thuyet_trinh.md`](../06_reports_slides/kich_ban_demo_va_thuyet_trinh.md). Chỉ khâu chọn bộ mẫu test cuối để quay video mới cần đồng bộ thêm với Khang (`[K5]-3`, PR #26).
 
 | Ưu tiên | Mã CV | Hạn chót | Đầu việc chi tiết | Cần chờ ai không? | Ai đang chờ mình? | Sản phẩm & Tiêu chí hoàn thành (DoD) |
 | :-: | :---: | :---: | :--- | :--- | :--- | :--- |
