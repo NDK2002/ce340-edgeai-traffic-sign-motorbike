@@ -1,17 +1,17 @@
 # Kế hoạch công việc còn lại — Phạm Thành Trung (`26410141`)
 
 - **Vai trò:** Huấn luyện và đánh giá mô hình AI (`03_models_benchmark/`).
-- **Bổ sung 11/12 — Issue #25 B:** Đã chấm lại ROI FP32/INT8 từ CSV dự đoán đã merge tại `1817477`, và YOLO epoch 17 từ cache inference đã kiểm chứng SHA256. Giữ nguyên checkpoint, ROI argmax và confidence YOLO `0,531`; không train/tune lại. Test sạch: ROI FP32 Top-1 `71,06%`, Macro-F1 `70,55%`; INT8 `68,09% / 66,32%`; YOLO mAP50 `83,07%` trên 6 lớp có mẫu (không đại diện đủ 10 lớp). Chi tiết và benchmark thời tiết tại [báo cáo mới](../03_models_benchmark/comparison/issue25_clean_weather/README.md). CSV INT8 có sai khác với số tổng hợp PR #23, cần Sơn đối chiếu; không tự thay số cũ.
+- **Bổ sung 11/12 — Issue #25 B (PR #30 đã merge & review):** Đã chấm lại ROI FP32/INT8 từ CSV dự đoán đã merge tại `1817477` (đã đối chiếu độc lập khớp tuyệt đối `0,00 pp`), và YOLO epoch 17 từ cache inference đã kiểm chứng SHA256. Giữ nguyên checkpoint, ROI argmax và confidence YOLO `0,531`; không train/tune lại. Test sạch: ROI FP32 Top-1 `71,06%`, Macro-F1 `70,55%`; INT8 `68,09% / 66,32%`; YOLO mAP50 `83,07%` trên 6 lớp có mẫu (không đại diện đủ 10 lớp). Chi tiết và 4 kịch bản thời tiết tại [báo cáo mới](../03_models_benchmark/comparison/issue25_clean_weather/README.md). Chênh lệch nhẹ của CSV INT8 so với PR #23 đã được giải thích ở commit `1817477` / PR #26 (`quantize_tensor/lroundf` khớp firmware); script `evaluate_clean_weather.py` đã vá thêm chuyển đổi `BGR→RGB→BGR`, xuất `summary.csv` và chuẩn hóa đường dẫn POSIX sau review.
 - **Thời gian thực hiện:** `08/12/2026` → `16/12/2026` (Bảo vệ Đợt 1).
-- **Trạng thái hiện tại (cập nhật 10/12):**
-  - Đã xong `[T6-PR]` (PR #15), `[T8]` (PR #16), và **`[T9]-1` + `[T9]-2` clean (PR #21, đã merge `origin/main`)**: hoàn tất **ROI Classifier 11 lớp** trên `ce340_roi_cls_v2` (val `88,04%` / test `81,89%` Top-1), đóng gói `ROI_MobileNetV2_11classes_v2.zip` cho Sơn/Duy, và fine-tune **`YOLOv8n VR-TSD 640×640`** (test mAP@0.5 `73,69%`).
-  - **Việc còn lại:** không báo số riêng `P.104` độc lập theo kết luận Issue #19 (PR #24 đã merge); xuất `roi_classifier_predictions_val/test.csv` cho Khang hoàn thiện `[K5]-3` (PR #26); **thực hiện bước B của Issue #25 (đã chốt A + B ngày 10/12)** — tính lại Top-1 / Macro-F1 (ROI FP32, phối hợp Sơn bản INT8) và mAP50 (YOLO) trên `clean_val.csv` / `clean_test.csv` từ Khang (giữ nguyên checkpoint & ngưỡng, **không** chọn lại trên tập sạch); chốt cổng `[T9]-3` và rà cuối `[T9]-4`.
+- **Trạng thái hiện tại (cập nhật 11/12):**
+  - Đã xong `[T6-PR]` (PR #15), `[T8]` (PR #16), **`[T9]-1` + `[T9]-2` clean (PR #21)** và **PR #30 (`Issue #25 B` tập sạch ROI/YOLO + 4 kịch bản thời tiết YOLO v3)**: hoàn tất ROI Classifier 11 lớp (test full `81,89%` / test sạch `71,06%` Top-1), `YOLOv8n VR-TSD 640×640` (test full `73,69%` / test sạch 6 lớp `83,07%` vs full cùng 6 lớp `90,13%`, và 4 weather v3).
+  - **Việc còn lại:** chốt cổng kỹ thuật `12/12` (`[T9]-3`, hỗ trợ bản nhẹ hơn nếu đo bo `[D8]-2` cần; nếu có thời gian chạy lại riêng kịch bản `rain` sau bản vá `BGR→RGB`) và rà cuối bảng số liệu/giới hạn cho Báo cáo & Slide (`[T9]-4`, `14–15/12`).
 
 ---
 
 ## 1. Danh sách công việc còn lại
 
-> **Làm NGAY (`10/12`, KHÔNG chờ ai):** `[T9]-1` & `[T9]-2` clean (PR #21) đã merge `main`! Việc làm ngay bây giờ là xuất `roi_classifier_predictions_val/test.csv` (bản FP32) cho **Khang** hoàn thiện **PR #26** (`[K5]-3`), và quyết định khóa mốc hay chạy thêm 4 tập thời tiết cho `YOLOv8n VR-TSD 640`. Khi Khang giao `clean_val.csv`/`clean_test.csv` (Issue #25 B), chấm lại ROI FP32 & YOLO (giữ nguyên checkpoint/ngưỡng).
+> **Cập nhật `11/12`:** Đã hoàn tất PR #21, commit `1817477` và **PR #30** (`Issue #25 B` + 4 weather YOLO)! Việc còn lại của Trung là phối hợp Duy ở cổng kỹ thuật `12/12` (`[T9]-3`, sẵn sàng hỗ trợ bản ROI nhẹ hơn nếu bo cần), chạy lại kịch bản `rain` sau bản vá `BGR→RGB` (tùy chọn nếu có thời gian) và rà cuối số liệu/slide (`[T9]-4`).
 
 | Ưu tiên | Mã CV | Hạn chót | Đầu việc chi tiết | Cần chờ ai không? | Ai đang chờ mình? | Sản phẩm & Tiêu chí hoàn thành (DoD) |
 | :-: | :---: | :---: | :--- | :--- | :--- | :--- |

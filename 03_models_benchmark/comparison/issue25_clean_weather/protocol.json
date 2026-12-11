@@ -10,7 +10,8 @@
   "train_performed": false,
   "checkpoint_reselected": false,
   "threshold_retuned": false,
-  "roi_protocol": "recorded argmax predictions from main; FP32 and INT8 same preprocessing evaluation",
+  "roi_protocol": "recorded argmax predictions from commit 1817477 (FP32 SavedModel; INT8 TFLite via quantize_tensor/lroundf matching ESP32-S3 build_lut(), differing on 4 val / 1 test boundary crops vs PR #23 PIL/TF2.22)",
   "yolo_protocol": "cached .pt predictions, rect=False 640 batch1 NMS .7 score floor .001; same metric engine",
+  "weather_bgr_rgb_note": "committed rain run (11/12) passed OpenCV BGR into WeatherAugmenter (Spatter rain tint shifted to cyan); evaluate_clean_weather.py now converts BGR->RGB->BGR for reruns",
   "caveat": "clean val was used in original checkpoint selection; small class/scene support, external pretrain overlap unverified"
 }

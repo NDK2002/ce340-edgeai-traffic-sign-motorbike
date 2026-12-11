@@ -140,6 +140,6 @@
     8
   ],
   "caveat": "Clean subset still small and missing classes; no checkpoint/threshold reselection",
-  "confusion_matrix": "rain\\test\\confusion_matrix.png",
-  "results_dir": "rain\\test"
+  "confusion_matrix": "rain/test/confusion_matrix.csv",
+  "results_dir": "rain/test"
 }

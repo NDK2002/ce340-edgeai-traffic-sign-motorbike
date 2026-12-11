@@ -258,8 +258,8 @@
         9
       ],
       "caveat": "Clean subset still small and missing classes; no checkpoint/threshold reselection",
-      "confusion_matrix": "yolo_clean\\val\\confusion_matrix.png",
-      "results_dir": "yolo_clean\\val"
+      "confusion_matrix": "yolo_clean/val/confusion_matrix.csv",
+      "results_dir": "yolo_clean/val"
     },
     "full_same_supported_classes": {
       "precision": 0.8248324809717892,
@@ -642,8 +642,8 @@
         8
       ],
       "caveat": "Clean subset still small and missing classes; no checkpoint/threshold reselection",
-      "confusion_matrix": "yolo_clean\\test\\confusion_matrix.png",
-      "results_dir": "yolo_clean\\test"
+      "confusion_matrix": "yolo_clean/test/confusion_matrix.csv",
+      "results_dir": "yolo_clean/test"
     },
     "full_same_supported_classes": {
       "precision": 0.9453533476817085,
