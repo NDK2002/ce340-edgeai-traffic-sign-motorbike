@@ -1,5 +1,7 @@
 # T9 — ROI 11 lớp và YOLOv8n VR-TSD fine-tune
 
+> **Issue #25 B, cập nhật 11/12:** các số tập đầy đủ bên dưới có rò rỉ cảnh với train. Đã chấm lại giữ checkpoint/ngưỡng và bổ sung 4 weather v3 tại [báo cáo tập sạch](../issue25_clean_weather/README.md). YOLO clean test mAP50 **83,07%** chỉ trên 6 lớp có mẫu; full trên cùng 6 lớp là **90,13%**. Không dùng 83,07% để kết luận đạt mục tiêu đủ 10 lớp.
+
 Nhóm đã bỏ R.301a/W.209 và chốt 10 loại biển. ROI v2 có 11 đầu ra (thêm nền), thay bản 13 đầu ra trước đây. YOLO nhận toàn ảnh, tìm bbox và phân loại trực tiếp; ROI chỉ phân loại vùng đã cắt.
 
 ## Kết quả đã kiểm chứng

@@ -1,0 +1,6 @@
+{
+  "state": "complete",
+  "clean_roi": true,
+  "clean_yolo": true,
+  "weather_scenarios": 4
+}

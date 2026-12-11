@@ -1,0 +1,145 @@
+{
+  "precision": 0.9,
+  "recall": 0.34380867042157365,
+  "f1": 0.4597977676901803,
+  "map50": 0.552643005256758,
+  "map50_95": 0.38851453230735994,
+  "confidence": 0.531,
+  "confidence_source": "frozen_original_validation_0.531",
+  "num_images": 149,
+  "class_metrics": [
+    {
+      "class_id": 0,
+      "name": "cam_di_nguoc_chieu",
+      "support": 35,
+      "map50": 0.7053943526359228,
+      "map50_95": 0.31234662329624363,
+      "precision": 0.9,
+      "recall": 0.2571428571428571,
+      "f1": 0.39999999999999997,
+      "scene_groups": 3
+    },
+    {
+      "class_id": 1,
+      "name": "cam_re_trai",
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "map50": null,
+      "map50_95": null,
+      "scene_groups": 0
+    },
+    {
+      "class_id": 2,
+      "name": "cam_re_phai",
+      "support": 21,
+      "map50": 0.2923595737952174,
+      "map50_95": 0.21365078137384486,
+      "precision": 0.75,
+      "recall": 0.14285714285714285,
+      "f1": 0.24,
+      "scene_groups": 2
+    },
+    {
+      "class_id": 3,
+      "name": "cam_quay_dau",
+      "support": 18,
+      "map50": 0.7067142008318481,
+      "map50_95": 0.5543333156845097,
+      "precision": 0.8333333333333334,
+      "recall": 0.5555555555555556,
+      "f1": 0.6666666666666667,
+      "scene_groups": 1
+    },
+    {
+      "class_id": 4,
+      "name": "cam_xe_mo_to",
+      "support": 12,
+      "map50": 0.10643564356435643,
+      "map50_95": 0.0912033511043412,
+      "precision": 1.0,
+      "recall": 0.08333333333333333,
+      "f1": 0.15384615384615385,
+      "scene_groups": 1
+    },
+    {
+      "class_id": 5,
+      "name": "vong_xuyen",
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "map50": null,
+      "map50_95": null,
+      "scene_groups": 0
+    },
+    {
+      "class_id": 6,
+      "name": "toc_do_40",
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "map50": null,
+      "map50_95": null,
+      "scene_groups": 0
+    },
+    {
+      "class_id": 7,
+      "name": "toc_do_50",
+      "support": 35,
+      "map50": 0.5993428807166432,
+      "map50_95": 0.49125847038485365,
+      "precision": 0.9166666666666666,
+      "recall": 0.3142857142857143,
+      "f1": 0.4680851063829787,
+      "scene_groups": 2
+    },
+    {
+      "class_id": 8,
+      "name": "toc_do_60",
+      "support": 31,
+      "map50": 0.9056113799965605,
+      "map50_95": 0.6682946520003663,
+      "precision": 1.0,
+      "recall": 0.7096774193548387,
+      "f1": 0.8301886792452831,
+      "scene_groups": 1
+    },
+    {
+      "class_id": 9,
+      "name": "di_cham",
+      "support": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "map50": null,
+      "map50_95": null,
+      "scene_groups": 0
+    }
+  ],
+  "missing_classes": [
+    "cam_re_trai",
+    "vong_xuyen",
+    "toc_do_40",
+    "di_cham"
+  ],
+  "metric_averaging": "macro over classes with ground truth; absent classes reported as null",
+  "ap_method": "101-point interpolated precision envelope, IoU 0.50:0.05:0.95",
+  "iou_threshold_pr": 0.5,
+  "model": "occlusion",
+  "split": "test",
+  "imgsz": 640,
+  "supported_class_ids": [
+    0,
+    2,
+    3,
+    4,
+    7,
+    8
+  ],
+  "caveat": "Clean subset still small and missing classes; no checkpoint/threshold reselection",
+  "confusion_matrix": "occlusion\\test\\confusion_matrix.png",
+  "results_dir": "occlusion\\test"
+}
