@@ -1,7 +1,7 @@
-# `[K5]-3` — Bộ mẫu demo bàn test (bản 1, chờ dự đoán từng crop)
+# `[K5]-3` — Bộ mẫu demo bàn test
 
 - **Người thực hiện:** Nguyễn Duy Khang (`26410055`)
-- **Ngày:** 10/12/2026
+- **Ngày:** 10/12/2026 (chọn mẫu), 11/12/2026 (thêm dự đoán FP32/INT8)
 - **Dùng cho:** anh Duy (`[D8]-3`: test cảnh báo trên bàn, log `CSV,alert`, video demo) và anh Hôn (mục `P206` của báo cáo, Slide 12).
 - **Tệp:**
   - Danh sách chọn mẫu, sửa tay: [`audit/demo_bench/selection.csv`](./audit/demo_bench/selection.csv)
@@ -13,7 +13,16 @@
 
 - **63 crop:** 27 ca dễ (9 lớp × 3 frame), 24 ca khó (8 tình huống) và 12 crop nền. Nền gồm 8 biển ngoài 10 lớp và 4 cảnh đường.
 - **Mọi crop đều lấy từ tập val/test sạch của Issue #25.** Model chưa thấy cảnh này khi train, nên demo không bị "dễ" giả tạo. Công cụ báo lỗi nếu có crop nằm ngoài tập sạch.
-- **Chưa chọn theo dự đoán của model.** Nhãn "dễ" hay "khó" dựa trên điều kiện ảnh (kích thước, ánh sáng, che khuất, độ nét) và confusion matrix theo lớp của PR #21. Khi có file dự đoán từng crop, em sẽ thêm cột dự đoán và đối chiếu, nhưng không đổi mẫu để làm đẹp kết quả.
+- **Không chọn theo dự đoán của model.** Nhãn "dễ" hay "khó" chỉ nói về **điều kiện ảnh** (kích thước, ánh sáng, che khuất, độ nét). Mẫu được chốt ngày 10/12, trước khi có dự đoán. Ngày 11/12 em thêm cột `pred_fp32`/`conf_fp32`/`pred_int8`/`conf_int8` để đối chiếu, nhưng không đổi mẫu nào.
+- **Dự đoán offline (argmax trên crop gốc):**
+
+  | Nhóm | FP32 đúng | INT8 đúng |
+  | :--- | :---: | :---: |
+  | Dễ | 18/27 | 18/27 |
+  | Khó | 12/24 | 9/24 |
+  | Nền | 7/12 | 7/12 |
+
+  Nhiều ca "dễ" vẫn sai, vì model yếu ở `toc_do_50` và `P.104` khi gặp cảnh mới (xem mục 4.2 của `k5_3_phan_tich_loi_roi.md`). **Kết quả trên bo nên được so với bảng ở mục 1b, không phải với 100%.**
 - **Thiếu `cam_re_trai`:** lớp này không còn crop sạch nào ở cả val lẫn test (Issue #25). Nếu cần trình diễn lớp này, có thể in hoặc chiếu một biển cấm rẽ trái chụp thật, nhưng **không tính vào kết quả**, vì các crop có sẵn đều trùng cảnh với train.
 
 ## 1. Danh sách mẫu
@@ -55,6 +64,40 @@
 | N08 | Biển xanh đường một chiều | Biển xanh ngoài 10 lớp |
 | N09–N12 | Người đi xe máy, xe tải, đèn hậu đỏ, mặt đường | Cảnh thường gặp, không có biển |
 
+### 1b. Dự đoán offline từng mẫu
+
+Bảng ghi số crop đoán đúng trên số crop của mẫu, cho FP32 và INT8, kèm các crop sai theo dạng `frame: FP32 / INT8`. Đây là kết quả trên crop gốc. Trên bo, camera chụp lại qua màn hình nên kết quả có thể khác.
+
+| Mẫu | FP32 | INT8 | Crop sai |
+| :--- | :---: | :---: | :--- |
+| E01 `cam_di_nguoc_chieu` | 3/3 | 3/3 | |
+| E02 `cam_re_phai` | 2/3 | 3/3 | 95: `cam_re_trai` / đúng |
+| E03 `cam_quay_dau` | 2/3 | 2/3 | 16: 60 / nền |
+| E04 `cam_xe_mo_to` (`P.104`) | 1/3 | 1/3 | 14: 50 / nền; 33: 50 / 50 |
+| E05 `vong_xuyen` | 3/3 | 3/3 | |
+| E06 `toc_do_40` | 3/3 | 3/3 | |
+| E07 `toc_do_50` | **0/3** | **0/3** | cả 3 frame: 40 / 40 |
+| E08 `toc_do_60` | 3/3 | 3/3 | |
+| E09 `di_cham` | 1/3 | 0/3 | 16, 26: nền / nền; 21: đúng / nền |
+| K01 `cam_quay_dau` ngược sáng | 1/3 | 0/3 | 20: `vong_xuyen`; 27: 40; 34: đúng / `cam_re_phai` |
+| K02 `toc_do_50` | 1/4 | 0/4 | 56, 73, 111: 40 / 40; 92: đúng / 40 |
+| K03 `cam_xe_mo_to` nhỏ | 1/3 | 0/3 | 4: đúng / nền; 6: 40 / 40; 12: nền / nền |
+| K04 `cam_re_phai` bị che | **0/3** | **0/3** | cả 3 frame: nền / nền |
+| K05 `di_cham` mờ | 3/3 | 3/3 | |
+| K06 `toc_do_50` bảng xanh | 0/2 | 0/2 | cả 2 frame: 60 / 60 |
+| K07 `cam_di_nguoc_chieu` | 3/3 | 3/3 | |
+| K08 `toc_do_40` xa | 3/3 | 3/3 | |
+| N01 biển 80 | báo nhầm | báo nhầm | 60 / 60 |
+| N03 cấm ô tô | báo nhầm | báo nhầm | `cam_re_trai` / `cam_re_trai` |
+| N04 hạn chế chiều cao | báo nhầm | báo nhầm | `cam_xe_mo_to` / `cam_xe_mo_to` |
+| N05, N06 tam giác vàng | báo nhầm | báo nhầm | `di_cham` / `di_cham` |
+| N02, N07–N12 | đúng (nền) | đúng (nền) | |
+
+**Ghi chú cho anh Duy:**
+- E07, K02, K06 (biển 50) và K04 (bị che) gần như chắc chắn sẽ không cảnh báo đúng. Đây là giới hạn của model, không phải lỗi firmware.
+- 5 crop nền sẽ bị báo nhầm. Firmware có `min_score` và `confirm_frames` (`alert_policy.h`), nên các crop có độ tự tin thấp có thể không bật cảnh báo. Cột `conf_*` trong `demo_samples.csv` cho biết độ tự tin của từng crop.
+- Video demo 1–2 phút có thể dùng các đoạn cảnh báo đúng. Nhưng **bảng kết quả bàn test trong báo cáo nên ghi đủ 63 mẫu**, chia theo dễ, khó và nền.
+
 ## 2. Cách chạy trên bàn test
 
 1. Mở `demo_bench.mp4` toàn màn hình (1280×720, 63 mẫu × 3 giây ≈ 3 phút 9 giây).
@@ -92,8 +135,12 @@ Riêng `00-test-08` (`vn_dashcam` 3191–3216) vẫn sạch, nhưng em chuyển 
 python 01_dataset/tools/demo_bench_set.py --export <thư_mục_xuất>
 ```
 
-- **Cần:** crop ROI v2 trong `01_dataset/roi_cls/` (Drive), `audit/roi_sequences/sign_sequences.csv` (PR #26) và `audit/issue25/clean_*.csv` (PR #29).
+- **Cần:**
+  - crop ROI v2 trong `01_dataset/roi_cls/` (Drive);
+  - `audit/roi_sequences/sign_sequences.csv` (PR #26);
+  - `audit/issue25/clean_*.csv` (PR #29);
+  - 4 file dự đoán FP32/INT8 (commit `1817477`). Dùng `--pred none` để bỏ cột dự đoán.
 - **Lệnh trên ghi:**
-  - `demo_samples.csv` và `contact_sheet.jpg` vào `01_dataset/audit/demo_bench/`;
+  - `demo_samples.csv` và `contact_sheet.jpg` (dòng thứ ba dưới mỗi ảnh là dự đoán `F:` FP32 và `I:` INT8, `OK` = đúng) vào `01_dataset/audit/demo_bench/`;
   - nếu có `--export`: thêm `images/` và `demo_bench.mp4`.
 - **Đổi mẫu:** sửa `selection.csv` rồi chạy lại.

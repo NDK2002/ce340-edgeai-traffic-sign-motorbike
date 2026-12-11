@@ -9,16 +9,24 @@ checks every crop belongs to the clean val/test set of Issue #25, and writes:
 - ``contact_sheet.jpg``: thumbnails of every crop, for review;
 - optionally (``--export``) enlarged images and a slideshow video to play on a
   screen in front of the ESP32-S3 camera.
+
+Predictions (FP32 / INT8 by default) are added as ``pred_<model>`` /
+``conf_<model>`` columns for reference only: samples are chosen from image
+conditions, never from what the model gets right.
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import sys
 from pathlib import Path
 
 import cv2
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import roi_error_by_sequence as res  # noqa: E402
 
 CASES = ("de", "kho", "nen")
 CASE_LABEL = {"de": "DE", "kho": "KHO", "nen": "NEN"}
@@ -128,10 +136,24 @@ def expand(selection: list[dict], sequences: list[dict], clean: dict[str, dict])
     return out
 
 
-def write_samples(rows: list[dict], path: Path) -> None:
+def add_predictions(rows: list[dict], models: dict[str, dict]) -> list[str]:
+    """Add pred_<name>/conf_<name> to every row; return the new column names."""
+    fields = []
+    for name, preds in models.items():
+        fields += [f"pred_{name}", f"conf_{name}"]
+        for row in rows:
+            pred = preds.get(row["file"])
+            if pred is None:
+                raise ValueError(f"{name}: no prediction for {row['file']}")
+            row[f"pred_{name}"] = pred["pred"]
+            row[f"conf_{name}"] = f"{float(pred['conf']):.2f}"
+    return fields
+
+
+def write_samples(rows: list[dict], path: Path, extra: list[str] = ()) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=SAMPLE_FIELDS)
+        writer = csv.DictWriter(f, fieldnames=SAMPLE_FIELDS + list(extra))
         writer.writeheader()
         writer.writerows(rows)
 
@@ -140,8 +162,28 @@ def _caption(row: dict) -> str:
     return f"{row['order']:>2} {row['sample_id']} {CASE_LABEL[row['case']]}"
 
 
-def contact_sheet(rows: list[dict], roi_dir: Path, path: Path, thumb: int = 112, cols: int = 10) -> None:
-    pad = 30
+def short_class(name: str) -> str:
+    """toc_do_40 -> 40, background -> bg, cam_re_phai -> crp."""
+    if name.startswith("toc_do_"):
+        return name[len("toc_do_"):]
+    if name == "background":
+        return "bg"
+    return "".join(word[0] for word in name.split("_"))
+
+
+def _pred_line(row: dict, names: list[str]) -> str:
+    """e.g. 'F:OK I:40' (first letter of each model; OK = matches the label)."""
+    label = row["class_name"] if row["case"] != "nen" else "background"
+    parts = []
+    for name in names:
+        pred = row[f"pred_{name}"]
+        parts.append(f"{name[0].upper()}:{'OK' if pred == label else short_class(pred)}")
+    return " ".join(parts)
+
+
+def contact_sheet(rows: list[dict], roi_dir: Path, path: Path, models: list[str] = (),
+                  thumb: int = 112, cols: int = 10) -> None:
+    pad = 42 if models else 30
     n_rows = (len(rows) + cols - 1) // cols
     sheet = np.full((n_rows * (thumb + pad), cols * thumb, 3), 255, np.uint8)
     for i, row in enumerate(rows):
@@ -151,6 +193,10 @@ def contact_sheet(rows: list[dict], roi_dir: Path, path: Path, thumb: int = 112,
         sheet[top:top + thumb, x * thumb:(x + 1) * thumb] = img
         cv2.putText(sheet, _caption(row), (x * thumb + 2, top + thumb + 12), 0, 0.38, (0, 0, 160), 1)
         cv2.putText(sheet, row["class_name"][:16], (x * thumb + 2, top + thumb + 25), 0, 0.36, (0, 0, 0), 1)
+        if models:
+            line = _pred_line(row, list(models))
+            color = (0, 120, 0) if line.count("OK") == len(models) else (0, 0, 220)
+            cv2.putText(sheet, line, (x * thumb + 2, top + thumb + 38), 0, 0.34, color, 1)
     cv2.imwrite(str(path), sheet, [cv2.IMWRITE_JPEG_QUALITY, 85])
 
 
@@ -202,7 +248,14 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--side", type=int, default=512, help="exported image side in px")
     p.add_argument("--fps", type=int, default=10)
     p.add_argument("--hold", type=float, default=3.0, help="seconds each crop stays on screen")
-    return p.parse_args(argv)
+    p.add_argument("--pred", action="append",
+                   help="name=val.csv,test.csv (repeatable); default FP32 + INT8 files in the repo; 'none' to skip")
+    args = p.parse_args(argv)
+    if not args.pred:
+        args.pred = res.default_predictions()
+    elif args.pred == ["none"]:
+        args.pred = []
+    return args
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -212,8 +265,10 @@ def main(argv: list[str] | None = None) -> None:
     for row in rows:  # where each crop sits in demo_bench.mp4, to match CSV,alert lines
         row["video_start_s"] = f"{(row['order'] - 1) * hold_frames / args.fps:g}"
         row["video_end_s"] = f"{row['order'] * hold_frames / args.fps:g}"
-    write_samples(rows, args.out / "demo_samples.csv")
-    contact_sheet(rows, args.roi_dir, args.out / "contact_sheet.jpg")
+    models = {name: res.load_predictions(paths) for name, paths in res.parse_named(args.pred).items()}
+    extra = add_predictions(rows, models)
+    write_samples(rows, args.out / "demo_samples.csv", extra)
+    contact_sheet(rows, args.roi_dir, args.out / "contact_sheet.jpg", list(models))
     if args.export:
         export(rows, args.roi_dir, args.export, args.side, args.fps, args.hold)
     counts = {c: sum(r["case"] == c for r in rows) for c in CASES}

@@ -49,10 +49,11 @@ def data(tmp_path):
     return dict(tmp=tmp_path, roi=roi, bg=bg, sign_crop=sign_crop)
 
 
-def run(data, selection_rows, export=False):
+def run(data, selection_rows, export=False, pred="none"):
     write_csv(data["tmp"] / "selection.csv", SEL_FIELDS, selection_rows)
     argv = ["--selection", str(data["tmp"] / "selection.csv"), "--sequences", str(data["tmp"] / "seq.csv"),
-            "--clean", str(data["tmp"]), "--roi-dir", str(data["roi"]), "--out", str(data["tmp"] / "out")]
+            "--clean", str(data["tmp"]), "--roi-dir", str(data["roi"]), "--out", str(data["tmp"] / "out"),
+            "--pred", pred]
     if export:
         argv += ["--export", str(data["tmp"] / "export"), "--hold", "0.2"]
     dbs.main(argv)
@@ -89,3 +90,15 @@ def test_rejects_leaked_unknown_or_malformed_rows(data, bad_row, message):
 def test_rejects_sign_crop_listed_as_background(data):
     with pytest.raises(ValueError, match="is a sign crop"):
         run(data, [sel("N01", "nen", file=data["sign_crop"])])
+
+
+def test_adds_prediction_columns_and_requires_every_crop(data):
+    files = [f"test/07_toc_do_50/clip_{frame:02d}__0.jpg" for frame in (2, 5, 8)]
+    pred_rows = [dict(file=f, true="toc_do_50", pred="toc_do_40", conf="0.912") for f in files]
+    write_csv(data["tmp"] / "pred.csv", ["file", "true", "pred", "conf"], pred_rows)
+
+    rows = run(data, [sel("E01", "de", "07-test-01", "2", "8", "3")], pred=f"fp32={data['tmp'] / 'pred.csv'}")
+    assert [(r["pred_fp32"], r["conf_fp32"]) for r in rows] == [("toc_do_40", "0.91")] * 3
+
+    with pytest.raises(ValueError, match="no prediction"):
+        run(data, [sel("N01", "nen", file=data["bg"])], pred=f"fp32={data['tmp'] / 'pred.csv'}")

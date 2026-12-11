@@ -1,9 +1,9 @@
-# `[K5]-3` — Phân tích lỗi ROI Classifier 11 lớp theo lớp và theo chuỗi biển (bản đầu)
+# `[K5]-3` — Phân tích lỗi ROI Classifier 11 lớp theo lớp và theo chuỗi biển
 
 - **Người thực hiện:** Nguyễn Duy Khang (`26410055`)
-- **Ngày:** 09/12/2026
-- **Trạng thái:** bản đầu. Chỉ dựa trên confusion matrix của PR #21 và việc rà ảnh crop bằng mắt. **Chưa có dự đoán của từng crop**, nên chưa biết chắc crop nào sai. Các ý ghi "giả thuyết" cần kiểm tra lại khi có file dự đoán (mục 6).
-- **Dùng cho:** Trung (`[T9]`), Duy (bộ mẫu test bàn `[D8]-3`), Hôn (phần Giới hạn của báo cáo và slide).
+- **Ngày:** 09/12/2026 (bản đầu), 11/12/2026 (kiểm chứng H1–H5 bằng dự đoán từng crop)
+- **Trạng thái:** đã kiểm chứng. Mục 1–3 dựa trên confusion matrix của PR #21 và việc rà ảnh bằng mắt. Mục 4 dùng dự đoán từng crop FP32 + INT8 (commit `1817477`), nối với chuỗi biển và tập sạch của Issue #25.
+- **Dùng cho:** anh Trung (`[T9]`), anh Sơn (`[S8]`), anh Duy (bộ mẫu test bàn `[D8]-3`), anh Hôn (phần Giới hạn của báo cáo và slide).
 
 ## Tóm tắt
 
@@ -20,6 +20,13 @@
 
 3. **Nhiều ảnh chứa nhiều biển cùng lúc.** Ví dụ: giá long môn có biển 40 + 60 + cấm xe hai và ba bánh; cột có biển 50 + 60 + `P.104`. Cùng một khung hình vì thế góp crop cho 2–3 lớp.
 4. **Không thấy nhãn sai** khi rà bằng mắt toàn bộ 401 crop biển ở test và 52 crop `cam_re_trai` ở val. Lỗi nằm ở model và ở điều kiện ảnh (ngược sáng, mờ, xa), không phải ở nhãn.
+5. **Kết quả kiểm chứng (mục 4):**
+   - H1 và H3 đúng. H4 đúng một nửa: che khuất gây lỗi, ảnh mờ thì không. H2 loại được một nguyên nhân nhưng chưa xác định được nguyên nhân thật. **H5 sai.**
+   - Phát hiện chính: trên crop biển, **model đúng ít hơn hẳn ở crop sạch so với crop trùng cảnh với train**. Ở test, FP32 đúng 62,0% crop sạch so với 88,4% crop trùng; INT8 là 57,3% so với 80,5%.
+   - Hai lớp yếu nhất trên dữ liệu chưa thấy:
+     - `toc_do_50`: test sạch FP32 đúng 4/35 crop;
+     - `P.104` (lớp 4): 9/24 crop sạch.
+   - Các chuỗi trùng cảnh của hai lớp này gần như đúng hết.
 
 ## 1. Nguồn số liệu
 
@@ -66,40 +73,67 @@ Cột "Lỗi tối thiểu trong chuỗi lớn nhất" suy ra từ số đếm: 
 | `toc_do_60` | 80/83 (144/167) | 83 / 6 | → 40: 2 | 0 | `08-test-06` là biển 60 theo làn, nền xanh, có hình xe máy, khác mẫu `P.127` tròn thường |
 | `di_cham` | 44/51 (90/95) | 51 / 3 | → nền 7 | 0 | `09-test-03` bắt đầu từ rất xa (13–22 px, mờ) |
 
-## 4. Giả thuyết cần kiểm tra bằng dự đoán từng crop
+## 4. Kiểm chứng bằng dự đoán từng crop
 
-| # | Giả thuyết | Cách kiểm tra |
-| :-: | :--- | :--- |
-| H1 | Lỗi `50 → 40` ở test tập trung ở `07-test-02`. Vì chữ số đọc được, lỗi không do ảnh mờ, mà do model chưa học đủ đa dạng biển 50 | Tính accuracy theo chuỗi; xem độ tự tin của các crop sai |
-| H2 | Lỗi `40 → 60` ở `06-test-02` là do model dựa vào nền giá long môn hơn là chữ số: cùng khung hình, crop 60 (`08-test-03`) vẫn được đoán đúng | So sánh dự đoán của `06-test-02` và `08-test-03` theo từng frame |
-| H3 | `cam_quay_dau` sai chủ yếu ở 9 crop ngược sáng của `03-test-01` | Đếm lỗi trong `IMG_4194` `out0020`–`out0034` |
-| H4 | `cam_re_phai → nền` đến từ `02-test-01` (bị che) và `02-test-03` (mờ) | Đếm lỗi theo chuỗi |
-| H5 | 8 lỗi val `cam_xe_mo_to → 50` nằm ở `04-val-05` (cột `P.104` + 50 + 60). Crop có lề 15–25% nên có thể lẫn một phần biển 50 bên cạnh | Đếm lỗi theo chuỗi; xem crop |
+**Nguồn dự đoán:** 4 file của anh Hôn (commit `1817477`), lấy argmax, không áp ngưỡng.
+- FP32 (PR #21): [`roi_classifier_predictions_val.csv`](../03_models_benchmark/roi_classifier/roi_classifier_predictions_val.csv), [`roi_classifier_predictions_test.csv`](../03_models_benchmark/roi_classifier/roi_classifier_predictions_test.csv). Khớp 100% confusion matrix.
+- INT8 (PR #23): [`roi_classifier_int8_predictions_val.csv`](../04_tinyml_optimization/roi_classifier_int8_predictions_val.csv), [`roi_classifier_int8_predictions_test.csv`](../04_tinyml_optimization/roi_classifier_int8_predictions_test.csv).
+
+Kết quả theo từng chuỗi ở [`audit/roi_sequences/errors_by_sequence.csv`](./audit/roi_sequences/errors_by_sequence.csv). Bảng theo lớp, tách crop sạch và crop trùng, ở [`audit/roi_sequences/errors_by_sequence.md`](./audit/roi_sequences/errors_by_sequence.md). Cả hai sinh bởi [`tools/roi_error_by_sequence.py`](./tools/roi_error_by_sequence.py).
+
+### 4.1. Kết luận từng giả thuyết
+
+| # | Giả thuyết (tóm tắt) | Kết luận | Bằng chứng (FP32; INT8 trong ngoặc) |
+| :-: | :--- | :--- | :--- |
+| H1 | `50 → 40` ở test tập trung ở `07-test-02`, không do ảnh mờ | **Đúng, và rộng hơn dự đoán** | 30/31 lỗi `50 → 40` nằm ở 2 clip `roboflow_vn` sạch: `07-test-02` có 25, `07-test-01` có 5. Cả hai clip đều rõ nét. Model sai với độ tự tin cao (trung bình 0,88 và 0,91). Chỉ 4/35 crop đúng (INT8 0/35). |
+| H2 | `40 → 60` ở `06-test-02` do model dựa vào nền giá long môn | **Chưa kết luận được nguyên nhân; loại được một khả năng** | 19/22 crop bị đoán 60 (INT8 13/22), trong khi crop biển 60 ở cùng các frame (`08-test-03`) đúng 22/22. Crop 40 chỉ chứa biển 40 rõ nét, không lẫn biển 60, nên **loại được khả năng crop lẫn biển bên cạnh**. Các frame train cùng giá long môn (`vn_dashcam` 0793–0806) chỉ có crop biển `P.111` và crop nền; biển 40/60 không nằm trong train, nên lỗi này cũng không phải do model "nhớ" sai cảnh. |
+| H3 | `cam_quay_dau` sai chủ yếu ở 9 crop ngược sáng của `03-test-01` | **Đúng** | 8/9 crop ngược sáng (frame 20–34) bị sai (INT8 9/9), bị đoán thành 40, `vong_xuyen`, nền, cấm rẽ. Phần thuận sáng (frame 2–16) sai 3/9. |
+| H4 | `cam_re_phai → nền` do `02-test-01` (bị che) và `02-test-03` (mờ) | **Đúng một nửa** | 4/7 lỗi ở `02-test-01`: 4 frame bị nóc xe buýt che, model chắc chắn là nền (0,96–1,00). `02-test-03` (mờ) **không sai crop nào**. 3 lỗi còn lại ở `02-test-02` (frame 75, 87, 92), độ tự tin thấp (0,39–0,52). |
+| H5 | 8 lỗi val `cam_xe_mo_to → 50` ở `04-val-05` (crop lẫn biển 50) | **Sai** | Cả 8 lỗi nằm ở `04-val-01` (`IMG_4014`): biển `P.104` đứng một mình trên trụ cầu, không có biển 50 trong crop, độ tự tin thấp (0,39–0,63). `04-val-05` chỉ sai 1 crop (thành nền). |
+
+### 4.2. Phát hiện thêm: model kém hẳn trên crop sạch
+
+Độ chính xác trên crop biển (lớp 0–9), tách theo tập sạch của Issue #25:
+
+| Split | Crop sạch: FP32 / INT8 | Crop trùng hoặc chưa chắc: FP32 / INT8 |
+| :--- | :---: | :---: |
+| test | **62,0% / 57,3%** (150 crop, 10 chuỗi) | 88,4% / 80,5% (251 crop, 29 chuỗi) |
+| val | **80,0% / 77,3%** (185 crop, 18 chuỗi) | 90,1% / 86,0% (629 crop, 42 chuỗi) |
+
+Mỗi lớp chỉ có 1–3 chuỗi sạch, nên chênh lệch theo lớp dao động mạnh. Dù vậy, hai lớp sau lặp lại ở cả val lẫn test:
+
+- **`toc_do_50`:**
+  - Crop sạch: test 4/35, val 9/23 (FP32).
+  - Crop trùng: val 61/63.
+  - Chuỗi val đúng nhiều nhất, `07-val-04` (43/43), chính là clip `IMG_4110` mà Issue #25 đã xác định là trùng giá long môn với train `IMG_4112`.
+  - Biển 50 sạch ở test (biển tròn) bị đoán thành 40. Biển 50 sạch ở val (biển theo làn trên bảng xanh) bị đoán thành 60.
+- **`cam_xe_mo_to`, biển `P.104` đứng riêng:**
+  - Hai chuỗi sạch `04-val-01` và `04-test-01` chỉ đúng 9/24 crop.
+  - Các chuỗi trùng cảnh đúng 136/137.
+  - **Giả thuyết:** theo Issue #19 (`audit/class4/summary.md`), lớp 4 trong train có 360 crop biển ghép `P.111` nhưng chỉ 25 crop `P.104` từ 3 biển thật, nên model học `P.104` đứng riêng chưa đủ.
+
+Nghĩa là số Top-1 / Macro-F1 trên tập đầy đủ phản ánh khá nhiều khả năng **nhận lại cảnh đã thấy**, nhất là ở `toc_do_50` và `P.104`. Bảng chấm lại trên tập sạch của anh Hôn ở Issue #25 cho cùng kết luận.
 
 ## 5. Bộ mẫu demo
 
-> **Cập nhật 10/12:** bản nháp cũ ở mục này đã được thay bằng [`k5_3_bo_mau_demo_ban_test.md`](./k5_3_bo_mau_demo_ban_test.md). Bộ mẫu mới gồm 63 crop: 27 ca dễ, 24 ca khó và 12 crop nền, tất cả lấy từ tập val/test sạch của Issue #25. Lý do thay: 5 chuỗi của bản nháp cũ (`01-test-03`, `05-test-01`, `06-test-02`, `08-test-03`, `09-test-03`) nằm trong nhóm cảnh trùng với train.
+Bộ mẫu ở [`k5_3_bo_mau_demo_ban_test.md`](./k5_3_bo_mau_demo_ban_test.md) gồm 63 crop: 27 ca dễ, 24 ca khó và 12 crop nền, tất cả lấy từ tập val/test sạch của Issue #25. Bộ mẫu này thay cho bản nháp cũ, vì 5 chuỗi của bản nháp (`01-test-03`, `05-test-01`, `06-test-02`, `08-test-03`, `09-test-03`) nằm trong nhóm cảnh trùng với train.
 
-## 6. Cần từ Trung (`[T9]`) để hoàn thành `[K5]-3`
+Từ 11/12, bộ mẫu có thêm cột dự đoán FP32/INT8. Các mẫu **không** được chọn lại theo dự đoán.
 
-- [ ] Xuất `roi_classifier_predictions_val.csv` và `roi_classifier_predictions_test.csv` cho checkpoint của PR #21.
-  - Mỗi dòng 1 crop: `file` (đường dẫn như trong `manifest.csv`, ví dụ `test/07_toc_do_50/...jpg`), `true`, `pred`, `conf` (xác suất lớn nhất), và nếu được thì `pred2`, `conf2`.
-- [ ] Nếu có bản INT8 (`[S8]`): xuất cùng định dạng để so sánh FP32 và INT8 theo chuỗi.
 
-Khi có file, em sẽ:
-1. Nối file dự đoán với `sign_sequences.csv` theo cột `file`, tính accuracy theo chuỗi.
-2. Kiểm tra H1–H5.
-3. Thêm dự đoán vào bộ mẫu demo (`k5_3_bo_mau_demo_ban_test.md`) và báo anh Duy những ca model chắc chắn sai, trước `13/12`.
 
-## 7. Gợi ý cho báo cáo và slide (`[K5]-4`, Hôn)
+## 6. Gợi ý cho báo cáo và slide (`[K5]-4`, anh Hôn)
 
 - Khi báo recall theo lớp, ghi kèm số chuỗi hoặc số biển. Ví dụ: "`toc_do_50` test: 43 crop từ 3 chuỗi". Không nên diễn giải 43 crop là 43 mẫu độc lập.
 - Chênh lệch lớn giữa val và test theo lớp (mục Tóm tắt) chủ yếu do mỗi lớp chỉ có vài biển. Không nên chọn lại ngưỡng hay checkpoint theo test để "sửa" chênh lệch này.
-- Số val/test còn chịu ảnh hưởng của rò rỉ cảnh `vn_dashcam` (Issue #25).
+- Số val/test còn chịu ảnh hưởng của rò rỉ cảnh (Issue #25). Có thể dẫn bảng ở mục 4.2: trên crop biển test, FP32 đúng 62% crop sạch và 88% crop trùng cảnh.
+- Nên ghi `toc_do_50` và `P.104` đứng riêng là hai điểm yếu đã biết khi chạy với cảnh mới, kèm hướng xử lý cho phần Hướng phát triển: thêm dữ liệu biển 50 và `P.104` từ những tuyến đường khác (Dataset v4).
+- Ngược sáng (H3) và bị che (H4) là các ca thực tế nên nêu trong mục Giới hạn.
 
 ## Cách chạy lại
 
 ```powershell
 python 01_dataset/tools/roi_sign_sequences.py --out 01_dataset/audit/roi_sequences
+python 01_dataset/tools/roi_error_by_sequence.py
 python -m pytest 01_dataset/tests -q
 ```

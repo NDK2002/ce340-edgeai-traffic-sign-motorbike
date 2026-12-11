@@ -53,5 +53,5 @@ python 01_dataset/build_roi_classifier_dataset.py --zip 01_dataset/ce340_roi_cls
 - [x] Thực hiện bước B **Issue #25** (đã chốt A + B ngày 10/12): gom nhóm toàn cục `vn_dashcam`, kiểm tra bằng mắt nhóm nghi trùng và xuất `clean_val.csv` / `clean_test.csv` (ảnh + crop ROI, kèm số ảnh/bbox theo lớp). *(10/12: xem cả 107 nhóm val/test; tập sạch giữ `185/814` crop biển val và `150/401` crop biển test; `cam_re_trai` không còn mẫu sạch; xem [`01_dataset/issue25_tap_val_test_sach.md`](../01_dataset/issue25_tap_val_test_sach.md))*
 - [x] Bảng phân bố `Dataset v3` & `ce340_roi_cls_v2` đã cập nhật cho Hôn (`dataset_summary.md`, `bang_truy_vet_so_lieu.md`, Hình 4.1).
 - [ ] Tập kiểm tra `OV3660` độc lập (nếu chốt làm) có manifest đầy đủ trước `12/12`.
-- [ ] Hoàn thiện PR #26 (`[K5]-3`, kiểm chứng `H1–H5`) và gửi danh sách ca lỗi + mẫu demo bàn test cho Duy trước `13/12`.
+- [x] Hoàn thiện PR #26 (`[K5]-3`, kiểm chứng `H1–H5`) và gửi danh sách ca lỗi + mẫu demo bàn test cho Duy trước `13/12`. *(11/12: H1, H3 đúng; H4 đúng một nửa; H2 loại được một nguyên nhân; H5 sai. Trên crop biển test, FP32 đúng 62% crop sạch so với 88% crop trùng cảnh; điểm yếu là `toc_do_50` và `P.104` đứng riêng. Bộ mẫu demo gồm 63 crop sạch, có thêm cột dự đoán FP32/INT8.)*
 - [ ] `pytest 01_dataset/tests 02_augmentation/tests` pass 100%, hoàn thiện phần Dữ liệu trong Báo cáo/Slide trước `15/12`.
