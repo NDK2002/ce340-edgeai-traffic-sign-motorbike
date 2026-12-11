@@ -1,0 +1,82 @@
+# Kịch bản Demo 1–2 phút, Phân công Thuyết trình & Q&A Bảo vệ (`[H12]`)
+
+- **Phụ trách soạn:** Trần Hoàng Hôn (`26410046` — Trưởng nhóm) phối hợp Vũ Văn Duy (`[D8]-3`) và cả nhóm 007
+- **Ngày lập:** `11/12/2026` (áp dụng cho buổi quay video `[D8]-3` ngày `13–14/12`, diễn tập `14–15/12` và bảo vệ Tuần 9)
+- **Nguyên tắc trình bày trung thực:** Nói rõ phạm vi demo hiện tại là **phân loại biển báo trên vùng quan tâm (ROI) trong môi trường bàn test có kiểm soát** (hoặc mô phỏng phát video trước camera), **không** đánh đồng thành hệ thống tự định vị toàn khung ngoài đường công cộng khi xe đang chạy.
+
+---
+
+## 1. Checklist kiểm tra phần cứng & ngoại vi trước khi quay / bảo vệ (`[H2]` + `[D8]-3`)
+
+Thực hiện đủ 7 bước dưới đây trước khi bấm ghi hình hoặc bước lên bàn bảo vệ:
+
+1. **Nguồn & chống sụt áp:** Cấp nguồn `5V/2A` ổn định (sạc dự phòng hoặc adapter chuẩn, **không** dùng cổng USB yếu dễ brownout), kiểm tra tụ hóa `470 µF / 16V` gắn sát cặp dây `5V–GND`, gắn **USB tester** ghi nhận dòng trung bình và dòng đỉnh (`mA`) khi bật camera + inference + buzzer.
+2. **Xác nhận Serial khởi động sạch:** Mở Serial Monitor (`115200 bps`) và ghi log (`alert_demo_log.txt`) để chụp đủ 4 dòng định danh:
+   - `CSV,model,...,classifier` (khớp model **ROI Classifier 11 lớp INT8**, SHA-256 `.h: 6a44f2c9...`, output `[1, 11]`)
+   - `CSV,i2c,0,0x3C` (nhận đúng màn hình OLED SH1106 `128×64`)
+   - `CSV,sensor,OV3660` (hoặc `OV2640` theo đúng revision bo)
+   - Dung lượng PSRAM trống & cấu hình frame/ROI đã khóa tại cổng kỹ thuật `12/12`.
+3. **Kiểm tra 4 ngoại vi HMI (`[H2]`):**
+   - **OLED SH1106 (`SDA=GPIO41`, `SCL=GPIO42`):** hiển thị rõ chữ, icon `32×32`, FPS và trạng thái không bị lệch cột `2 px` đặc trưng của SH1106.
+   - **LED đỏ (`GPIO21`):** nháy đúng nhịp với nhóm biển mức **Cao** (`P.102`, `P.123a`, `P.123b`, `P.124a`, `P.104/P.111`, `W.245`).
+   - **Buzzer thụ động + NPN S8050 (`GPIO14` PWM):** phát đủ 3 bíp (mức Cao) / 1 bíp (mức Trung bình), không làm reset bo khi kêu.
+   - **Nút Mute (`GPIO47`, `INPUT_PULLUP`):** bấm chuyển trạng thái tắt/bật còi mượt, màn hình vẫn hiện icon & LED vẫn báo dù đã tắt tiếng.
+4. **Kiểm tra chống che/tối camera (`frame_quality.h`):** Lấy tay che kín ống kính `OV3660` trong `1–2 giây` → OLED chuyển sang cảnh báo `CAMERA BI CHE` (hoặc `THIEU SANG`), bỏ tay ra tự hồi phục bình thường.
+5. **Kiểm tra ánh sáng & góc quay bàn test:** Tránh đèn trần chiếu thẳng gây lóa màn hình phát biển/ảnh in; cố định giá đỡ bo ở khoảng cách cố định để biển lọt trọn vào vùng ROI trung tâm/lề phải đã khóa.
+6. **Ghi log `CSV,alert`:** Lưu trọn bộ log Serial tương ứng với clip quay để đối chiếu số ca báo đúng / báo nhầm / bỏ sót cho Báo cáo (`P206`).
+7. **Bộ ảnh chụp bắt buộc cho Báo cáo (`P206`) & Slide 12 (tối thiểu 4 ảnh sắc nét):**
+   - Ảnh toàn cảnh nguyên mẫu mạch / hộp cố định trên bàn test.
+   - Ảnh cận cảnh màn hình **OLED SH1106** đang hiển thị icon biển báo + FPS.
+   - Ảnh **USB tester** đang hiển thị rõ dòng điện (`mA`) và điện áp (`V`) khi hệ thống đang chạy inference.
+   - Ảnh chụp màn hình Serial log có dòng `CSV,model` và `CSV,alert`.
+
+---
+
+## 2. Kịch bản quay Video Demo 1–2 phút (tổng thời lượng chuẩn: `90–110 giây`)
+
+> Gợi ý quay một góc rõ **mạch ESP32-S3 + màn hình OLED + LED** cùng **ảnh/màn hình phát biển mẫu**, có thể ghép khung phụ (picture-in-picture) cửa sổ Serial `CSV,alert` ở góc hoặc quay lần lượt cận cảnh.
+
+| Mốc thời gian | Phân cảnh | Thao tác thực hiện | Điều cần thấy rõ trên hình & log |
+| :---: | :--- | :--- | :--- |
+| **0:00 – 0:15** | **1. Giới thiệu phần cứng & khởi động** | Cấp nguồn `5V/2A` qua USB tester, quay toàn cảnh mạch `ESP32-S3-CAM N16R8`, `OV3660`, `OLED SH1106`, `LED`, `Buzzer`, `Mute`. | USB tester đọc dòng ổn định (`mA`); OLED lên màn hình chờ; Serial in `CSV,model,...,classifier`, `0x3C`, `OV3660`. |
+| **0:15 – 0:45** | **2. Nhận diện biển mức Cao & Trung bình (ca chuẩn)** | Đưa lần lượt `3–4` biển đại diện (do Khang chốt ở `[K5]-3`, ví dụ `P.102 Cấm đi ngược chiều`, `P.123b Cấm rẽ phải`, `P.127 Tốc độ 60`, `R.303 Vòng xuyến`), giữ mỗi biển `2–3 giây` để qua ngưỡng xác nhận `3` khung liên tiếp (`confirm_frames`). | OLED đổi icon `32×32` tương ứng, LED chớp + Buzzer kêu 3 bíp (mức Cao) hoặc 1 bíp (Trung bình); không báo lặp liên tục nhờ `cooldown`; Serial xuất `CSV,alert`. |
+| **0:45 – 1:05** | **3. Kiểm thử nền (`background`), nút Mute & ca khó** | Đưa khung nền đường phố không biển (hoặc biển ngoài danh mục) trong `5 giây`, sau đó bấm nút **Mute** (`GPIO47`) và đưa tiếp `1` biển mức Cao; nếu kịp, minh họa `1` ca khó (biển tốc độ `40/50/60` hoặc ánh sáng yếu) để thể hiện tính khách quan. | Khung nền không gây báo nhầm; sau khi bấm **Mute**, OLED + LED vẫn cảnh báo nhưng còi im lặng. |
+| **1:05 – 1:25** | **4. Kiểm thử an toàn (`CAMERA BI CHE`)** | Che kín ống kính `OV3660` bằng tay/vật cản tối màu `~3 giây`, sau đó mở ra lại. | OLED lập tức cảnh báo `CAMERA BI CHE` (không treo hệ thống), mở tay ra quay lại trạng thái nhận diện bình thường. |
+| **1:25 – 1:45** | **5. Tổng kết chỉ số đo thật trên bo** | Chèn khung tổng hợp ngắn cuối video: cấu hình **ROI Classifier 11 lớp INT8 (`0,99 MB`)**, tốc độ **FPS / Latency (ms)**, **Arena (KB)**, **dòng `mA`** và trạng thái **soak test 30 phút** (điền đúng số `[D8]-2`). | Khớp 100% số liệu ở Bảng 4.2 Báo cáo & Slide 11–12. |
+
+---
+
+## 3. Phân công thuyết trình 15 Slide (thời lượng mục tiêu: `10–12 phút` + `2 phút` Demo)
+
+| Slide | Nội dung chính | Người trình bày đề xuất | Thời lượng | Điểm nhấn bắt buộc |
+| :---: | :--- | :--- | :---: | :--- |
+| **1 – 3** | Giới thiệu nhóm, đặt vấn đề, KPI & phạm vi (`12` dự kiến → `10` thực tế) | **Trần Hoàng Hôn** | `1,5 phút` | Nêu rõ bài toán xe máy VN, chi phí `< 500k ₫`, minh bạch phạm vi 10 lớp ngay từ đầu. |
+| **4 – 5** | Nghiên cứu liên quan & Lý thuyết TinyML (PTQ INT8, Structured Pruning) | **Hoàng Cao Sơn** | `1,5 phút` | Giải thích vì sao chọn Structured Pruning thay vì Unstructured trên SIMD `ESP-NN`. |
+| **6 – 8** | Kiến trúc 2 nhánh P1, phần cứng ESP32-S3, firmware FreeRTOS & 4 kịch bản thời tiết | **Vũ Văn Duy** *(hoặc Hôn hỗ trợ phần HMI/Kiến trúc)* | `2,0 phút` | Né chân `GPIO 33–37` PSRAM, tụ `470 µF`, 2 lõi FreeRTOS, quy tắc 3 khung chống báo nhầm. |
+| **9** | Dataset v3 (`3.275` ảnh / `4.177` biển), `ROI v2` & kiểm chứng Issue #19 / PR #29 | **Nguyễn Duy Khang** | `1,5 phút` | Trình bày trung thực rò rỉ cảnh ở cả 2 nguồn (PR #29) và vai trò của tập sạch (`32%` val / `46%` test). |
+| **10** | Thực nghiệm AI Đợt 1 & Tuần 8 (`YOLOv8n VR-TSD 640` & `ROI 11 lớp v2`) | **Phạm Thành Trung** | `1,5 phút` | Nguyên nhân biển nhỏ `< 13 px`; phân biệt rõ mốc GPU (`73,69%`) và mốc nhúng crop (`88,04%` val / `81,89%` test đầy đủ; `71,06%` test sạch 7 lớp). |
+| **11** | Nén TinyML (`[S6]`, `[S8]`) & Đo bo thật ESP32-S3 (`[D6]`, `[D8]-2`) | **Hoàng Cao Sơn** + **Vũ Văn Duy** | `2,0 phút` | SSD INT8 `1,3 FPS` + L1 masking tụt mAP → chuyển ROI 11 lớp INT8 (`0,99 MB`, `6/6` ops ESP-NN) + số đo thật `[D8]-2`. |
+| **12 – 15** | Kết luận, Hạn chế (PR #29, tự định vị), Hướng phát triển (`Dataset v4`, QAT) & Demo | **Trần Hoàng Hôn** + **Vũ Văn Duy** (cầm bo demo) | `2,0 phút` | Chạy demo trực tiếp trên bàn (có sẵn video dự phòng mở ngay nếu phòng tối/lỗi USB). |
+
+---
+
+## 4. Bộ câu hỏi Q&A trọng tâm cần chuẩn bị sẵn trước khi bảo vệ
+
+| STT | Câu hỏi dự kiến từ Giảng viên | Người trả lời chính | Ý trả lời chuẩn & nguồn truy vết |
+| :-: | :--- | :---: | :--- |
+| **1** | *Đề cương ban đầu có 12 lớp, vì sao sản phẩm chỉ còn 10 lớp?* | **Khang / Hôn** | Trong 2 nguồn VN thu thập được, `R.301a` (`huong_di_thang`) có `0` mẫu và `W.209` (`giao_nhau_den_tin_hieu`) chỉ có `18` bbox thuộc duy nhất 1 cảnh nên val/test rỗng. Nhóm không suy diễn độ chính xác cho lớp thiếu mà loại sang mẫu âm của nền và đưa vào Hướng phát triển ([`01_dataset/dataset_summary.md`](../01_dataset/dataset_summary.md)). |
+| **2** | *Lớp 4 `cam_xe_mo_to` có đúng chỉ là `P.104` không?* | **Khang** | Kiểm tra trực quan toàn bộ `549` bbox ở **Issue #19 (PR #24)** cho thấy gồm `84` bbox `P.104` (tối đa `4` biển vật lý) và `465` bbox biển ghép cấm xe 2 và 3 bánh (`P.111`, không có `P.111a` đơn). Vì `P.104` độc lập chỉ còn `1` biển val (`14` crop) và `1` biển test (`10` crop), nhóm không báo chỉ số riêng mà ghi chú minh bạch ở Bảng 1.1 và Mục 5.1. |
+| **3** | *Bộ dữ liệu chia theo cụm cảnh rồi sao vẫn bị rò rỉ (Issue #25)? Mức ảnh hưởng bao nhiêu?* | **Khang / Trung / Hôn** | Bộ lọc liền kề `scene_merge` bị bỏ sót do đoạn video liên tục bị đứt ngưỡng `0,6` và số thứ tự ảnh `vn_dashcam` xen kẽ nhiều clip. Nhóm đã dùng **SIFT/FLANN + rà mắt cả 107 nhóm val/test (PR #29)** phát hiện `vn_dashcam` chỉ còn `5/57` nhóm sạch và `roboflow_vn` cũng có `1` nhóm leak + `5` nhóm unsure. Chấm song song trên tập sạch (giữ nguyên model/ngưỡng, [`issue25_roi_clean_split_check.md`](./issue25_roi_clean_split_check.md)) cho thấy điểm đầy đủ lạc quan hơn khoảng **`7–14 pp` Macro-F1** (`test` sạch 7 lớp: FP32 `71,06%` Top-1 / `70,55%` F1; INT8 `68,09%` / `66,32%`). Hướng khắc phục tận gốc là **Dataset v4** (gom nhóm toàn cục bằng SIFT/FLANN trước khi chia). |
+| **4** | *Tại sao `YOLOv8n VR-TSD 640` đạt `73,69%` mAP mà không nạp lên ESP32-S3?* | **Trung / Sơn** | Bản `640×640` tốn `~4,35 G MACs` và riêng tensor đầu vào đã `~1,17 MB` (lớn hơn toàn bộ `512 KB` SRAM nội của ESP32-S3), vượt xa khả năng thời gian thực của MCU. Do đó nhóm dùng kiến trúc 2 nhánh P1: YOLO `640` làm mốc đối chứng trên GPU/Edge mạnh, còn ESP32-S3 chạy **ROI Classifier 11 lớp INT8** (`~31,93 M MACs`, `0,99 MB`, `6/6` ops ESP-NN). |
+| **5** | *Tại sao không dùng luôn `MobileNetV2-SSD` trên ESP32-S3? Và vì sao Pruning 20%–40% lại tụt mAP thê thảm?* | **Sơn / Duy** | Đo thật `[D6]` cho thấy `SSD INT8` (`1,85 MB`) tốn `657 KB` Tensor Arena trên PSRAM, `Invoke()` `719 ms` (pipeline `767 ms` ≈ `1,3 FPS`), không đạt `< 150 ms`, trong khi mAP test chỉ `2,25%` do anchor nhỏ nhất `0,08` lớn hơn `87,7%` biển thật. Khi thử one-shot L1 filter masking 20%–40% (`[S6]`, chưa fine-tune) trên backbone vốn đã rất hẹp (`α=0,35`), mAP tụt xuống `0,47%–0,01%`, chứng minh cần chuyển sang bài toán phân loại ROI thay vì cắt sâu SSD. |
+| **6** | *Hệ thống trên ESP32-S3 hiện tại có tự tìm được biển báo ngoài đường không?* | **Duy / Trung / Hôn** | Chưa — nhóm đo thực nghiệm bộ đề xuất vùng bằng màu `roi_proposals.h` chỉ đạt `recall@IoU0.5 = 6,69%` trên validation (`roi_proposal_metrics_val.json`) nên **không** bật ngoài đường. Demo hiện tại minh họa phân loại trên vùng ROI kiểm soát kèm lọc 3 khung & cảnh báo HMI; bước phát triển tiếp theo là ghép bộ định vị 1 lớp siêu nhẹ hoặc HSV/MSER cải tiến + QAT. |
+| **7** | *Tại sao bản ROI INT8 trên test sạch lại nhận kém lớp `toc_do_50`?* | **Trung / Sơn** | Trên test đầy đủ lẫn test sạch (`2` nhóm cảnh cho `toc_do_50`), phần lớn lỗi nằm ở cặp biển tốc độ `40 / 50 / 60` có hình tròn viền đỏ giống hệt nhau, chỉ khác nét chữ số bên trong sau khi thu về `128×128` và lượng tử hóa PTQ INT8. Dùng **QAT** (Quantization-Aware Training) và tăng độ đa dạng biển tốc độ ở các góc chụp độc lập sẽ khắc phục điểm này. |
+| **8** | *Thiết bị dùng ngoài thực tế gặp rung, mưa hoặc tối thì xử lý thế nào?* | **Duy / Hôn** | Hiện tại đã có: (1) phát hiện ảnh quá tối/bị che/quá mờ ở `frame_quality.h` để cảnh báo `CAMERA BI CHE` thay vì đoán bừa; (2) lọc xác nhận `3` khung liên tiếp + `cooldown` ở `alert_policy.h` để chống báo nhầm do rung; (3) tụ `470 µF` chống sụt áp; (4) các phần hộp chống nước IP65 và nguồn hạ áp ắc-quy được định nghĩa rõ ở Hướng phát triển, phạm vi đồ án dừng ở nguyên mẫu demo bàn. |
+
+---
+
+## 5. Phương án dự phòng (Fallback) cho ngày bảo vệ
+
+1. **Dự phòng mất ổn định nguồn/mạch:** Mang theo ít nhất `2` cáp USB truyền dữ liệu tốt, `1` pin dự phòng `5V/2A` đã sạc đầy, tua-vít/dây jumper dự phòng và file binary firmware đã build sạch (`traffic_sign_alert`) sẵn trên laptop.
+2. **Dự phòng ánh sáng phòng học / góc camera khó:** Mang theo cả **bộ biển báo in màu trên giấy nhám (chống lóa)** bên cạnh màn hình phát video/ảnh.
+3. **Dự phòng phần cứng sự cố đột xuất:** Mở sẵn **video demo 1–2 phút** kèm file log `CSV,alert` gốc trong cùng thư mục slide để chiếu ngay mà không gián đoạn phần bảo vệ.

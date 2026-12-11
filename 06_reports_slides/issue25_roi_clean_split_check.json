@@ -1,0 +1,1925 @@
+{
+  "generated_date": "11/12/2026",
+  "issue": "#25 (Option B)",
+  "status": "cross_verified_100pct_with_pr30",
+  "splits": {
+    "val": {
+      "split": "val",
+      "clean_csv": "D:/Trí tuệ nhân tạo/HK3/Trí tuệ nhân tạo cho hệ thống nhúng/Đồ án/01_dataset/audit/issue25/clean_val.csv",
+      "clean_samples": 332,
+      "present_classes": [
+        "cam_di_nguoc_chieu",
+        "cam_re_phai",
+        "cam_xe_mo_to",
+        "vong_xuyen",
+        "toc_do_40",
+        "toc_do_50",
+        "toc_do_60",
+        "di_cham",
+        "background"
+      ],
+      "present_class_ids": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "missing_classes": [
+        "cam_re_trai",
+        "cam_quay_dau"
+      ],
+      "missing_class_ids": [
+        1,
+        3
+      ],
+      "fp32_vs_int8_clean_argmax_agreement": 0.9367469879518072,
+      "fp32_vs_int8_clean_argmax_matches": 311,
+      "delta_int8_vs_fp32_clean_top1_pp": -0.6,
+      "delta_int8_vs_fp32_clean_macro_f1_pp": -1.07,
+      "models": {
+        "fp32": {
+          "source_csv": "D:/Trí tuệ nhân tạo/HK3/Trí tuệ nhân tạo cho hệ thống nhúng/Đồ án/03_models_benchmark/roi_classifier/roi_classifier_predictions_val.csv",
+          "full_all_11_classes": {
+            "samples": 1221,
+            "sign_samples": 814,
+            "background_samples": 407,
+            "top1_accuracy": 0.8804258804258804,
+            "macro_f1": 0.8716789712849914,
+            "label_count": 11,
+            "labels": [
+              "cam_di_nguoc_chieu",
+              "cam_re_trai",
+              "cam_re_phai",
+              "cam_quay_dau",
+              "cam_xe_mo_to",
+              "vong_xuyen",
+              "toc_do_40",
+              "toc_do_50",
+              "toc_do_60",
+              "di_cham",
+              "background"
+            ],
+            "background_false_alarm_rate": 0.11547911547911548,
+            "signs_missed_as_background_rate": 0.06388206388206388,
+            "predicted_into_missing_classes": 0,
+            "per_class": {
+              "cam_di_nguoc_chieu": {
+                "class_id": 0,
+                "support": 124,
+                "tp": 124,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.9841269841269841,
+                "recall": 1.0,
+                "f1": 0.9919999999999999
+              },
+              "cam_re_trai": {
+                "class_id": 1,
+                "support": 52,
+                "tp": 23,
+                "fp": 6,
+                "fn": 29,
+                "precision": 0.7931034482758621,
+                "recall": 0.4423076923076923,
+                "f1": 0.5679012345679012
+              },
+              "cam_re_phai": {
+                "class_id": 2,
+                "support": 51,
+                "tp": 44,
+                "fp": 11,
+                "fn": 7,
+                "precision": 0.8,
+                "recall": 0.8627450980392157,
+                "f1": 0.8301886792452831
+              },
+              "cam_quay_dau": {
+                "class_id": 3,
+                "support": 45,
+                "tp": 45,
+                "fp": 4,
+                "fn": 0,
+                "precision": 0.9183673469387755,
+                "recall": 1.0,
+                "f1": 0.9574468085106383
+              },
+              "cam_xe_mo_to": {
+                "class_id": 4,
+                "support": 109,
+                "tp": 97,
+                "fp": 4,
+                "fn": 12,
+                "precision": 0.9603960396039604,
+                "recall": 0.8899082568807339,
+                "f1": 0.9238095238095239
+              },
+              "vong_xuyen": {
+                "class_id": 5,
+                "support": 18,
+                "tp": 18,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "toc_do_40": {
+                "class_id": 6,
+                "support": 67,
+                "tp": 60,
+                "fp": 16,
+                "fn": 7,
+                "precision": 0.7894736842105263,
+                "recall": 0.8955223880597015,
+                "f1": 0.8391608391608391
+              },
+              "toc_do_50": {
+                "class_id": 7,
+                "support": 86,
+                "tp": 70,
+                "fp": 13,
+                "fn": 16,
+                "precision": 0.8433734939759037,
+                "recall": 0.813953488372093,
+                "f1": 0.8284023668639053
+              },
+              "toc_do_60": {
+                "class_id": 8,
+                "support": 167,
+                "tp": 144,
+                "fp": 27,
+                "fn": 23,
+                "precision": 0.8421052631578947,
+                "recall": 0.8622754491017964,
+                "f1": 0.8520710059171598
+              },
+              "di_cham": {
+                "class_id": 9,
+                "support": 95,
+                "tp": 90,
+                "fp": 11,
+                "fn": 5,
+                "precision": 0.8910891089108911,
+                "recall": 0.9473684210526315,
+                "f1": 0.9183673469387755
+              },
+              "background": {
+                "class_id": 10,
+                "support": 407,
+                "tp": 360,
+                "fp": 52,
+                "fn": 47,
+                "precision": 0.8737864077669902,
+                "recall": 0.8845208845208845,
+                "f1": 0.8791208791208791
+              }
+            }
+          },
+          "full_same_present_labels": {
+            "samples": 1221,
+            "sign_samples": 814,
+            "background_samples": 407,
+            "top1_accuracy": 0.8804258804258804,
+            "macro_f1": 0.8959022934507073,
+            "label_count": 9,
+            "labels": [
+              "cam_di_nguoc_chieu",
+              "cam_re_phai",
+              "cam_xe_mo_to",
+              "vong_xuyen",
+              "toc_do_40",
+              "toc_do_50",
+              "toc_do_60",
+              "di_cham",
+              "background"
+            ],
+            "background_false_alarm_rate": 0.11547911547911548,
+            "signs_missed_as_background_rate": 0.06388206388206388,
+            "predicted_into_missing_classes": 78,
+            "per_class": {
+              "cam_di_nguoc_chieu": {
+                "class_id": 0,
+                "support": 124,
+                "tp": 124,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.9841269841269841,
+                "recall": 1.0,
+                "f1": 0.9919999999999999
+              },
+              "cam_re_phai": {
+                "class_id": 2,
+                "support": 51,
+                "tp": 44,
+                "fp": 11,
+                "fn": 7,
+                "precision": 0.8,
+                "recall": 0.8627450980392157,
+                "f1": 0.8301886792452831
+              },
+              "cam_xe_mo_to": {
+                "class_id": 4,
+                "support": 109,
+                "tp": 97,
+                "fp": 4,
+                "fn": 12,
+                "precision": 0.9603960396039604,
+                "recall": 0.8899082568807339,
+                "f1": 0.9238095238095239
+              },
+              "vong_xuyen": {
+                "class_id": 5,
+                "support": 18,
+                "tp": 18,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "toc_do_40": {
+                "class_id": 6,
+                "support": 67,
+                "tp": 60,
+                "fp": 16,
+                "fn": 7,
+                "precision": 0.7894736842105263,
+                "recall": 0.8955223880597015,
+                "f1": 0.8391608391608391
+              },
+              "toc_do_50": {
+                "class_id": 7,
+                "support": 86,
+                "tp": 70,
+                "fp": 13,
+                "fn": 16,
+                "precision": 0.8433734939759037,
+                "recall": 0.813953488372093,
+                "f1": 0.8284023668639053
+              },
+              "toc_do_60": {
+                "class_id": 8,
+                "support": 167,
+                "tp": 144,
+                "fp": 27,
+                "fn": 23,
+                "precision": 0.8421052631578947,
+                "recall": 0.8622754491017964,
+                "f1": 0.8520710059171598
+              },
+              "di_cham": {
+                "class_id": 9,
+                "support": 95,
+                "tp": 90,
+                "fp": 11,
+                "fn": 5,
+                "precision": 0.8910891089108911,
+                "recall": 0.9473684210526315,
+                "f1": 0.9183673469387755
+              },
+              "background": {
+                "class_id": 10,
+                "support": 407,
+                "tp": 360,
+                "fp": 52,
+                "fn": 47,
+                "precision": 0.8737864077669902,
+                "recall": 0.8845208845208845,
+                "f1": 0.8791208791208791
+              }
+            }
+          },
+          "full_rows_in_present_classes": {
+            "samples": 1124,
+            "sign_samples": 717,
+            "background_samples": 407,
+            "top1_accuracy": 0.8959074733096085,
+            "macro_f1": 0.9001108033195945,
+            "label_count": 9,
+            "labels": [
+              "cam_di_nguoc_chieu",
+              "cam_re_phai",
+              "cam_xe_mo_to",
+              "vong_xuyen",
+              "toc_do_40",
+              "toc_do_50",
+              "toc_do_60",
+              "di_cham",
+              "background"
+            ],
+            "background_false_alarm_rate": 0.11547911547911548,
+            "signs_missed_as_background_rate": 0.03486750348675035,
+            "predicted_into_missing_classes": 9,
+            "per_class": {
+              "cam_di_nguoc_chieu": {
+                "class_id": 0,
+                "support": 124,
+                "tp": 124,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.9841269841269841,
+                "recall": 1.0,
+                "f1": 0.9919999999999999
+              },
+              "cam_re_phai": {
+                "class_id": 2,
+                "support": 51,
+                "tp": 44,
+                "fp": 10,
+                "fn": 7,
+                "precision": 0.8148148148148148,
+                "recall": 0.8627450980392157,
+                "f1": 0.838095238095238
+              },
+              "cam_xe_mo_to": {
+                "class_id": 4,
+                "support": 109,
+                "tp": 97,
+                "fp": 4,
+                "fn": 12,
+                "precision": 0.9603960396039604,
+                "recall": 0.8899082568807339,
+                "f1": 0.9238095238095239
+              },
+              "vong_xuyen": {
+                "class_id": 5,
+                "support": 18,
+                "tp": 18,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              },
+              "toc_do_40": {
+                "class_id": 6,
+                "support": 67,
+                "tp": 60,
+                "fp": 16,
+                "fn": 7,
+                "precision": 0.7894736842105263,
+                "recall": 0.8955223880597015,
+                "f1": 0.8391608391608391
+              },
+              "toc_do_50": {
+                "class_id": 7,
+                "support": 86,
+                "tp": 70,
+                "fp": 13,
+                "fn": 16,
+                "precision": 0.8433734939759037,
+                "recall": 0.813953488372093,
+                "f1": 0.8284023668639053
+              },
+              "toc_do_60": {
+                "class_id": 8,
+                "support": 167,
+                "tp": 144,
+                "fp": 27,
+                "fn": 23,
+                "precision": 0.8421052631578947,
+                "recall": 0.8622754491017964,
+                "f1": 0.8520710059171598
+              },
+              "di_cham": {
+                "class_id": 9,
+                "support": 95,
+                "tp": 90,
+                "fp": 11,
+                "fn": 5,
+                "precision": 0.8910891089108911,
+                "recall": 0.9473684210526315,
+                "f1": 0.9183673469387755
+              },
+              "background": {
+                "class_id": 10,
+                "support": 407,
+                "tp": 360,
+                "fp": 25,
+                "fn": 47,
+                "precision": 0.935064935064935,
+                "recall": 0.8845208845208845,
+                "f1": 0.9090909090909091
+              }
+            }
+          },
+          "clean": {
+            "samples": 332,
+            "sign_samples": 185,
+            "background_samples": 147,
+            "top1_accuracy": 0.8072289156626506,
+            "macro_f1": 0.7555211872893093,
+            "label_count": 9,
+            "labels": [
+              "cam_di_nguoc_chieu",
+              "cam_re_phai",
+              "cam_xe_mo_to",
+              "vong_xuyen",
+              "toc_do_40",
+              "toc_do_50",
+              "toc_do_60",
+              "di_cham",
+              "background"
+            ],
+            "background_false_alarm_rate": 0.1836734693877551,
+            "signs_missed_as_background_rate": 0.05945945945945946,
+            "predicted_into_missing_classes": 7,
+            "per_class": {
+              "cam_di_nguoc_chieu": {
+                "class_id": 0,
+                "support": 18,
+                "tp": 18,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "scene_groups": 4
+              },
+              "cam_re_phai": {
+                "class_id": 2,
+                "support": 18,
+                "tp": 18,
+                "fp": 3,
+                "fn": 0,
+                "precision": 0.8571428571428571,
+                "recall": 1.0,
+                "f1": 0.923076923076923,
+                "scene_groups": 1
+              },
+              "cam_xe_mo_to": {
+                "class_id": 4,
+                "support": 14,
+                "tp": 3,
+                "fp": 3,
+                "fn": 11,
+                "precision": 0.5,
+                "recall": 0.21428571428571427,
+                "f1": 0.3,
+                "scene_groups": 1
+              },
+              "vong_xuyen": {
+                "class_id": 5,
+                "support": 18,
+                "tp": 18,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "scene_groups": 2
+              },
+              "toc_do_40": {
+                "class_id": 6,
+                "support": 40,
+                "tp": 38,
+                "fp": 5,
+                "fn": 2,
+                "precision": 0.8837209302325582,
+                "recall": 0.95,
+                "f1": 0.9156626506024096,
+                "scene_groups": 1
+              },
+              "toc_do_50": {
+                "class_id": 7,
+                "support": 23,
+                "tp": 9,
+                "fp": 8,
+                "fn": 14,
+                "precision": 0.5294117647058824,
+                "recall": 0.391304347826087,
+                "f1": 0.45,
+                "scene_groups": 3
+              },
+              "toc_do_60": {
+                "class_id": 8,
+                "support": 19,
+                "tp": 13,
+                "fp": 19,
+                "fn": 6,
+                "precision": 0.40625,
+                "recall": 0.6842105263157895,
+                "f1": 0.5098039215686275,
+                "scene_groups": 3
+              },
+              "di_cham": {
+                "class_id": 9,
+                "support": 35,
+                "tp": 31,
+                "fp": 8,
+                "fn": 4,
+                "precision": 0.7948717948717948,
+                "recall": 0.8857142857142857,
+                "f1": 0.8378378378378378,
+                "scene_groups": 3
+              },
+              "background": {
+                "class_id": 10,
+                "support": 147,
+                "tp": 120,
+                "fp": 11,
+                "fn": 27,
+                "precision": 0.916030534351145,
+                "recall": 0.8163265306122449,
+                "f1": 0.8633093525179856,
+                "scene_groups": 22
+              }
+            }
+          },
+          "delta_clean_vs_full11_top1_pp": -7.32,
+          "delta_clean_vs_full_same_rows_top1_pp": -8.87,
+          "delta_clean_vs_full_same_labels_macro_f1_pp": -14.04
+        },
+        "int8": {
+          "source_csv": "D:/Trí tuệ nhân tạo/HK3/Trí tuệ nhân tạo cho hệ thống nhúng/Đồ án/04_tinyml_optimization/roi_classifier_int8_predictions_val.csv",
+          "full_all_11_classes": {
+            "samples": 1221,
+            "sign_samples": 814,
+            "background_samples": 407,
+            "top1_accuracy": 0.8607698607698607,
+            "macro_f1": 0.8345635307047901,
+            "label_count": 11,
+            "labels": [
+              "cam_di_nguoc_chieu",
+              "cam_re_trai",
+              "cam_re_phai",
+              "cam_quay_dau",
+              "cam_xe_mo_to",
+              "vong_xuyen",
+              "toc_do_40",
+              "toc_do_50",
+              "toc_do_60",
+              "di_cham",
+              "background"
+            ],
+            "background_false_alarm_rate": 0.09828009828009827,
+            "signs_missed_as_background_rate": 0.0945945945945946,
+            "predicted_into_missing_classes": 0,
+            "per_class": {
+              "cam_di_nguoc_chieu": {
+                "class_id": 0,
+                "support": 124,
+                "tp": 124,
+                "fp": 5,
+                "fn": 0,
+                "precision": 0.9612403100775194,
+                "recall": 1.0,
+                "f1": 0.9802371541501977
+              },
+              "cam_re_trai": {
+                "class_id": 1,
+                "support": 52,
+                "tp": 15,
+                "fp": 8,
+                "fn": 37,
+                "precision": 0.6521739130434783,
+                "recall": 0.28846153846153844,
+                "f1": 0.39999999999999997
+              },
+              "cam_re_phai": {
+                "class_id": 2,
+                "support": 51,
+                "tp": 41,
+                "fp": 1,
+                "fn": 10,
+                "precision": 0.9761904761904762,
+                "recall": 0.803921568627451,
+                "f1": 0.8817204301075269
+              },
+              "cam_quay_dau": {
+                "class_id": 3,
+                "support": 45,
+                "tp": 39,
+                "fp": 4,
+                "fn": 6,
+                "precision": 0.9069767441860465,
+                "recall": 0.8666666666666667,
+                "f1": 0.8863636363636364
+              },
+              "cam_xe_mo_to": {
+                "class_id": 4,
+                "support": 109,
+                "tp": 97,
+                "fp": 5,
+                "fn": 12,
+                "precision": 0.9509803921568627,
+                "recall": 0.8899082568807339,
+                "f1": 0.9194312796208531
+              },
+              "vong_xuyen": {
+                "class_id": 5,
+                "support": 18,
+                "tp": 18,
+                "fp": 6,
+                "fn": 0,
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571428571428571
+              },
+              "toc_do_40": {
+                "class_id": 6,
+                "support": 67,
+                "tp": 64,
+                "fp": 24,
+                "fn": 3,
+                "precision": 0.7272727272727273,
+                "recall": 0.9552238805970149,
+                "f1": 0.8258064516129033
+              },
+              "toc_do_50": {
+                "class_id": 7,
+                "support": 86,
+                "tp": 69,
+                "fp": 9,
+                "fn": 17,
+                "precision": 0.8846153846153846,
+                "recall": 0.8023255813953488,
+                "f1": 0.8414634146341462
+              },
+              "toc_do_60": {
+                "class_id": 8,
+                "support": 167,
+                "tp": 128,
+                "fp": 20,
+                "fn": 39,
+                "precision": 0.8648648648648649,
+                "recall": 0.7664670658682635,
+                "f1": 0.8126984126984128
+              },
+              "di_cham": {
+                "class_id": 9,
+                "support": 95,
+                "tp": 89,
+                "fp": 11,
+                "fn": 6,
+                "precision": 0.89,
+                "recall": 0.9368421052631579,
+                "f1": 0.9128205128205129
+              },
+              "background": {
+                "class_id": 10,
+                "support": 407,
+                "tp": 367,
+                "fp": 77,
+                "fn": 40,
+                "precision": 0.8265765765765766,
+                "recall": 0.9017199017199017,
+                "f1": 0.862514688601645
+              }
+            }
+          },
+          "full_same_present_labels": {
+            "samples": 1221,
+            "sign_samples": 814,
+            "background_samples": 407,
+            "top1_accuracy": 0.8607698607698607,
+            "macro_f1": 0.8770928001543395,
+            "label_count": 9,
+            "labels": [
+              "cam_di_nguoc_chieu",
+              "cam_re_phai",
+              "cam_xe_mo_to",
+              "vong_xuyen",
+              "toc_do_40",
+              "toc_do_50",
+              "toc_do_60",
+              "di_cham",
+              "background"
+            ],
+            "background_false_alarm_rate": 0.09828009828009827,
+            "signs_missed_as_background_rate": 0.0945945945945946,
+            "predicted_into_missing_classes": 66,
+            "per_class": {
+              "cam_di_nguoc_chieu": {
+                "class_id": 0,
+                "support": 124,
+                "tp": 124,
+                "fp": 5,
+                "fn": 0,
+                "precision": 0.9612403100775194,
+                "recall": 1.0,
+                "f1": 0.9802371541501977
+              },
+              "cam_re_phai": {
+                "class_id": 2,
+                "support": 51,
+                "tp": 41,
+                "fp": 1,
+                "fn": 10,
+                "precision": 0.9761904761904762,
+                "recall": 0.803921568627451,
+                "f1": 0.8817204301075269
+              },
+              "cam_xe_mo_to": {
+                "class_id": 4,
+                "support": 109,
+                "tp": 97,
+                "fp": 5,
+                "fn": 12,
+                "precision": 0.9509803921568627,
+                "recall": 0.8899082568807339,
+                "f1": 0.9194312796208531
+              },
+              "vong_xuyen": {
+                "class_id": 5,
+                "support": 18,
+                "tp": 18,
+                "fp": 6,
+                "fn": 0,
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.8571428571428571
+              },
+              "toc_do_40": {
+                "class_id": 6,
+                "support": 67,
+                "tp": 64,
+                "fp": 24,
+                "fn": 3,
+                "precision": 0.7272727272727273,
+                "recall": 0.9552238805970149,
+                "f1": 0.8258064516129033
+              },
+              "toc_do_50": {
+                "class_id": 7,
+                "support": 86,
+                "tp": 69,
+                "fp": 9,
+                "fn": 17,
+                "precision": 0.8846153846153846,
+                "recall": 0.8023255813953488,
+                "f1": 0.8414634146341462
+              },
+              "toc_do_60": {
+                "class_id": 8,
+                "support": 167,
+                "tp": 128,
+                "fp": 20,
+                "fn": 39,
+                "precision": 0.8648648648648649,
+                "recall": 0.7664670658682635,
+                "f1": 0.8126984126984128
+              },
+              "di_cham": {
+                "class_id": 9,
+                "support": 95,
+                "tp": 89,
+                "fp": 11,
+                "fn": 6,
+                "precision": 0.89,
+                "recall": 0.9368421052631579,
+                "f1": 0.9128205128205129
+              },
+              "background": {
+                "class_id": 10,
+                "support": 407,
+                "tp": 367,
+                "fp": 77,
+                "fn": 40,
+                "precision": 0.8265765765765766,
+                "recall": 0.9017199017199017,
+                "f1": 0.862514688601645
+              }
+            }
+          },
+          "full_rows_in_present_classes": {
+            "samples": 1124,
+            "sign_samples": 717,
+            "background_samples": 407,
+            "top1_accuracy": 0.8870106761565836,
+            "macro_f1": 0.8914739976018985,
+            "label_count": 9,
+            "labels": [
+              "cam_di_nguoc_chieu",
+              "cam_re_phai",
+              "cam_xe_mo_to",
+              "vong_xuyen",
+              "toc_do_40",
+              "toc_do_50",
+              "toc_do_60",
+              "di_cham",
+              "background"
+            ],
+            "background_false_alarm_rate": 0.09828009828009827,
+            "signs_missed_as_background_rate": 0.05578800557880056,
+            "predicted_into_missing_classes": 10,
+            "per_class": {
+              "cam_di_nguoc_chieu": {
+                "class_id": 0,
+                "support": 124,
+                "tp": 124,
+                "fp": 5,
+                "fn": 0,
+                "precision": 0.9612403100775194,
+                "recall": 1.0,
+                "f1": 0.9802371541501977
+              },
+              "cam_re_phai": {
+                "class_id": 2,
+                "support": 51,
+                "tp": 41,
+                "fp": 1,
+                "fn": 10,
+                "precision": 0.9761904761904762,
+                "recall": 0.803921568627451,
+                "f1": 0.8817204301075269
+              },
+              "cam_xe_mo_to": {
+                "class_id": 4,
+                "support": 109,
+                "tp": 97,
+                "fp": 5,
+                "fn": 12,
+                "precision": 0.9509803921568627,
+                "recall": 0.8899082568807339,
+                "f1": 0.9194312796208531
+              },
+              "vong_xuyen": {
+                "class_id": 5,
+                "support": 18,
+                "tp": 18,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.9,
+                "recall": 1.0,
+                "f1": 0.9473684210526316
+              },
+              "toc_do_40": {
+                "class_id": 6,
+                "support": 67,
+                "tp": 64,
+                "fp": 24,
+                "fn": 3,
+                "precision": 0.7272727272727273,
+                "recall": 0.9552238805970149,
+                "f1": 0.8258064516129033
+              },
+              "toc_do_50": {
+                "class_id": 7,
+                "support": 86,
+                "tp": 69,
+                "fp": 9,
+                "fn": 17,
+                "precision": 0.8846153846153846,
+                "recall": 0.8023255813953488,
+                "f1": 0.8414634146341462
+              },
+              "toc_do_60": {
+                "class_id": 8,
+                "support": 167,
+                "tp": 128,
+                "fp": 20,
+                "fn": 39,
+                "precision": 0.8648648648648649,
+                "recall": 0.7664670658682635,
+                "f1": 0.8126984126984128
+              },
+              "di_cham": {
+                "class_id": 9,
+                "support": 95,
+                "tp": 89,
+                "fp": 11,
+                "fn": 6,
+                "precision": 0.89,
+                "recall": 0.9368421052631579,
+                "f1": 0.9128205128205129
+              },
+              "background": {
+                "class_id": 10,
+                "support": 407,
+                "tp": 367,
+                "fp": 40,
+                "fn": 40,
+                "precision": 0.9017199017199017,
+                "recall": 0.9017199017199017,
+                "f1": 0.9017199017199017
+              }
+            }
+          },
+          "clean": {
+            "samples": 332,
+            "sign_samples": 185,
+            "background_samples": 147,
+            "top1_accuracy": 0.8012048192771084,
+            "macro_f1": 0.7447905445871771,
+            "label_count": 9,
+            "labels": [
+              "cam_di_nguoc_chieu",
+              "cam_re_phai",
+              "cam_xe_mo_to",
+              "vong_xuyen",
+              "toc_do_40",
+              "toc_do_50",
+              "toc_do_60",
+              "di_cham",
+              "background"
+            ],
+            "background_false_alarm_rate": 0.16326530612244897,
+            "signs_missed_as_background_rate": 0.11351351351351352,
+            "predicted_into_missing_classes": 5,
+            "per_class": {
+              "cam_di_nguoc_chieu": {
+                "class_id": 0,
+                "support": 18,
+                "tp": 18,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.9473684210526315,
+                "recall": 1.0,
+                "f1": 0.972972972972973,
+                "scene_groups": 4
+              },
+              "cam_re_phai": {
+                "class_id": 2,
+                "support": 18,
+                "tp": 18,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "scene_groups": 1
+              },
+              "cam_xe_mo_to": {
+                "class_id": 4,
+                "support": 14,
+                "tp": 3,
+                "fp": 2,
+                "fn": 11,
+                "precision": 0.6,
+                "recall": 0.21428571428571427,
+                "f1": 0.3157894736842105,
+                "scene_groups": 1
+              },
+              "vong_xuyen": {
+                "class_id": 5,
+                "support": 18,
+                "tp": 18,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.9,
+                "recall": 1.0,
+                "f1": 0.9473684210526316,
+                "scene_groups": 2
+              },
+              "toc_do_40": {
+                "class_id": 6,
+                "support": 40,
+                "tp": 39,
+                "fp": 7,
+                "fn": 1,
+                "precision": 0.8478260869565217,
+                "recall": 0.975,
+                "f1": 0.9069767441860466,
+                "scene_groups": 1
+              },
+              "toc_do_50": {
+                "class_id": 7,
+                "support": 23,
+                "tp": 9,
+                "fp": 4,
+                "fn": 14,
+                "precision": 0.6923076923076923,
+                "recall": 0.391304347826087,
+                "f1": 0.5,
+                "scene_groups": 3
+              },
+              "toc_do_60": {
+                "class_id": 8,
+                "support": 19,
+                "tp": 9,
+                "fp": 16,
+                "fn": 10,
+                "precision": 0.36,
+                "recall": 0.47368421052631576,
+                "f1": 0.40909090909090906,
+                "scene_groups": 3
+              },
+              "di_cham": {
+                "class_id": 9,
+                "support": 35,
+                "tp": 29,
+                "fp": 8,
+                "fn": 6,
+                "precision": 0.7837837837837838,
+                "recall": 0.8285714285714286,
+                "f1": 0.8055555555555555,
+                "scene_groups": 3
+              },
+              "background": {
+                "class_id": 10,
+                "support": 147,
+                "tp": 123,
+                "fp": 21,
+                "fn": 24,
+                "precision": 0.8541666666666666,
+                "recall": 0.8367346938775511,
+                "f1": 0.845360824742268,
+                "scene_groups": 22
+              }
+            }
+          },
+          "delta_clean_vs_full11_top1_pp": -5.96,
+          "delta_clean_vs_full_same_rows_top1_pp": -8.58,
+          "delta_clean_vs_full_same_labels_macro_f1_pp": -13.23
+        }
+      }
+    },
+    "test": {
+      "split": "test",
+      "clean_csv": "D:/Trí tuệ nhân tạo/HK3/Trí tuệ nhân tạo cho hệ thống nhúng/Đồ án/01_dataset/audit/issue25/clean_test.csv",
+      "clean_samples": 235,
+      "present_classes": [
+        "cam_di_nguoc_chieu",
+        "cam_re_phai",
+        "cam_quay_dau",
+        "cam_xe_mo_to",
+        "toc_do_50",
+        "toc_do_60",
+        "background"
+      ],
+      "present_class_ids": [
+        0,
+        2,
+        3,
+        4,
+        7,
+        8,
+        10
+      ],
+      "missing_classes": [
+        "cam_re_trai",
+        "vong_xuyen",
+        "toc_do_40",
+        "di_cham"
+      ],
+      "missing_class_ids": [
+        1,
+        5,
+        6,
+        9
+      ],
+      "fp32_vs_int8_clean_argmax_agreement": 0.9191489361702128,
+      "fp32_vs_int8_clean_argmax_matches": 216,
+      "delta_int8_vs_fp32_clean_top1_pp": -2.98,
+      "delta_int8_vs_fp32_clean_macro_f1_pp": -4.24,
+      "models": {
+        "fp32": {
+          "source_csv": "D:/Trí tuệ nhân tạo/HK3/Trí tuệ nhân tạo cho hệ thống nhúng/Đồ án/03_models_benchmark/roi_classifier/roi_classifier_predictions_test.csv",
+          "full_all_11_classes": {
+            "samples": 602,
+            "sign_samples": 401,
+            "background_samples": 201,
+            "top1_accuracy": 0.8189368770764119,
+            "macro_f1": 0.7736591066162642,
+            "label_count": 11,
+            "labels": [
+              "cam_di_nguoc_chieu",
+              "cam_re_trai",
+              "cam_re_phai",
+              "cam_quay_dau",
+              "cam_xe_mo_to",
+              "vong_xuyen",
+              "toc_do_40",
+              "toc_do_50",
+              "toc_do_60",
+              "di_cham",
+              "background"
+            ],
+            "background_false_alarm_rate": 0.11442786069651742,
+            "signs_missed_as_background_rate": 0.04987531172069826,
+            "predicted_into_missing_classes": 0,
+            "per_class": {
+              "cam_di_nguoc_chieu": {
+                "class_id": 0,
+                "support": 50,
+                "tp": 50,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.9803921568627451,
+                "recall": 1.0,
+                "f1": 0.99009900990099
+              },
+              "cam_re_trai": {
+                "class_id": 1,
+                "support": 26,
+                "tp": 26,
+                "fp": 4,
+                "fn": 0,
+                "precision": 0.8666666666666667,
+                "recall": 1.0,
+                "f1": 0.9285714285714286
+              },
+              "cam_re_phai": {
+                "class_id": 2,
+                "support": 27,
+                "tp": 18,
+                "fp": 4,
+                "fn": 9,
+                "precision": 0.8181818181818182,
+                "recall": 0.6666666666666666,
+                "f1": 0.7346938775510203
+              },
+              "cam_quay_dau": {
+                "class_id": 3,
+                "support": 22,
+                "tp": 11,
+                "fp": 0,
+                "fn": 11,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "cam_xe_mo_to": {
+                "class_id": 4,
+                "support": 52,
+                "tp": 48,
+                "fp": 2,
+                "fn": 4,
+                "precision": 0.96,
+                "recall": 0.9230769230769231,
+                "f1": 0.9411764705882353
+              },
+              "vong_xuyen": {
+                "class_id": 5,
+                "support": 13,
+                "tp": 13,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.9285714285714286,
+                "recall": 1.0,
+                "f1": 0.962962962962963
+              },
+              "toc_do_40": {
+                "class_id": 6,
+                "support": 34,
+                "tp": 15,
+                "fp": 43,
+                "fn": 19,
+                "precision": 0.25862068965517243,
+                "recall": 0.4411764705882353,
+                "f1": 0.32608695652173914
+              },
+              "toc_do_50": {
+                "class_id": 7,
+                "support": 43,
+                "tp": 10,
+                "fp": 0,
+                "fn": 33,
+                "precision": 1.0,
+                "recall": 0.23255813953488372,
+                "f1": 0.37735849056603776
+              },
+              "toc_do_60": {
+                "class_id": 8,
+                "support": 83,
+                "tp": 80,
+                "fp": 23,
+                "fn": 3,
+                "precision": 0.7766990291262136,
+                "recall": 0.963855421686747,
+                "f1": 0.8602150537634409
+              },
+              "di_cham": {
+                "class_id": 9,
+                "support": 51,
+                "tp": 44,
+                "fp": 11,
+                "fn": 7,
+                "precision": 0.8,
+                "recall": 0.8627450980392157,
+                "f1": 0.8301886792452831
+              },
+              "background": {
+                "class_id": 10,
+                "support": 201,
+                "tp": 178,
+                "fp": 20,
+                "fn": 23,
+                "precision": 0.898989898989899,
+                "recall": 0.8855721393034826,
+                "f1": 0.8922305764411027
+              }
+            }
+          },
+          "full_same_present_labels": {
+            "samples": 602,
+            "sign_samples": 401,
+            "background_samples": 201,
+            "top1_accuracy": 0.8189368770764119,
+            "macro_f1": 0.7803485922110704,
+            "label_count": 7,
+            "labels": [
+              "cam_di_nguoc_chieu",
+              "cam_re_phai",
+              "cam_quay_dau",
+              "cam_xe_mo_to",
+              "toc_do_50",
+              "toc_do_60",
+              "background"
+            ],
+            "background_false_alarm_rate": 0.11442786069651742,
+            "signs_missed_as_background_rate": 0.04987531172069826,
+            "predicted_into_missing_classes": 157,
+            "per_class": {
+              "cam_di_nguoc_chieu": {
+                "class_id": 0,
+                "support": 50,
+                "tp": 50,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.9803921568627451,
+                "recall": 1.0,
+                "f1": 0.99009900990099
+              },
+              "cam_re_phai": {
+                "class_id": 2,
+                "support": 27,
+                "tp": 18,
+                "fp": 4,
+                "fn": 9,
+                "precision": 0.8181818181818182,
+                "recall": 0.6666666666666666,
+                "f1": 0.7346938775510203
+              },
+              "cam_quay_dau": {
+                "class_id": 3,
+                "support": 22,
+                "tp": 11,
+                "fp": 0,
+                "fn": 11,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "cam_xe_mo_to": {
+                "class_id": 4,
+                "support": 52,
+                "tp": 48,
+                "fp": 2,
+                "fn": 4,
+                "precision": 0.96,
+                "recall": 0.9230769230769231,
+                "f1": 0.9411764705882353
+              },
+              "toc_do_50": {
+                "class_id": 7,
+                "support": 43,
+                "tp": 10,
+                "fp": 0,
+                "fn": 33,
+                "precision": 1.0,
+                "recall": 0.23255813953488372,
+                "f1": 0.37735849056603776
+              },
+              "toc_do_60": {
+                "class_id": 8,
+                "support": 83,
+                "tp": 80,
+                "fp": 23,
+                "fn": 3,
+                "precision": 0.7766990291262136,
+                "recall": 0.963855421686747,
+                "f1": 0.8602150537634409
+              },
+              "background": {
+                "class_id": 10,
+                "support": 201,
+                "tp": 178,
+                "fp": 20,
+                "fn": 23,
+                "precision": 0.898989898989899,
+                "recall": 0.8855721393034826,
+                "f1": 0.8922305764411027
+              }
+            }
+          },
+          "full_rows_in_present_classes": {
+            "samples": 478,
+            "sign_samples": 277,
+            "background_samples": 201,
+            "top1_accuracy": 0.8263598326359832,
+            "macro_f1": 0.7966059447020574,
+            "label_count": 7,
+            "labels": [
+              "cam_di_nguoc_chieu",
+              "cam_re_phai",
+              "cam_quay_dau",
+              "cam_xe_mo_to",
+              "toc_do_50",
+              "toc_do_60",
+              "background"
+            ],
+            "background_false_alarm_rate": 0.11442786069651742,
+            "signs_missed_as_background_rate": 0.04693140794223827,
+            "predicted_into_missing_classes": 59,
+            "per_class": {
+              "cam_di_nguoc_chieu": {
+                "class_id": 0,
+                "support": 50,
+                "tp": 50,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.9803921568627451,
+                "recall": 1.0,
+                "f1": 0.99009900990099
+              },
+              "cam_re_phai": {
+                "class_id": 2,
+                "support": 27,
+                "tp": 18,
+                "fp": 4,
+                "fn": 9,
+                "precision": 0.8181818181818182,
+                "recall": 0.6666666666666666,
+                "f1": 0.7346938775510203
+              },
+              "cam_quay_dau": {
+                "class_id": 3,
+                "support": 22,
+                "tp": 11,
+                "fp": 0,
+                "fn": 11,
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.6666666666666666
+              },
+              "cam_xe_mo_to": {
+                "class_id": 4,
+                "support": 52,
+                "tp": 48,
+                "fp": 2,
+                "fn": 4,
+                "precision": 0.96,
+                "recall": 0.9230769230769231,
+                "f1": 0.9411764705882353
+              },
+              "toc_do_50": {
+                "class_id": 7,
+                "support": 43,
+                "tp": 10,
+                "fp": 0,
+                "fn": 33,
+                "precision": 1.0,
+                "recall": 0.23255813953488372,
+                "f1": 0.37735849056603776
+              },
+              "toc_do_60": {
+                "class_id": 8,
+                "support": 83,
+                "tp": 80,
+                "fp": 4,
+                "fn": 3,
+                "precision": 0.9523809523809523,
+                "recall": 0.963855421686747,
+                "f1": 0.9580838323353292
+              },
+              "background": {
+                "class_id": 10,
+                "support": 201,
+                "tp": 178,
+                "fp": 13,
+                "fn": 23,
+                "precision": 0.9319371727748691,
+                "recall": 0.8855721393034826,
+                "f1": 0.9081632653061225
+              }
+            }
+          },
+          "clean": {
+            "samples": 235,
+            "sign_samples": 150,
+            "background_samples": 85,
+            "top1_accuracy": 0.7106382978723405,
+            "macro_f1": 0.705522595961026,
+            "label_count": 7,
+            "labels": [
+              "cam_di_nguoc_chieu",
+              "cam_re_phai",
+              "cam_quay_dau",
+              "cam_xe_mo_to",
+              "toc_do_50",
+              "toc_do_60",
+              "background"
+            ],
+            "background_false_alarm_rate": 0.12941176470588237,
+            "signs_missed_as_background_rate": 0.08,
+            "predicted_into_missing_classes": 51,
+            "per_class": {
+              "cam_di_nguoc_chieu": {
+                "class_id": 0,
+                "support": 35,
+                "tp": 35,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "scene_groups": 3
+              },
+              "cam_re_phai": {
+                "class_id": 2,
+                "support": 21,
+                "tp": 12,
+                "fp": 1,
+                "fn": 9,
+                "precision": 0.9230769230769231,
+                "recall": 0.5714285714285714,
+                "f1": 0.7058823529411765,
+                "scene_groups": 2
+              },
+              "cam_quay_dau": {
+                "class_id": 3,
+                "support": 18,
+                "tp": 7,
+                "fp": 0,
+                "fn": 11,
+                "precision": 1.0,
+                "recall": 0.3888888888888889,
+                "f1": 0.56,
+                "scene_groups": 1
+              },
+              "cam_xe_mo_to": {
+                "class_id": 4,
+                "support": 10,
+                "tp": 6,
+                "fp": 2,
+                "fn": 4,
+                "precision": 0.75,
+                "recall": 0.6,
+                "f1": 0.6666666666666665,
+                "scene_groups": 1
+              },
+              "toc_do_50": {
+                "class_id": 7,
+                "support": 35,
+                "tp": 4,
+                "fp": 0,
+                "fn": 31,
+                "precision": 1.0,
+                "recall": 0.11428571428571428,
+                "f1": 0.20512820512820512,
+                "scene_groups": 2
+              },
+              "toc_do_60": {
+                "class_id": 8,
+                "support": 31,
+                "tp": 29,
+                "fp": 2,
+                "fn": 2,
+                "precision": 0.9354838709677419,
+                "recall": 0.9354838709677419,
+                "f1": 0.9354838709677419,
+                "scene_groups": 1
+              },
+              "background": {
+                "class_id": 10,
+                "support": 85,
+                "tp": 74,
+                "fp": 12,
+                "fn": 11,
+                "precision": 0.8604651162790697,
+                "recall": 0.8705882352941177,
+                "f1": 0.8654970760233918,
+                "scene_groups": 12
+              }
+            }
+          },
+          "delta_clean_vs_full11_top1_pp": -10.83,
+          "delta_clean_vs_full_same_rows_top1_pp": -11.57,
+          "delta_clean_vs_full_same_labels_macro_f1_pp": -7.48
+        },
+        "int8": {
+          "source_csv": "D:/Trí tuệ nhân tạo/HK3/Trí tuệ nhân tạo cho hệ thống nhúng/Đồ án/04_tinyml_optimization/roi_classifier_int8_predictions_test.csv",
+          "full_all_11_classes": {
+            "samples": 602,
+            "sign_samples": 401,
+            "background_samples": 201,
+            "top1_accuracy": 0.7774086378737541,
+            "macro_f1": 0.7256003035566043,
+            "label_count": 11,
+            "labels": [
+              "cam_di_nguoc_chieu",
+              "cam_re_trai",
+              "cam_re_phai",
+              "cam_quay_dau",
+              "cam_xe_mo_to",
+              "vong_xuyen",
+              "toc_do_40",
+              "toc_do_50",
+              "toc_do_60",
+              "di_cham",
+              "background"
+            ],
+            "background_false_alarm_rate": 0.1044776119402985,
+            "signs_missed_as_background_rate": 0.1172069825436409,
+            "predicted_into_missing_classes": 0,
+            "per_class": {
+              "cam_di_nguoc_chieu": {
+                "class_id": 0,
+                "support": 50,
+                "tp": 49,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.9607843137254902,
+                "recall": 0.98,
+                "f1": 0.9702970297029702
+              },
+              "cam_re_trai": {
+                "class_id": 1,
+                "support": 26,
+                "tp": 26,
+                "fp": 3,
+                "fn": 0,
+                "precision": 0.896551724137931,
+                "recall": 1.0,
+                "f1": 0.9454545454545454
+              },
+              "cam_re_phai": {
+                "class_id": 2,
+                "support": 27,
+                "tp": 20,
+                "fp": 3,
+                "fn": 7,
+                "precision": 0.8695652173913043,
+                "recall": 0.7407407407407407,
+                "f1": 0.7999999999999999
+              },
+              "cam_quay_dau": {
+                "class_id": 3,
+                "support": 22,
+                "tp": 9,
+                "fp": 0,
+                "fn": 13,
+                "precision": 1.0,
+                "recall": 0.4090909090909091,
+                "f1": 0.5806451612903226
+              },
+              "cam_xe_mo_to": {
+                "class_id": 4,
+                "support": 52,
+                "tp": 48,
+                "fp": 4,
+                "fn": 4,
+                "precision": 0.9230769230769231,
+                "recall": 0.9230769230769231,
+                "f1": 0.9230769230769231
+              },
+              "vong_xuyen": {
+                "class_id": 5,
+                "support": 13,
+                "tp": 12,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.8571428571428571,
+                "recall": 0.9230769230769231,
+                "f1": 0.888888888888889
+              },
+              "toc_do_40": {
+                "class_id": 6,
+                "support": 34,
+                "tp": 21,
+                "fp": 49,
+                "fn": 13,
+                "precision": 0.3,
+                "recall": 0.6176470588235294,
+                "f1": 0.40384615384615385
+              },
+              "toc_do_50": {
+                "class_id": 7,
+                "support": 43,
+                "tp": 4,
+                "fp": 1,
+                "fn": 39,
+                "precision": 0.8,
+                "recall": 0.09302325581395349,
+                "f1": 0.16666666666666666
+              },
+              "toc_do_60": {
+                "class_id": 8,
+                "support": 83,
+                "tp": 73,
+                "fp": 13,
+                "fn": 10,
+                "precision": 0.8488372093023255,
+                "recall": 0.8795180722891566,
+                "f1": 0.863905325443787
+              },
+              "di_cham": {
+                "class_id": 9,
+                "support": 51,
+                "tp": 26,
+                "fp": 10,
+                "fn": 25,
+                "precision": 0.7222222222222222,
+                "recall": 0.5098039215686274,
+                "f1": 0.5977011494252873
+              },
+              "background": {
+                "class_id": 10,
+                "support": 201,
+                "tp": 180,
+                "fp": 47,
+                "fn": 21,
+                "precision": 0.7929515418502202,
+                "recall": 0.8955223880597015,
+                "f1": 0.8411214953271028
+              }
+            }
+          },
+          "full_same_present_labels": {
+            "samples": 602,
+            "sign_samples": 401,
+            "background_samples": 201,
+            "top1_accuracy": 0.7774086378737541,
+            "macro_f1": 0.7351018002153961,
+            "label_count": 7,
+            "labels": [
+              "cam_di_nguoc_chieu",
+              "cam_re_phai",
+              "cam_quay_dau",
+              "cam_xe_mo_to",
+              "toc_do_50",
+              "toc_do_60",
+              "background"
+            ],
+            "background_false_alarm_rate": 0.1044776119402985,
+            "signs_missed_as_background_rate": 0.1172069825436409,
+            "predicted_into_missing_classes": 149,
+            "per_class": {
+              "cam_di_nguoc_chieu": {
+                "class_id": 0,
+                "support": 50,
+                "tp": 49,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.9607843137254902,
+                "recall": 0.98,
+                "f1": 0.9702970297029702
+              },
+              "cam_re_phai": {
+                "class_id": 2,
+                "support": 27,
+                "tp": 20,
+                "fp": 3,
+                "fn": 7,
+                "precision": 0.8695652173913043,
+                "recall": 0.7407407407407407,
+                "f1": 0.7999999999999999
+              },
+              "cam_quay_dau": {
+                "class_id": 3,
+                "support": 22,
+                "tp": 9,
+                "fp": 0,
+                "fn": 13,
+                "precision": 1.0,
+                "recall": 0.4090909090909091,
+                "f1": 0.5806451612903226
+              },
+              "cam_xe_mo_to": {
+                "class_id": 4,
+                "support": 52,
+                "tp": 48,
+                "fp": 4,
+                "fn": 4,
+                "precision": 0.9230769230769231,
+                "recall": 0.9230769230769231,
+                "f1": 0.9230769230769231
+              },
+              "toc_do_50": {
+                "class_id": 7,
+                "support": 43,
+                "tp": 4,
+                "fp": 1,
+                "fn": 39,
+                "precision": 0.8,
+                "recall": 0.09302325581395349,
+                "f1": 0.16666666666666666
+              },
+              "toc_do_60": {
+                "class_id": 8,
+                "support": 83,
+                "tp": 73,
+                "fp": 13,
+                "fn": 10,
+                "precision": 0.8488372093023255,
+                "recall": 0.8795180722891566,
+                "f1": 0.863905325443787
+              },
+              "background": {
+                "class_id": 10,
+                "support": 201,
+                "tp": 180,
+                "fp": 47,
+                "fn": 21,
+                "precision": 0.7929515418502202,
+                "recall": 0.8955223880597015,
+                "f1": 0.8411214953271028
+              }
+            }
+          },
+          "full_rows_in_present_classes": {
+            "samples": 478,
+            "sign_samples": 277,
+            "background_samples": 201,
+            "top1_accuracy": 0.801255230125523,
+            "macro_f1": 0.753157943527717,
+            "label_count": 7,
+            "labels": [
+              "cam_di_nguoc_chieu",
+              "cam_re_phai",
+              "cam_quay_dau",
+              "cam_xe_mo_to",
+              "toc_do_50",
+              "toc_do_60",
+              "background"
+            ],
+            "background_false_alarm_rate": 0.1044776119402985,
+            "signs_missed_as_background_rate": 0.07581227436823104,
+            "predicted_into_missing_classes": 64,
+            "per_class": {
+              "cam_di_nguoc_chieu": {
+                "class_id": 0,
+                "support": 50,
+                "tp": 49,
+                "fp": 2,
+                "fn": 1,
+                "precision": 0.9607843137254902,
+                "recall": 0.98,
+                "f1": 0.9702970297029702
+              },
+              "cam_re_phai": {
+                "class_id": 2,
+                "support": 27,
+                "tp": 20,
+                "fp": 3,
+                "fn": 7,
+                "precision": 0.8695652173913043,
+                "recall": 0.7407407407407407,
+                "f1": 0.7999999999999999
+              },
+              "cam_quay_dau": {
+                "class_id": 3,
+                "support": 22,
+                "tp": 9,
+                "fp": 0,
+                "fn": 13,
+                "precision": 1.0,
+                "recall": 0.4090909090909091,
+                "f1": 0.5806451612903226
+              },
+              "cam_xe_mo_to": {
+                "class_id": 4,
+                "support": 52,
+                "tp": 48,
+                "fp": 4,
+                "fn": 4,
+                "precision": 0.9230769230769231,
+                "recall": 0.9230769230769231,
+                "f1": 0.9230769230769231
+              },
+              "toc_do_50": {
+                "class_id": 7,
+                "support": 43,
+                "tp": 4,
+                "fp": 1,
+                "fn": 39,
+                "precision": 0.8,
+                "recall": 0.09302325581395349,
+                "f1": 0.16666666666666666
+              },
+              "toc_do_60": {
+                "class_id": 8,
+                "support": 83,
+                "tp": 73,
+                "fp": 0,
+                "fn": 10,
+                "precision": 1.0,
+                "recall": 0.8795180722891566,
+                "f1": 0.9358974358974359
+              },
+              "background": {
+                "class_id": 10,
+                "support": 201,
+                "tp": 180,
+                "fp": 21,
+                "fn": 21,
+                "precision": 0.8955223880597015,
+                "recall": 0.8955223880597015,
+                "f1": 0.8955223880597015
+              }
+            }
+          },
+          "clean": {
+            "samples": 235,
+            "sign_samples": 150,
+            "background_samples": 85,
+            "top1_accuracy": 0.6808510638297872,
+            "macro_f1": 0.6631543143573219,
+            "label_count": 7,
+            "labels": [
+              "cam_di_nguoc_chieu",
+              "cam_re_phai",
+              "cam_quay_dau",
+              "cam_xe_mo_to",
+              "toc_do_50",
+              "toc_do_60",
+              "background"
+            ],
+            "background_false_alarm_rate": 0.12941176470588237,
+            "signs_missed_as_background_rate": 0.10666666666666667,
+            "predicted_into_missing_classes": 54,
+            "per_class": {
+              "cam_di_nguoc_chieu": {
+                "class_id": 0,
+                "support": 35,
+                "tp": 35,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "scene_groups": 3
+              },
+              "cam_re_phai": {
+                "class_id": 2,
+                "support": 21,
+                "tp": 14,
+                "fp": 3,
+                "fn": 7,
+                "precision": 0.8235294117647058,
+                "recall": 0.6666666666666666,
+                "f1": 0.7368421052631577,
+                "scene_groups": 2
+              },
+              "cam_quay_dau": {
+                "class_id": 3,
+                "support": 18,
+                "tp": 6,
+                "fp": 0,
+                "fn": 12,
+                "precision": 1.0,
+                "recall": 0.3333333333333333,
+                "f1": 0.5,
+                "scene_groups": 1
+              },
+              "cam_xe_mo_to": {
+                "class_id": 4,
+                "support": 10,
+                "tp": 6,
+                "fp": 2,
+                "fn": 4,
+                "precision": 0.75,
+                "recall": 0.6,
+                "f1": 0.6666666666666665,
+                "scene_groups": 1
+              },
+              "toc_do_50": {
+                "class_id": 7,
+                "support": 35,
+                "tp": 0,
+                "fp": 0,
+                "fn": 35,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "scene_groups": 2
+              },
+              "toc_do_60": {
+                "class_id": 8,
+                "support": 31,
+                "tp": 25,
+                "fp": 0,
+                "fn": 6,
+                "precision": 1.0,
+                "recall": 0.8064516129032258,
+                "f1": 0.8928571428571428,
+                "scene_groups": 1
+              },
+              "background": {
+                "class_id": 10,
+                "support": 85,
+                "tp": 74,
+                "fp": 16,
+                "fn": 11,
+                "precision": 0.8222222222222222,
+                "recall": 0.8705882352941177,
+                "f1": 0.8457142857142856,
+                "scene_groups": 12
+              }
+            }
+          },
+          "delta_clean_vs_full11_top1_pp": -9.66,
+          "delta_clean_vs_full_same_rows_top1_pp": -12.04,
+          "delta_clean_vs_full_same_labels_macro_f1_pp": -7.19
+        }
+      }
+    }
+  }
+}

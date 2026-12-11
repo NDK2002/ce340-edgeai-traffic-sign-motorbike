@@ -2,15 +2,16 @@
 
 - **Vai trò:** Tối ưu hóa TinyML (`04_tinyml_optimization/`: PTQ Full INT8, Structured Pruning 20%–40% và phân tích Pareto).
 - **Thời gian thực hiện:** `08/12/2026` → `16/12/2026` (Bảo vệ Đợt 1).
-- **Trạng thái hiện tại (cập nhật 10/12):**
+- **Trạng thái hiện tại (cập nhật 11/12):**
   - Đã hoàn tất và merge đủ 3 PR Tuần 8 lên `main`: **`[S5]` (PR #20)** đồng bộ `tflm_device_verified: true` cho SSD INT8 theo `[D6]`; **`[S6]` (PR #22)** hoàn thành khảo sát Structured Pruning 20%–40% và Pareto trên `mobilenetv2_ssd.keras` thật; **`[S8]` (PR #23)** nén Full INT8 cho ROI Classifier 11 lớp (`0,99 MB`, giảm `70,07%` vs `.keras`, `6/6` ops ESP-NN, val Top-1 `86,40%`, test `77,57%`) kèm đánh giá khả thi YOLOv8n VR-TSD.
-  - **Việc còn lại:** phối hợp Duy nạp đo bo thật `[D8]-2` cho ROI 11 lớp INT8 và lấy dòng `mA` để cập nhật bảng Pareto cuối cùng; xuất CSV dự đoán từng crop bản INT8 cho `[K5]-3` (PR #26) và chấm lại ROI 11 lớp INT8 trên `clean_val.csv` / `clean_test.csv` theo **Issue #25 phương án B** (đã chốt ngày 10/12; giữ nguyên model và ngưỡng).
+  - **Cập nhật `11/12`:** Hôn đã xuất sẵn `roi_classifier_int8_predictions_val/test.csv` (commit `1817477`), Khang đã merge **PR #29** (`clean_val.csv`/`clean_test.csv`) và **PR #30** (Trung) đã xác nhận khớp tuyệt đối (`0,00 pp`) số tập sạch ROI INT8 với đối chiếu của `[H11]` (`68,09%` Top-1 / `66,32%` F1 trên test sạch `235` crop); nguyên nhân chênh nhẹ giữa CSV `1817477` (`quantize_tensor/lroundf` khớp firmware) và báo cáo `PIL` PR #23 đã được làm rõ ở PR #26.
+  - **Việc còn lại:** phối hợp Duy nạp đo bo thật `[D8]-2` để cập nhật `tflm_device_verified: true` cùng bảng/biểu đồ Pareto cuối cùng (không cần điều tra lại chênh lệch CSV INT8, chỉ cần ghi nhận số liệu tập sạch khi chốt báo cáo TinyML).
 
 ---
 
 ## 1. Danh sách công việc còn lại
 
-> **Làm NGAY (`10/12`, KHÔNG chờ ai):** Cả 3 PR `[S5]` (PR #20), `[S6]` (PR #22) và `[S8]` (PR #23) đều đã merge `main`! Việc làm ngay là xuất CSV dự đoán từng crop bản INT8 gửi **Khang** đối chiếu **PR #26** (`[K5]-3`) và đồng hành hỗ trợ **Duy** nạp đo bo thật `[D8]-2`. Sau đó chấm lại ROI INT8 trên `clean_val.csv`/`clean_test.csv` (Issue #25 B) và cập nhật Pareto cuối khi Duy xong `[D8]-2`.
+> **Làm NGAY (`11/12`, KHÔNG chờ ai):** Đồng hành hỗ trợ **Duy** nạp đo bo thật `[D8]-2` (ROI 11 lớp INT8 + `mA` + soak 30 phút). Số tập sạch ROI INT8 đã chốt thống nhất giữa PR #30 và `[H11]`. Sau khi Duy xong `[D8]-2`, cập nhật `tflm_device_verified: true` & Pareto cuối.
 
 | Ưu tiên | Mã CV | Hạn chót | Đầu việc chi tiết | Cần chờ ai không? | Ai đang chờ mình? | Sản phẩm & Tiêu chí hoàn thành (DoD) |
 | :-: | :---: | :---: | :--- | :--- | :--- | :--- |
@@ -69,6 +70,6 @@ python -m pytest 04_tinyml_optimization/tests -v
 - [x] PR cập nhật `tflm_device_verified: true` cho SSD INT8 (`09/12`, PR #20).
 - [x] Hoàn thành Structured Pruning 20%–40% & bảng khung Pareto trên SSD (`09/12`, PR #22).
 - [x] Hoàn thành Full INT8 ROI Classifier 11 lớp + đối chứng FP32/INT8 trên val/test + xuất `.h` giao Duy (`09/12`, PR #23).
-- [ ] Xuất CSV dự đoán từng crop bản INT8 gửi Khang cho `[K5]-3` (PR #26) và chấm lại ROI 11 lớp INT8 trên `clean_val.csv` / `clean_test.csv` theo **Issue #25 bước B** (giữ nguyên model và ngưỡng).
+- [x] Xuất CSV dự đoán từng crop bản INT8 gửi Khang cho `[K5]-3` (PR #26) *(commit `1817477`, `11/12`)*; số tập sạch ROI INT8 đã chốt khớp tuyệt đối giữa **PR #30** và `06_reports_slides/issue25_roi_clean_split_check.md`.
 - [ ] Bổ sung số đo bo thật ROI 11 lớp INT8 + `mA` vào `roi_classifier_model_int8.json` (`tflm_device_verified: true`), `pareto_tradeoff.png` & `quantization_tradeoff_report.md` khi Duy xong `[D8]-2` (`13–14/12`).
 - [ ] `pytest 04_tinyml_optimization/tests` pass 100%, đồng bộ SHA256 cuối với firmware (`15/12`).

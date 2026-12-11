@@ -2,15 +2,15 @@
 
 - **Vai trò:** Trưởng nhóm, điều phối tích hợp, driver ngoại vi (`OLED SH1106`, `Buzzer`, `LED`, `nút Mute`) và tổng hợp Báo cáo / Slide.
 - **Thời gian thực hiện:** `08/12/2026` → `16/12/2026` (Bảo vệ Đợt 1).
-- **Trạng thái hiện tại (cập nhật 10/12):**
-  - Đã xong `[H9]`, `[H10]`: kiểm tra `295/295` SHA256 gói Tuần 6, hợp nhất PR #13–#18 lên `main`, mở Issue #19 (`P.104`/`P.111`), dựng khung `Báo cáo Đồ án CE340 Nhóm 007.docx` (~65–70%), bộ `15` Slide thuyết trình, các biểu đồ 300 DPI, lập `bang_truy_vet_so_lieu.md` và xuất bản `Báo cáo Tuần 7 CE340.docx` / `.pdf`.
-  - Đã xong (`09–10/12`, `[H11]`): hợp nhất PR #20–#24 & PR #27 lên `main` (đóng Issue #19), review kỹ PR #26 (Draft), **chốt Issue #25 theo phương án A + B của Khang** (đưa C — Dataset v4 vào hướng phát triển), và đồng bộ số liệu + giới hạn Issue #19 / Issue #25 (phần A) vào `bang_truy_vet_so_lieu.md`, Báo cáo Word (`Bảng 4.1`, `Bảng 4.2`, `Bảng 1.1`, mục Giới hạn) và Slide (`3, 9, 10–12, 15`), giữ nguyên các mục chờ `[D8]` và chờ số tập sạch bước B của Issue #25.
+- **Trạng thái hiện tại (cập nhật 11/12):**
+  - Đã xong `[H9]`, `[H10]`: kiểm tra `295/295` SHA256 gói Tuần 6, hợp nhất PR #13–#18 lên `main`, mở Issue #19 (`P.104`/`P.111`), dựng khung `Báo cáo Đồ án CE340 Nhóm 007.docx`, bộ `15` Slide thuyết trình, các biểu đồ 300 DPI, lập `bang_truy_vet_so_lieu.md` và xuất bản `Báo cáo Tuần 7 CE340.docx` / `.pdf`.
+  - Đã xong (`09–11/12`, `[H11]`): hợp nhất PR #20–#24, #27, **PR #29** (`clean_val.csv`/`clean_test.csv` cho Issue #25 B) & **PR #30** (chấm sạch ROI/YOLO + 4 kịch bản thời tiết YOLO, đã review & vá `BGR→RGB` / `summary.csv` / POSIX paths), đẩy commit `1817477` xuất đủ 4 tệp CSV dự đoán từng crop FP32 & INT8 (gỡ chặn **PR #26** `[K5]-3`), đối chiếu tập sạch ROI khớp 100% ([`issue25_roi_clean_split_check.md`](../06_reports_slides/issue25_roi_clean_split_check.md)), sửa 2 link hỏng PR #26 trong `bang_truy_vet_so_lieu.md`, dọn lỗi Mục lục / Danh mục hình-bảng / Bảng 1.1 & chèn `pareto_tradeoff.png` vào Báo cáo Word, đồng bộ Slide `9–12` và soạn kịch bản demo / Q&A ([`kich_ban_demo_va_thuyet_trinh.md`](../06_reports_slides/kich_ban_demo_va_thuyet_trinh.md)).
 
 ---
 
 ## 1. Danh sách công việc còn lại
 
-> **Làm NGAY (`10/12`, KHÔNG chờ ai):** Đôn đốc đường găng `[D8]-2` (Duy đã nhận xong INT8 từ PR #23), theo sát **Issue #25 bước B** (Khang → Trung/Sơn) và hoàn thiện **PR #26** (`[K5]-3`); cập nhật ghi chú buổi `09/12` & xác nhận lịch bảo vệ đã đăng ký; chuẩn bị kịch bản quay video demo 1–2 phút và rà sạch câu chữ Báo cáo/Slide trước khi nhận log cuối từ Duy.
+> **Làm NGAY (`11/12`, KHÔNG chờ ai):** Điền ghi chú yêu cầu trình bày buổi `09/12` & xác nhận ngày bảo vệ đã đăng ký; đôn đốc sát đường găng `[D8]-2` (Duy đo bo thật ROI INT8 + `mA` + soak 30p) và nhắc Khang bỏ Draft **PR #26** (đã có 4 CSV dự đoán); chuẩn bị chốt cổng kỹ thuật `12/12`.
 
 | Ưu tiên | Mã CV | Hạn chót | Đầu việc chi tiết | Cần chờ ai không? | Ai đang chờ mình? | Sản phẩm & Tiêu chí hoàn thành (DoD) |
 | :-: | :---: | :---: | :--- | :--- | :--- | :--- |
@@ -53,7 +53,7 @@ git status
 
 - [x] Nộp Báo cáo Tuần 7 PDF trước `23h59 08/12`.
 - [ ] Ghi chú yêu cầu trình bày báo cáo/slide từ buổi `09/12`, đăng ký ngày báo cáo (`16/12`, `23/12` hoặc `30/12`) và chốt cổng kỹ thuật `12/12`.
-- [x] `bang_truy_vet_so_lieu.md` đã đồng bộ đến PR #20–#24, #27 và chốt phương án A + B của Issue #25 (còn chờ số tập sạch bước B và số đo bo `[D8]`).
-- [ ] `Báo cáo Đồ án CE340 Nhóm 007.docx` & `.pdf` sạch 100% dấu `[CẬP NHẬT]` / `TBD` (còn chờ số đo `[D8]` & ảnh/video demo).
-- [ ] `Slide Báo cáo Đồ án CE340 Nhóm 007.pptx` khớp số liệu 100% với Báo cáo (đã đồng bộ Slide 10–12 tới PR #20–#23; chờ chốt `[D8]`).
-- [ ] Video demo 1–2 phút + ảnh thực tế đã lưu dự phòng, toàn bộ unit test pass.
+- [x] `bang_truy_vet_so_lieu.md` đã đồng bộ đến PR #20–#24, #27, **PR #29**, **PR #30** & commit `1817477` (còn chờ PR #26 và số đo bo `[D8]`).
+- [ ] `Báo cáo Đồ án CE340 Nhóm 007.docx` & `.pdf` sạch 100% dấu `[CẬP NHẬT]` / `TBD` *(đã dọn Mục lục, Danh mục hình-bảng, Bảng 1.1, chèn Pareto & đồng bộ đủ PR #29/#30 ngày `11/12`; chỉ còn chờ số đo `[D8]` & ảnh/video demo)*.
+- [ ] `Slide Báo cáo Đồ án CE340 Nhóm 007.pptx` khớp số liệu 100% với Báo cáo *(đã đồng bộ Slide 9–12 tới PR #29/#30 ngày `11/12`; chỉ còn chờ chốt `[D8]`)*.
+- [ ] Video demo 1–2 phút + ảnh thực tế đã lưu dự phòng *(đã lập kịch bản `06_reports_slides/kich_ban_demo_va_thuyet_trinh.md`)*, toàn bộ unit test pass.
