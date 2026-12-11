@@ -1,6 +1,7 @@
 # Kế hoạch công việc còn lại — Phạm Thành Trung (`26410141`)
 
 - **Vai trò:** Huấn luyện và đánh giá mô hình AI (`03_models_benchmark/`).
+- **Bổ sung 11/12 — Issue #25 B:** Đã chấm lại ROI FP32/INT8 từ CSV dự đoán đã merge tại `1817477`, và YOLO epoch 17 từ cache inference đã kiểm chứng SHA256. Giữ nguyên checkpoint, ROI argmax và confidence YOLO `0,531`; không train/tune lại. Test sạch: ROI FP32 Top-1 `71,06%`, Macro-F1 `70,55%`; INT8 `68,09% / 66,32%`; YOLO mAP50 `83,07%` trên 6 lớp có mẫu (không đại diện đủ 10 lớp). Chi tiết và benchmark thời tiết tại [báo cáo mới](../03_models_benchmark/comparison/issue25_clean_weather/README.md). CSV INT8 có sai khác với số tổng hợp PR #23, cần Sơn đối chiếu; không tự thay số cũ.
 - **Thời gian thực hiện:** `08/12/2026` → `16/12/2026` (Bảo vệ Đợt 1).
 - **Trạng thái hiện tại (cập nhật 10/12):**
   - Đã xong `[T6-PR]` (PR #15), `[T8]` (PR #16), và **`[T9]-1` + `[T9]-2` clean (PR #21, đã merge `origin/main`)**: hoàn tất **ROI Classifier 11 lớp** trên `ce340_roi_cls_v2` (val `88,04%` / test `81,89%` Top-1), đóng gói `ROI_MobileNetV2_11classes_v2.zip` cho Sơn/Duy, và fine-tune **`YOLOv8n VR-TSD 640×640`** (test mAP@0.5 `73,69%`).
@@ -65,8 +66,8 @@ python -m pytest 03_models_benchmark/tests -q
 
 - [x] Hoàn thành train ROI Classifier 11 lớp trên `ce340_roi_cls_v2` (PR #21 đã merge; theo kết luận Issue #19 / PR #24, không báo cáo riêng chỉ số `P.104` vì phần độc lập chỉ còn 1 biển val và 1 biển test).
 - [x] Bàn giao gói handoff (`ROI_MobileNetV2_11classes_v2.zip` + `YOLOv8n_VRTSD_10classes_v3.zip`, chứa `saved_model/` batch=1 + `calibration/` 150 ảnh train) cho Sơn (`09/12`).
-- [ ] Xuất `roi_classifier_predictions_val/test.csv` (FP32) gửi Khang kiểm chứng `H1–H5` và bỏ Draft PR #26 (`[K5]-3`).
-- [ ] Chấm lại ROI 11 lớp FP32 & `YOLOv8n VR-TSD` trên `clean_val.csv` / `clean_test.csv` từ Khang theo **Issue #25 bước B** (giữ nguyên checkpoint & ngưỡng, không chọn lại trên tập sạch).
-- [ ] Chốt trạng thái `YOLO 640×640` (đã có benchmark clean ở PR #21; bổ sung 4 tập weather nếu chạy tiếp hoặc khóa mốc).
+- [x] Xuất `roi_classifier_predictions_val/test.csv` (FP32) gửi Khang kiểm chứng `H1–H5` — đã có trên main tại `1817477`; việc hoàn thiện PR #26 thuộc Khang.
+- [x] Chấm lại ROI 11 lớp FP32/INT8 & `YOLOv8n VR-TSD` trên `clean_val.csv` / `clean_test.csv` theo **Issue #25 bước B**; giữ checkpoint/ngưỡng và báo cáo thêm full trên cùng danh sách lớp sạch.
+- [x] Chốt trạng thái `YOLO 640×640`: giữ epoch 17 đối chứng GPU/Edge mạnh; đã chấm lại tập sạch và chạy đủ 4 weather tổng hợp từ test v3, ngưỡng `0,531` giữ nguyên. Không đưa YOLO 640 vào demo ESP32-S3.
 - [ ] Chốt cổng tự định vị `12/12` và hỗ trợ phương án nhẹ hơn nếu firmware cần.
 - [ ] Đẩy PR CSV/báo cáo cuối, `pytest` pass, sẵn sàng bảo vệ `16/12`.

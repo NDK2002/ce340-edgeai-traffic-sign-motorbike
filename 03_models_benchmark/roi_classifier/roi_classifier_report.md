@@ -1,5 +1,7 @@
 # Báo cáo train ROI Classifier MobileNetV2 (T9, 11 lớp)
 
+> **Cập nhật 11/12, Issue #25:** các số val/test đầy đủ bên dưới có rò rỉ cảnh so với train đã được Khang xác minh. Giữ nguyên để truy vết; xem [đánh giá tập sạch, cùng checkpoint/ngưỡng](../comparison/issue25_clean_weather/README.md): FP32 test sạch Top-1 **71,06%**, Macro-F1 **70,55%**, trên 235 crop và 7 lớp có mẫu. Không so trực tiếp F1 full 11 lớp với clean thiếu lớp; báo cáo mới có cột full trên cùng danh sách lớp.
+
 - Thời điểm: 2026-12-08T17:52:53+00:00
 - Cấu hình: MobileNetV2 alpha=0.5, input 128×128, 11 đầu ra.
 - Khởi tạo backbone từ ImageNet; fine-tune bằng train split, chọn checkpoint theo Macro-F1 trên validation.

@@ -2,6 +2,8 @@
 
 ## Cập nhật Tuần 8 — ROI 11 lớp và YOLOv8n VR-TSD
 
+- **Chấm lại Issue #25 B (11/12):** [Kết quả tập sạch và 4 kịch bản thời tiết](comparison/issue25_clean_weather/README.md). Giữ nguyên checkpoint/ngưỡng: ROI FP32 test sạch Top-1 **71,06%**, INT8 **68,09%** (235 crop); YOLO test sạch mAP50 **83,07%** (149 ảnh, chỉ 6 lớp có mẫu, không tương đương mục tiêu đủ 10 lớp). Số tập đầy đủ bên dưới có rò rỉ cảnh đã được Khang xác minh, cần đọc cùng giới hạn trong báo cáo mới.
+
 - [Kết quả, cách chạy lại và link bàn giao Drive](comparison/week8_vr_tsd/README.md).
 - ROI mới: 10 loại biển + nền, test crop Top-1 **81,89%**, Macro-F1 **77,37%**.
 - YOLOv8n VR-TSD fine-tune đủ 20 epoch trên Dataset v3, chọn epoch 17 theo validation mAP50; benchmark test mAP50 **73,69%**, macro Precision **85,23%**, Recall **59,60%**.
