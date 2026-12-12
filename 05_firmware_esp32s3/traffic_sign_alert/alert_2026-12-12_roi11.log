@@ -1,0 +1,157 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x2b (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x1918
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe5c
+load:0x403cb700,len:0x303c
+entry 0x403c8934
+[0;32mI (27) boot: ESP-IDF 5.3.1 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Dec 12 2026 14:35:22[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v0.2[0m
+[0;32mI (34) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (39) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (44) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (48) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (53) boot: Enabling RNG early entropy source...[0m
+[0;32mI (59) boot: Partition Table:[0m
+[0;32mI (62) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (70) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (77) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (85) boot:  2 factory          factory app      00 00 00010000 00600000[0m
+[0;32mI (92) boot:  3 storage          Unknown data     01 82 00610000 00200000[0m
+[0;32mI (99) boot: End of partition table[0m
+[0;32mI (104) esp_image: segment 0: paddr=00010020 vaddr=3c070020 size=114ce8h (1133800) map[0m
+[0;32mI (284) esp_image: segment 1: paddr=00124d10 vaddr=3fc95700 size=05984h ( 22916) load[0m
+[0;32mI (288) esp_image: segment 2: paddr=0012a69c vaddr=40374000 size=0597ch ( 22908) load[0m
+[0;32mI (294) esp_image: segment 3: paddr=00130020 vaddr=42000020 size=6367ch (407164) map[0m
+[0;32mI (360) esp_image: segment 4: paddr=001936a4 vaddr=4037997c size=0bcfch ( 48380) load[0m
+[0;32mI (377) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (377) boot: Disabling RNG early entropy source...[0m
+[0;32mI (389) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (389) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (390) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (394) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (400) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (405) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (410) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (416) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (422) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (427) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (433) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (439) MSPI Timing: PSRAM timing tuning index: 5[0m
+[0;32mI (444) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (448) esp_psram: Speed: 80MHz[0m
+[0;32mI (452) cpu_start: Multicore app[0m
+[0;32mI (777) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (786) cpu_start: Pro cpu start user code[0m
+[0;32mI (786) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (786) app_init: Application information:[0m
+[0;32mI (789) app_init: Project name:     traffic_sign_alert[0m
+[0;32mI (795) app_init: App version:      1[0m
+[0;32mI (799) app_init: Compile time:     Dec 12 2026 14:34:57[0m
+[0;32mI (805) app_init: ELF file SHA256:  3db9749b4...[0m
+[0;32mI (810) app_init: ESP-IDF:          5.3.1[0m
+[0;32mI (815) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (820) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (825) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (830) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (837) heap_init: At 3FC9C940 len 0004CDD0 (307 KiB): RAM[0m
+[0;32mI (843) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (849) heap_init: At 600FE100 len 00001EE8 (7 KiB): RTCRAM[0m
+[0;32mI (855) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (863) spi_flash: detected chip: boya[0m
+[0;32mI (867) spi_flash: flash io: qio[0m
+[0;33mW (871) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (882) sleep: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (889) sleep: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (896) main_task: Started on CPU0[0m
+[0;32mI (906) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (906) main_task: Calling app_main()[0m
+[0;32mI (916) alert: ===== CE340 traffic_sign_alert =====[0m
+[0;32mI (956) OLED: Khởi tạo SH1106 thành công (SDA=41, SCL=42)[0m
+[0;32mI (956) BUZZER: Khởi tạo Buzzer PWM thành công trên GPIO 14[0m
+[0;32mI (956) gpio: GPIO[21]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (966) LED: Khởi tạo LED cảnh báo trên GPIO 21[0m
+[0;32mI (966) gpio: GPIO[47]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[0;32mI (976) BUTTON: Khởi tạo Nút nhấn trên GPIO 47 (Pull-up)[0m
+[0;32mI (986) alert: OLED=OK Buzzer=OK LED=OK[0m
+CSV,i2c,0,0x3C
+[0;32mI (1176) s3 ll_cam: DMA Channel=0[0m
+[0;32mI (1176) cam_hal: cam init ok[0m
+[0;32mI (1176) sccb: pin_sda 4 pin_scl 5[0m
+[0;32mI (1176) sccb: sccb_i2c_port=1[0m
+[0;32mI (1186) ov3640: Mismatch PID=0x3660[0m
+[0;32mI (1186) camera: Camera PID=0x3660 VER=0x00 MIDL=0x00 MIDH=0x00[0m
+[0;32mI (1186) camera: Detected OV3660 camera[0m
+[0;32mI (1196) camera: Detected camera at address=0x3c[0m
+[0;32mI (1506) cam_hal: PSRAM DMA mode disabled[0m
+[0;32mI (1506) s3 ll_cam: node_size: 3840, nodes_per_line: 1, lines_per_node: 6[0m
+[0;32mI (1506) s3 ll_cam: dma_half_buffer_min:  3840, dma_half_buffer: 15360, lines_per_half_buffer: 24, dma_buffer_size: 30720[0m
+[0;32mI (1516) cam_hal: buffer_size: 30720, half_buffer_size: 15360, node_buffer_size: 3840, node_cnt: 8, total_cnt: 10[0m
+[0;32mI (1526) cam_hal: Allocating 153600 Byte frame buffer in PSRAM[0m
+[0;32mI (1536) cam_hal: Allocating 153600 Byte frame buffer in PSRAM[0m
+[0;32mI (1536) cam_hal: cam config ok[0m
+[0;32mI (1556) ov3660: Calculated VCO: 160000000 Hz, PLLCLK: 80000000 Hz, SYSCLK: 20000000 Hz, PCLK: 10000000 Hz[0m
+[0;32mI (1576) camera: Cảm biến: OV3660 (PID 0x3660)[0m
+CSV,sensor,OV3660,0x3660
+CSV,#cfg,frame,roi_side,auto_roi
+CSV,cfg,QVGA,160,0
+CSV,#model,name,kind,input,anchors,size_bytes
+[0;32mI (1686) alert: Model traffic_sign_int8: arena 396 KB ở PSRAM[0m
+CSV,model,traffic_sign_int8,classifier,128x128,0,1038768
+CSV,#status,t_ms,fps,top,score,brightness,sharpness,blocked,speed_class
+CSV,#alert,t_ms,class,qcvn,score
+CSV,#blocked,t_ms,state
+[0;32mI (1696) main_task: Returned from app_main()[0m
+CSV,status,1640,2.8,10,1.00,102.7,8.6,0,-1
+CSV,status,2860,3.3,10,1.00,102.7,8.6,0,-1
+CSV,status,4080,3.3,10,1.00,102.8,8.6,0,-1
+CSV,status,5300,3.3,10,1.00,102.8,8.7,0,-1
+CSV,status,6510,3.3,10,1.00,102.3,8.8,0,-1
+CSV,status,7730,3.3,10,1.00,102.5,8.8,0,-1
+CSV,status,8950,3.3,10,1.00,102.5,8.8,0,-1
+CSV,status,10170,3.3,10,1.00,102.9,8.6,0,-1
+CSV,status,11400,3.3,10,1.00,102.6,8.8,0,-1
+CSV,status,12620,3.3,10,1.00,102.5,8.7,0,-1
+CSV,status,13830,3.3,10,1.00,102.5,8.6,0,-1
+CSV,status,15050,3.3,10,1.00,102.6,8.6,0,-1
+CSV,status,16250,3.3,10,1.00,102.1,8.8,0,-1
+CSV,status,17470,3.3,10,1.00,102.4,8.7,0,-1
+CSV,status,18690,3.3,10,1.00,102.6,8.8,0,-1
+CSV,status,19910,3.3,10,1.00,102.0,8.8,0,-1
+CSV,status,21120,3.3,10,1.00,102.6,8.6,0,-1
+CSV,status,22350,3.3,10,1.00,102.5,8.6,0,-1
+CSV,status,23560,3.3,10,1.00,102.7,8.7,0,-1
+CSV,status,24770,3.3,10,1.00,102.5,8.7,0,-1
+CSV,status,25990,3.3,10,1.00,102.2,8.8,0,-1
+CSV,status,27200,3.3,10,1.00,102.6,8.7,0,-1
+CSV,status,28420,3.3,10,1.00,102.5,8.7,0,-1
+CSV,status,29640,3.3,10,1.00,102.7,8.6,0,-1
+CSV,status,30850,3.3,10,1.00,102.5,8.8,0,-1
+CSV,status,32070,3.3,10,1.00,102.7,8.6,0,-1
+CSV,status,33290,3.3,10,1.00,102.7,8.9,0,-1
+CSV,status,34520,3.2,10,1.00,102.5,8.6,0,-1
+CSV,status,35740,3.3,10,1.00,102.8,8.8,0,-1
+CSV,status,36940,3.3,10,1.00,102.9,8.7,0,-1
+CSV,status,38150,3.3,10,1.00,102.7,8.7,0,-1
+CSV,status,39360,3.3,10,1.00,102.9,8.7,0,-1
+CSV,status,40580,3.3,10,1.00,102.6,8.7,0,-1
+CSV,status,41780,3.3,10,1.00,102.8,8.7,0,-1
+CSV,status,43000,3.3,10,1.00,102.8,8.8,0,-1
+CSV,status,44220,3.3,10,1.00,102.4,8.8,0,-1
+CSV,status,45430,3.3,10,1.00,102.8,8.7,0,-1
+CSV,status,46640,3.3,10,1.00,102.6,8.7,0,-1
+CSV,status,47870,3.3,10,1.00,102.7,8.7,0,-1
+CSV,status,49080,3.3,10,1.00,102.4,8.7,0,-1
+CSV,status,50310,3.3,10,1.00,102.8,8.7,0,-1
+CSV,status,51520,3.3,10,1.00,102.8,8.5,0,-1
+CSV,status,52740,3.3,10,1.00,102.6,8.7,0,-1
+CSV,status,53960,3.3,10,1.00,102.4,8.9,0,-1
+CSV,status,55180,3.3,10,1.00,102.9,8.6,0,-1
+CSV,status,56390,3.3,10,1.00,102.1,8.7,0,-1
+CSV,status,57600,3.3,10,1.00,102.5,8.6,0,-1
+CSV,status,58810,3.3,10,1.00,102.7,8.6,0,-1

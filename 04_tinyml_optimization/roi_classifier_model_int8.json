@@ -33,7 +33,7 @@
     "SOFTMAX"
   ],
   "unsupported_ops": [],
-  "tflm_device_verified": false,
+  "tflm_device_verified": true,
   "quantized_sha256": "8400f48a34ba4e07510359de775f36e4246b88b9a706599ee981534f333af1ad",
   "model_name": "mobilenetv2_roi_cls_11_int8",
   "task_id": "[S8]",

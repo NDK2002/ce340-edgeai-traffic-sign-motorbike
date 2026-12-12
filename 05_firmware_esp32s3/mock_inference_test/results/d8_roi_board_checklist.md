@@ -76,16 +76,18 @@ python3 05_firmware_esp32s3/tools/bench_report.py 05_firmware_esp32s3/mock_infer
 
 Làm tương tự với log lượt 1 để có bảng 4 phương án A/B/C/C2.
 
+> **Đã đo 12/12/2026** - chi tiết, sweep và ghi chú soak: [`d8_2026-12-12_roi11.md`](d8_2026-12-12_roi11.md).
+
 | Chỉ số | Mục tiêu | Đo được | Đạt? |
 | :--- | :--- | :--- | :--- |
-| Bản model (`d8_roi_preflight.py`) | `[S8]` chính thức | `…` | `…` |
-| Tensor Arena / nằm ở | — | `… KB` / `…` | — |
-| `Invoke()` | < 150 ms | `… ms` | `…` |
-| Pipeline B tổng / FPS | < 150 ms / ≥ 5 | `… ms` / `…` | `…` |
-| Soak 30 phút | ≥ 180 mốc, 0 lỗi, không reset | `…` | `…` |
-| PSRAM trống đầu → cuối | không giảm | `…` | `…` |
-| Nhiệt độ chip | — | `… – … °C` | — |
-| Dòng chờ / chạy | — | `… / … mA` | — |
+| Bản model (`d8_roi_preflight.py`) | `[S8]` chính thức | `[S8]`, header `6a44f2c9…` | Đạt |
+| Tensor Arena / nằm ở | — | 359,7 KB (pipeline 396,6) / PSRAM | — |
+| `Invoke()` | < 150 ms | 283,6 ms | Không |
+| Pipeline B tổng / FPS | < 150 ms / ≥ 5 | 301,7 ms / 3,3 | Không |
+| Soak 30 phút | ≥ 180 mốc, 0 lỗi, không reset | 1800 s, 178 mốc (mất 2 dòng Serial), 0 lỗi, 1 boot | Ổn định đạt; thiếu 2 mốc |
+| PSRAM trống đầu → cuối | không giảm | 7469 → 7469 KB | Đạt |
+| Nhiệt độ chip | — | 42,8 – 45,8 °C | — |
+| Dòng chờ / chạy | — | chưa đo / chưa đo (không có USB tester) | — |
 
 ## 5. Nếu không đạt < 150 ms
 

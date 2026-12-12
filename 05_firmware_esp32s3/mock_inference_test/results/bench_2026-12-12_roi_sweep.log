@@ -1,0 +1,206 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x2b (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x1918
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe5c
+load:0x403cb700,len:0x303c
+entry 0x403c8934
+[0;32mI (27) boot: ESP-IDF 5.3.1 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Dec 12 2026 14:36:28[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v0.2[0m
+[0;32mI (34) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (39) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (44) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (48) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (53) boot: Enabling RNG early entropy source...[0m
+[0;32mI (59) boot: Partition Table:[0m
+[0;32mI (62) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (70) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (77) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (85) boot:  2 factory          factory app      00 00 00010000 00600000[0m
+[0;32mI (92) boot:  3 storage          Unknown data     01 82 00610000 00200000[0m
+[0;32mI (99) boot: End of partition table[0m
+[0;32mI (104) esp_image: segment 0: paddr=00010020 vaddr=3c070020 size=319718h (3249944) map[0m
+[0;32mI (605) esp_image: segment 1: paddr=00329740 vaddr=3fc95500 size=05a00h ( 23040) load[0m
+[0;32mI (609) esp_image: segment 2: paddr=0032f148 vaddr=40374000 size=00ed0h (  3792) load[0m
+[0;32mI (611) esp_image: segment 3: paddr=00330020 vaddr=42000020 size=6e7b0h (452528) map[0m
+[0;32mI (687) esp_image: segment 4: paddr=0039e7d8 vaddr=40374ed0 size=105e8h ( 67048) load[0m
+[0;32mI (708) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (708) boot: Disabling RNG early entropy source...[0m
+[0;32mI (720) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (720) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (720) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (725) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (731) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (736) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (741) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (747) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (753) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (758) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (764) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (770) MSPI Timing: PSRAM timing tuning index: 5[0m
+[0;32mI (775) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (779) esp_psram: Speed: 80MHz[0m
+[0;32mI (783) cpu_start: Multicore app[0m
+[0;32mI (1108) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (1117) cpu_start: Pro cpu start user code[0m
+[0;32mI (1117) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (1117) app_init: Application information:[0m
+[0;32mI (1120) app_init: Project name:     mock_inference_test[0m
+[0;32mI (1126) app_init: App version:      1[0m
+[0;32mI (1131) app_init: Compile time:     Dec 12 2026 14:36:04[0m
+[0;32mI (1137) app_init: ELF file SHA256:  abae64e7a...[0m
+[0;32mI (1142) app_init: ESP-IDF:          5.3.1[0m
+[0;32mI (1147) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (1152) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (1157) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (1162) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (1169) heap_init: At 3FC9C430 len 0004D2E0 (308 KiB): RAM[0m
+[0;32mI (1175) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (1181) heap_init: At 600FE100 len 00001EE8 (7 KiB): RTCRAM[0m
+[0;32mI (1188) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (1196) spi_flash: detected chip: boya[0m
+[0;32mI (1200) spi_flash: flash io: qio[0m
+[0;33mW (1204) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (1214) sleep: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (1221) sleep: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (1229) main_task: Started on CPU0[0m
+[0;32mI (1239) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (1239) main_task: Calling app_main()[0m
+[0;32mI (1249) ce340: ===== CE340 [D2] bench - 5 model =====[0m
+[0;32mI (1249) temperature_sensor: Range [-10°C ~ 80°C], error < 1°C[0m
+[0;32mI (1259) gpio: GPIO[39]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[0;32mI (1269) gpio: GPIO[38]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[0;32mI (1279) gpio: GPIO[40]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+Name: EZSD1
+Type: SDHC/SDXC
+Speed: 20.00 MHz (limit: 20.00 MHz)
+Size: 29823MB
+CSD: ver=2, sector_size=512, capacity=61078528 read_bl_len=9
+SSR: bus_width=1
+CSV,#hw,stage,flash_mb,psram_mb,free_sram_kb,free_psram_kb,temp_c
+CSV,#sd,write_kb,ms,kb_per_s
+CSV,#model,name,input,dtype,size_kb,mem,arena_kb,avg_ms,max_ms,runs
+CSV,#camera,frame,width,height,bytes,avg_ms,frames_ok
+CSV,#pipeline,model,cfg,frame,roi,capture_ms,preproc_ms,invoke_ms,total_ms,fps,top_class
+CSV,#soak,model,cfg,elapsed_s,fps,total_ms,temp_c,free_psram_kb,errors
+CSV,#arena,model,mem,arena_kb,largest_free_sram_kb
+CSV,sd,512,280.6,1824.5
+[0;32mI (1659) ce340: [boot] ESP32-S3 rev 2, 2 core(s), PSRAM initialized=1[0m
+CSV,hw,boot,16,8,314,8166,37.8
+CSV,model,roi_a050_128,128x128x3,INT8,934.7,psram,359.6,283.87,283.88,20
+[0;33mW (8369) ce340: [roi_a050_128] SRAM trong không đủ 406118 B - model này phải chạy trên PSRAM[0m
+CSV,model,roi_a035_128,128x128x3,INT8,601.2,psram,342.2,213.98,213.99,20
+[0;33mW (13459) ce340: [roi_a035_128] SRAM trong không đủ 386477 B - model này phải chạy trên PSRAM[0m
+CSV,model,roi_a050_96,96x96x3,INT8,935.0,psram,266.1,169.40,169.41,20
+[0;33mW (17429) ce340: [roi_a050_96] SRAM trong không đủ 300782 B - model này phải chạy trên PSRAM[0m
+CSV,model,roi_a035_96,96x96x3,INT8,600.9,psram,239.7,126.03,126.04,20
+[0;33mW (20459) ce340: [roi_a035_96] SRAM trong không đủ 271003 B - model này phải chạy trên PSRAM[0m
+CSV,model,mock_int8_160,160x160x3,INT8,5.8,psram,95.2,50.16,50.16,20
+CSV,model,mock_int8_160,160x160x3,INT8,5.8,sram,95.2,49.47,49.48,20
+[0;32mI (22969) ce340: [after_models] ESP32-S3 rev 2, 2 core(s), PSRAM initialized=1[0m
+CSV,hw,after_models,16,8,314,8166,39.8
+[0;32mI (22969) s3 ll_cam: DMA Channel=0[0m
+[0;32mI (22979) cam_hal: cam init ok[0m
+[0;32mI (22979) sccb: pin_sda 4 pin_scl 5[0m
+[0;32mI (22979) sccb: sccb_i2c_port=1[0m
+[0;32mI (22999) ov3640: Mismatch PID=0x3660[0m
+[0;32mI (22999) camera: Camera PID=0x3660 VER=0x00 MIDL=0x00 MIDH=0x00[0m
+[0;32mI (22999) camera: Detected OV3660 camera[0m
+[0;32mI (22999) camera: Detected camera at address=0x3c[0m
+[0;32mI (23319) cam_hal: PSRAM DMA mode disabled[0m
+[0;32mI (23319) s3 ll_cam: node_size: 3840, nodes_per_line: 1, lines_per_node: 3[0m
+[0;32mI (23319) s3 ll_cam: dma_half_buffer_min:  3840, dma_half_buffer: 15360, lines_per_half_buffer: 12, dma_buffer_size: 30720[0m
+[0;32mI (23329) cam_hal: buffer_size: 30720, half_buffer_size: 15360, node_buffer_size: 3840, node_cnt: 8, total_cnt: 40[0m
+[0;32mI (23339) cam_hal: Allocating 614400 Byte frame buffer in PSRAM[0m
+[0;32mI (23349) cam_hal: Allocating 614400 Byte frame buffer in PSRAM[0m
+[0;32mI (23349) cam_hal: cam config ok[0m
+[0;32mI (23369) ov3660: Calculated VCO: 80000000 Hz, PLLCLK: 40000000 Hz, SYSCLK: 10000000 Hz, PCLK: 10000000 Hz[0m
+[0;32mI (23389) ce340: Camera init OK (RGB565, VGA)[0m
+[0;32mI (23389) camera: Cảm biến: OV3660 (PID 0x3660)[0m
+CSV,sensor,OV3660,0x3660
+[0;32mI (23399) ce340: [after_camera] ESP32-S3 rev 2, 2 core(s), PSRAM initialized=1[0m
+CSV,hw,after_camera,16,8,279,6966,39.8
+[0;32mI (23399) s3 ll_cam: DMA Channel=0[0m
+[0;32mI (23409) cam_hal: cam init ok[0m
+[0;32mI (23409) sccb: pin_sda 4 pin_scl 5[0m
+[0;32mI (23409) sccb: sccb_i2c_port=1[0m
+[0;32mI (23429) ov3640: Mismatch PID=0x3660[0m
+[0;32mI (23429) camera: Camera PID=0x3660 VER=0x00 MIDL=0x00 MIDH=0x00[0m
+[0;32mI (23429) camera: Detected OV3660 camera[0m
+[0;32mI (23429) camera: Detected camera at address=0x3c[0m
+[0;32mI (23749) cam_hal: PSRAM DMA mode disabled[0m
+[0;32mI (23749) s3 ll_cam: node_size: 3840, nodes_per_line: 1, lines_per_node: 6[0m
+[0;32mI (23749) s3 ll_cam: dma_half_buffer_min:  3840, dma_half_buffer: 15360, lines_per_half_buffer: 24, dma_buffer_size: 30720[0m
+[0;32mI (23759) cam_hal: buffer_size: 30720, half_buffer_size: 15360, node_buffer_size: 3840, node_cnt: 8, total_cnt: 10[0m
+[0;32mI (23769) cam_hal: Allocating 153600 Byte frame buffer in PSRAM[0m
+[0;32mI (23779) cam_hal: Allocating 153600 Byte frame buffer in PSRAM[0m
+[0;32mI (23779) cam_hal: cam config ok[0m
+[0;32mI (23799) ov3660: Calculated VCO: 160000000 Hz, PLLCLK: 80000000 Hz, SYSCLK: 20000000 Hz, PCLK: 10000000 Hz[0m
+[0;32mI (23819) ce340: Camera init OK (RGB565, QVGA)[0m
+CSV,camera,QVGA,320,240,153600,90.04,20
+[0;32mI (26199) s3 ll_cam: DMA Channel=0[0m
+[0;32mI (26199) cam_hal: cam init ok[0m
+[0;32mI (26199) sccb: pin_sda 4 pin_scl 5[0m
+[0;32mI (26209) sccb: sccb_i2c_port=1[0m
+[0;32mI (26219) ov3640: Mismatch PID=0x3660[0m
+[0;32mI (26219) camera: Camera PID=0x3660 VER=0x00 MIDL=0x00 MIDH=0x00[0m
+[0;32mI (26219) camera: Detected OV3660 camera[0m
+[0;32mI (26229) camera: Detected camera at address=0x3c[0m
+[0;32mI (26539) cam_hal: PSRAM DMA mode disabled[0m
+[0;32mI (26539) s3 ll_cam: node_size: 3840, nodes_per_line: 1, lines_per_node: 3[0m
+[0;32mI (26539) s3 ll_cam: dma_half_buffer_min:  3840, dma_half_buffer: 15360, lines_per_half_buffer: 12, dma_buffer_size: 30720[0m
+[0;32mI (26549) cam_hal: buffer_size: 30720, half_buffer_size: 15360, node_buffer_size: 3840, node_cnt: 8, total_cnt: 40[0m
+[0;32mI (26559) cam_hal: Allocating 614400 Byte frame buffer in PSRAM[0m
+[0;32mI (26569) cam_hal: Allocating 614400 Byte frame buffer in PSRAM[0m
+[0;32mI (26569) cam_hal: cam config ok[0m
+[0;32mI (26589) ov3660: Calculated VCO: 80000000 Hz, PLLCLK: 40000000 Hz, SYSCLK: 10000000 Hz, PCLK: 10000000 Hz[0m
+[0;32mI (26609) ce340: Camera init OK (RGB565, VGA)[0m
+CSV,camera,VGA,640,480,614400,180.09,20
+CSV,arena,roi_a050_128,psram,396.6,216.0
+[0;32mI (31459) s3 ll_cam: DMA Channel=0[0m
+[0;32mI (31459) cam_hal: cam init ok[0m
+[0;32mI (31459) sccb: pin_sda 4 pin_scl 5[0m
+[0;32mI (31459) sccb: sccb_i2c_port=1[0m
+[0;32mI (31469) ov3640: Mismatch PID=0x3660[0m
+[0;32mI (31469) camera: Camera PID=0x3660 VER=0x00 MIDL=0x00 MIDH=0x00[0m
+[0;32mI (31469) camera: Detected OV3660 camera[0m
+[0;32mI (31479) camera: Detected camera at address=0x3c[0m
+[0;32mI (31789) cam_hal: PSRAM DMA mode disabled[0m
+[0;32mI (31789) s3 ll_cam: node_size: 3840, nodes_per_line: 1, lines_per_node: 6[0m
+[0;32mI (31789) s3 ll_cam: dma_half_buffer_min:  3840, dma_half_buffer: 15360, lines_per_half_buffer: 24, dma_buffer_size: 30720[0m
+[0;32mI (31799) cam_hal: buffer_size: 30720, half_buffer_size: 15360, node_buffer_size: 3840, node_cnt: 8, total_cnt: 10[0m
+[0;32mI (31809) cam_hal: Allocating 153600 Byte frame buffer in PSRAM[0m
+[0;32mI (31819) cam_hal: Allocating 153600 Byte frame buffer in PSRAM[0m
+[0;32mI (31819) cam_hal: cam config ok[0m
+[0;32mI (31839) ov3660: Calculated VCO: 160000000 Hz, PLLCLK: 80000000 Hz, SYSCLK: 20000000 Hz, PCLK: 10000000 Hz[0m
+[0;32mI (31859) ce340: Camera init OK (RGB565, QVGA)[0m
+CSV,pipeline,roi_a050_128,A_qvga_full,QVGA,320x240,0.02,4.27,298.29,302.58,3.3,0
+CSV,pipeline,roi_a050_128,B_qvga_roi160,QVGA,160x160,0.02,3.96,298.15,302.12,3.3,0
+[0;32mI (53259) s3 ll_cam: DMA Channel=0[0m
+[0;32mI (53259) cam_hal: cam init ok[0m
+[0;32mI (53259) sccb: pin_sda 4 pin_scl 5[0m
+[0;32mI (53259) sccb: sccb_i2c_port=1[0m
+[0;32mI (53279) ov3640: Mismatch PID=0x3660[0m
+[0;32mI (53279) camera: Camera PID=0x3660 VER=0x00 MIDL=0x00 MIDH=0x00[0m
+[0;32mI (53279) camera: Detected OV3660 camera[0m
+[0;32mI (53279) camera: Detected camera at address=0x3c[0m
+[0;32mI (53599) cam_hal: PSRAM DMA mode disabled[0m
+[0;32mI (53599) s3 ll_cam: node_size: 3840, nodes_per_line: 1, lines_per_node: 3[0m
+[0;32mI (53599) s3 ll_cam: dma_half_buffer_min:  3840, dma_half_buffer: 15360, lines_per_half_buffer: 12, dma_buffer_size: 30720[0m
+[0;32mI (53609) cam_hal: buffer_size: 30720, half_buffer_size: 15360, node_buffer_size: 3840, node_cnt: 8, total_cnt: 40[0m
+[0;32mI (53619) cam_hal: Allocating 614400 Byte frame buffer in PSRAM[0m
+[0;32mI (53629) cam_hal: Allocating 614400 Byte frame buffer in PSRAM[0m
+[0;32mI (53629) cam_hal: cam config ok[0m
+[0;32mI (53649) ov3660: Calculated VCO: 80000000 Hz, PLLCLK: 40000000 Hz, SYSCLK: 10000000 Hz, PCLK: 10000000 Hz[0m
+[0;32mI (53669) ce340: Camera init OK (RGB565, VGA)[0m
+CSV,pipeline,roi_a050_128,C_vga_roi160,VGA,160x160,0.02,4.03,312.76,316.81,3.2,0
+CSV,pipeline,roi_a050_128,C2_vga_roi320,VGA,320x320,0.02,4.41,312.11,316.54,3.2,0
+[0;32mI (76749) ce340: [end] ESP32-S3 rev 2, 2 core(s), PSRAM initialized=1[0m
+CSV,hw,end,16,8,279,6966,41.8
+[0;32mI (76759) ce340: ===== Xong. Lọc số liệu: grep '^CSV,' =====[0m
+[0;32mI (76759) main_task: Returned from app_main()[0m
