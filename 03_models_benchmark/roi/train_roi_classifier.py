@@ -46,6 +46,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--fine-tune-lr", type=float, default=1e-5)
     parser.add_argument("--camera-augmentation", action="store_true")
     parser.add_argument("--grayscale-probability", type=float, default=0.0)
+    parser.add_argument("--occlusion-probability", type=float, default=0.0,
+                        help="Train only: chance to cover a random 8-30%% rectangle of the crop "
+                             "(partly hidden signs were classified as background on the board, 12/12)")
+    parser.add_argument("--backlight-probability", type=float, default=0.0,
+                        help="Train only: chance to darken the crop and add a bright glare gradient "
+                             "(backlit signs were classified as background on the board, 12/12)")
     parser.add_argument("--class-weight-power", type=float, default=0.5,
                         help="0 = uniform loss; 0.5 = square-root inverse-frequency")
     parser.add_argument("--class-weight-multipliers", default="",
@@ -124,6 +130,32 @@ def make_class_weights(rows: list[dict[str, Any]], power: float = 0.5) -> list[f
     return weights.tolist()
 
 
+def occlude(image: tf.Tensor, image_size: int) -> tf.Tensor:
+    """Cover one random rectangle (8-30% of the area) with a flat random colour; keeps label."""
+    area = tf.random.uniform([], 0.08, 0.30) * float(image_size * image_size)
+    aspect = tf.exp(tf.random.uniform([], -0.7, 0.7))
+    h = tf.clip_by_value(tf.cast(tf.sqrt(area * aspect), tf.int32), 1, image_size)
+    w = tf.clip_by_value(tf.cast(tf.sqrt(area / aspect), tf.int32), 1, image_size)
+    y0 = tf.random.uniform([], 0, image_size - h + 1, dtype=tf.int32)
+    x0 = tf.random.uniform([], 0, image_size - w + 1, dtype=tf.int32)
+    ys = tf.range(image_size)[:, None]
+    xs = tf.range(image_size)[None, :]
+    mask = (ys >= y0) & (ys < y0 + h) & (xs >= x0) & (xs < x0 + w)
+    colour = tf.random.uniform([3], 0.0, 255.0)
+    return tf.where(mask[..., None], tf.broadcast_to(colour, tf.shape(image)), image)
+
+
+def backlight(image: tf.Tensor, image_size: int) -> tf.Tensor:
+    """Dark subject in front of a bright sky: scale down, then add a linear glare from a random side."""
+    k = tf.random.uniform([], 0.25, 0.6)
+    angle = tf.random.uniform([], 0.0, 2.0 * np.pi)
+    coords = tf.linspace(-1.0, 1.0, image_size)
+    grad = tf.cos(angle) * coords[None, :] + tf.sin(angle) * coords[:, None]
+    grad = tf.clip_by_value((grad + 1.0) / 2.0, 0.0, 1.0) ** 2
+    glare = tf.random.uniform([], 80.0, 220.0) * grad
+    return image * k + glare[..., None]
+
+
 def build_dataset(
     rows: list[dict[str, Any]],
     dataset_dir: Path,
@@ -134,6 +166,8 @@ def build_dataset(
     seed: int,
     camera_augmentation: bool = False,
     grayscale_probability: float = 0.0,
+    occlusion_probability: float = 0.0,
+    backlight_probability: float = 0.0,
 ) -> tf.data.Dataset:
     selected = [row for row in rows if row["split"] == split]
     if not selected:
@@ -173,6 +207,12 @@ def build_dataset(
                 image = tf.cond(tf.random.uniform([]) < grayscale_probability,
                                 lambda: tf.image.grayscale_to_rgb(tf.image.rgb_to_grayscale(image)),
                                 lambda: image)
+            if backlight_probability > 0:
+                image = tf.cond(tf.random.uniform([]) < backlight_probability,
+                                lambda: backlight(image, image_size), lambda: image)
+            if occlusion_probability > 0:
+                image = tf.cond(tf.random.uniform([]) < occlusion_probability,
+                                lambda: occlude(image, image_size), lambda: image)
             image = tf.clip_by_value(image, 0.0, 255.0)
         image = image / 127.5 - 1.0
         return image, label, sample_weight
@@ -427,6 +467,9 @@ def main() -> None:
     args = parse_args()
     if not 0 <= args.grayscale_probability <= 1:
         raise ValueError("--grayscale-probability must be between 0 and 1")
+    for name in ("occlusion_probability", "backlight_probability"):
+        if not 0 <= getattr(args, name) <= 1:
+            raise ValueError(f"--{name.replace('_', '-')} must be between 0 and 1")
     if not 0 <= args.class_weight_power <= 1:
         raise ValueError("--class-weight-power must be between 0 and 1")
     if not 0 <= args.selection_confidence <= 1:
@@ -465,7 +508,8 @@ def main() -> None:
     print(f"Class weights: {class_weights}")
 
     train_data = build_dataset(rows, dataset_dir, "train", args.imgsz, args.batch, class_weights, args.seed,
-                               args.camera_augmentation, args.grayscale_probability)
+                               args.camera_augmentation, args.grayscale_probability,
+                               args.occlusion_probability, args.backlight_probability)
     val_data = build_dataset(rows, dataset_dir, "val", args.imgsz, args.batch, class_weights, args.seed)
     test_data = build_dataset(rows, dataset_dir, "test", args.imgsz, args.batch, class_weights, args.seed)
 
@@ -603,6 +647,8 @@ def main() -> None:
         "fine_tune_lr": args.fine_tune_lr,
         "camera_augmentation": args.camera_augmentation,
         "grayscale_probability": args.grayscale_probability,
+        "occlusion_probability": args.occlusion_probability,
+        "backlight_probability": args.backlight_probability,
         "input_dtype": "float32",
         "input_range": [-1.0, 1.0],
         "saved_model_batch_size": 1,
