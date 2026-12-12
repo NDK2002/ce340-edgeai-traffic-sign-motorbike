@@ -29,11 +29,15 @@ inline int tune_camera_sensor(bool print = true) {
   }
 
   if (s->id.PID == OV3660_PID) {
-    s->set_vflip(s, 1);        // OV3660 mặc định lộn ngược
+    // Đo trên bo nhóm (ESP32-S3 WROOM CAM, camera ở trên, USB-C ở dưới, 12/12/2026): với vflip=1
+    // như ví dụ CameraWebServer, ảnh bị XOAY 180° (biển "60" hiện thành "09" trong ảnh chụp
+    // từ bo). Đảo cả hai chiều để ảnh đứng thẳng.
+    s->set_vflip(s, 0);
+    s->set_hmirror(s, 1);
     s->set_brightness(s, 1);   // hơi tối hơn OV2640 → tăng nhẹ
     s->set_saturation(s, -2);  // màu hơi gắt → giảm nhẹ
   }
-  // Nếu ảnh thật vẫn bị ngược trái/phải: thêm s->set_hmirror(s, 1) cho đúng loại cảm biến đó.
+  // Đổi bo/camera thì kiểm tra lại chiều ảnh bằng traffic_sign_alert/tools/serial_camera_viewer.py.
   return s->id.PID;
 }
 
