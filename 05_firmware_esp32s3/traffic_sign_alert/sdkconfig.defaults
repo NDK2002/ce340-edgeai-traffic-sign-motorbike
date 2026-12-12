@@ -19,6 +19,7 @@ CONFIG_ESP32S3_DATA_CACHE_LINE_64B=y
 
 # Stack task chính đủ cho interpreter
 CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=460800
 
 # Camera (SCCB) dùng I2C1 với driver I2C "legacy", giống driver OLED của peripherals_test (I2C0).
 # Trộn driver I2C cũ và mới trong cùng firmware sẽ làm ESP-IDF dừng ngay khi khởi động.

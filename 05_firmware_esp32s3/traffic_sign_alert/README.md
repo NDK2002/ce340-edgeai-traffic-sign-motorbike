@@ -61,6 +61,28 @@ Các con số trên (3 khung, 0,6, 10 giây, ngưỡng tối/mờ) nằm ở đ�
 
 ## Build / nạp / xem log
 
+### Xem ảnh camera và vùng mô hình trên laptop
+
+1. Từ PowerShell tại thư mục gốc `Đồ án`, build và nạp firmware:
+
+   ```powershell
+   pio run -d .\05_firmware_esp32s3\traffic_sign_alert -t upload
+   ```
+
+   Nếu đây là firmware đã build trước khi thêm viewer, chạy `pio run -d .\05_firmware_esp32s3\traffic_sign_alert -t clean` một lần trước khi nạp để áp dụng baud mới.
+2. Đóng Serial Monitor sau khi nạp xong.
+3. Tìm cổng `COM` của bo trong Device Manager.
+4. Chạy viewer:
+
+   ```powershell
+   python -m pip install -r .\05_firmware_esp32s3\traffic_sign_alert\requirements-viewer.txt
+   python .\05_firmware_esp32s3\traffic_sign_alert\tools\serial_camera_viewer.py --port COM3
+   ```
+
+   Thay `COM3` bằng cổng của bo. Trình xem nhận ảnh JPEG xem trước khoảng 1 frame/giây qua USB/Serial ở 460800 baud; không mở Serial Monitor đồng thời.
+
+Khung xanh lá là vùng đầu vào của model; khung đỏ nét đứt (nếu có) là hộp dự đoán SSD. Classifier chỉ phân loại ROI và không xuất tọa độ hộp, nên không thể hiện khung đỏ. Ảnh laptop là ảnh xem trước 320×240, không dùng để thay đổi ảnh đầu vào model.
+
 ```bash
 ./05_firmware_esp32s3/pio.sh traffic_sign_alert
 ```

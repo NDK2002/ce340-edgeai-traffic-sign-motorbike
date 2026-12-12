@@ -15,6 +15,7 @@
 #include <algorithm>
 #include <cinttypes>
 #include <cmath>
+#include <cstdlib>
 #include <cstdio>
 #include <cstring>
 #include <new>
@@ -23,6 +24,7 @@
 #include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "esp_timer.h"
+#include "img_converters.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "freertos/task.h"
@@ -65,8 +67,11 @@ constexpr framesize_t kFrame = FRAMESIZE_VGA; // phương án C: cắt ROI từ 
 constexpr int kRoiSide = 160;                 // 0 = dùng cả khung hình rồi thu nhỏ (phương án A)
 constexpr uint32_t kAlertShowMs = 3000;       // giữ màn hình cảnh báo bao lâu
 constexpr int64_t kStatusPeriodUs = 1000000;  // in CSV,status và cập nhật FPS mỗi giây
+constexpr int64_t kViewerFramePeriodUs = 1000000;
+constexpr int kViewerWidth = 320, kViewerHeight = 240;
 constexpr size_t kProbeArenaSize = 2 * 1024 * 1024;
 constexpr int kNumSignClasses = kNumSigns;     // 10 lớp trong classes.yaml (lớp nền / "không phải biển" nằm sau)
+constexpr char kBase64Alphabet[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
 // Thông điệp giữa 2 task
 enum class MsgKind : uint8_t { kSign, kBlocked, kUnblocked };
@@ -316,6 +321,70 @@ Rect roi_rect(int fw, int fh, int side) {
   return {fw - s, 0, s, s};  // góc trên-phải: biển báo ở lề phải, phía trên
 }
 
+bool encode_view_frame(const camera_fb_t *fb, uint8_t *preview, uint8_t **jpeg, size_t *jpeg_len) {
+  if (!fb || !preview || !jpeg || !jpeg_len || fb->format != PIXFORMAT_RGB565 ||
+      fb->width <= 0 || fb->height <= 0 ||
+      fb->len < static_cast<size_t>(fb->width) * fb->height * 2) {
+    return false;
+  }
+  for (int y = 0; y < kViewerHeight; ++y) {
+    const int src_y = y * fb->height / kViewerHeight;
+    for (int x = 0; x < kViewerWidth; ++x) {
+      const int src_x = x * fb->width / kViewerWidth;
+      const size_t src = (static_cast<size_t>(src_y) * fb->width + src_x) * 2;
+      const size_t dst = (static_cast<size_t>(y) * kViewerWidth + x) * 2;
+      preview[dst] = fb->buf[src];
+      preview[dst + 1] = fb->buf[src + 1];
+    }
+  }
+  *jpeg = nullptr;
+  *jpeg_len = 0;
+  return fmt2jpg(preview, kViewerWidth * kViewerHeight * 2, kViewerWidth, kViewerHeight,
+                 PIXFORMAT_RGB565, 55, jpeg, jpeg_len);
+}
+
+void stream_view_frame(uint32_t sequence, int frame_w, int frame_h, const uint8_t *jpeg, size_t jpeg_len,
+                       const Rect &roi, bool has_box, const Rect &box, int cls, float score) {
+  if (!jpeg || jpeg_len == 0) return;
+  char header[192];
+  const int header_len = std::snprintf(
+      header, sizeof(header), "CSV,view,%" PRIu32 ",%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.5f,",
+      sequence, frame_w, frame_h, roi.x, roi.y, roi.w, roi.h, has_box ? 1 : 0,
+      box.x, box.y, box.w, box.h, cls, score);
+  if (header_len <= 0 || static_cast<size_t>(header_len) >= sizeof(header)) {
+    ESP_LOGE(TAG, "Không tạo được header CSV,view");
+    return;
+  }
+
+  const size_t encoded_len = 4 * ((jpeg_len + 2) / 3);
+  const size_t line_len = static_cast<size_t>(header_len) + encoded_len + 1;
+  char *line = static_cast<char *>(heap_caps_malloc(line_len, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
+  if (!line) line = static_cast<char *>(heap_caps_malloc(line_len, MALLOC_CAP_8BIT));
+  if (!line) {
+    ESP_LOGE(TAG, "Không đủ RAM để đóng gói ảnh xem trước (%u byte)", static_cast<unsigned>(line_len));
+    return;
+  }
+
+  std::memcpy(line, header, static_cast<size_t>(header_len));
+  const size_t data_start = static_cast<size_t>(header_len);
+  size_t out = data_start;
+  for (size_t i = 0; i < jpeg_len; i += 3) {
+    const uint32_t a = jpeg[i];
+    const uint32_t b = i + 1 < jpeg_len ? jpeg[i + 1] : 0;
+    const uint32_t c = i + 2 < jpeg_len ? jpeg[i + 2] : 0;
+    const uint32_t bits = (a << 16) | (b << 8) | c;
+    line[out++] = kBase64Alphabet[(bits >> 18) & 63];
+    line[out++] = kBase64Alphabet[(bits >> 12) & 63];
+    line[out++] = i + 1 < jpeg_len ? kBase64Alphabet[(bits >> 6) & 63] : '=';
+    line[out++] = i + 2 < jpeg_len ? kBase64Alphabet[bits & 63] : '=';
+  }
+  line[out++] = '\n';
+  if (out != line_len || std::fwrite(line, 1, line_len, stdout) != line_len || std::fflush(stdout) != 0) {
+    ESP_LOGE(TAG, "Không gửi đủ ảnh xem trước qua Serial");
+  }
+  heap_caps_free(line);
+}
+
 template <typename T>
 void crop_resize(const uint8_t *src, int src_w, const Rect &r, const InputSpec &s, const T *lut, T *dst) {
   for (int dy = 0; dy < s.h; ++dy) {
@@ -509,6 +578,15 @@ void inference_task(void *arg) {
   ce340::AlertPolicy policy;
   ce340::BlockedDetector detector;
   Rect previous_roi{0, 0, 0, 0};
+#if CE340_SIM
+  uint8_t *viewer_preview = nullptr;
+#else
+  auto *viewer_preview = static_cast<uint8_t *>(
+      heap_caps_malloc(kViewerWidth * kViewerHeight * 2, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
+  if (!viewer_preview) ESP_LOGE(TAG, "Không đủ PSRAM cho ảnh xem trước USB/Serial");
+#endif
+  int64_t last_view_us = 0;
+  uint32_t view_sequence = 0;
   int frames = 0, last_top = -1;
   float last_score = 0;
   ce340::FrameStats last_stats;
@@ -553,12 +631,29 @@ void inference_task(void *arg) {
     const uint32_t t_ms = now_ms();
 #endif
     last_stats = ce340::measure_frame(fb->buf, fb->width, fb->height);
+    const int frame_w = fb->width;
+    const int frame_h = fb->height;
     const bool was_blocked = detector.blocked();
     const bool blocked = detector.update(last_stats, t_ms);
+    uint8_t *view_jpeg = nullptr;
+    size_t view_jpeg_len = 0;
+    const int64_t view_capture_us = now_us();
+    const bool capture_view = viewer_preview && !blocked &&
+                              view_capture_us - last_view_us >= kViewerFramePeriodUs;
+    if (capture_view) {
+      last_view_us = view_capture_us;
+      if (!encode_view_frame(fb, viewer_preview, &view_jpeg, &view_jpeg_len)) {
+        std::free(view_jpeg);
+        view_jpeg = nullptr;
+        ESP_LOGE(TAG, "Mã hóa ảnh xem trước thất bại");
+      }
+    }
 
     bool ok = false;
     ce340::Detection frame_detection;
     Rect selected_roi{0, 0, 0, 0};
+    Rect view_roi{0, 0, 0, 0}, view_box{0, 0, 0, 0};
+    bool view_has_roi = false, view_has_box = false;
     if (!blocked && g_roi_proposer && fb->format == PIXFORMAT_RGB565) {
       const int64_t roi_start = now_us();
       ce340::RoiProposal proposals[ce340::RoiProposer::kMaxProposals];
@@ -569,6 +664,10 @@ void inference_task(void *arg) {
         const auto &p = proposals[i];
         const Rect r{p.x, p.y, p.w, p.h};
         if (!preprocess_rect(fb, spec, lut, interp->input(0), r)) continue;
+        if (!view_has_roi) {
+          view_roi = r;
+          view_has_roi = true;
+        }
         ++invokes;
         if (interp->Invoke() != kTfLiteOk) continue;
         const ce340::Detection d = decode(interp);
@@ -581,7 +680,9 @@ void inference_task(void *arg) {
                   (now_us()-roi_start)/1000.0);
     } else if (!blocked && !g_roi_proposer) {
       // Existing fixed-crop path, including simulation and SSD hardware fallback.
-      ok = preprocess(fb, spec, lut, interp->input(0));
+      view_roi = roi_rect(fb->width, fb->height, kRoiSide);
+      ok = preprocess_rect(fb, spec, lut, interp->input(0), view_roi);
+      view_has_roi = ok;
     }
 #if !CE340_SIM
     esp_camera_fb_return(fb);  // trả frame sớm để camera chụp tiếp trong lúc Invoke
@@ -600,6 +701,22 @@ void inference_task(void *arg) {
       const ce340::Detection det = g_roi_proposer ? frame_detection : decode(interp);
       last_top = det.cls;
       last_score = det.score;
+      if (g_roi_proposer && det.cls >= 0 && det.cls < kNumSignClasses) {
+        view_roi = selected_roi;
+        view_has_roi = true;
+      }
+      if (det.anchor >= 0 && det.cls >= 0 && det.cls < kNumSignClasses && view_has_roi) {
+        const int x0 = std::clamp(view_roi.x + static_cast<int>(det.box[0] * view_roi.w),
+                                  view_roi.x, view_roi.x + view_roi.w);
+        const int y0 = std::clamp(view_roi.y + static_cast<int>(det.box[1] * view_roi.h),
+                                  view_roi.y, view_roi.y + view_roi.h);
+        const int x1 = std::clamp(view_roi.x + static_cast<int>(det.box[2] * view_roi.w),
+                                  x0, view_roi.x + view_roi.w);
+        const int y1 = std::clamp(view_roi.y + static_cast<int>(det.box[3] * view_roi.h),
+                                  y0, view_roi.y + view_roi.h);
+        view_box = {x0, y0, x1 - x0, y1 - y0};
+        view_has_box = view_box.w > 0 && view_box.h > 0;
+      }
       if (g_roi_proposer) {
         // Class-only confirmation must not join unrelated locations into a streak.
         const int iw = std::max(0, std::min(previous_roi.x+previous_roi.w, selected_roi.x+selected_roi.w)-
@@ -625,6 +742,13 @@ void inference_task(void *arg) {
     } else {
       policy.update(-1, 0, t_ms);  // a missing/failed frame breaks consecutive confirmation
       previous_roi = Rect{0, 0, 0, 0};
+    }
+    if (view_jpeg) {
+      const Rect empty_rect{0, 0, 0, 0};
+      const Rect roi = view_has_roi ? view_roi : empty_rect;
+      stream_view_frame(++view_sequence, frame_w, frame_h, view_jpeg, view_jpeg_len, roi, view_has_box, view_box,
+                        last_top, last_score);
+      std::free(view_jpeg);
     }
     ++frames;
 
