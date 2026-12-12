@@ -58,6 +58,19 @@
 #ifndef CE340_FRAME_QVGA
 #define CE340_FRAME_QVGA 0
 #endif
+// AUTO_ROI: số vùng ứng viên tối đa được Invoke mỗi khung. Mỗi vùng thêm = thêm nguyên 1 lần Invoke.
+#ifndef CE340_ROI_MAX_INVOKES
+#define CE340_ROI_MAX_INVOKES 2
+#endif
+// Chống nhòe khi xe chạy (chưa hiệu chỉnh ngoài đường - xem cột brightness/sharpness trong CSV,status):
+//   CE340_AE_LEVEL: -2..2, âm = ảnh tối hơn nhưng thời gian phơi sáng ngắn hơn → ít nhòe hơn.
+//   CE340_MANUAL_AEC: 0 = phơi sáng tự động; >0 = đặt tay giá trị phơi sáng (OV2640: 0..1200), thử 150-300 ban ngày.
+#ifndef CE340_AE_LEVEL
+#define CE340_AE_LEVEL -1
+#endif
+#ifndef CE340_MANUAL_AEC
+#define CE340_MANUAL_AEC 0
+#endif
 
 namespace {
 
@@ -70,6 +83,11 @@ constexpr int kRoiSide = 160;                 // 0 = dùng cả khung hình rồ
 constexpr uint32_t kAlertShowMs = 3000;       // giữ màn hình cảnh báo bao lâu
 constexpr int64_t kStatusPeriodUs = 1000000;  // in CSV,status và cập nhật FPS mỗi giây
 constexpr size_t kProbeArenaSize = 2 * 1024 * 1024;
+// SRAM trong phải chừa lại cho driver camera (~35 KB đo ở D6), stack 2 task (22 KB), hàng đợi, OLED.
+// Arena chỉ đặt ở SRAM nếu sau khi cấp vẫn còn ít nhất chừng này; không thì dùng PSRAM (chậm hơn).
+// Lưu ý: ROI classifier S8 cần arena ~396 KB (log bo 12/12) > ~314 KB SRAM trống lúc khởi động → vẫn ở PSRAM;
+// muốn vào SRAM phải giảm arena (input nhỏ hơn / alpha nhỏ hơn).
+constexpr size_t kSramReserveBytes = 80 * 1024;
 constexpr int kNumSignClasses = kNumSigns;     // 10 lớp trong classes.yaml (lớp nền / "không phải biển" nằm sau)
 
 // Thông điệp giữa 2 task
@@ -227,6 +245,19 @@ void alert_task(void *) {
 
 // Camera
 
+// Rút ngắn thời gian phơi sáng để giảm nhòe khi xe chạy/rung; bù lại bằng gain (ảnh nhiễu hơn khi tối).
+void limit_motion_blur() {
+  sensor_t *s = esp_camera_sensor_get();
+  if (!s) return;
+  s->set_gainceiling(s, GAINCEILING_16X);  // cho AEC dùng gain thay vì kéo dài phơi sáng
+  s->set_ae_level(s, CE340_AE_LEVEL);
+#if CE340_MANUAL_AEC > 0
+  s->set_exposure_ctrl(s, 0);
+  s->set_aec_value(s, CE340_MANUAL_AEC);
+#endif
+  std::printf("CSV,camtune,ae_level=%d,manual_aec=%d,gainceiling=16x\n", CE340_AE_LEVEL, CE340_MANUAL_AEC);
+}
+
 bool init_camera() {
 #if CE340_SIM
   ESP_LOGW(TAG, "CHẾ ĐỘ MÔ PHỎNG: không dùng camera, chạy kịch bản %u bước (%.1f giây/vòng)",
@@ -267,6 +298,7 @@ bool init_camera() {
     return false;
   }
   ce340::tune_camera_sensor();  // OV2640 / OV3660 / OV5640: in tên + chỉnh chiều ảnh
+  limit_motion_blur();
   return true;
 }
 
@@ -482,8 +514,16 @@ tflite::MicroInterpreter *load_model(const ModelEntry &m) {
     return nullptr;
   }
   const size_t size = used + used / 10 + 1024;
-  uint8_t *arena = static_cast<uint8_t *>(heap_caps_aligned_alloc(16, size, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
+  constexpr uint32_t kInternal = MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT;
+  const size_t sram_free = heap_caps_get_free_size(kInternal);
+  const size_t sram_block = heap_caps_get_largest_free_block(kInternal);
+  ESP_LOGI(TAG, "Arena cần %u KB; SRAM trống %u KB (khối lớn nhất %u KB), chừa lại %u KB", (unsigned)(size / 1024),
+           (unsigned)(sram_free / 1024), (unsigned)(sram_block / 1024), (unsigned)(kSramReserveBytes / 1024));
+  uint8_t *arena = nullptr;
   const char *where = "SRAM";
+  if (sram_block >= size && sram_free >= size + kSramReserveBytes) {
+    arena = static_cast<uint8_t *>(heap_caps_aligned_alloc(16, size, kInternal));
+  }
   if (!arena) {
     arena = static_cast<uint8_t *>(heap_caps_aligned_alloc(16, size, MALLOC_CAP_SPIRAM));
     where = "PSRAM";
@@ -492,6 +532,7 @@ tflite::MicroInterpreter *load_model(const ModelEntry &m) {
   auto *interp = new tflite::MicroInterpreter(model, resolver(), arena, size);
   if (interp->AllocateTensors() != kTfLiteOk) return nullptr;
   ESP_LOGI(TAG, "Model %s: arena %u KB ở %s", m.name, (unsigned)(size / 1024), where);
+  std::printf("CSV,arena,%s,%u,%s\n", m.name, (unsigned)size, where);
   return interp;
 }
 
@@ -511,12 +552,13 @@ void inference_task(void *arg) {
 
   ce340::AlertPolicy policy;
   ce340::BlockedDetector detector;
+  ce340::BlurGate blur_gate;
   Rect previous_roi{0, 0, 0, 0};
   uint64_t inference_total_us = 0, roi_total_us = 0;
   uint64_t roi_proposals_total = 0, roi_invokes_total = 0;
   uint32_t inference_max_us = 0, roi_max_us = 0;
   uint32_t inference_samples = 0, roi_samples = 0;
-  int frames = 0, last_top = -1;
+  int frames = 0, skipped = 0, last_top = -1;
   float last_score = 0;
   ce340::FrameStats last_stats;
   int64_t window_start = now_us();
@@ -562,6 +604,13 @@ void inference_task(void *arg) {
     last_stats = ce340::measure_frame(fb->buf, fb->width, fb->height);
     const bool was_blocked = detector.blocked();
     const bool blocked = detector.update(last_stats, t_ms);
+    // Khung nhòe đột ngột: không Invoke và không tính vào chuỗi xác nhận (giữ nguyên chuỗi đang đếm).
+#if CE340_SIM
+    const bool blurry = false;  // ảnh giả của kịch bản không phản ánh độ nét thật
+#else
+    const bool blurry = !blocked && blur_gate.should_skip(last_stats.sharpness);
+#endif
+    if (blocked) blur_gate.reset();
 
     const int64_t inference_start_us = now_us();
     bool ok = false;
@@ -569,13 +618,15 @@ void inference_task(void *arg) {
     Rect selected_roi{0, 0, 0, 0};
     uint32_t roi_elapsed_us = 0;
     int roi_proposal_count = 0, roi_invoke_count = 0;
-    if (!blocked && g_roi_proposer && fb->format == PIXFORMAT_RGB565) {
+    if (blurry) {
+      // bỏ qua khung này
+    } else if (!blocked && g_roi_proposer && fb->format == PIXFORMAT_RGB565) {
       const int64_t roi_start = now_us();
       ce340::RoiProposal proposals[ce340::RoiProposer::kMaxProposals];
       const int n = g_roi_proposer->find(fb->buf, fb->len, fb->width, fb->height, proposals);
       roi_proposal_count = n;
-      // Bound cost: at most 3 candidate inferences per frame, no blind fixed crop fallback.
-      for (int i = 0; i < std::min(n, 3); ++i) {
+      // Bound cost: at most CE340_ROI_MAX_INVOKES candidate inferences per frame, no blind fixed crop fallback.
+      for (int i = 0; i < std::min(n, CE340_ROI_MAX_INVOKES); ++i) {
         const auto &p = proposals[i];
         const Rect r{p.x, p.y, p.w, p.h};
         if (!preprocess_rect(fb, spec, lut, interp->input(0), r)) continue;
@@ -605,7 +656,9 @@ void inference_task(void *arg) {
 
     last_top = -1;
     last_score = 0;
-    if (ok && (g_roi_proposer || interp->Invoke() == kTfLiteOk)) {
+    if (blurry) {
+      ++skipped;  // không cập nhật policy / previous_roi: khung này coi như không có thông tin
+    } else if (ok && (g_roi_proposer || interp->Invoke() == kTfLiteOk)) {
       const ce340::Detection det = g_roi_proposer ? frame_detection : decode(interp);
       last_top = det.cls;
       last_score = det.score;
@@ -636,7 +689,7 @@ void inference_task(void *arg) {
       previous_roi = Rect{0, 0, 0, 0};
     }
     const uint32_t inference_elapsed_us = static_cast<uint32_t>(now_us() - inference_start_us);
-    if (!blocked) {
+    if (!blocked && !blurry) {
       inference_total_us += inference_elapsed_us;
       inference_max_us = std::max(inference_max_us, inference_elapsed_us);
       ++inference_samples;
@@ -659,10 +712,14 @@ void inference_task(void *arg) {
       const float inference_avg_ms =
           inference_samples ? inference_total_us / (1000.0f * inference_samples) : 0.0f;
       const float roi_avg_ms = roi_samples ? roi_total_us / (1000.0f * roi_samples) : 0.0f;
-      std::printf("CSV,status,%" PRIu32 ",%.1f,%d,%.2f,%.1f,%.1f,%d,%d,%.3f,%.3f,%.3f,%.3f,%" PRIu64 ",%" PRIu64 "\n",
+      // Số khung xác nhận theo tốc độ khung CÓ suy luận (khung nhòe bị bỏ không tính).
+      const float infer_fps = (frames - skipped) * 1e6f / (t - window_start);
+      policy.set_confirm_frames(ce340::confirm_frames_for_fps(infer_fps));
+      std::printf("CSV,status,%" PRIu32 ",%.1f,%d,%.2f,%.1f,%.1f,%d,%d,%.3f,%.3f,%.3f,%.3f,%" PRIu64 ",%" PRIu64
+                  ",%d,%d\n",
                   t_ms, st.fps, last_top, last_score, last_stats.brightness, last_stats.sharpness,
                   blocked ? 1 : 0, st.speed_cls, inference_avg_ms, inference_max_us / 1000.0f, roi_avg_ms,
-                  roi_max_us / 1000.0f, roi_proposals_total, roi_invokes_total);
+                  roi_max_us / 1000.0f, roi_proposals_total, roi_invokes_total, skipped, policy.confirm_frames());
       inference_total_us = 0;
       inference_max_us = 0;
       inference_samples = 0;
@@ -672,6 +729,7 @@ void inference_task(void *arg) {
       roi_invokes_total = 0;
       roi_samples = 0;
       frames = 0;
+      skipped = 0;
       window_start = t;
     }
 #if CE340_SIM
@@ -696,20 +754,23 @@ extern "C" void app_main(void) {
   render_message("CE340 EDGE AI", "Dang khoi dong...");
   g_buzzer.chirp_boot();
 
-  if (!init_camera()) {
-    render_message("LOI CAMERA", "Kiem tra cap camera");
-    return;
-  }
   if (kAppModel >= sizeof(kModels) / sizeof(kModels[0])) {
     ESP_LOGE(TAG, "kAppModel vượt quá số model trong models.h");
     return;
   }
   std::printf("CSV,#cfg,frame,roi_side,auto_roi\n");
   std::printf("CSV,cfg,%s,%d,%d\n", CE340_FRAME_QVGA ? "QVGA" : "VGA", kRoiSide, CE340_AUTO_ROI);
+  // Nạp model TRƯỚC camera: driver camera chiếm và làm phân mảnh SRAM trong, khi đó Tensor Arena
+  // dễ bị đẩy xuống PSRAM (chậm hơn). load_model() vẫn chừa kSramReserveBytes cho camera.
   std::printf("CSV,#model,name,kind,input,anchors,size_bytes\n");
+  std::printf("CSV,#arena,name,bytes,where\n");
   tflite::MicroInterpreter *interp = load_model(kModels[kAppModel]);
   if (!interp || !setup_decoder(interp, kModels[kAppModel])) {
     render_message("LOI MODEL", "Xem log Serial");
+    return;
+  }
+  if (!init_camera()) {
+    render_message("LOI CAMERA", "Kiem tra cap camera");
     return;
   }
 
@@ -719,7 +780,8 @@ extern "C" void app_main(void) {
   xQueueOverwrite(g_status_q, &st0);
 
   std::printf("CSV,#status,t_ms,fps,top,score,brightness,sharpness,blocked,speed_class,"
-              "inference_avg_ms,inference_max_ms,roi_avg_ms,roi_max_ms,roi_proposals,roi_invokes\n");
+              "inference_avg_ms,inference_max_ms,roi_avg_ms,roi_max_ms,roi_proposals,roi_invokes,"
+              "blur_skipped,confirm_frames\n");
   std::printf("CSV,#alert,t_ms,class,qcvn,score\n");
   std::printf("CSV,#blocked,t_ms,state\n");
 

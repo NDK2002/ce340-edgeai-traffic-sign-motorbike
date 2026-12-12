@@ -111,7 +111,9 @@ Bản build/đo trên bo với model giả ngày 28/11 là kết quả lịch s�
 |---|---|---|
 | `CSV,sensor,...` | lúc khởi động | tên cảm biến camera thật (`OV2640` / `OV3660` / `OV5640`), mã PID |
 | `CSV,i2c,...` | lúc khởi động | cổng I2C và các địa chỉ trả lời - OLED đúng dây sẽ có `0x3C` |
-| `CSV,status,...` | mỗi giây | `t_ms, fps, top, score, brightness, sharpness, blocked, speed_class, inference_avg_ms, inference_max_ms, roi_avg_ms, roi_max_ms, roi_proposals, roi_invokes` |
+| `CSV,arena,...` | lúc khởi động | `name, bytes, where` - Tensor Arena nằm ở `SRAM` (nhanh) hay `PSRAM` (chậm) |
+| `CSV,camtune,...` | lúc khởi động | mức phơi sáng chống nhòe đang dùng (`ae_level`, `manual_aec`) |
+| `CSV,status,...` | mỗi giây | `t_ms, fps, top, score, brightness, sharpness, blocked, speed_class, inference_avg_ms, inference_max_ms, roi_avg_ms, roi_max_ms, roi_proposals, roi_invokes, blur_skipped, confirm_frames` |
 | `CSV,alert,...` | mỗi lần cảnh báo | `t_ms, class, qcvn, score` |
 | `CSV,blocked,...` | khi camera bị che / hết che | `t_ms, state` |
 
@@ -151,7 +153,7 @@ Build bản Wokwi đã kiểm chứng: **SUCCESS**. **Chưa chạy thử trên W
 c++ -std=c++17 -I05_firmware_esp32s3/traffic_sign_alert/src 05_firmware_esp32s3/traffic_sign_alert/host_tests/test_logic.cpp -o /tmp/test_logic && /tmp/test_logic
 ```
 
-10 bài kiểm thử cho quy tắc chống báo nhầm (cần 3 khung, chỉ báo 1 lần, khoảng chờ 10 giây, nhớ biển tốc độ…) và phát hiện camera bị che - hiện **đạt cả 10**.
+15 bài kiểm thử cho quy tắc chống báo nhầm (cần 3 khung, chỉ báo 1 lần, khoảng chờ 10 giây, nhớ biển tốc độ, số khung xác nhận theo FPS…), phát hiện camera bị che và bộ lọc khung nhòe - hiện **đạt cả 15**.
 
 ```bash
 c++ -std=c++17 -O2 -I05_firmware_esp32s3/traffic_sign_alert/src 05_firmware_esp32s3/traffic_sign_alert/host_tests/test_model_output.cpp -o /tmp/test_model_output && /tmp/test_model_output
@@ -176,7 +178,24 @@ Hiện **đạt cả 17**. Sinh lại dữ liệu đối chiếu (cần `tensorf
 3. **Ngưỡng điểm `min_score`:** model mock chỉ đoán ngẫu nhiên, nên số lần báo lúc này không có ý nghĩa. Khi có model thật của Sơn, chạy video demo và chỉnh `min_score` / `confirm_frames` cho cân bằng giữa bỏ sót và báo nhầm.
 4. **Đổi model:** model thật của Sơn tự được dùng khi có `04_tinyml_optimization/traffic_sign_model_int8.h` (mục "Model nào chạy được"). Model khác: khai báo trong `mock_inference_test/src/models.h`, sửa `kAppModel` ở đầu `src/main.cpp` nếu model không đứng đầu danh sách. Kiểm tra dòng `CSV,model` trong log có đúng loại (`classifier` / `ssd`) và đúng số anchor.
 
+## Tăng FPS và giảm ảnh mờ (12/12)
+
+Các thay đổi trong firmware (chưa đo trên bo, cần Duy nạp và so `CSV,status` trước/sau):
+
+| Thay đổi | Ở đâu | Ghi chú |
+|---|---|---|
+| Build `-O2` (`CONFIG_COMPILER_OPTIMIZATION_PERF`) | `sdkconfig.defaults` | Trước đây build mức debug. Phải build sạch: `pio run -t clean` rồi build lại. |
+| Nạp model **trước** camera, Tensor Arena chỉ vào SRAM khi còn chừa ≥ 80 KB | `app_main`, `load_model()` | Xem dòng `CSV,arena`. ROI classifier S8 cần ~396 KB (log 12/12) > ~314 KB SRAM trống nên **vẫn ở PSRAM** - thay đổi này chỉ có ích với model nhỏ hơn (input 96×96 / alpha 0,35). |
+| AUTO_ROI chạy model tối đa 2 vùng/khung (trước 3) | `-DCE340_ROI_MAX_INVOKES=N` | Tăng lại 3 nếu bỏ sót nhiều; mỗi vùng thêm là thêm 1 lần Invoke. |
+| Bỏ khung nhòe đột ngột (xe xóc) | `BlurGate` trong `src/frame_quality.h` | So với trung bình trượt độ nét, tụt dưới 60% thì bỏ; tối đa 2 khung liền. Cột `blur_skipped`; khung bị bỏ không tính vào `inference_avg_ms`. |
+| Số khung xác nhận 2 khi FPS suy luận < 4, còn lại 3 | `confirm_frames_for_fps()` trong `src/alert_policy.h` | Cột `confirm_frames`. Đổi lại nhanh hơn nhưng dễ báo nhầm hơn - kiểm bằng video demo. |
+| Rút ngắn phơi sáng: `gainceiling 16x`, `ae_level -1` | `limit_motion_blur()`; `-DCE340_AE_LEVEL`, `-DCE340_MANUAL_AEC` | Ảnh tối/nhiễu hơn khi trời tối. Ban ngày có thể thử `-DCE340_MANUAL_AEC=200`. |
+
+Phần cứng (không sửa được bằng code): vặn lens để nét ở 5-15 m (lens OV2640 thường chỉnh nét gần), bóc film bảo vệ lens, tránh lens góc rộng 120°/160°, gắn camera trên giá ngắn cứng có đệm cao su. Giới hạn còn lại: camera VGA RGB565 mất ~180 ms/khung (D6) → trần ~5,5 FPS dù model nhanh đến đâu.
+
 ## Lưu ý kỹ thuật
+
+- Build trên **Windows**: đặt `PYTHONUTF8=1` trước khi chạy `pio` (Git Bash: `export PYTHONUTF8=1`; PowerShell: `$env:PYTHONUTF8=1`). Không đặt thì `kconfgen` của ESP-IDF đọc chú thích tiếng Việt trong `sdkconfig.defaults` bằng mã cp1252 và báo `UnicodeDecodeError`.
 
 - Buzzer (driver của Hôn) dùng `LEDC_TIMER_0 / CHANNEL_0`, nên camera ở đây dùng `LEDC_TIMER_1 / CHANNEL_1` - trùng nhau thì camera mất xung clock.
 - Camera dùng I2C1, OLED dùng I2C0, cả hai dùng driver I2C "legacy" (đặt trong `sdkconfig.defaults`). Trộn driver I2C cũ và mới sẽ làm ESP-IDF dừng ngay khi khởi động.
