@@ -113,6 +113,7 @@ void emit_headers() {
   emit("CSV,#camera,frame,width,height,bytes,avg_ms,frames_ok\n");
   emit("CSV,#pipeline,model,cfg,frame,roi,capture_ms,preproc_ms,invoke_ms,total_ms,fps,top_class\n");
   emit("CSV,#soak,model,cfg,elapsed_s,fps,total_ms,temp_c,free_psram_kb,errors\n");
+  emit("CSV,#arena,model,mem,arena_kb,largest_free_sram_kb\n");
 }
 
 float ms(int64_t us) { return us / 1000.0f; }
@@ -605,14 +606,20 @@ void benchmark_pipeline_and_soak() {
   }
   const ModelEntry &m = kModels[kPipelineModel];
   const size_t arena_size = arena_with_margin(g_arena_needed[kPipelineModel]);
+  // Khối SRAM liền mạch lớn nhất lúc này (sau khi bật camera) quyết định arena có vào được SRAM không.
+  const size_t largest_sram = heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+  const char *arena_mem = "sram";
   auto *arena = static_cast<uint8_t *>(heap_caps_aligned_alloc(16, arena_size, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT));
   if (!arena) {
+    arena_mem = "psram";
     arena = static_cast<uint8_t *>(heap_caps_aligned_alloc(16, arena_size, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
   }
   if (!arena) {
     ESP_LOGE(TAG, "Không cấp phát được arena %u B cho pipeline", (unsigned)arena_size);
     return;
   }
+  // Pipeline và soak dùng chung arena này: dòng CSV,arena cho biết số FPS/soak đo trên SRAM hay PSRAM.
+  emit("CSV,arena,%s,%s,%.1f,%.1f\n", m.name, arena_mem, arena_size / 1024.0f, largest_sram / 1024.0f);
   {
     tflite::MicroInterpreter interp(tflite::GetModel(m.data), resolver(), arena, arena_size);
     InputSpec s;
