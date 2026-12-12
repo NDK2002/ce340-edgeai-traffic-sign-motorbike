@@ -83,6 +83,19 @@ Các con số trên (3 khung, 0,6, 10 giây, ngưỡng tối/mờ) nằm ở đ�
 
 Khung xanh lá là vùng đầu vào của model; khung đỏ nét đứt (nếu có) là hộp dự đoán SSD. Classifier chỉ phân loại ROI và không xuất tọa độ hộp, nên không thể hiện khung đỏ. Ảnh laptop là ảnh xem trước 320×240, không dùng để thay đổi ảnh đầu vào model.
 
+**macOS / thư mục có dấu cách (`pio.sh`)** - đã chạy thử trên bo 12/12:
+
+```bash
+./05_firmware_esp32s3/pio.sh traffic_sign_alert run -e esp32s3_qvga -t upload
+uv venv --python 3.11 ~/ce340-viewer-venv   # KHÔNG dùng /usr/bin/python3: Tk 8.5 cho cửa sổ trắng
+uv pip install --python ~/ce340-viewer-venv/bin/python -r 05_firmware_esp32s3/traffic_sign_alert/requirements-viewer.txt
+~/ce340-viewer-venv/bin/python 05_firmware_esp32s3/traffic_sign_alert/tools/serial_camera_viewer.py --port /dev/cu.usbmodem<…>
+```
+
+- Đã build firmware trước khi có viewer: **xóa `sdkconfig.<env>` một lần** (với `pio.sh` nằm ở `~/ce340-build/05_firmware_esp32s3/traffic_sign_alert/`). `-t clean` không sinh lại file này, nên baud vẫn 115200 và viewer chỉ thấy ký tự rác.
+- Viewer làm FPS giảm từ 3,3 xuống ~2,5 (đo trên bo, model `[S8]`, QVGA). Số đo hiệu năng `[D8]` lấy từ `mock_inference_test`, không bật viewer.
+- Viewer giữ cổng Serial: đóng viewer trước khi nạp firmware hoặc mở Serial Monitor.
+
 ```bash
 ./05_firmware_esp32s3/pio.sh traffic_sign_alert
 ```
