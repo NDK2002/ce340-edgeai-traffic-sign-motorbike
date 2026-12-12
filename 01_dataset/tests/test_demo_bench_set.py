@@ -102,3 +102,46 @@ def test_adds_prediction_columns_and_requires_every_crop(data):
 
     with pytest.raises(ValueError, match="no prediction"):
         run(data, [sel("N01", "nen", file=data["bg"])], pred=f"fp32={data['tmp'] / 'pred.csv'}")
+
+    bad_preds = [dict(pred_rows[0], true="toc_do_60")] + pred_rows[1:]
+    write_csv(data["tmp"] / "bad_pred.csv", ["file", "true", "pred", "conf"], bad_preds)
+    with pytest.raises(ValueError, match="label mismatch"):
+        run(data, [sel("E01", "de", "07-test-01", "2", "8", "3")], pred=f"fp32={data['tmp'] / 'bad_pred.csv'}")
+
+
+def test_rejects_requesting_more_frames_than_available(data):
+    with pytest.raises(ValueError, match="exceeds"):
+        run(data, [sel("E01", "de", "07-test-01", "2", "4", "5")])
+
+
+def test_unicode_paths_and_background_slide_and_gap(data):
+    uni_root = data["tmp"] / "thư_mục_tiếng_việt"
+    uni_roi = uni_root / "roi_cls"
+    for src in data["roi"].rglob("*.jpg"):
+        dst = uni_roi / src.relative_to(data["roi"])
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes(src.read_bytes())
+
+    sel_path = uni_root / "selection.csv"
+    sel_path.parent.mkdir(parents=True, exist_ok=True)
+    write_csv(sel_path, SEL_FIELDS, [
+        sel("E01", "de", "07-test-01", "2", "8", "2"),
+        sel("N01", "nen", file=data["bg"]),
+    ])
+    out_dir = uni_root / "out"
+    exp_dir = uni_root / "export"
+    dbs.main([
+        "--selection", str(sel_path), "--sequences", str(data["tmp"] / "seq.csv"),
+        "--clean", str(data["tmp"]), "--roi-dir", str(uni_roi), "--out", str(out_dir),
+        "--export", str(exp_dir), "--hold", "0.2", "--gap", "0.1", "--pred", "none",
+    ])
+    assert (out_dir / "contact_sheet.jpg").exists() and (out_dir / "contact_sheet.jpg").stat().st_size > 0
+    assert len(list((exp_dir / "images").glob("*.jpg"))) == 3
+    assert (exp_dir / "demo_bench.mp4").exists() and (exp_dir / "demo_bench.mp4").stat().st_size > 0
+
+    with (out_dir / "demo_samples.csv").open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert [(r["video_start_s"], r["video_end_s"]) for r in rows] == [("0", "0.2"), ("0.3", "0.5"), ("0.6", "0.8")]
+    # slide() must accept string 'order' from CSV and omit trailing 'f' on background rows
+    bg_frame = dbs.slide(np.full((128, 128, 3), 120, np.uint8), rows[2])
+    assert bg_frame.shape == (720, 1280, 3)

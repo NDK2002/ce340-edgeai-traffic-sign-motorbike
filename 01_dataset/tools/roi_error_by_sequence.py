@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -65,7 +66,7 @@ def by_sequence(sequences: list[dict], models: dict[str, dict], clean: set[str])
         members = sorted(groups[sid], key=lambda r: (int(r["frame"] or 0), r["file"]))
         first = members[0]
         n_clean = sum(m["file"] in clean for m in members)
-        frames = [m["frame"] for m in members if m["frame"]]
+        frames = [m["frame"] for m in members if m["frame"] and int(m["frame"]) >= 0]
         row = {
             "split": first["split"], "sequence_id": sid, "class_id": first["class_id"],
             "class_name": first["class_name"], "source": first["source"], "clip": first["clip"],
@@ -76,6 +77,12 @@ def by_sequence(sequences: list[dict], models: dict[str, dict], clean: set[str])
             missing = [m["file"] for m in members if m["file"] not in preds]
             if missing:
                 raise ValueError(f"{name}: no prediction for {missing[0]}")
+            for m in members:
+                pred = preds[m["file"]]
+                if pred.get("true") and pred["true"] != m["class_name"]:
+                    raise ValueError(
+                        f"{name}: label mismatch for {m['file']} ({pred['true']} != {m['class_name']})"
+                    )
             wrong = [preds[m["file"]] for m in members if preds[m["file"]]["pred"] != preds[m["file"]]["true"]]
             row[f"{name}_correct"] = len(members) - len(wrong)
             row[f"{name}_errors"] = _fmt_counter(Counter(p["pred"] for p in wrong))
@@ -163,6 +170,9 @@ def default_predictions() -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> None:
+    for stream in (sys.stdout, sys.stderr):  # console Windows cp1252 không in được đường dẫn tiếng Việt
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     args = parse_args(argv)
     models = {name: load_predictions(paths) for name, paths in parse_named(args.pred).items()}
     sequences = read_csv(args.sequences)

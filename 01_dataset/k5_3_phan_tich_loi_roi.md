@@ -112,7 +112,7 @@ Mỗi lớp chỉ có 1–3 chuỗi sạch, nên chênh lệch theo lớp dao đ
   - Các chuỗi trùng cảnh đúng 136/137.
   - **Giả thuyết:** theo Issue #19 (`audit/class4/summary.md`), lớp 4 trong train có 360 crop biển ghép `P.111` nhưng chỉ 25 crop `P.104` từ 3 biển thật, nên model học `P.104` đứng riêng chưa đủ.
 
-Nghĩa là số Top-1 / Macro-F1 trên tập đầy đủ phản ánh khá nhiều khả năng **nhận lại cảnh đã thấy**, nhất là ở `toc_do_50` và `P.104`. Bảng chấm lại trên tập sạch của anh Hôn ở Issue #25 cho cùng kết luận.
+Nghĩa là số Top-1 / Macro-F1 trên tập đầy đủ phản ánh khá nhiều khả năng **nhận lại cảnh đã thấy**, nhất là ở `toc_do_50` và `P.104`. Bảng chấm lại trên tập sạch của anh Hôn ở Issue #25 ([`06_reports_slides/issue25_roi_clean_split_check.md`](../06_reports_slides/issue25_roi_clean_split_check.md)) cho cùng kết luận — lưu ý khi trích dẫn: bảng trên chỉ tính **crop biển** (`150` crop test: FP32 `62,0%` / INT8 `57,3%`), còn bảng tổng hợp Issue #25 tính Top-1 chung trên **cả biển + nền** (`235` crop test gồm thêm `85` crop nền: FP32 `71,06%` / INT8 `68,09%`; hai số khớp toán học 100%).
 
 ## 5. Bộ mẫu demo
 

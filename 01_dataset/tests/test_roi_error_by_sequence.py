@@ -60,7 +60,17 @@ def test_counts_errors_per_sequence_and_clean_status(data):
 
 
 def test_missing_prediction_is_an_error(data):
-    rows = list(csv.DictReader((data / "pred.csv").open(encoding="utf-8")))[:-1]
+    with (data / "pred.csv").open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))[:-1]
     write_csv(data / "short.csv", ["file", "true", "pred", "conf"], rows)
     with pytest.raises(ValueError, match="no prediction for b2.jpg"):
         run(data, "short.csv")
+
+
+def test_mismatched_true_label_is_an_error(data):
+    with (data / "pred.csv").open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    rows[0]["true"] = "toc_do_40"
+    write_csv(data / "mismatch.csv", ["file", "true", "pred", "conf"], rows)
+    with pytest.raises(ValueError, match="label mismatch for a1.jpg"):
+        run(data, "mismatch.csv")

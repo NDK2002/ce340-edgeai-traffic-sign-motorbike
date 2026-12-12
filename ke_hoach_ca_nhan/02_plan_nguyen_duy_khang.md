@@ -2,16 +2,15 @@
 
 - **Vai trò:** Dữ liệu (`01_dataset/`) và tăng cường ảnh thời tiết (`02_augmentation/`).
 - **Thời gian thực hiện:** `08/12/2026` → `16/12/2026` (Bảo vệ Đợt 1).
-- **Trạng thái hiện tại (cập nhật 11/12):**
-  - Đã hoàn thành và merge lên `main`: `[K3]` (PR #14 `weather_test_analysis.md`), `[K4]` (PR #13), PR #18 chốt **10 lớp biển** (Dataset v3 `3.275` ảnh / `4.177` biển; ROI Crop v2 `5.977` crop 11 lớp), **`[K5]-1` (PR #24, đóng Issue #19)**: xác minh lớp 4 gồm `84` `P.104` + `465` biển ghép (`P.111`, không có `P.111a` đơn), và **Issue #25 bước B phần dữ liệu (PR #29, merge `11/12`)**: rà mắt toàn bộ `107` nhóm cảnh val/test xuất `clean_val.csv` / `clean_test.csv` (`32%` ảnh val / `46%` ảnh test sạch) kèm `43` unit test ở `01_dataset/tests`.
-  - **Đã gỡ chặn PR #26 từ commit `1817477` (`11/12`):** đủ 4 tệp CSV dự đoán từng crop FP32 & INT8 (`03_models_benchmark/roi_classifier/roi_classifier_predictions_{val,test}.csv` và `04_tinyml_optimization/roi_classifier_int8_predictions_{val,test}.csv`) đã có sẵn trên `main` (và PR #30 đã chấm sạch xong khớp 100%).
-  - **Việc còn lại (`11–15/12`):** (1) hoàn thiện kiểm chứng giả thuyết `H1–H5`, chốt bộ mẫu test bàn đại diện (ca dễ + ca khó) gửi Duy và bỏ Draft **PR #26** (`[K5]-3`) trước `13/12`; (2) rà khớp phần Dữ liệu & Giới hạn trong Báo cáo Word / Slide 9 cùng Hôn (`[K5]-4`, `14–15/12`).
+- **Trạng thái hiện tại (cập nhật 12/12):**
+  - Đã hoàn thành và merge lên `main`: `[K3]` (PR #14 `weather_test_analysis.md`), `[K4]` (PR #13), PR #18 chốt **10 lớp biển** (Dataset v3 `3.275` ảnh / `4.177` biển; ROI Crop v2 `5.977` crop 11 lớp), **`[K5]-1` (PR #24, đóng Issue #19)**: xác minh lớp 4 gồm `84` `P.104` + `465` biển ghép (`P.111`, không có `P.111a` đơn), **Issue #25 bước B phần dữ liệu (PR #29, merge `11/12`)**: rà mắt toàn bộ `107` nhóm cảnh val/test xuất `clean_val.csv` / `clean_test.csv` (`32%` ảnh val / `46%` ảnh test sạch), và **`[K5]-3` (PR #26, merge `12/12`)**: kiểm chứng `H1–H5` trên 4 CSV dự đoán FP32/INT8 (`62,0%` vs `88,4%` trên crop biển test sạch vs trùng), chốt bộ mẫu demo bàn test `63` crop sạch (`27` dễ + `24` khó + `12` nền) cho Duy (`[D8]-3`) kèm bộ unit test `01_dataset/tests` xanh 100%.
+  - **Việc còn lại (`12–15/12`):** rà khớp phần Dữ liệu, kiểm chứng `H1–H5` & Giới hạn trong Báo cáo Word / Slide 9 cùng Hôn (`[K5]-4`, `14–15/12`) và hỗ trợ diễn tập demo.
 
 ---
 
 ## 1. Danh sách công việc còn lại
 
-> **Làm NGAY (`11/12`, KHÔNG chờ ai):** PR #24, PR #29 và commit `1817477` đều đã merge lên `main`! Khang hãy kéo `main` mới nhất về nhánh PR #26 (`[K5]-3`), chạy kiểm chứng `H1–H5` trên 4 file CSV dự đoán FP32/INT8, chốt danh sách mẫu biển test bàn cho Duy và bỏ Draft **PR #26** trước `13/12`.
+> **Trạng thái `12/12`:** Toàn bộ đầu việc dữ liệu lõi (`[K5]-1`, Issue #25 bước B PR #29, `[K5]-3` PR #26) đã hoàn tất và merge lên `main`. Việc còn lại của Khang là rà phần Dữ liệu & Giới hạn trong Báo cáo Word / Slide 9 (`[K5]-4`, `14–15/12`) cùng Hôn và hỗ trợ Duy chạy bộ mẫu bàn test `ce340_k5_3_demo_bench.zip`.
 
 | Ưu tiên | Mã CV | Hạn chót | Đầu việc chi tiết | Cần chờ ai không? | Ai đang chờ mình? | Sản phẩm & Tiêu chí hoàn thành (DoD) |
 | :-: | :---: | :---: | :--- | :--- | :--- | :--- |
