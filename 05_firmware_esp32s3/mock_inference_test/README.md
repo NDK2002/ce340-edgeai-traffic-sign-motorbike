@@ -133,3 +133,5 @@ pio device monitor
 Model đứng đầu `kModels` (`kPipelineModel = 0`) được dùng cho bước `pipeline` và `soak`.
 
 Env `roi_sweep` đo 4 cấu hình ROI Classifier (alpha 0,5/0,35 × ảnh 128/96, trọng số ngẫu nhiên) để biết arena và `Invoke()` trước khi có model thật. Sinh header bằng `python3 05_firmware_esp32s3/tools/make_roi_sweep_models.py`, rồi `./05_firmware_esp32s3/pio.sh mock_inference_test run -e roi_sweep -t upload`. Kết quả trên máy tính: [`results/d8_2026-12-08_roi_precheck.md`](results/d8_2026-12-08_roi_precheck.md).
+
+Đo ROI Classifier 11 lớp INT8 thật (`[D8]-2`): làm theo [`results/d8_roi_board_checklist.md`](results/d8_roi_board_checklist.md). Dòng `CSV,arena,<model>,<sram|psram>,<arena_kb>,<largest_free_sram_kb>` cho biết pipeline/soak chạy arena ở đâu.
