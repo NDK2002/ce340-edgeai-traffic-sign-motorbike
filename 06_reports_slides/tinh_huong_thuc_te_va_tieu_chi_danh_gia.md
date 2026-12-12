@@ -90,12 +90,12 @@ Biển tròn cỡ chuẩn đường đô thị đường kính khoảng **70 cm*
 
 Không làm bản gắn xe chống nước, nên phần lớn đánh giá làm **trên bàn** với video thật:
 
-1. Một người lái, một người ngồi sau cầm **điện thoại quay video** các tuyến đường TP.HCM có biển trong 10 lớp, theo ma trận điều kiện ở bước 2 bên dưới. Ghi lại tốc độ và vị trí các biển.
-2. Đặt bo ESP32-S3 cố định trên bàn, camera hướng vào màn hình đang **phát lại video** đó (tắt đèn phòng để giảm phản chiếu).
-3. Thiết bị nhận diện và cảnh báo như khi chạy thật; đếm báo đúng / bỏ sót / báo nhầm theo bảng ở bước 5.
-4. Cùng một video chạy lại với từng model (FP32 / INT8 / pruned) → so sánh các model **trong cùng điều kiện**.
+1. Video test do trưởng nhóm chọn: [Saigon on a Rainy Morning: From the Western Gateway to Pham Van Dong Boulevard | 4K POV](https://www.youtube.com/watch?v=qXJoRxYHg5Q). Ghi timestamp và lớp của các biển thực sự thấy trong clip; không mặc định clip có đủ 10 lớp.
+2. Đặt bo ESP32-S3 cố định trên bàn, camera hướng vào màn hình đang **phát lại video** đó; căn để biển đi qua ROI và giảm phản chiếu màn hình.
+3. Thiết bị nhận diện và cảnh báo như khi chạy thật; đếm báo đúng / bỏ sót / báo nhầm theo bảng ở bước 5. Chỉ chấm các biển đủ rõ và xuất hiện trong vùng ROI.
+4. Cùng một video, cùng tốc độ phát và cách bố trí chạy lại với từng model/cấu hình → so sánh trong cùng điều kiện.
 
-*Lưu ý khi viết báo cáo:* ảnh chụp qua màn hình bị đổi độ sáng, màu và có thể có sọc nhiễu, nên kết quả này là **xấp xỉ** cho cảnh thật. Ghi rõ là phát lại video, kèm một clip ngắn gắn tạm trên xe (trời khô, cuối Tuần 7) để đối chứng.
+*Lưu ý khi viết báo cáo:* đây là clip POV được mô tả có mưa nhẹ, nhưng phát lại qua màn hình vẫn có thể làm đổi độ sáng, màu và tạo sọc; kết quả chỉ là **xấp xỉ** cho cảnh thật. Ghi rõ phương pháp phát lại video và điều kiện clip; không xem clip này là đại diện cho đủ mọi lớp biển hay mọi điều kiện thời tiết.
 
 ### 7.2 Quy trình quay video / chạy thử ngoài đường
 

@@ -25,18 +25,17 @@ Dùng cho `[D8]-2` (kiểm thử trên bàn), `[D8]-3` (log `CSV,alert`, video) 
 
 ## 3. Kịch bản kiểm thử bàn
 
-Mở Serial monitor và ghi lại `t_ms` (cột thứ 3 của `CSV,status`) lúc đưa biển vào và lấy ra. Mỗi biển giữ khoảng 5 giây.
+Video test do trưởng nhóm chọn: [Saigon on a Rainy Morning: From the Western Gateway to Pham Van Dong Boulevard | 4K POV](https://www.youtube.com/watch?v=qXJoRxYHg5Q). Clip được mô tả là chạy xe máy buổi sáng, có mưa nhẹ; xem và ghi lại timestamp cùng lớp biển thực sự nhìn thấy trước khi tạo ground truth, không giả định clip có đủ 10 lớp.
+
+Phát clip trên màn hình trước camera, cố định bo và căn màn hình để biển đi qua ROI góc trên-phải. Mở logger Serial và ghi lại `t_ms` (cột thứ 3 của `CSV,status`) khi biển xuất hiện / rời vùng nhận diện; mỗi biển nên ở trong ROI khoảng 5 giây. Giữ nguyên clip, tốc độ phát, vị trí màn hình và cấu hình thiết bị giữa các lần so sánh.
 
 | Bước | Thao tác | Kỳ vọng |
 | :---: | :--- | :--- |
-| 1 | Không có biển, để nền phòng 10 giây | Không cảnh báo |
-| 2 | Lần lượt 10 biển, lớp 0 → 9, mỗi biển trong vùng ROI | Mỗi biển một cảnh báo đúng lớp sau 3 khung, OLED hiện icon, LED nháy, còi kêu |
-| 3 | Giữ nguyên một biển 15 giây | Chỉ báo 1 lần |
-| 4 | Biển tốc độ 40 rồi 60 | OLED giữ biển tốc độ mới nhất |
-| 5 | Biển đặt ngoài vùng ROI (góc trái) | Không cảnh báo |
-| 6 | Vật màu đỏ/xanh không phải biển trong vùng ROI | Không cảnh báo |
-| 7 | Lấy tay che camera | OLED `CAMERA BI CHE`, có `CSV,blocked,...,1` |
-| 8 | Bấm nút Mute rồi đưa biển vào | Dòng cuối OLED chuyển `COI TAT`, có cảnh báo nhưng còi im |
+| 1 | Chọn một đoạn đường không thấy biển thuộc lớp mục tiêu | Không cảnh báo |
+| 2 | Với từng biển mục tiêu thực sự xuất hiện, ghi timestamp và class ID; chỉ tính đoạn biển nằm trong ROI | Đối chiếu `CSV,alert` với lớp và timestamp đã ghi |
+| 3 | Biển ở ngoài góc trên-phải hoặc quá nhỏ / mờ để đọc | Ghi riêng là ngoài ROI / không đủ chất lượng; không chấm như lỗi phân lớp |
+| 4 | Không thấy biển mục tiêu trong đoạn đã đánh dấu âm | Không cảnh báo |
+| 5 | Nếu clip có cùng biển ở nhiều đoạn, ghi từng khoảng xuất hiện riêng | Không báo lặp liên tục trong cùng một lần xuất hiện |
 
 Ghi kịch bản thực tế vào file CSV (class_id theo `01_dataset/classes.yaml`, `none` cho đoạn không được báo):
 
