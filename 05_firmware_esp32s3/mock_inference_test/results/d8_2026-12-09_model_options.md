@@ -25,6 +25,8 @@ Cách làm:
 - INT8 và FP32 cho cùng top-1 trên 144/150 ảnh calibration (ảnh lấy từ train, chưa phải validation). Sai lệch trên validation do `[S8]` đánh giá.
 - TFLite Micro và TFLite thường cho cùng top-1 trên 16/16 ảnh thử.
 
+> **Cập nhật 12/12 sau Issue #25 (PR #29, #30):** con số `81,89%` ở bảng trên là test đầy đủ, có rò rỉ cảnh `vn_dashcam` giữa train/val/test. Trên tập test sạch (`235` crop, `03_models_benchmark/comparison/issue25_clean_weather/roi_clean_metrics.json`): FP32 Top-1 `71,06%` / Macro-F1 `70,55%`, **INT8 `68,09%` / `66,32%`**. Khi trình bày độ chính xác của bản chạy trên bo, dùng số INT8 tập sạch.
+
 ## Nhận xét
 
 - **YOLOv8n VR-TSD không chạy thời gian thực được trên ESP32-S3.** Khối lượng tính gấp ~40 lần SSD035, mà SSD035 đã mất 719 ms. Kể cả xuất lại ở 320 vẫn cỡ vài giây mỗi khung. Bộ nhớ kích hoạt riêng một tầng đã ≥ 4,8 MB ở 640. Ngoài ra còn phải chuyển ONNX → TFLite, thêm op (`SPLIT`, `RESIZE_NEAREST_NEIGHBOR`, `TRANSPOSE`, `STRIDED_SLICE`, `LOGISTIC`…) và viết decoder + NMS mới. Đề xuất: giữ YOLOv8n làm benchmark độ chính xác trên GPU, ghi rõ trong báo cáo là không triển khai lên bo, kèm số đo SSD035 làm căn cứ.

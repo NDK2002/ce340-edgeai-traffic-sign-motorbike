@@ -16,7 +16,7 @@ camera, nên dự kiến chạy **PSRAM**, ước lượng tuyến tính ~220 ms
 mkdir -p ~/ce340-models && cp 04_tinyml_optimization/traffic_sign_model_int8.h ~/ce340-models/ssd035_traffic_sign_model_int8.h
 ```
 
-- [ ] Lấy `traffic_sign_model_int8.h` **chính thức của Sơn `[S8]`** (PR #23; `.h` SHA-256 `6a44f2c9…`, `.tflite` `8400f48a…`) và đặt vào `04_tinyml_optimization/traffic_sign_model_int8.h`.
+- [ ] Tải gói **`ce340_week8_s8_roi11_int8_handoff.zip`** của Sơn trên Drive (có `.tflite`, `.h`, `.json`, `SHA256SUMS.txt`), giải nén ra thư mục riêng ngoài repo, chạy `shasum -a 256 -c SHA256SUMS.txt`, rồi chép `traffic_sign_model_int8.h` vào `04_tinyml_optimization/traffic_sign_model_int8.h` (PR #23; `.h` SHA-256 `6a44f2c9…`, `.tflite` `8400f48a…`).
 - [ ] Kiểm tra đúng bản (mã thoát 0 = bản `[S8]`; 1 = bản khác, script in ra là bản nào):
 
 ```bash
