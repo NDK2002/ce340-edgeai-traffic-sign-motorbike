@@ -59,7 +59,22 @@ Mỗi lần thử trên bo phải nạp lại firmware và chạy 63 mẫu kho�
 
 Ghi chú: offline và trên bo khác nhau ở vài mẫu (ví dụ K06 trên bo đúng 50, offline ra 60), vì camera chụp lại màn hình. Số offline chỉ để khoanh vùng lỗi; số quyết định là số trên bo.
 
-## 3. Vì sao chưa có model mới
+## 3. Cập nhật 13/12: đã có dữ liệu, ứng viên s9b
+
+Đã tìm thấy `ce340_roi_cls_v2.zip` trong Drive `ce340-edgeai-traffic-sign-motorbike/datasets/`; lần tìm trước sót vì kết quả bị chia trang. Ứng viên **s9b** được fine-tune từ S8 với augment che khuất / ngược sáng. Chi tiết ở `03_models_benchmark/roi_experiments/s9_occlusion_backlight/README.md`.
+
+So với S8 (offline):
+
+| Chỉ số | S8 | s9b |
+| :--- | ---: | ---: |
+| Macro-F1 test | 77.4 | 79.2 |
+| Biển → nền (test) | 5.0 % | 3.0 % |
+| Recall `di_cham` (test) | 0.86 | 0.98 |
+| INT8, 63 crop K5.3 | 34/63 | 38/63 |
+
+Lỗi 50 → 40 và báo nhầm N03/N05 vẫn còn. **Chưa đo trên bo**, nên chưa đề xuất thay S8. Phần dưới đây ghi tình trạng trước khi có dữ liệu.
+
+## 3b. (12/12) Vì sao lúc đó chưa có model mới
 
 Phải train lại, mà cần đúng dữ liệu S8 đã dùng: `01_dataset/processed/roi_context_v2` / `ce340_roi_cls_v2.zip` (train 6 882 crop, có `manifest.csv`).
 
