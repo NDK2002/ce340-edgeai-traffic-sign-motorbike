@@ -70,6 +70,8 @@ flowchart LR
 
 ## 6. Cách tái hiện
 
+Các lệnh viewer dưới đây ghi lại trạng thái tại thời điểm đo 12/12. Sau đó viewer đã được thay bằng logger chỉ ghi Serial, không truyền ảnh; hướng dẫn hiện tại nằm trong [`traffic_sign_alert/README.md`](traffic_sign_alert/README.md).
+
 ```bash
 python3 05_firmware_esp32s3/tools/d8_roi_preflight.py                    # đúng model [S8]?
 ./05_firmware_esp32s3/pio.sh mock_inference_test run -t upload            # benchmark (baud 115200)

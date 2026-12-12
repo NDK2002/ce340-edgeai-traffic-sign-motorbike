@@ -37,7 +37,7 @@ inline int tune_camera_sensor(bool print = true) {
     s->set_brightness(s, 1);   // hơi tối hơn OV2640 → tăng nhẹ
     s->set_saturation(s, -2);  // màu hơi gắt → giảm nhẹ
   }
-  // Đổi bo/camera thì kiểm tra lại chiều ảnh bằng traffic_sign_alert/tools/serial_camera_viewer.py.
+  // Đổi bo/camera thì xác minh lại chiều ảnh trên bo trước khi chốt vùng ROI.
   return s->id.PID;
 }
 

@@ -86,7 +86,7 @@ sdkconfig.old
 sdkconfig.*
 !sdkconfig.defaults
 05_firmware_esp32s3/**/.vscode/
+05_firmware_esp32s3/traffic_sign_alert/logs/
 
 # Local-only notes and guides (never push to GitHub)
 *.local.md
-

@@ -61,7 +61,7 @@ Các con số trên (3 khung, 0,6, 10 giây, ngưỡng tối/mờ) nằm ở đ�
 
 ## Build / nạp / xem log
 
-### Xem ảnh camera và vùng mô hình trên laptop
+### Ghi log Serial realtime trên laptop
 
 1. Từ PowerShell tại thư mục gốc `Đồ án`, build và nạp firmware:
 
@@ -69,32 +69,27 @@ Các con số trên (3 khung, 0,6, 10 giây, ngưỡng tối/mờ) nằm ở đ�
    pio run -d .\05_firmware_esp32s3\traffic_sign_alert -t upload
    ```
 
-   Nếu đây là firmware đã build trước khi thêm viewer, chạy `pio run -d .\05_firmware_esp32s3\traffic_sign_alert -t clean` một lần trước khi nạp để áp dụng baud mới.
-2. Đóng Serial Monitor sau khi nạp xong.
-3. Tìm cổng `COM` của bo trong Device Manager.
-4. Chạy viewer:
+   Nếu đã build trước khi đổi baud, xóa `sdkconfig.<env>` được sinh cho môi trường PlatformIO rồi build/nạp lại; `-t clean` không tự tạo lại cấu hình này.
+2. Tìm cổng `COM` của bo trong Device Manager.
+3. Cài pyserial và chạy trình ghi log:
 
    ```powershell
-   python -m pip install -r .\05_firmware_esp32s3\traffic_sign_alert\requirements-viewer.txt
-   python .\05_firmware_esp32s3\traffic_sign_alert\tools\serial_camera_viewer.py --port COM3
+   python -m pip install -r .\05_firmware_esp32s3\traffic_sign_alert\requirements-logger.txt
+   python .\05_firmware_esp32s3\traffic_sign_alert\tools\serial_log_recorder.py --port COM3
    ```
 
-   Thay `COM3` bằng cổng của bo. Trình xem nhận ảnh JPEG xem trước khoảng 1 frame/giây qua USB/Serial ở 460800 baud; không mở Serial Monitor đồng thời.
+   Thay `COM3` bằng cổng của bo. Log hiện đồng thời trên terminal và được ghi tức thời vào `05_firmware_esp32s3/traffic_sign_alert/logs/esp32_<thời gian>.log`. Nhấn `Ctrl+C` để dừng. Không mở Serial Monitor cùng lúc vì cổng COM chỉ cho một chương trình sử dụng.
 
-Khung xanh lá là vùng đầu vào của model; khung đỏ nét đứt (nếu có) là hộp dự đoán SSD. Classifier chỉ phân loại ROI và không xuất tọa độ hộp, nên không thể hiện khung đỏ. Ảnh laptop là ảnh xem trước 320×240, không dùng để thay đổi ảnh đầu vào model.
-
-**macOS / thư mục có dấu cách (`pio.sh`)** - đã chạy thử trên bo 12/12:
+**macOS / thư mục có dấu cách (`pio.sh`)**:
 
 ```bash
 ./05_firmware_esp32s3/pio.sh traffic_sign_alert run -e esp32s3_qvga -t upload
-uv venv --python 3.11 ~/ce340-viewer-venv   # KHÔNG dùng /usr/bin/python3: Tk 8.5 cho cửa sổ trắng
-uv pip install --python ~/ce340-viewer-venv/bin/python -r 05_firmware_esp32s3/traffic_sign_alert/requirements-viewer.txt
-~/ce340-viewer-venv/bin/python 05_firmware_esp32s3/traffic_sign_alert/tools/serial_camera_viewer.py --port /dev/cu.usbmodem<…>
+uv venv --python 3.11 ~/ce340-logger-venv
+uv pip install --python ~/ce340-logger-venv/bin/python -r 05_firmware_esp32s3/traffic_sign_alert/requirements-logger.txt
+~/ce340-logger-venv/bin/python 05_firmware_esp32s3/traffic_sign_alert/tools/serial_log_recorder.py --port /dev/cu.usbmodem<…>
 ```
 
-- Đã build firmware trước khi có viewer: **xóa `sdkconfig.<env>` một lần** (với `pio.sh` nằm ở `~/ce340-build/05_firmware_esp32s3/traffic_sign_alert/`). `-t clean` không sinh lại file này, nên baud vẫn 115200 và viewer chỉ thấy ký tự rác.
-- Viewer làm FPS giảm từ 3,3 xuống ~2,5 (đo trên bo, model `[S8]`, QVGA). Số đo hiệu năng `[D8]` lấy từ `mock_inference_test`, không bật viewer.
-- Viewer giữ cổng Serial: đóng viewer trước khi nạp firmware hoặc mở Serial Monitor.
+- Thay `/dev/cu.usbmodem<…>` bằng cổng USB của bo. Trình ghi log lưu dữ liệu theo từng dòng; đóng logger trước khi nạp firmware hoặc mở Serial Monitor.
 
 ```bash
 ./05_firmware_esp32s3/pio.sh traffic_sign_alert
@@ -104,13 +99,11 @@ uv pip install --python ~/ce340-viewer-venv/bin/python -r 05_firmware_esp32s3/tr
 ./05_firmware_esp32s3/pio.sh traffic_sign_alert run -t upload
 ```
 
-```bash
-./05_firmware_esp32s3/pio.sh traffic_sign_alert device monitor | tee alert_log.txt
-```
+Hoặc xem log trực tiếp mà không lưu file bằng `pio device monitor -d .\05_firmware_esp32s3\traffic_sign_alert`; đóng monitor này trước khi mở trình ghi log Python.
 
 Env `esp32s3_qvga` chụp QVGA 320×240 (phương án B) thay cho VGA mặc định (phương án C), để so hai phương án trên cùng model: `./05_firmware_esp32s3/pio.sh traffic_sign_alert run -e esp32s3_qvga -t upload`. Dòng `CSV,cfg` đầu log ghi cấu hình đang chạy.
 
-Build đã kiểm chứng: **SUCCESS**, RAM 8,9%, Flash ~577 KB / 6 MB. **Đã chạy thực nghiệm trên bo thật `ESP32-S3-CAM N16R8` ngày 28/11** với model giả (OLED `0x3C` hiển thị màn hình chờ & cảnh báo "CAMERA BI CHE", ~5,6 FPS - xem [kết quả](../mock_inference_test/results/smoke_2026-11-28.md)); chờ `traffic_sign_model_int8.h` thật từ Sơn.
+Bản build/đo trên bo với model giả ngày 28/11 là kết quả lịch sử (xem [kết quả](../mock_inference_test/results/smoke_2026-11-28.md)); chưa dùng để xác nhận thay đổi logger. Firmware logger hiện tại chưa được build lại trên máy này, cần kiểm tra bằng PlatformIO trước khi nạp.
 
 ## Log để đánh giá demo
 
@@ -118,9 +111,13 @@ Build đã kiểm chứng: **SUCCESS**, RAM 8,9%, Flash ~577 KB / 6 MB. **Đã c
 |---|---|---|
 | `CSV,sensor,...` | lúc khởi động | tên cảm biến camera thật (`OV2640` / `OV3660` / `OV5640`), mã PID |
 | `CSV,i2c,...` | lúc khởi động | cổng I2C và các địa chỉ trả lời - OLED đúng dây sẽ có `0x3C` |
-| `CSV,status,...` | mỗi giây | `t_ms, fps, top, score, brightness, sharpness, blocked, speed_class` |
+| `CSV,status,...` | mỗi giây | `t_ms, fps, top, score, brightness, sharpness, blocked, speed_class, inference_avg_ms, inference_max_ms, roi_avg_ms, roi_max_ms, roi_proposals, roi_invokes` |
 | `CSV,alert,...` | mỗi lần cảnh báo | `t_ms, class, qcvn, score` |
 | `CSV,blocked,...` | khi camera bị che / hết che | `t_ms, state` |
+
+`inference_avg_ms` / `inference_max_ms` đo phần xử lý frame trong task nhận diện (tìm ROI, tiền xử lý, invoke, giải mã và logic lọc); không tính lấy frame camera. `roi_avg_ms` / `roi_max_ms` đo riêng bước tìm ROI, còn số proposal/invoke giúp đánh giá nhánh auto-ROI. `fps` tính cả thời gian lấy frame camera; nếu FPS thấp nhưng inference time thấp, nút thắt nằm ngoài phần suy luận. Chi tiết `CSV,roi` theo từng frame đã được thay bằng bộ đếm/timing tổng hợp mỗi giây để giảm log và tránh nghẽn Serial. Firmware không truyền ảnh xem trước ở chế độ này.
+
+Để so sánh FPS có ý nghĩa, giữ nguyên model, cỡ ảnh, ánh sáng và cảnh thử; ghi mỗi cấu hình vào một file riêng rồi so sánh `fps`, `inference_avg_ms`, `inference_max_ms` và nếu dùng auto-ROI thì cả `roi_avg_ms` / `roi_proposals`.
 
 Khi phát lại video đường phố trước camera (Mục 7.1 file tình huống), đối chiếu thời điểm các dòng `CSV,alert` với các biển có trong video để đếm **báo đúng / bỏ sót / báo nhầm**. Kịch bản kiểm thử bàn, cách đếm tự động bằng `tools/alert_report.py` và cách nạp firmware dự phòng: [`demo_runbook.md`](./demo_runbook.md).
 
