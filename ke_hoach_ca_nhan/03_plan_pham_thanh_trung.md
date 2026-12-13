@@ -2,7 +2,7 @@
 
 - **Vai trò:** Huấn luyện và đánh giá mô hình AI (`03_models_benchmark/`).
 - **Bổ sung 11/12 — Issue #25 B (PR #30 đã merge & review):** Đã chấm lại ROI FP32/INT8 từ CSV dự đoán đã merge tại `1817477` (đã đối chiếu độc lập khớp tuyệt đối `0,00 pp`), và YOLO epoch 17 từ cache inference đã kiểm chứng SHA256. Giữ nguyên checkpoint, ROI argmax và confidence YOLO `0,531`; không train/tune lại. Test sạch: ROI FP32 Top-1 `71,06%`, Macro-F1 `70,55%`; INT8 `68,09% / 66,32%`; YOLO mAP50 `83,07%` trên 6 lớp có mẫu (không đại diện đủ 10 lớp). Chi tiết và 4 kịch bản thời tiết tại [báo cáo mới](../03_models_benchmark/comparison/issue25_clean_weather/README.md). Chênh lệch nhẹ của CSV INT8 so với PR #23 đã được giải thích ở commit `1817477` / PR #26 (`quantize_tensor/lroundf` khớp firmware); script `evaluate_clean_weather.py` đã vá thêm chuyển đổi `BGR→RGB→BGR`, xuất `summary.csv` và chuẩn hóa đường dẫn POSIX sau review.
-- **Thời gian thực hiện:** `08/12/2026` → `16/12/2026` (Bảo vệ Đợt 1).
+- **Thời gian thực hiện:** `08/12/2026` → `23/12/2026` (Bảo vệ ngày 23/12/2026).
 - **Trạng thái hiện tại (cập nhật 11/12):**
   - Đã xong `[T6-PR]` (PR #15), `[T8]` (PR #16), **`[T9]-1` + `[T9]-2` clean (PR #21)** và **PR #30 (`Issue #25 B` tập sạch ROI/YOLO + 4 kịch bản thời tiết YOLO v3)**: hoàn tất ROI Classifier 11 lớp (test full `81,89%` / test sạch `71,06%` Top-1), `YOLOv8n VR-TSD 640×640` (test full `73,69%` / test sạch 6 lớp `83,07%` vs full cùng 6 lớp `90,13%`, và 4 weather v3).
   - **Việc còn lại:** chốt cổng kỹ thuật `12/12` (`[T9]-3`, hỗ trợ bản nhẹ hơn nếu đo bo `[D8]-2` cần; nếu có thời gian chạy lại riêng kịch bản `rain` sau bản vá `BGR→RGB`) và rà cuối bảng số liệu/giới hạn cho Báo cáo & Slide (`[T9]-4`, `14–15/12`).
@@ -31,7 +31,7 @@
 - **Chủ Nhật `13/12`:** Đánh giá tập ảnh `OV3660` độc lập (nếu Khang thu được); tổng hợp confusion matrix & lỗi theo lớp gửi Khang/Duy chọn ảnh demo.
 - **Thứ Hai `14/12`:** Kiểm tra & gửi trọn bộ số liệu AI cuối cùng cho Hôn cập nhật `Báo cáo Đồ án CE340 Nhóm 007.docx` (Bảng 4.1) và Slide 10; rà câu chữ tránh đánh đồng kết quả crop với toàn khung hình.
 - **Thứ Ba `15/12`:** Mở PR cuối các file CSV/Markdown nhẹ lên `main` (tuyệt đối không commit `.pt`/`.keras`/`.zip`), chạy `pytest 03_models_benchmark/tests -q`, tham gia diễn tập.
-- **Thứ Tư `16/12`:** Bảo vệ Đợt 1 (chuẩn bị sẵn giải thích nguyên nhân mAP toàn khung thấp do biển nhỏ `< 13 px`, chiến lược 2 nhánh P1, lý do thử chữ số tốc độ/nền khó và kết quả 11 lớp trên `ce340_roi_cls_v2`).
+- **Thứ Tư `23/12`:** Bảo vệ ngày 23/12/2026 (chuẩn bị sẵn giải thích nguyên nhân mAP toàn khung thấp do biển nhỏ `< 13 px`, chiến lược 2 nhánh P1, lý do thử chữ số tốc độ/nền khó và kết quả 11 lớp trên `ce340_roi_cls_v2`).
 
 ---
 
@@ -70,4 +70,4 @@ python -m pytest 03_models_benchmark/tests -q
 - [x] Chấm lại ROI 11 lớp FP32/INT8 & `YOLOv8n VR-TSD` trên `clean_val.csv` / `clean_test.csv` theo **Issue #25 bước B**; giữ checkpoint/ngưỡng và báo cáo thêm full trên cùng danh sách lớp sạch.
 - [x] Chốt trạng thái `YOLO 640×640`: giữ epoch 17 đối chứng GPU/Edge mạnh; đã chấm lại tập sạch và chạy đủ 4 weather tổng hợp từ test v3, ngưỡng `0,531` giữ nguyên. Không đưa YOLO 640 vào demo ESP32-S3.
 - [ ] Chốt cổng tự định vị `12/12` và hỗ trợ phương án nhẹ hơn nếu firmware cần.
-- [ ] Đẩy PR CSV/báo cáo cuối, `pytest` pass, sẵn sàng bảo vệ `16/12`.
+- [ ] Đẩy PR CSV/báo cáo cuối, `pytest` pass, sẵn sàng bảo vệ `23/12`.

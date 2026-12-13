@@ -1,7 +1,7 @@
 # `[D8]` Tích hợp model `[S8]` lên bo và rào cản phần cứng / phần mềm - 12/12/2026
 
 Người viết: Vũ Văn Duy (`[D8]`). Mục đích: cả nhóm cùng một góc nhìn về **cái gì đã chạy thật trên bo**,
-**cái gì còn chặn**, và **quyết định nào nhóm cần chốt** trước buổi bảo vệ 16/12.
+**cái gì còn chặn**, và **quyết định nào nhóm cần chốt** trước buổi bảo vệ đã đăng ký ngày 23/12/2026.
 Mỗi số ghi rõ là **đo trên bo** hay **ước tính**. Số đo chi tiết: [`mock_inference_test/results/d8_2026-12-12_roi11.md`](mock_inference_test/results/d8_2026-12-12_roi11.md).
 
 ## 1. Hiện trạng tích hợp

@@ -1,15 +1,15 @@
 # Kế hoạch thực hiện Đồ án Tuần 8 (09/12 - 15/12/2026)
 
 Môn: **Trí tuệ nhân tạo cho Hệ thống nhúng (CE340.G12.LT.TTNT)** - **Nhóm 007**  
-Mục tiêu tuần: tự chốt phạm vi thực tế 10 lớp + demo ROI 11 lớp INT8 ngay từ tối 08/12 (không chờ xác nhận giảng viên; ghi dự kiến 12 lớp và đưa R.301a, W.209 vào hướng phát triển), dự buổi hướng dẫn cách trình bày báo cáo & slide ngày 09/12 để căn chỉnh định dạng và đăng ký đợt bảo vệ (16/12, 23/12 hoặc 30/12), hoàn thiện tích hợp phần cứng và đóng gói báo cáo/slide/mã nguồn.
+Mục tiêu tuần: tự chốt phạm vi thực tế 10 lớp + demo ROI 11 lớp INT8 ngay từ tối 08/12 (không chờ xác nhận giảng viên; ghi dự kiến 12 lớp và đưa R.301a, W.209 vào hướng phát triển), dự buổi hướng dẫn cách trình bày báo cáo & slide ngày 09/12 để căn chỉnh định dạng và đăng ký đợt bảo vệ (23/12/2026 đã đăng ký), hoàn thiện tích hợp phần cứng và đóng gói báo cáo/slide/mã nguồn.
 
 Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20cương%20chi%20tiết%20Đồ%20án%20CE340.md) | [Kế hoạch thực hiện Tuần 7.md](./Kế%20hoạch%20thực%20hiện%20Tuần%207.md) | [Kế hoạch cá nhân từng thành viên](./ke_hoach_ca_nhan/README.md) | [README.md](./README.md) | [bang_truy_vet_so_lieu.md](./06_reports_slides/bang_truy_vet_so_lieu.md) | [roi_classifier_report.md](./03_models_benchmark/roi_classifier/roi_classifier_report.md) | [roi_int8_validation_report.md](./04_tinyml_optimization/roi_int8_validation_report.md) | [roi_localization_plan.md](./05_firmware_esp32s3/traffic_sign_alert/roi_localization_plan.md)
 
-## Cập nhật tiến độ đến 12/12/2026 (~78% Tuần 8)
+## Cập nhật tiến độ đến 13/12/2026 (mốc ~78% ghi nhận ngày 12/12; chưa tính lại)
 
-> Mốc đối chiếu: nhánh `main` sau khi hợp nhất **PR #20–#24, #26, #27, PR #29 & PR #30**, đẩy commit `1817477` (4 tệp CSV dự đoán từng crop FP32/INT8), đóng **Issue #19**, hoàn tất **Issue #25 bước B** ([`issue25_clean_weather/README.md`](./03_models_benchmark/comparison/issue25_clean_weather/README.md), [`issue25_roi_clean_split_check.md`](./06_reports_slides/issue25_roi_clean_split_check.md)), và hoàn tất **`[K5]-3`** ([`k5_3_phan_tich_loi_roi.md`](./01_dataset/k5_3_phan_tich_loi_roi.md), [`k5_3_bo_mau_demo_ban_test.md`](./01_dataset/k5_3_bo_mau_demo_ban_test.md)).
+> Mốc đối chiếu: `main` đã hợp nhất **PR #20–#24, #26, #27, #29, #30 và #32**; PR #32 bổ sung tối ưu FPS/giảm nhòe cho firmware, sửa ngưỡng xác nhận theo số khung có Invoke thật và thay viewer bằng logger USB. Ngày 12/12, ROI 11 lớp INT8 đã được nạp và chạy thật trên ESP32-S3: `301,7 ms/khung`, `3,3 FPS`, Arena `396,6 KB` ở PSRAM, soak 30 phút `0 lỗi/không reset/178 mốc`, nhưng chưa đạt latency/FPS và chưa đo dòng điện. Ngày 13/12 chưa có build/log xác nhận mới sau PR #32. Các mốc dữ liệu gồm commit `1817477` (4 tệp CSV dự đoán từng crop FP32/INT8), đóng **Issue #19**, hoàn tất **Issue #25 bước B** ([`issue25_clean_weather/README.md`](./03_models_benchmark/comparison/issue25_clean_weather/README.md), [`issue25_roi_clean_split_check.md`](./06_reports_slides/issue25_roi_clean_split_check.md)), và hoàn tất **`[K5]-3`** ([`k5_3_phan_tich_loi_roi.md`](./01_dataset/k5_3_phan_tich_loi_roi.md), [`k5_3_bo_mau_demo_ban_test.md`](./01_dataset/k5_3_bo_mau_demo_ban_test.md)). Tỷ lệ ~78% là mốc 12/12, chưa được tính lại sau các thay đổi mới.
 
-| Hạng mục / Mã CV | Phụ trách | Trạng thái (`12/12/2026`) | Bằng chứng / Ghi chú |
+| Hạng mục / Mã CV | Phụ trách | Trạng thái (`13/12/2026`) | Bằng chứng / Ghi chú |
 | :--- | :---: | :--- | :--- |
 | **`[T9]-1` ROI Classifier 11 lớp FP32** | Phạm Thành Trung | **Hoàn thành** (PR #21, PR #30 đã merge) | `MobileNetV2 α=0,50, 128×128` trên `ce340_roi_cls_v2`: full val `88,04%` / test `81,89%` Top-1 (`77,37%` F1); test sạch `235` crop `7` lớp đạt **`71,06%` Top-1 / `70,55%` F1** (`-7,48 pp` vs full cùng 7 lớp). Đã bàn giao `ROI_MobileNetV2_11classes_v2.zip` (`165/165` SHA-256). |
 | **`[T9]-2` `YOLOv8n VR-TSD 640×640`** | Phạm Thành Trung | **Hoàn thành (clean + tập sạch + 4 weather)** (PR #21, PR #30 đã merge) | Full 10 lớp: Val `71,13%` / Test **`73,69%`** (`conf=0,531`). Test sạch `149` ảnh (`6` lớp): **`83,07%`** vs full cùng 6 lớp `90,13%` (`-7,06 pp`, không đại diện đủ 10 lớp). 4 weather test v3: Rain `45,68%`*, Blur `36,54%`, Occl `43,54%`, Night `57,13%` (*bản vá `BGR→RGB` đã thêm sau review). Giữ làm đối chứng GPU/Edge mạnh. |
@@ -20,7 +20,7 @@ Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20
 | **Issue #25 Rò rỉ cảnh `vn_dashcam` & `roboflow_vn` (A + B)** | Khang → Trung → Hôn | **Hoàn thành A + B & đồng bộ hồ sơ** (PR #29 & PR #30 đã merge `11/12`) | Phần **A** (ghi giới hạn) đã cập nhật theo PR #29. Phần **B**: Khang merge `clean_val.csv`/`clean_test.csv` (**PR #29**, `32%` val / `46%` test sạch); Trung hoàn tất chấm lại ROI FP32/INT8 + `YOLOv8n VR-TSD 640` (**PR #30**, khớp `0,00 pp` với đối chiếu ROI `[H11]`); đã đồng bộ đầy đủ vào Báo cáo Word & Slide 10. Phần **C** (Dataset v4) đưa vào Hướng phát triển. |
 | **`[K5]-3` Phân tích lỗi ROI theo chuỗi & Bộ mẫu demo bàn test** | Nguyễn Duy Khang | **Hoàn thành** (PR #26 đã merge `12/12`) | Kiểm chứng đủ `H1–H5` (H1, H3 đúng; H4 đúng 1 nửa — che khuất gây lỗi, mờ không lỗi; H2 loại được lẫn biển 60; H5 sai); crop biển test sạch vs trùng: FP32 `62,0%` vs `88,4%`, INT8 `57,3%` vs `80,5%`; điểm yếu tập trung ở `toc_do_50` (`4/35`) và `P.104` đứng riêng (`9/24`). Chốt `63` crop sạch (`27` dễ + `24` khó + `12` nền) bàn giao Duy (`[D8]-3`), kèm hướng dẫn tách chấm `CSV,status` vs `CSV,alert`. |
 | **`[H11]` Truy vết, Báo cáo, Slide & Kịch bản demo** | Trần Hoàng Hôn | **Hoàn thành đợt 3 (`11–12/12`)** | Đã cập nhật `bang_truy_vet_so_lieu.md` đến PR #30, sinh & chèn thêm 2 biểu đồ Tuần 8 (`Hình 4.3` ROI đầy đủ vs sạch, `Hình 4.4` YOLO 4 thời tiết) vào Báo cáo Word kèm tự cập nhật Mục lục/Danh mục hình-bảng (`Hình 4.5` Pareto, `Hình 4.6` Pipeline ESP32-S3), nhúng đủ **Speaker Notes (`15/15` slide)**, lập dự thảo Cổng kỹ thuật `12/12` trong `kich_ban_demo_va_thuyet_trinh.md` và chạy xanh cả 4 bộ unit test Python (`105 passed, 1 skipped`); còn chờ `[D8]-2`, ghi chú buổi `09/12` + lịch bảo vệ và video/ảnh demo `[H12]`. |
-| **`[D8]` Đo bo thật ROI INT8, `mA`, soak 30p & video** | Vũ Văn Duy | **Đường găng số 1 — cần đẩy nhanh `11–13/12`** | Đã gỡ chặn từ `[S8]` (PR #23): cần đo bù `mA` cho SSD (`[D6]`), nạp đo bo thật ROI 11 lớp INT8 (`Arena`, `Invoke`, `FPS`, `mA`, soak 30 phút), kiểm thử `traffic_sign_alert` (`CSV,alert`) và quay video demo 1–2 phút (`13–14/12`). |
+| **`[D8]` Đo bo thật ROI INT8, `mA`, soak 30p & video** | Vũ Văn Duy | **Đã có kết quả bo cục bộ; cổng kỹ thuật ROI 128×128 chưa đạt, còn găng mA/CI/log cuối** | Ngày 12/12 đã nạp model `[S8]` thật trên ESP32-S3: `301,7 ms/khung`, `3,3 FPS`, Arena pipeline `396,6 KB` ở PSRAM, soak `1800 s / 178 mốc / 0 lỗi / 1 boot`, PSRAM `7469 KB` đầu-cuối. Kết quả chưa đạt latency/FPS mục tiêu và chưa đo `mA`. PR #32 ngày 13/12 đã sửa policy, tối ưu nhòe và logger; cần build/nạp lại, chạy soak đủ 180 mốc, kiểm thử `CSV,alert`, chụp ảnh setup và quay demo 1–2 phút. |
 
 ## 1. Điểm xuất phát (mốc 08/12) và nguyên tắc tuần 8
 
@@ -36,7 +36,7 @@ Tài liệu liên quan: [Đề cương chi tiết Đồ án CE340.md](./Đề%20
 
 | Mã | Mục tiêu | Đầu ra | Tiêu chí nghiệm thu |
 | :--- | :--- | :--- | :--- |
-| `[H11]` | Tự chốt phạm vi nội bộ (10 lớp + ROI 11 lớp INT8), theo dõi format buổi 09/12, điều phối và kiểm tra chéo | Checklist phạm vi demo và phân công cá nhân; đăng ký lịch báo cáo (16/12, 23/12 hoặc 30/12); nhánh `main` ổn định | Mỗi yêu cầu có người phụ trách, thời hạn và minh chứng; không ghi việc chưa đo thành kết quả đạt |
+| `[H11]` | Tự chốt phạm vi nội bộ (10 lớp + ROI 11 lớp INT8), theo dõi format buổi 09/12, điều phối và kiểm tra chéo | Checklist phạm vi demo và phân công cá nhân; đăng ký lịch báo cáo (23/12/2026 đã đăng ký); nhánh `main` ổn định | Mỗi yêu cầu có người phụ trách, thời hạn và minh chứng; không ghi việc chưa đo thành kết quả đạt |
 | `[S8]` | Hoàn tất đường lượng tử hóa model được chọn | `.tflite`, header C/C++ và metadata; báo cáo sai lệch FP32/INT8 | Batch 1, shape/chuẩn hóa/lớp đúng; ghi kích thước, toán tử và sai lệch trên cùng tập validation; xác nhận runtime thực tế |
 | `[D8]` | Chạy luồng demo có thể tái lập trên ESP32-S3-CAM | Firmware, log benchmark, ảnh/video kiểm thử và cấu hình nguồn/phần cứng | Build/test đạt; model nạp và suy luận không lỗi; log FPS/latency/arena/RAM/dòng điện. Chạy soak 30 phút nếu cấu hình model ổn định; nêu rõ thiết bị và điều kiện đo |
 | `[T9][K5]` | Đánh giá giới hạn tự định vị và dữ liệu camera | Kết quả thử detector/ROI hoặc tập ảnh camera độc lập đã gán nhãn | Không dùng test để train/chọn ngưỡng; báo cáo rõ số ảnh, split và recall. Chỉ đưa detector vào demo khi qua cổng khả thi ở mục 5 |
@@ -50,7 +50,7 @@ Các mốc dưới đây là kế hoạch triển khai tự chốt của nhóm t
 
 | Thời hạn | Mã việc | Công việc chi tiết | Bàn giao và tiêu chí hoàn thành |
 | :--- | :--- | :--- | :--- |
-| 08–09/12 | `[H11]` | Tự chốt phạm vi nội bộ (thực tế 10 lớp, nhánh demo ROI 11 lớp, ưu tiên P0 không chờ hỏi thầy); dự buổi 09/12 nghe hướng dẫn cách trình bày báo cáo/slide và điền link đăng ký ngày báo cáo (16/12, 23/12 hoặc 30/12) | Checklist cá nhân có người phụ trách, trạng thái chờ và bằng chứng cần nộp; cả nhóm xác nhận ngày đăng ký bảo vệ |
+| 08–09/12 | `[H11]` | Tự chốt phạm vi nội bộ (thực tế 10 lớp, nhánh demo ROI 11 lớp, ưu tiên P0 không chờ hỏi thầy); dự buổi 09/12 nghe hướng dẫn cách trình bày báo cáo/slide và điền link đăng ký ngày báo cáo (23/12/2026 đã đăng ký) | Checklist cá nhân có người phụ trách, trạng thái chờ và bằng chứng cần nộp; cả nhóm xác nhận ngày đăng ký bảo vệ |
 | 10/12 | `[H11]` | Cập nhật bảng truy vết số liệu: tên chỉ số, tập đánh giá, model/checkpoint, tệp nguồn, ngày đo và người cung cấp; đôn đốc hoàn tất các mục thiếu tuần 7 | `06_reports_slides/bang_truy_vet_so_lieu.md` đầy đủ nguồn AI/TinyML/firmware; số liệu thiếu nguồn được đánh dấu chưa xác minh |
 | 11–12/12 | `[H12]` | Chỉnh khung Báo cáo đồ án theo hướng dẫn trình bày 09/12 (ghi dự kiến 12 lớp, thực tế 10 lớp và đưa R.301a, W.209 vào hướng phát triển); đồng bộ kết quả, giới hạn tự định vị và đo bo với artefact thực tế | Bản báo cáo ứng viên không còn placeholder cũ; số liệu và kết luận khớp báo cáo chuyên môn, phân biệt rõ kết quả crop và toàn pipeline |
 | 13–14/12 | `[H12]` | Hoàn thiện slide, lời trình bày và video demo 1–2 phút cùng nhóm; rà chính tả, hình/bảng, trích dẫn và nội dung có thể chứng minh | Slide có luồng bài toán → phương pháp → kết quả → giới hạn; video thể hiện đúng cấu hình demo đã khóa |
@@ -111,13 +111,13 @@ Các mốc dưới đây là kế hoạch triển khai tự chốt của nhóm t
 
 | Ngày | Công việc và mốc kiểm tra |
 | :--- | :--- |
-| Thứ Tư (09/12) | Cả nhóm dự buổi học cách trình bày báo cáo & slide và nhận link đăng ký đợt bảo vệ (`16/12`, `23/12`, `30/12`); `[K5]-1` đóng Issue #19; `[T9]-1` khởi chạy train ROI 11 lớp v2; `[S5]`/`[S6]` sửa JSON và chạy Pruning SSD; `[D8]-1` chuẩn bị USB tester & build sạch baseline. |
+| Thứ Tư (09/12) | Cả nhóm dự buổi học cách trình bày báo cáo & slide và nhận link đăng ký đợt bảo vệ (`23/12`, `23/12`, `30/12`); `[K5]-1` đóng Issue #19; `[T9]-1` khởi chạy train ROI 11 lớp v2; `[S5]`/`[S6]` sửa JSON và chạy Pruning SSD; `[D8]-1` chuẩn bị USB tester & build sạch baseline. |
 | Thứ Năm (10/12) | `[S8][D8]` xác minh trạng thái classifier INT8 và chạy smoke test trên bo. Nếu chưa có model chạy được, ưu tiên hoàn tất một cấu hình nhỏ, ghi log lỗi/phụ thuộc và báo nhóm ngay; `[T9]` xác định lựa chọn định vị khả thi. |
 | Thứ Sáu (11/12) | `[D8]` tích hợp camera, classifier và OLED/LED/buzzer trên bàn; `[K5]` chuẩn bị tập kiểm tra camera có nhãn (nếu thu); `[T9]` đánh giá detector/định vị trên validation (tùy chọn). |
 | Thứ Bảy (12/12) | Cổng quyết định định vị: kiểm tra recall/độ trễ/tài nguyên và khả năng tích hợp thực tế. Chỉ giữ detector cho demo nếu có bằng chứng validation và runtime; nếu không, khóa demo ở phạm vi phân loại crop/khung hình kiểm soát và nêu giới hạn rõ ràng. |
 | Chủ Nhật (13/12) | `[D8]` chạy test tích hợp và soak 30 phút với cấu hình ổn định; chụp log dòng điện, RAM/PSRAM, arena, FPS và latency. `[H12]` hoàn thiện nội dung kết quả, giới hạn và phụ lục tái lập. |
 | Thứ Hai (14/12) | Cả nhóm chạy diễn tập demo, kiểm tra dây/nguồn/camera/ngoại vi và khôi phục cấu hình; hoàn tất video 1–2 phút, slide và rà trích dẫn/số liệu báo cáo. |
-| Thứ Ba (15/12) | Đóng băng nội dung và mã nguồn sau review; build/test trên bản sạch, xuất Word/PDF và slide; sao lưu weights/log theo quy định; lập phương án dự phòng cho ngày bảo vệ 16/12. |
+| Thứ Ba (15/12) | Đóng băng nội dung và mã nguồn sau review; build/test trên bản sạch, xuất Word/PDF và slide; sao lưu weights/log theo quy định; lập phương án dự phòng cho ngày bảo vệ 23/12. |
 
 ## 5. Cổng quyết định phạm vi demo và phương án dự phòng
 
@@ -129,11 +129,11 @@ Các mốc dưới đây là kế hoạch triển khai tự chốt của nhóm t
 
 ## 6. Danh mục kiểm tra trước khi phát hành
 
-- [ ] Yêu cầu trình bày từ buổi 09/12 và lịch đăng ký bảo vệ (`16/12`, `23/12` hoặc `30/12`) được cập nhật vào kế hoạch của nhóm.
+- [x] Lịch bảo vệ đã đăng ký: ngày `23/12/2026`; yêu cầu trình bày và ghi chú buổi 09/12 đã được ghi nhận trong hồ sơ nhóm.
 - [x] Model được chọn (`ROI Classifier 11 lớp` FP32 & Full INT8) có file nguồn, checksum (`165/165` SHA-256), preprocessing `[-1, 1]`, class order (`11` lớp), shape `[1, 128, 128, 3] → [1, 11]` và metadata lưu cùng nhau (PR #21, PR #23).
 - [ ] Kết quả FP32/INT8 và số đo bo được tách riêng, có cấu hình và ngày đo *(đã hoàn tất FP32/INT8 host ở PR #21/#23, tập sạch ROI/YOLO + 4 weather YOLO ở PR #29/#30 và SSD bo thật `[D6]`; còn chờ số đo bo ROI 11 lớp INT8 `[D8]-2`)*.
-- [ ] Firmware build sạch; unit/host tests hiện có chạy đạt; có log trên bo cho chức năng được trình diễn *(cả 4 bộ unit test Python `01–04` đã chạy xanh `105 passed, 1 skipped` ngày `12/12`; chờ log bo thật ROI 11 lớp INT8 `[D8]-2` và `CSV,alert`)*.
+- [x] Unit tests Python hiện đạt `137 passed`; firmware mô phỏng Wokwi đã build thành công bằng ESP-IDF 5.3.1/PlatformIO sau PR #32 *(chờ tiếp log nạp bo thật ROI 11 lớp INT8 `[D8]-2` và `CSV,alert`; build bo thật chưa thể thay bằng build mô phỏng)*.
 - [ ] Soak test, dòng điện, FPS, latency, RAM/PSRAM và Tensor Arena chỉ được đánh dấu hoàn tất khi có log tương ứng *(SSD `[D6]` thiếu `mA`; ROI 11 lớp INT8 chờ `[D8]-2`)*.
 - [ ] Demo phân biệt rõ phân loại crop với định vị biển toàn khung; có phương án dự phòng đã diễn tập *(đã soạn `06_reports_slides/kich_ban_demo_va_thuyet_trinh.md`)*.
-- [ ] Báo cáo Word/PDF, slide, video, README và mã nguồn đồng bộ cùng số liệu; các lớp thiếu mẫu và kết quả chưa đạt được nêu minh bạch *(đã đồng bộ Word/Slide/truy vết đến PR #20–#24, #27, #29, #30; chỉ còn chờ `[D8]-2` và video demo)*.
+- [ ] Báo cáo Word/PDF, slide, video, README và mã nguồn đồng bộ cùng số liệu; các lớp thiếu mẫu và kết quả chưa đạt được nêu minh bạch *(đã đồng bộ Word/Slide/truy vết đến PR #20–#24, #27, #29, #30; đã ghi kết quả bo ROI 12/12; PR #32 cập nhật firmware/logger và cần log xác nhận sau merge, quay ảnh/video demo và chốt số liệu cuối)*.
 - [ ] Bản phát hành được review bởi ít nhất một thành viên khác; lưu một bản sao dự phòng của mã nguồn và artefact nặng ngoài Git.

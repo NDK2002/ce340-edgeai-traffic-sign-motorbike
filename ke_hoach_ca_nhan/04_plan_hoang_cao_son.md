@@ -1,7 +1,7 @@
 # Kế hoạch công việc còn lại — Hoàng Cao Sơn (`25730061`)
 
 - **Vai trò:** Tối ưu hóa TinyML (`04_tinyml_optimization/`: PTQ Full INT8, Structured Pruning 20%–40% và phân tích Pareto).
-- **Thời gian thực hiện:** `08/12/2026` → `16/12/2026` (Bảo vệ Đợt 1).
+- **Thời gian thực hiện:** `08/12/2026` → `23/12/2026` (Bảo vệ ngày 23/12/2026).
 - **Trạng thái hiện tại (cập nhật 11/12):**
   - Đã hoàn tất và merge đủ 3 PR Tuần 8 lên `main`: **`[S5]` (PR #20)** đồng bộ `tflm_device_verified: true` cho SSD INT8 theo `[D6]`; **`[S6]` (PR #22)** hoàn thành khảo sát Structured Pruning 20%–40% và Pareto trên `mobilenetv2_ssd.keras` thật; **`[S8]` (PR #23)** nén Full INT8 cho ROI Classifier 11 lớp (`0,99 MB`, giảm `70,07%` vs `.keras`, `6/6` ops ESP-NN, val Top-1 `86,40%`, test `77,57%`) kèm đánh giá khả thi YOLOv8n VR-TSD.
   - **Cập nhật `11/12`:** Hôn đã xuất sẵn `roi_classifier_int8_predictions_val/test.csv` (commit `1817477`), Khang đã merge **PR #29** (`clean_val.csv`/`clean_test.csv`) và **PR #30** (Trung) đã xác nhận khớp tuyệt đối (`0,00 pp`) số tập sạch ROI INT8 với đối chiếu của `[H11]` (`68,09%` Top-1 / `66,32%` F1 trên test sạch `235` crop); nguyên nhân chênh nhẹ giữa CSV `1817477` (`quantize_tensor/lroundf` khớp firmware) và báo cáo `PIL` PR #23 đã được làm rõ ở PR #26.
@@ -32,7 +32,7 @@
 - **Chủ Nhật `13/12`:** Nhận số đo thật từ Duy (`Arena`, `Latency`, `FPS`, `mA` của SSD & ROI Classifier INT8) → cập nhật `tradeoff_results.csv` và xuất lại `pareto_tradeoff.png` + `pareto_summary.json` bản cuối.
 - **Thứ Hai `14/12`:** Hoàn thiện `04_tinyml_optimization/quantization_tradeoff_report.md`, mở PR đồng bộ lên `main` (chỉ đưa `.json`, `.md`, `.png`, `.csv`; giữ `.tflite` lớn nếu nặng hoặc theo quy ước repo), gửi Hôn số liệu điền Bảng 4.2 Báo cáo & Slide 11.
 - **Thứ Ba `15/12`:** Chạy `pytest 04_tinyml_optimization/tests -v`, kiểm tra lại SHA256 của file `.h` đang nằm trong firmware khớp bản đo cuối của Duy, diễn tập bảo vệ.
-- **Thứ Tư `16/12`:** Bảo vệ Đợt 1 (chuẩn bị sẵn giải thích vì sao Unstructured Pruning không tăng tốc trên SIMD `ESP-NN`, cơ chế PTQ Full INT8 `scale/zero_point` và đánh đổi Size – Accuracy – Latency – `mA`).
+- **Thứ Tư `23/12`:** Bảo vệ ngày 23/12/2026 (chuẩn bị sẵn giải thích vì sao Unstructured Pruning không tăng tốc trên SIMD `ESP-NN`, cơ chế PTQ Full INT8 `scale/zero_point` và đánh đổi Size – Accuracy – Latency – `mA`).
 
 ---
 

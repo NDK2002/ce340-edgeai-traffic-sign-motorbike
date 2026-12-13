@@ -1,4 +1,4 @@
-# Kế hoạch công việc còn lại theo từng thành viên (08/12 – 16/12/2026)
+# Kế hoạch công việc còn lại theo từng thành viên (08/12 – 23/12/2026)
 
 - **Đề tài:** Hệ thống nhận diện biển báo giao thông đường bộ Việt Nam cho xe máy trong điều kiện thời tiết phức tạp dựa trên Edge AI & TinyML (`CE340.G12.LT.TTNT` — Nhóm 007)
 - **Mốc lập kế hoạch:** Chiều `08/12/2026` (cuối Tuần 7, sau PR #15–#18); **cập nhật tiến độ ngày `11/12/2026`** (sau khi merge PR #20–#24, #27, **PR #29**, **PR #30** & đẩy commit `1817477`):
@@ -6,12 +6,12 @@
   - **Đường găng tiếp theo (`11–15/12`):** (1) **Duy** nạp đo bo thật ROI 11 lớp INT8 + `mA` + soak 30 phút (`[D8]-2`); (2) **Khang** hoàn thiện & bỏ Draft **PR #26** (`[K5]-3`, đã có 4 CSV dự đoán); (3) **Sơn** phối hợp Duy hoàn thiện Pareto cuối sau `[D8]-2`; (4) **Hôn** cập nhật số đo bo thật `[D8]-2`, điền ghi chú buổi `09/12` + lịch bảo vệ, ghép ảnh/video demo và đóng băng hồ sơ `[H12]`.
 - **Các mốc cứng toàn nhóm:**
   - **23h59 ngày 08/12/2026:** Nộp `Báo cáo Tuần 7 CE340.pdf` và **tự chốt phạm vi nội bộ ngay** (không chờ hỏi thầy: thực tế chạy **10 lớp**, nhánh demo chính **ROI Classifier 11 lớp INT8**, lấy log bo + `CSV,alert` làm bằng chứng; báo/cập nhật lại Đề cương nếu cần)
-  - **09/12/2026:** Tham dự buổi học về **cách trình bày báo cáo & slide** cùng ThS. Phan Đình Duy, lấy form đăng ký đợt báo cáo (`16/12`, `23/12`, `30/12`)
+  - **09/12/2026:** Tham dự buổi học về **cách trình bày báo cáo & slide** cùng ThS. Phan Đình Duy; đã đăng ký bảo vệ ngày `23/12/2026`
   - **10/12/2026:** Khóa model ROI Classifier 11 lớp FP32 (`[T9]-1`) và đóng Issue #19 (`[K5]-1`)
   - **12/12/2026 (Cổng kỹ thuật):** Giao ROI Classifier 11 lớp INT8 (`[S8]`) + tự chốt khóa demo trên bàn test hay bật tự định vị nếu đạt trên bo
   - **13–14/12/2026:** Đo xong bo thật (`FPS`, `latency`, `Arena`, `RAM`, `mA`, soak 30 phút), quay video demo 1–2 phút và chốt toàn bộ bảng số liệu
   - **15/12/2026:** Đóng băng Báo cáo đồ án (Word/PDF), 15 Slide, mã nguồn sạch và bản backup ngoài Git
-  - **16/12/2026 (hoặc 23/12, 30/12 theo đăng ký):** Bảo vệ & demo trực tiếp Đợt 1 (Tuần 9)
+  - **23/12/2026:** Bảo vệ & demo trực tiếp theo lịch đã đăng ký (Tuần 9)
 
 ## Ai có thể làm NGAY từ 11/12 mà KHÔNG cần chờ ai?
 

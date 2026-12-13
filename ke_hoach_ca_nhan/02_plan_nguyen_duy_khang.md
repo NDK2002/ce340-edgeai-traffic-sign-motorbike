@@ -1,7 +1,7 @@
 # Kế hoạch công việc còn lại — Nguyễn Duy Khang (`26410055`)
 
 - **Vai trò:** Dữ liệu (`01_dataset/`) và tăng cường ảnh thời tiết (`02_augmentation/`).
-- **Thời gian thực hiện:** `08/12/2026` → `16/12/2026` (Bảo vệ Đợt 1).
+- **Thời gian thực hiện:** `08/12/2026` → `23/12/2026` (Bảo vệ ngày 23/12/2026).
 - **Trạng thái hiện tại (cập nhật 12/12):**
   - Đã hoàn thành và merge lên `main`: `[K3]` (PR #14 `weather_test_analysis.md`), `[K4]` (PR #13), PR #18 chốt **10 lớp biển** (Dataset v3 `3.275` ảnh / `4.177` biển; ROI Crop v2 `5.977` crop 11 lớp), **`[K5]-1` (PR #24, đóng Issue #19)**: xác minh lớp 4 gồm `84` `P.104` + `465` biển ghép (`P.111`, không có `P.111a` đơn), **Issue #25 bước B phần dữ liệu (PR #29, merge `11/12`)**: rà mắt toàn bộ `107` nhóm cảnh val/test xuất `clean_val.csv` / `clean_test.csv` (`32%` ảnh val / `46%` ảnh test sạch), và **`[K5]-3` (PR #26, merge `12/12`)**: kiểm chứng `H1–H5` trên 4 CSV dự đoán FP32/INT8 (`62,0%` vs `88,4%` trên crop biển test sạch vs trùng), chốt bộ mẫu demo bàn test `63` crop sạch (`27` dễ + `24` khó + `12` nền) cho Duy (`[D8]-3`) kèm bộ unit test `01_dataset/tests` xanh 100%.
   - **Việc còn lại (`12–15/12`):** rà khớp phần Dữ liệu, kiểm chứng `H1–H5` & Giới hạn trong Báo cáo Word / Slide 9 cùng Hôn (`[K5]-4`, `14–15/12`) và hỗ trợ diễn tập demo.
@@ -31,7 +31,7 @@
 - **Chủ Nhật `13/12`:** Phối hợp Trung phân tích lỗi theo lớp của ROI Classifier 11 lớp mới; lập danh sách mẫu biển chuẩn + ca khó đưa vào bộ test bàn của Duy.
 - **Thứ Hai `14/12`:** Viết/rà phần nội dung Dữ liệu & Tăng cường thời tiết trong `Báo cáo Đồ án CE340 Nhóm 007.docx` và Slide 9; hỗ trợ nhóm diễn tập demo.
 - **Thứ Ba `15/12`:** Chạy `pytest` sạch cho `01_dataset` và `02_augmentation`, kiểm tra lại quy ước `.gitignore` (không commit ảnh nặng vào Git), backup dữ liệu trên Drive.
-- **Thứ Tư `16/12`:** Tham gia bảo vệ Đợt 1 (chuẩn bị sẵn câu trả lời Q&A về quy tắc chia chống rò rỉ theo cụm cảnh, lý do loại `R.301a`/`W.209`, cách xử lý `P.104`/`P.111` và tăng cường 4 kịch bản thời tiết).
+- **Thứ Tư `23/12`:** Tham gia bảo vệ ngày 23/12/2026 (chuẩn bị sẵn câu trả lời Q&A về quy tắc chia chống rò rỉ theo cụm cảnh, lý do loại `R.301a`/`W.209`, cách xử lý `P.104`/`P.111` và tăng cường 4 kịch bản thời tiết).
 
 ---
 
