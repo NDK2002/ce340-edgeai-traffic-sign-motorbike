@@ -85,4 +85,52 @@ class BlockedDetector {
   uint32_t good_since_ = kNone;
 };
 
+// Bỏ qua khung bị nhòe đột ngột (xe xóc, rung) để không tốn một lần Invoke cho ảnh xấu.
+// Không dùng ngưỡng tuyệt đối: độ nét bình thường thay đổi theo cảnh (bàn trong nhà ~7-11, đường phố cao hơn).
+// Thay vào đó so với trung bình trượt (EMA) của các khung gần đây: tụt dưới drop_ratio × EMA thì bỏ.
+// Ảnh mờ đều (lens sai nét) không bị bỏ - lỗi đó phải sửa ở phần cứng (vặn lens).
+// Không bao giờ bỏ quá max_consecutive_skips khung liền nhau, để nhận diện không bị "đói".
+struct BlurGateConfig {
+  float drop_ratio = 0.6f;
+  float ema_alpha = 0.1f;
+  int warmup_frames = 10;
+  int max_consecutive_skips = 2;
+};
+
+class BlurGate {
+ public:
+  explicit BlurGate(const BlurGateConfig &cfg = BlurGateConfig()) : cfg_(cfg) {}
+
+  // true = nên bỏ qua khung này (không Invoke).
+  bool should_skip(float sharpness) {
+    const bool dropped = seen_ >= cfg_.warmup_frames && sharpness < cfg_.drop_ratio * ema_;
+    if (dropped && consecutive_ < cfg_.max_consecutive_skips) {
+      ++consecutive_;
+      return true;  // không đưa khung nhòe vào EMA
+    }
+    consecutive_ = 0;
+    if (dropped) {
+      ema_ = sharpness;  // nhòe kéo dài = cảnh đã đổi (vào bóng râm, trời tối) → lấy mức mới ngay
+    } else {
+      ema_ = seen_ == 0 ? sharpness : ema_ + cfg_.ema_alpha * (sharpness - ema_);
+    }
+    if (seen_ < cfg_.warmup_frames) ++seen_;
+    return false;
+  }
+
+  void reset() {
+    ema_ = 0;
+    seen_ = 0;
+    consecutive_ = 0;
+  }
+
+  float ema() const { return ema_; }
+
+ private:
+  BlurGateConfig cfg_;
+  float ema_ = 0;
+  int seen_ = 0;
+  int consecutive_ = 0;
+};
+
 }  // namespace ce340

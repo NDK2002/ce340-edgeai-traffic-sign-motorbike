@@ -17,6 +17,10 @@ CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
 CONFIG_ESP32S3_DATA_CACHE_64KB=y
 CONFIG_ESP32S3_DATA_CACHE_LINE_64B=y
 
+# Build tối ưu tốc độ (-O2). Không đặt thì ESP-IDF build mức debug (-Og) → tiền xử lý, giải mã,
+# các op TFLM không có kernel ESP-NN đều chậm hơn. Đổi file này phải build sạch (-t clean) mới có tác dụng.
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
 # Stack task chính đủ cho interpreter
 CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
 # Dùng UART console custom để baud được cấu hình tường minh; UART0 = GPIO43/44 như mặc định.

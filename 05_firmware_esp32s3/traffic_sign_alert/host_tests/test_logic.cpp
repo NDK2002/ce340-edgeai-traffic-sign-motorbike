@@ -129,8 +129,57 @@ static void test_blocked_hysteresis() {
   CHECK(!d.update(bad, 4000));   // 1 khung xấu lẻ không báo
 }
 
+static void test_confirm_frames_for_fps() {
+  CHECK(confirm_frames_for_fps(0.0f) == 3);  // chưa đo → giữ mặc định
+  CHECK(confirm_frames_for_fps(2.5f) == 2);
+  CHECK(confirm_frames_for_fps(3.9f) == 2);
+  CHECK(confirm_frames_for_fps(4.0f) == 3);
+  CHECK(confirm_frames_for_fps(8.0f) == 3);
+}
+
+static void test_set_confirm_frames() {
+  AlertPolicy p;
+  p.set_confirm_frames(2);
+  CHECK(p.confirm_frames() == 2);
+  CHECK(p.update(3, 0.9f, 0) == -1);
+  CHECK(p.update(3, 0.9f, 400) == 3);  // khung thứ 2 → báo
+  p.set_confirm_frames(0);
+  CHECK(p.confirm_frames() == 1);       // không cho về 0 / âm
+}
+
+static void test_blur_gate_skips_sudden_drop() {
+  BlurGate g;
+  for (int i = 0; i < 10; ++i) CHECK(!g.should_skip(20.0f));  // khởi động
+  CHECK(g.should_skip(8.0f));    // tụt dưới 60% → bỏ
+  CHECK(!g.should_skip(19.0f));  // khung nét lại → dùng
+  CHECK(!g.should_skip(13.0f));  // giảm nhẹ (65%) → vẫn dùng
+}
+
+static void test_blur_gate_never_skips_before_warmup() {
+  BlurGate g;
+  CHECK(!g.should_skip(20.0f));
+  CHECK(!g.should_skip(2.0f));  // mới 1 khung, chưa đủ dữ liệu so sánh
+}
+
+static void test_blur_gate_caps_consecutive_and_adapts() {
+  BlurGate g;
+  for (int i = 0; i < 10; ++i) g.should_skip(20.0f);
+  CHECK(g.should_skip(8.0f));
+  CHECK(g.should_skip(8.0f));
+  CHECK(!g.should_skip(8.0f));  // tối đa 2 khung liền → khung thứ 3 buộc phải Invoke
+  // Cảnh đã đổi (vào bóng râm): mức mới được lấy ngay, không bỏ tiếp các khung 8.0
+  int skipped = 0;
+  for (int i = 0; i < 10; ++i) skipped += g.should_skip(8.0f);
+  CHECK(skipped == 0);
+}
+
 int main() {
   struct { const char *name; void (*fn)(); } tests[] = {
+      {"confirm_frames_for_fps", test_confirm_frames_for_fps},
+      {"set_confirm_frames", test_set_confirm_frames},
+      {"blur_gate_skips_sudden_drop", test_blur_gate_skips_sudden_drop},
+      {"blur_gate_never_skips_before_warmup", test_blur_gate_never_skips_before_warmup},
+      {"blur_gate_caps_consecutive_and_adapts", test_blur_gate_caps_consecutive_and_adapts},
       {"needs_three_frames", test_needs_three_frames},
       {"fires_once_while_visible", test_fires_once_while_visible},
       {"low_score_and_gap_reset_streak", test_low_score_and_gap_reset_streak},

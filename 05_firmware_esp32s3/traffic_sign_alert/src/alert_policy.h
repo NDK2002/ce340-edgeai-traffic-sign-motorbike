@@ -60,6 +60,10 @@ class AlertPolicy {
   // Lớp biển tốc độ đang áp dụng (6/7/8), -1 nếu chưa gặp.
   int speed_class() const { return speed_class_; }
 
+  // Đổi số khung xác nhận khi đang chạy (theo FPS đo được). Không đụng tới chuỗi đang đếm.
+  void set_confirm_frames(int n) { cfg_.confirm_frames = n < 1 ? 1 : n; }
+  int confirm_frames() const { return cfg_.confirm_frames; }
+
  private:
   AlertPolicyConfig cfg_;
   int candidate_ = -1;
@@ -69,5 +73,13 @@ class AlertPolicy {
   uint32_t last_alert_ms_ = 0;
   int speed_class_ = -1;
 };
+
+// Số khung xác nhận theo tốc độ suy luận thật (khung có Invoke / giây).
+// Xe 40 km/h đi ~11 m/s: ở 2-3 FPS, đòi 3 khung liên tiếp (~1,2 s) thì biển thường đã ra khỏi khung.
+// Chưa đo FPS (fps <= 0) → giữ mặc định an toàn 3 khung.
+inline int confirm_frames_for_fps(float infer_fps, int normal = 3, int low = 2, float low_fps_below = 4.0f) {
+  if (infer_fps <= 0.0f) return normal;
+  return infer_fps < low_fps_below ? low : normal;
+}
 
 }  // namespace ce340
