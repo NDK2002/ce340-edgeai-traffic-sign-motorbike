@@ -555,7 +555,7 @@ void inference_task(void *arg) {
   ce340::BlurGate blur_gate;
   Rect previous_roi{0, 0, 0, 0};
   uint64_t inference_total_us = 0, roi_total_us = 0;
-  uint64_t roi_proposals_total = 0, roi_invokes_total = 0;
+  uint64_t roi_proposals_total = 0, roi_invokes_total = 0, inference_frames_total = 0;
   uint32_t inference_max_us = 0, roi_max_us = 0;
   uint32_t inference_samples = 0, roi_samples = 0;
   int frames = 0, skipped = 0, last_top = -1;
@@ -617,7 +617,7 @@ void inference_task(void *arg) {
     ce340::Detection frame_detection;
     Rect selected_roi{0, 0, 0, 0};
     uint32_t roi_elapsed_us = 0;
-    int roi_proposal_count = 0, roi_invoke_count = 0;
+    int roi_proposal_count = 0, roi_invoke_count = 0, inference_invoke_count = 0;
     if (blurry) {
       // bỏ qua khung này
     } else if (!blocked && g_roi_proposer && fb->format == PIXFORMAT_RGB565) {
@@ -631,6 +631,7 @@ void inference_task(void *arg) {
         const Rect r{p.x, p.y, p.w, p.h};
         if (!preprocess_rect(fb, spec, lut, interp->input(0), r)) continue;
         ++roi_invoke_count;
+        ++inference_invoke_count;
         if (interp->Invoke() != kTfLiteOk) continue;
         const ce340::Detection d = decode(interp);
         if (d.cls >= 0 && d.cls < kNumSignClasses && (!ok || d.score > frame_detection.score)) {
@@ -656,9 +657,14 @@ void inference_task(void *arg) {
 
     last_top = -1;
     last_score = 0;
+    bool invocation_ok = ok && g_roi_proposer;
+    if (ok && !g_roi_proposer) {
+      ++inference_invoke_count;
+      invocation_ok = interp->Invoke() == kTfLiteOk;
+    }
     if (blurry) {
       ++skipped;  // không cập nhật policy / previous_roi: khung này coi như không có thông tin
-    } else if (ok && (g_roi_proposer || interp->Invoke() == kTfLiteOk)) {
+    } else if (invocation_ok) {
       const ce340::Detection det = g_roi_proposer ? frame_detection : decode(interp);
       last_top = det.cls;
       last_score = det.score;
@@ -690,6 +696,7 @@ void inference_task(void *arg) {
     }
     const uint32_t inference_elapsed_us = static_cast<uint32_t>(now_us() - inference_start_us);
     if (!blocked && !blurry) {
+      if (inference_invoke_count > 0) ++inference_frames_total;
       inference_total_us += inference_elapsed_us;
       inference_max_us = std::max(inference_max_us, inference_elapsed_us);
       ++inference_samples;
@@ -712,8 +719,8 @@ void inference_task(void *arg) {
       const float inference_avg_ms =
           inference_samples ? inference_total_us / (1000.0f * inference_samples) : 0.0f;
       const float roi_avg_ms = roi_samples ? roi_total_us / (1000.0f * roi_samples) : 0.0f;
-      // Số khung xác nhận theo tốc độ khung CÓ suy luận (khung nhòe bị bỏ không tính).
-      const float infer_fps = (frames - skipped) * 1e6f / (t - window_start);
+      // Đếm khung có Invoke thật; nhiều ROI trên cùng một khung vẫn cho một mẫu xác nhận.
+      const float infer_fps = inference_frames_total * 1e6f / (t - window_start);
       policy.set_confirm_frames(ce340::confirm_frames_for_fps(infer_fps));
       std::printf("CSV,status,%" PRIu32 ",%.1f,%d,%.2f,%.1f,%.1f,%d,%d,%.3f,%.3f,%.3f,%.3f,%" PRIu64 ",%" PRIu64
                   ",%d,%d\n",
@@ -727,6 +734,7 @@ void inference_task(void *arg) {
       roi_max_us = 0;
       roi_proposals_total = 0;
       roi_invokes_total = 0;
+      inference_frames_total = 0;
       roi_samples = 0;
       frames = 0;
       skipped = 0;
