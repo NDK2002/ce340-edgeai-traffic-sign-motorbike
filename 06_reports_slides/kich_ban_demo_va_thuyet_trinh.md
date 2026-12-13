@@ -46,17 +46,9 @@ Thực hiện đủ 7 bước dưới đây trước khi bấm ghi hình hoặc 
 
 ---
 
-## 3. Phân công thuyết trình 15 Slide (thời lượng mục tiêu: `10–12 phút` + `2 phút` Demo)
+## 3. Phân công thuyết trình trong 10 phút
 
-| Slide | Nội dung chính | Người trình bày đề xuất | Thời lượng | Điểm nhấn bắt buộc |
-| :---: | :--- | :--- | :---: | :--- |
-| **1 – 3** | Giới thiệu nhóm, đặt vấn đề, KPI & phạm vi (`12` dự kiến → `10` thực tế) | **Trần Hoàng Hôn** | `1,5 phút` | Nêu rõ bài toán xe máy VN, chi phí `< 500k ₫`, minh bạch phạm vi 10 lớp ngay từ đầu. |
-| **4 – 5** | Nghiên cứu liên quan & Lý thuyết TinyML (PTQ INT8, Structured Pruning) | **Hoàng Cao Sơn** | `1,5 phút` | Giải thích vì sao chọn Structured Pruning thay vì Unstructured trên SIMD `ESP-NN`. |
-| **6 – 8** | Kiến trúc 2 nhánh P1, phần cứng ESP32-S3, firmware FreeRTOS & 4 kịch bản thời tiết | **Vũ Văn Duy** *(hoặc Hôn hỗ trợ phần HMI/Kiến trúc)* | `2,0 phút` | Né chân `GPIO 33–37` PSRAM, tụ `470 µF`, 2 lõi FreeRTOS, quy tắc 3 khung chống báo nhầm. |
-| **9** | Dataset v3 (`3.275` ảnh / `4.177` biển), `ROI v2` & kiểm chứng Issue #19 / PR #29 | **Nguyễn Duy Khang** | `1,5 phút` | Trình bày trung thực rò rỉ cảnh ở cả 2 nguồn (PR #29) và vai trò của tập sạch (`32%` val / `46%` test). |
-| **10** | Thực nghiệm AI Đợt 1 & Tuần 8 (`YOLOv8n VR-TSD 640` & `ROI 11 lớp v2`) | **Phạm Thành Trung** | `1,5 phút` | Nguyên nhân biển nhỏ `< 13 px`; phân biệt rõ mốc GPU (`73,69%`) và mốc nhúng crop (`88,04%` val / `81,89%` test đầy đủ; `71,06%` test sạch 7 lớp). |
-| **11** | Nén TinyML (`[S6]`, `[S8]`) & Đo bo thật ESP32-S3 (`[D6]`, `[D8]-2`) | **Hoàng Cao Sơn** + **Vũ Văn Duy** | `2,0 phút` | SSD INT8 `1,3 FPS` + L1 masking tụt mAP → chuyển ROI 11 lớp INT8 (`0,99 MB`, `6/6` ops ESP-NN) + số đo thật `[D8]-2`. |
-| **12 – 15** | Kết luận, Hạn chế (PR #29, tự định vị), Hướng phát triển (`Dataset v4`, QAT) & Demo | **Trần Hoàng Hôn** + **Vũ Văn Duy** (cầm bo demo) | `2,0 phút` | Chạy demo trực tiếp trên bàn (có sẵn video dự phòng mở ngay nếu phòng tối/lỗi USB). |
+Sử dụng [kịch bản thuyết trình 10 phút](./kich_ban_thuyet_trinh_10_phut.md) làm bản chính thức: có lời thoại, người trình bày và mốc thời gian cho từng slide. Slide 15 là phụ lục. Thời gian hỏi đáp và video/demo riêng không nằm trong 10 phút; nếu giảng viên yêu cầu demo trong cùng khung giờ, nhóm phải rút ngắn phần trình bày và diễn tập lại.
 
 ---
 

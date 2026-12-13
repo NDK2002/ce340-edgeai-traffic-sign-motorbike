@@ -1,0 +1,118 @@
+# Kịch bản thuyết trình đồ án CE340 — 10 phút
+
+**Nhóm 007 — ngày đối chiếu số liệu: 13/12/2026.** Thời gian dưới đây dành cho phần thuyết trình từ slide 1 đến slide 14, bao gồm chuyển người và chuyển slide. Không bao gồm hỏi đáp hoặc video/demo riêng. Slide 15 là phụ lục, chỉ mở khi cần trả lời câu hỏi; không đọc trong 10 phút.
+
+Đây là thời lượng phân bổ, không phải kết quả bấm giờ thực tế. Nhóm cần diễn tập, canh nhịp và cắt bớt lời nếu vượt giờ. Không tự cộng thêm video 1–2 phút vào khung 10 phút.
+
+| Slide | Người trình bày | Thời gian | Mốc kết thúc |
+|---|---|---:|---:|
+| 1 | Trần Hoàng Hôn | 20 giây | 0:20 |
+| 2 | Trần Hoàng Hôn | 15 giây | 0:35 |
+| 3 | Trần Hoàng Hôn | 50 giây | 1:25 |
+| 4 | Hoàng Cao Sơn | 35 giây | 2:00 |
+| 5 | Hoàng Cao Sơn | 45 giây | 2:45 |
+| 6 | Vũ Văn Duy | 45 giây | 3:30 |
+| 7 | Vũ Văn Duy | 40 giây | 4:10 |
+| 8 | Vũ Văn Duy | 50 giây | 5:00 |
+| 9 | Nguyễn Duy Khang | 65 giây | 6:05 |
+| 10 | Phạm Thành Trung | 65 giây | 7:10 |
+| 11 | Hoàng Cao Sơn và Vũ Văn Duy | 70 giây | 8:20 |
+| 12 | Trần Hoàng Hôn | 70 giây | 9:30 |
+| 13 | Trần Hoàng Hôn | 10 giây | 9:40 |
+| 14 | Trần Hoàng Hôn | 20 giây | 10:00 |
+| 15 | Phụ lục | 0 giây | Khi cần |
+
+## Slide 1 — Giới thiệu (0:00–0:20)
+
+Kính chào thầy Phan Đình Duy và các bạn. Nhóm 007 xin trình bày đồ án nhận diện biển báo giao thông Việt Nam cho xe máy, ứng dụng Edge AI và TinyML. Nhóm tập trung xây dựng dữ liệu, huấn luyện mô hình và kiểm thử trên ESP32-S3.
+
+## Slide 2 — Nội dung (0:20–0:35)
+
+Bài trình bày gồm bối cảnh và mục tiêu, cơ sở TinyML, thiết kế hệ thống, kết quả thực nghiệm, cuối cùng là hạn chế và hướng phát triển.
+
+## Slide 3 — Bài toán và mục tiêu (0:35–1:25)
+
+Khi di chuyển bằng xe máy, người lái có thể bỏ sót biển báo do mưa, thiếu sáng hoặc vật che khuất. Nhóm hướng tới một thiết bị xử lý tại chỗ, chi phí thấp, không phụ thuộc kết nối mạng.
+
+Đề cương ban đầu đặt mục tiêu 12 lớp biển. Tuy nhiên, do hai lớp chưa đủ dữ liệu đánh giá độc lập, phiên bản hiện tại chỉ xét 10 lớp biển và thêm một lớp nền cho mô hình phân loại. Các mục tiêu về tốc độ, độ chính xác và chi phí là chỉ tiêu thiết kế; không mặc định tất cả đã đạt. Sau đây Sơn sẽ trình bày cơ sở kỹ thuật.
+
+## Slide 4 — Nghiên cứu liên quan (1:25–2:00)
+
+Các nghiên cứu liên quan cho thấy mô hình nhận diện biển báo có thể đạt kết quả tốt trên những nền tảng như GPU, Jetson hoặc FPGA. Tuy nhiên, các kết quả đó không thể chuyển trực tiếp thành hiệu năng trên một vi điều khiển có bộ nhớ hạn chế.
+
+Vì vậy, nhóm chọn khảo sát riêng sự đánh đổi giữa chất lượng nhận diện, kích thước mô hình và tốc độ xử lý trên ESP32-S3.
+
+## Slide 5 — TinyML và tối ưu mô hình (2:00–2:45)
+
+TinyML đưa mô hình học máy xuống thiết bị tài nguyên nhỏ. Với lượng tử hóa sau huấn luyện, nhóm chuyển mô hình sang số nguyên tám bit, dùng dữ liệu đại diện để hiệu chuẩn; mục đích là giảm kích thước và hỗ trợ các phép toán phù hợp thiết bị.
+
+Nhóm cũng thử cắt tỉa theo kênh và khảo sát đánh đổi. Đây là hai phép thử khác nhau: mô hình nhỏ hơn không tự động bảo đảm độ chính xác hoặc tốc độ tốt hơn. Kết quả cụ thể sẽ được trình bày ở phần thực nghiệm. Xin chuyển sang Duy.
+
+## Slide 6 — Kiến trúc tổng thể (2:45–3:30)
+
+Nhóm thiết kế theo hai nhánh. Nhánh thứ nhất dùng YOLO trên GPU làm đối chứng cho bài toán phát hiện biển trong ảnh. Nhánh thứ hai dùng bộ phân loại vùng quan tâm, gọi tắt là ROI, để thử triển khai trên ESP32-S3.
+
+Hai kết quả này không tương đương: detector phải tìm và phân loại biển trong toàn ảnh, còn classifier nhận đầu vào là vùng đã được chọn. Ở bản demo, vùng biển được kiểm soát trên bàn; nhóm chưa chứng minh thiết bị tự tìm biển đáng tin cậy ngoài đường.
+
+## Slide 7 — Phần cứng (3:30–4:10)
+
+Nguyên mẫu sử dụng bo ESP32-S3 có camera, màn hình OLED, đèn, còi và nút tắt âm. Camera cung cấp hình ảnh; màn hình và còi dùng để thông báo kết quả.
+
+Khi thiết kế, nhóm chú ý tránh xung đột chân với PSRAM, cấp nguồn ổn định và sử dụng transistor điều khiển còi. Phương án gắn trên ghi-đông là thiết kế dự kiến, chưa phải bằng chứng thiết bị đã được kiểm thử khi xe lưu thông.
+
+## Slide 8 — Phần mềm và thời tiết (4:10–5:00)
+
+Ở nhánh nhúng, một tác vụ nhận ảnh và chạy suy luận; tác vụ còn lại xử lý giao diện cảnh báo thông qua hàng đợi. Chính sách cảnh báo yêu cầu kết quả lặp lại qua nhiều khung hình, nhằm hạn chế báo nhầm nhất thời. Hệ thống cũng có kiểm tra chất lượng khung hình khi camera bị che hoặc thiếu sáng.
+
+Để khảo sát độ bền mô hình, nhóm tạo bốn điều kiện mô phỏng: mưa, mờ do chuyển động, che khuất và ban đêm. Đây là dữ liệu biến đổi tổng hợp, không thay thế kiểm thử thực địa.
+
+## Slide 9 — Dữ liệu và rò rỉ cảnh (5:00–6:05)
+
+Bộ dữ liệu phiên bản ba gồm 3.275 ảnh và 4.177 biển, từ hai nguồn ảnh Việt Nam. Nhóm chia tập huấn luyện, kiểm định và kiểm thử; dữ liệu ROI có 11 lớp gồm 10 lớp biển và một lớp nền.
+
+Một phát hiện quan trọng là không trùng ảnh từng pixel chưa đủ để bảo đảm các cảnh độc lập. Sau khi rà soát các nhóm cảnh, nhóm phát hiện rò rỉ giữa các tập và tạo thêm tập sạch để phân tích. Tập này chỉ giữ khoảng 32% ảnh validation và 46% ảnh test; nhiều lớp có rất ít cảnh độc lập.
+
+Do đó, điểm trên tập đầy đủ có thể lạc quan, còn tập sạch giúp đánh giá bổ sung nhưng chưa đủ đại diện cho tất cả các lớp. Xin chuyển sang Trung.
+
+## Slide 10 — Kết quả mô hình AI (6:05–7:10)
+
+Với bài toán phát hiện, YOLO kích thước đầu vào 640 đạt mAP tại ngưỡng 0,5 là 73,69% trên tập test đầy đủ 10 lớp. Đây là phép đo trên nhánh đối chứng, không phải tốc độ hay độ chính xác của ESP32.
+
+Với bài toán phân loại crop ROI, bản FP32 đạt Top-1 là 81,89% trên test đầy đủ. Trên test sạch chỉ có bảy lớp xuất hiện, FP32 đạt 71,06%, còn bản INT8 đạt 68,09%. Hai tập khác thành phần nên cần đọc cùng phạm vi lớp, không coi chúng là cùng một phép đo.
+
+Kết quả thời tiết mô phỏng cũng cho thấy hiệu năng thay đổi đáng kể, đặc biệt khi ảnh bị mờ. Bước tiếp theo là xem chi phí triển khai thực tế.
+
+## Slide 11 — TinyML và đo bo (7:10–8:20)
+
+**Sơn:** Lượng tử hóa đưa mô hình ROI xuống khoảng 0,99 MB. Thử cắt tỉa một lần trên SSD mà chưa huấn luyện tinh chỉnh làm chất lượng giảm mạnh; vì vậy nhóm không khẳng định cắt tỉa đã thành công trên thiết bị.
+
+**Duy:** Với phép đo ngày 12 tháng 12, bản ROI INT8 chạy trên ESP32-S3 đạt khoảng 301,7 mili giây, tương đương 3,3 khung mỗi giây trong cấu hình benchmark B. Số này chưa đạt mục tiêu dưới 150 mili giây và ít nhất 5 khung mỗi giây. Bộ đo ghi thời gian lấy khung gần bằng không; vì vậy không dùng con số này để khẳng định độ trễ từ lúc phơi sáng đến cảnh báo.
+
+Lượt chạy liên tục 30 phút ghi không lỗi và không reset, nhưng thiếu hai mốc log so với yêu cầu; dòng điện chưa được đo. Đây là các giới hạn cần tiếp tục xác minh.
+
+## Slide 12 — Kết luận và hướng phát triển (8:20–9:30)
+
+Nhóm đã xây dựng chuỗi công việc từ dữ liệu, thử nghiệm mô hình, lượng tử hóa đến kiểm thử trên bo. Kết quả quan trọng không chỉ là các chỉ số, mà còn là việc phát hiện rò rỉ cảnh và nhận biết giới hạn của phép thử.
+
+Nguyên mẫu hiện chỉ phân loại vùng quan tâm có kiểm soát, chưa chứng minh tự định vị biển ngoài đường, chưa đạt chỉ tiêu tốc độ và chưa có số đo dòng điện. Trong giai đoạn tiếp theo, nhóm đề xuất gom cảnh trước khi chia tập, bổ sung hai lớp còn thiếu, cải thiện bộ tìm vùng và huấn luyện mô hình nhỏ hơn; sau đó phải đo lại cả độ chính xác lẫn tốc độ trên thiết bị.
+
+Nhóm không xem nguyên mẫu này là thiết bị hỗ trợ lái đã sẵn sàng sử dụng ngoài giao thông.
+
+## Slide 13 — Tài liệu tham khảo (9:30–9:40)
+
+Các tài liệu chính gồm nghiên cứu nhận diện biển báo, quy chuẩn biển báo và tài liệu về TensorFlow Lite Micro cùng ESP-NN.
+
+## Slide 14 — Kết thúc (9:40–10:00)
+
+Nhóm xin cảm ơn thầy và các bạn đã theo dõi. Phần trình bày đến đây kết thúc; nhóm xin tiếp nhận câu hỏi. Slide sau là phụ lục về danh sách lớp và phân công, sẽ mở khi cần.
+
+## Slide 15 — Phụ lục, không trình bày trong 10 phút
+
+Dùng danh sách lớp và phân công để trả lời câu hỏi. Không mở tự động sau slide hỏi đáp nếu không cần.
+
+## Nguồn đối chiếu
+
+- [Báo cáo đồ án](./Báo%20cáo%20Đồ%20án%20CE340%20Nhóm%20007.docx) và [bộ slide](./Slide%20Báo%20cáo%20Đồ%20án%20CE340%20Nhóm%20007.pptx).
+- [Đánh giá ROI trên tập sạch](./issue25_roi_clean_split_check.md): chỉ số phân loại và giới hạn số lớp.
+- [Biên bản đo ROI ngày 12/12](../05_firmware_esp32s3/mock_inference_test/results/d8_2026-12-12_roi11.md) và [bảng chấm điều kiện đo](../05_firmware_esp32s3/mock_inference_test/results/d8_roi11_gate.md): tốc độ, soak và các mục chưa đạt/chưa đo.
+- [Kịch bản demo và câu hỏi bảo vệ](./kich_ban_demo_va_thuyet_trinh.md): tài liệu hỗ trợ ngoài khung thuyết trình 10 phút.
