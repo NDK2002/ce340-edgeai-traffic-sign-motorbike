@@ -61,6 +61,17 @@ So với S8, s9b sửa 5 mẫu: E09 `di_cham` ×3, E03, K01 #30. Nó làm hỏng
 - **Biển 50 → 40 vẫn còn.** Trên test, 31/43 biển 50 bị đọc thành 40 với S8, s9b cũng tương tự. Cùng kiểu lỗi đã thấy trên bo. Train chung trên dữ liệu hiện có không sửa được: các biển 50 của test đến từ ít đoạn đường, nên đây là bài toán dữ liệu (cần thêm cảnh 50/40 khác nhau), không phải bài toán chọn trọng số.
 - **N03, N05 vẫn báo nhầm** (offline, cả S8 và s9b).
 
-## Bước tiếp theo bắt buộc
+## Kết quả trên bo (13/12) — không thay S8
+
+Chi tiết ở `05_firmware_esp32s3/traffic_sign_alert/results/bench_2026-12-13_ab_s8_s9b/README.md`. Mỗi model 2 lượt hợp lệ:
+
+| Model | Cảnh báo đúng | Sai lớp | Sót | Nền báo nhầm | Playlist demo |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| S8 | 21 | 3 | 17.5 | 3 | 27/27 (12/12) |
+| s9b | 22 | 5 | 12.5 | 3 | **22/27**: E02 bị đọc thành `cam_quay_dau` |
+
+Lỗi mục tiêu trên bo không đổi: 50→40, ngược sáng, bị che, nền N03/N04/N05. Phần cải thiện thấy offline không chuyển thành cải thiện trên bo.
+
+## Bước tiếp theo đã làm
 
 Đo trên bo bằng `05_firmware_esp32s3/traffic_sign_alert/tools/ab_bench.sh`: S8 (`8c72027`) ↔ s9b, chạy xen kẽ 2 vòng × 63 mẫu, chấm bằng `bench_score.py`. Sau đó chạy playlist demo 3 vòng. Chỉ đề xuất thay S8 khi s9b vượt mốc trên bo; mốc ghi ở mục 5 của `04_tinyml_optimization/d8_cai_thien_model_2026-12-12.md`.

@@ -82,15 +82,28 @@ class Screen:
         self.canvas = tk.Canvas(self.root, width=self.W, height=self.H, bg="black", highlightthickness=0)
         self.canvas.pack()
         self._img = None
+        self._tex = None
+
+    def texture(self) -> None:
+        """Nền nhiễu tĩnh, tối (0-70): tránh khung phẳng làm firmware báo "camera bị che" khi calibrate."""
+        import numpy as np
+        rng = np.random.default_rng(0)
+        blk = rng.integers(0, 70, (self.H // 24 + 1, self.W // 24 + 1), dtype=np.uint8)
+        im = Image.fromarray(np.kron(blk, np.ones((24, 24), np.uint8))[: self.H, : self.W]).convert("RGB")
+        self._tex = ImageTk.PhotoImage(im)
 
     def fill(self, color: str) -> None:
         self.canvas.delete("all")
-        self.canvas.configure(bg=color)
+        self.canvas.configure(bg="black" if color == "texture" else color)
+        if color == "texture" and self._tex is not None:
+            self.canvas.create_image(0, 0, image=self._tex, anchor="nw")
         self.root.update()
 
     def rect(self, x0, y0, x1, y1, color="white", bg="black") -> None:
         self.canvas.delete("all")
-        self.canvas.configure(bg=bg)
+        self.canvas.configure(bg="black" if bg == "texture" else bg)
+        if bg == "texture" and self._tex is not None:
+            self.canvas.create_image(0, 0, image=self._tex, anchor="nw")
         self.canvas.create_rectangle(x0, y0, x1, y1, fill=color, outline=color)
         self.root.update()
 
@@ -118,7 +131,8 @@ class Screen:
 
 def calibrate(scr: Screen, tap: SerialTap, cols: int, rows: int, out: Path) -> dict:
     cw, ch = scr.W / cols, scr.H / rows
-    scr.fill("black"); scr.wait(2.5)
+    scr.texture()
+    scr.fill("texture"); scr.wait(2.5)
     v = tap.view_after(time.time() - 0.01)
     if not v:
         raise SystemExit("Không nhận được CSV,view - kiểm tra firmware/baud/cổng")
@@ -130,7 +144,7 @@ def calibrate(scr: Screen, tap: SerialTap, cols: int, rows: int, out: Path) -> d
     cells = []
     for r in range(rows):
         for c in range(cols):
-            scr.rect(c * cw, r * ch, (c + 1) * cw, (r + 1) * ch)
+            scr.rect(c * cw, r * ch, (c + 1) * cw, (r + 1) * ch, bg="texture")
             scr.wait(1.3)  # >1 khung camera + 1 khung view
             v = tap.view_after(time.time(), 4.0)
             if not v:

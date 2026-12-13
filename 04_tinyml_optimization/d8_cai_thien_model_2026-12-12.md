@@ -72,7 +72,18 @@ So với S8 (offline):
 | Recall `di_cham` (test) | 0.86 | 0.98 |
 | INT8, 63 crop K5.3 | 34/63 | 38/63 |
 
-Lỗi 50 → 40 và báo nhầm N03/N05 vẫn còn. **Chưa đo trên bo**, nên chưa đề xuất thay S8. Phần dưới đây ghi tình trạng trước khi có dữ liệu.
+Lỗi 50 → 40 và báo nhầm N03/N05 vẫn còn.
+
+**Đo trên bo 13/12** (S8 ↔ s9b xen kẽ, mỗi model 2 lượt hợp lệ, `05_firmware_esp32s3/traffic_sign_alert/results/bench_2026-12-13_ab_s8_s9b/`):
+
+| Model | Cảnh báo đúng | Sai lớp | Sót | Nền báo nhầm | Playlist demo |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| S8 | 21 | 3 | 17.5 | 3 | 27/27 |
+| s9b | 22 | 5 | 12.5 | 3 | 22/27 |
+
+Không lỗi mục tiêu nào được sửa trên bo, và s9b làm sai E02 trong playlist demo. **Quyết định: giữ S8 (`8c72027`) cho buổi 16/12.**
+
+Muốn sửa 50→40 và báo nhầm nền cần thêm dữ liệu: ảnh biển 50/40 ở nhiều cảnh khác nhau, và ảnh âm giống N03/N05. Chỉnh augment hay trọng số trên dữ liệu hiện có không sửa được. Phần dưới đây ghi tình trạng trước khi có dữ liệu.
 
 ## 3b. (12/12) Vì sao lúc đó chưa có model mới
 
