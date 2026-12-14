@@ -5,11 +5,22 @@
 set -euo pipefail
 PORT=$1 OUT=$2 SAMPLES=$3 IMAGES=$4 BOX=$5 A=$6 B=$7 ROUNDS=${8:-2}
 HERE="$(cd "$(dirname "$0")" && pwd)"
-PY=${PY:-$HOME/ce340-viewer-venv/bin/python}
-ESPTOOL="$HOME/.platformio-venv/bin/python $HOME/.platformio/packages/tool-esptoolpy/esptool.py"
+PY=${PY:-python3}
+if [ -n "${ESPTOOL:-}" ]; then
+  read -r -a ESPTOOL_CMD <<< "$ESPTOOL"
+elif [ -x "$HOME/.platformio-venv/bin/python" ] && [ -f "$HOME/.platformio/packages/tool-esptoolpy/esptool.py" ]; then
+  ESPTOOL_CMD=("$HOME/.platformio-venv/bin/python" "$HOME/.platformio/packages/tool-esptoolpy/esptool.py")
+elif command -v esptool.py >/dev/null 2>&1; then
+  ESPTOOL_CMD=("$(command -v esptool.py)")
+elif command -v esptool >/dev/null 2>&1; then
+  ESPTOOL_CMD=("$(command -v esptool)")
+else
+  echo "Không tìm thấy esptool; đặt ESPTOOL hoặc PYTHON ESPTOOL" >&2
+  exit 1
+fi
 mkdir -p "$OUT"
 flash() {
-  $ESPTOOL --chip esp32s3 --port "$PORT" --baud 921600 --before default_reset --after hard_reset \
+  "${ESPTOOL_CMD[@]}" --chip esp32s3 --port "$PORT" --baud 921600 --before default_reset --after hard_reset \
     write_flash --flash_mode keep --flash_size keep \
     0x0 "$1/bootloader.bin" 0x8000 "$1/partitions.bin" 0x10000 "$1/firmware.bin" 2>&1 | grep -c "Hash of data verified" \
     | grep -qx 3 || { echo "nạp $1 lỗi" >&2; exit 1; }
