@@ -33,6 +33,7 @@ __pycache__/
 01_dataset/test/
 01_dataset/processed/
 01_dataset/roi_cls/
+01_dataset/external_roi/**/*.jpg
 01_dataset/drive/
 01_dataset/**/*.zip
 # Issue #25: 1,2 MB, sinh lại bằng 01_dataset/tools/scene_leak_candidates.py
