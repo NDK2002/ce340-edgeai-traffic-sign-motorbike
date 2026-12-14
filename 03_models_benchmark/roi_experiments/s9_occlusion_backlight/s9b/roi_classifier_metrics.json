@@ -1,0 +1,119 @@
+{
+  "created_utc": "2026-12-12T17:01:43+00:00",
+  "tensorflow_version": "2.17.1",
+  "architecture": "MobileNetV2",
+  "alpha": 0.5,
+  "image_size": 128,
+  "batch_size": 32,
+  "head_epochs_requested": 0,
+  "head_lr": 0.001,
+  "seed": 42,
+  "warm_start": "~/ce340-data/s8_dynamic_batch.keras",
+  "fine_tune_layers": 90,
+  "fine_tune_lr": 2e-05,
+  "camera_augmentation": true,
+  "grayscale_probability": 0.0,
+  "occlusion_probability": 0.3,
+  "backlight_probability": 0.2,
+  "input_dtype": "float32",
+  "input_range": [
+    -1.0,
+    1.0
+  ],
+  "saved_model_batch_size": 1,
+  "output_shape": [
+    1,
+    11
+  ],
+  "class_names": [
+    "cam_di_nguoc_chieu",
+    "cam_re_trai",
+    "cam_re_phai",
+    "cam_quay_dau",
+    "cam_xe_mo_to",
+    "vong_xuyen",
+    "toc_do_40",
+    "toc_do_50",
+    "toc_do_60",
+    "di_cham",
+    "background"
+  ],
+  "class_weights": [
+    1.0029619932174683,
+    1.0913848876953125,
+    1.0868842601776123,
+    1.2040706872940063,
+    0.9985402822494507,
+    1.4189298152923584,
+    1.059226632118225,
+    1.0382784605026245,
+    0.9347532987594604,
+    1.0078647136688232,
+    0.8373861908912659
+  ],
+  "class_weight_power": 0.25,
+  "class_weight_multipliers": {},
+  "dataset": "~/ce340-data/roi_context_v2",
+  "dataset_counts": {
+    "train": {
+      "cam_di_nguoc_chieu": 673,
+      "cam_re_trai": 480,
+      "cam_re_phai": 488,
+      "cam_quay_dau": 324,
+      "cam_xe_mo_to": 685,
+      "vong_xuyen": 168,
+      "toc_do_40": 541,
+      "toc_do_50": 586,
+      "toc_do_60": 892,
+      "di_cham": 660,
+      "background": 1385
+    },
+    "val": {
+      "cam_di_nguoc_chieu": 124,
+      "cam_re_trai": 52,
+      "cam_re_phai": 51,
+      "cam_quay_dau": 45,
+      "cam_xe_mo_to": 109,
+      "vong_xuyen": 18,
+      "toc_do_40": 67,
+      "toc_do_50": 86,
+      "toc_do_60": 167,
+      "di_cham": 95,
+      "background": 407
+    },
+    "test": {
+      "cam_di_nguoc_chieu": 50,
+      "cam_re_trai": 26,
+      "cam_re_phai": 27,
+      "cam_quay_dau": 22,
+      "cam_xe_mo_to": 52,
+      "vong_xuyen": 13,
+      "toc_do_40": 34,
+      "toc_do_50": 43,
+      "toc_do_60": 83,
+      "di_cham": 51,
+      "background": 201
+    }
+  },
+  "selection_metric": "maximum validation Macro-F1 across supported classes after confidence 0",
+  "selection_confidence": 0.0,
+  "metrics": {
+    "val": {
+      "samples": 1221,
+      "top1_accuracy": 0.9025389025389026,
+      "macro_f1_supported_classes": 0.901629047145799,
+      "supported_class_count": 11,
+      "background_false_alarm_rate": 0.10073710073710074,
+      "signs_missed_as_background_rate": 0.029484029484029485
+    },
+    "test": {
+      "samples": 602,
+      "top1_accuracy": 0.8355481727574751,
+      "macro_f1_supported_classes": 0.7916285068900574,
+      "supported_class_count": 11,
+      "background_false_alarm_rate": 0.10945273631840796,
+      "signs_missed_as_background_rate": 0.029925187032418952
+    }
+  },
+  "note": "Checkpoint selected by validation Macro-F1; test is a previously observed benchmark, not a fresh holdout."
+}
