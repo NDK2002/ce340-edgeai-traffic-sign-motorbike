@@ -1,6 +1,13 @@
 # Kế hoạch công việc còn lại — Nguyễn Duy Khang (`26410055`)
 
 - **Vai trò:** Dữ liệu (`01_dataset/`) và tăng cường ảnh thời tiết (`02_augmentation/`).
+- **Cập nhật phần việc còn lại — 15/12/2026 (ưu tiên hơn các mốc đã qua bên dưới):**
+  - **Đến 18/12:** đối chiếu bảng phân bố Dataset v3/ROI v2 và tập sạch với nguồn trong repo; kiểm tra báo cáo/slide diễn giải nhất quán về 10 lớp, lớp nền, P.104/P.111, R.301a/W.209, rò rỉ cảnh và số lớp/mẫu của tập sạch.
+  - **Đến 19/12:** xác nhận ảnh minh họa và bộ mẫu demo bàn (63 crop theo hồ sơ PR #26) có nguồn/nhãn phù hợp; nếu artefact hiện có không truy xuất được thì báo Hôn, không tự bổ sung ảnh không rõ nguồn và không sửa split đã khóa.
+  - **21–22/12:** chuẩn bị ghi chú vấn đáp ngắn về quy tắc chia theo cảnh, giới hạn tính đại diện, lớp thiếu và cách đọc kết quả tập sạch; review chéo báo cáo/slide và tham gia diễn tập.
+  - **Bàn giao cho Hôn:** ghi chú các chỉnh sửa dữ liệu/giới hạn và nguồn tương ứng trước 19/12; xác nhận phần dữ liệu cuối trước khi đóng băng tối 22/12.
+- **Không làm lại:** thu thập thêm dữ liệu, đổi nhãn test hoặc trộn ảnh mới vào train/val/test sát ngày bảo vệ. Chỉ sửa nội dung/artefact khi phát hiện sai lệch có thể kiểm chứng.
+- **Lưu ý:** Bảng công việc và lịch ngày ở các phần sau là kế hoạch nền lập trước 15/12; các đầu việc có hạn đã qua không còn là việc phải làm lại nếu đã có artefact, còn đầu việc chưa có bằng chứng được chuyển sang các hạn mới ở trên.
 - **Thời gian thực hiện:** `08/12/2026` → `23/12/2026` (Bảo vệ ngày 23/12/2026).
 - **Trạng thái hiện tại (cập nhật 12/12):**
   - Đã hoàn thành và merge lên `main`: `[K3]` (PR #14 `weather_test_analysis.md`), `[K4]` (PR #13), PR #18 chốt **10 lớp biển** (Dataset v3 `3.275` ảnh / `4.177` biển; ROI Crop v2 `5.977` crop 11 lớp), **`[K5]-1` (PR #24, đóng Issue #19)**: xác minh lớp 4 gồm `84` `P.104` + `465` biển ghép (`P.111`, không có `P.111a` đơn), **Issue #25 bước B phần dữ liệu (PR #29, merge `11/12`)**: rà mắt toàn bộ `107` nhóm cảnh val/test xuất `clean_val.csv` / `clean_test.csv` (`32%` ảnh val / `46%` ảnh test sạch), và **`[K5]-3` (PR #26, merge `12/12`)**: kiểm chứng `H1–H5` trên 4 CSV dự đoán FP32/INT8 (`62,0%` vs `88,4%` trên crop biển test sạch vs trùng), chốt bộ mẫu demo bàn test `63` crop sạch (`27` dễ + `24` khó + `12` nền) cho Duy (`[D8]-3`) kèm bộ unit test `01_dataset/tests` xanh 100%.

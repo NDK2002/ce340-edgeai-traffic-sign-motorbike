@@ -1,6 +1,12 @@
 # Kế hoạch công việc còn lại — Hoàng Cao Sơn (`25730061`)
 
 - **Vai trò:** Tối ưu hóa TinyML (`04_tinyml_optimization/`: PTQ Full INT8, Structured Pruning 20%–40% và phân tích Pareto).
+- **Cập nhật phần việc còn lại — 15/12/2026 (ưu tiên hơn các mốc đã qua bên dưới):**
+  - **Đến 18/12:** đối chiếu checksum, kích thước, input/output shape, dtype và danh sách toán tử của ROI INT8 với đúng artefact được Duy dùng; xác nhận riêng trạng thái model đã chạy trên bo trước PR #32 và trạng thái sau PR #32.
+  - **Đến 19/12:** rà báo cáo lượng tử hóa/Pareto và bàn giao cho Hôn. Chỉ cập nhật `tflm_device_verified` hoặc các số device/Pareto mới nếu có log bo gốc tương ứng; nếu chưa có, giữ nguyên trạng thái đã được chứng minh và ghi rõ mA/chạy sau PR #32 chưa đo/chưa xác minh.
+  - **21–22/12:** chuẩn bị giải thích đánh đổi kích thước–độ chính xác–tốc độ, khác biệt host/device và giới hạn; review chéo slide, tham gia diễn tập.
+  - **Kiểm thử:** chạy `04_tinyml_optimization/tests` nếu có sửa mã/metadata; xác nhận checksum model trong firmware khớp bản phát hành trước khi đóng băng.
+- **Lưu ý:** Bảng công việc và lịch ngày ở các phần sau là kế hoạch nền lập trước 15/12; các đầu việc có hạn đã qua không còn là việc phải làm lại nếu đã có artefact, còn đầu việc chưa có bằng chứng được chuyển sang các hạn mới ở trên.
 - **Thời gian thực hiện:** `08/12/2026` → `23/12/2026` (Bảo vệ ngày 23/12/2026).
 - **Trạng thái hiện tại (cập nhật 11/12):**
   - Đã hoàn tất và merge đủ 3 PR Tuần 8 lên `main`: **`[S5]` (PR #20)** đồng bộ `tflm_device_verified: true` cho SSD INT8 theo `[D6]`; **`[S6]` (PR #22)** hoàn thành khảo sát Structured Pruning 20%–40% và Pareto trên `mobilenetv2_ssd.keras` thật; **`[S8]` (PR #23)** nén Full INT8 cho ROI Classifier 11 lớp (`0,99 MB`, giảm `70,07%` vs `.keras`, `6/6` ops ESP-NN, val Top-1 `86,40%`, test `77,57%`) kèm đánh giá khả thi YOLOv8n VR-TSD.

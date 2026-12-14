@@ -1,5 +1,29 @@
 # Kế hoạch công việc còn lại theo từng thành viên (08/12 – 23/12/2026)
 
+- **Cập nhật điều phối: 15/12/2026.** Dùng phần này làm kế hoạch hiện hành; các mốc 08–15/12 và trạng thái “đang chờ” trong phần lịch sử bên dưới không còn là đầu việc tương lai. Tình trạng kỹ thuật mới nhất có bằng chứng trong hồ sơ là đến 13/12; không tự xem các việc sau ngày đó là đã hoàn thành nếu chưa có log/artefact cập nhật.
+- **Mục tiêu chung:** chốt hồ sơ và cấu hình demo trước tối 22/12; bảo vệ ngày 23/12. Phạm vi demo giữ ở phân loại ROI trên bàn test. Không mở rộng sang tự định vị hay thay mô hình sát ngày bảo vệ nếu chưa đủ thời gian kiểm thử hồi quy.
+
+## Việc còn lại theo thành viên — cập nhật 15/12
+
+| Thành viên | Việc ưu tiên và bàn giao | Hạn |
+| :--- | :--- | :--- |
+| **Trần Hoàng Hôn** | Điều phối xác nhận trạng thái từng bàn giao; đồng bộ Word/PDF, 15 slide, speaker notes và bảng truy vết theo đúng log cuối; rà placeholder, nguồn số liệu, lịch bảo vệ và phạm vi; xin review chéo; sao lưu bộ phát hành; điều hành diễn tập và chốt bản cuối. | Kiểm kê 16/12; review/ứng viên 19–20/12; đóng băng 22/12 |
+| **Nguyễn Duy Khang** | Rà bảng phân bố và cách trình bày dữ liệu/giới hạn: 10 lớp, nền, P.104/P.111, R.301a/W.209, rò rỉ cảnh và tập sạch thiếu lớp; xác nhận ảnh/mẫu demo có nguồn và thống nhất với báo cáo; chuẩn bị Q&A, không bổ sung dữ liệu vào split đã khóa. | Rà nội dung 17–19/12; diễn tập 21–22/12 |
+| **Phạm Thành Trung** | Đối chiếu metric ROI FP32/INT8, YOLO và weather với đúng split, cỡ mẫu, ngưỡng và nguồn; kiểm tra kết luận không đánh đồng crop với detector/toàn pipeline hay kết quả host với kết quả trên bo; chạy test mô hình liên quan nếu có thay đổi; chuẩn bị Q&A. Không train/tune lại chỉ để cải thiện con số. | Bảng số liệu 18–19/12; diễn tập 21–22/12 |
+| **Hoàng Cao Sơn** | Đối chiếu metadata/checksum/kích thước/toán tử của model INT8 với artefact phát hành; rà bảng TinyML/Pareto theo log thật. Chỉ cập nhật xác minh thiết bị khi có log sau PR #32; thiếu số đo thì ghi rõ N/A/chưa đo, không ước lượng. Chạy test TinyML liên quan nếu có thay đổi và chuẩn bị Q&A. | Bàn giao trạng thái 18–19/12; diễn tập 21–22/12 |
+| **Vũ Văn Duy** | Nếu phần cứng sẵn sàng, build/nạp firmware sau PR #32, chạy smoke test và ghi log gắn với phiên bản model/firmware; kiểm tra pipeline/cảnh báo/ngoại vi và đo thông số có dụng cụ. Nếu không xác minh được, bàn giao rõ trạng thái chưa xác minh và giữ cấu hình đã có bằng chứng. Khóa demo bàn, video/log dự phòng, nguồn/cáp dự phòng; diễn tập hai lượt. | Log hoặc xác nhận chưa xác minh 18/12; khóa demo 20/12; diễn tập 21–22/12 |
+
+### Các mốc và phụ thuộc chung
+
+1. **16/12:** Hôn mở kiểm kê chung; mỗi người xác nhận phiên bản artefact và việc nào còn mở.
+2. **18/12:** Duy gửi log sau PR #32 hoặc xác nhận không có phép đo mới. Sơn chỉ cập nhật trạng thái TinyML từ minh chứng này; Hôn quyết định có cập nhật số liệu vào hồ sơ hay giữ số đã xác minh trước đó.
+3. **19/12:** Khang, Trung, Sơn bàn giao phần dữ liệu, metric và TinyML đã rà; Hôn ghép ứng viên báo cáo/slide để review chéo.
+4. **20/12:** Khóa ứng viên phát hành và sao lưu; mục chưa đo/chưa xác minh phải được ghi rõ trong báo cáo, slide và lời trình bày.
+5. **21–22/12:** Diễn tập ít nhất hai lượt, gồm demo trực tiếp và chuyển sang fallback; sau 22/12 chỉ sửa lỗi có ảnh hưởng đến tính đúng đắn hoặc khả năng trình bày.
+6. **23/12:** Bảo vệ theo lịch đã đăng ký; demo trên bàn/giá đỡ cố định, không thử nghiệm trên đường công cộng.
+
+- **Cổng fallback:** Nếu đến 18/12 chưa có log bo sau PR #32, không chờ phép đo để hoàn thành hồ sơ: giữ số đo bo đã xác minh ngày 12/12 với chú thích đó là kết quả trước PR #32; ghi rõ mA và trạng thái sau PR #32 chưa đo/chưa xác minh; dùng demo ROI có kiểm soát và video/log đã kiểm chứng.
+
 - **Đề tài:** Hệ thống nhận diện biển báo giao thông đường bộ Việt Nam cho xe máy trong điều kiện thời tiết phức tạp dựa trên Edge AI & TinyML (`CE340.G12.LT.TTNT` — Nhóm 007)
 - **Mốc lập kế hoạch:** Chiều `08/12/2026` (cuối Tuần 7, sau PR #15–#18); **cập nhật tiến độ ngày `11/12/2026`** (sau khi merge PR #20–#24, #27, **PR #29**, **PR #30** & đẩy commit `1817477`):
   - **Đã xong (`09–11/12`):** `[T9]-1` ROI Classifier 11 lớp FP32 + `YOLOv8n VR-TSD 640` (**PR #21**), `[S5]` `tflm_device_verified=true` (**PR #20**), `[S6]` Pruning/Pareto SSD (**PR #22**), `[S8]` Full INT8 ROI 11 lớp (**PR #23**), `[K5]-1` rà nhãn lớp 4 & đóng Issue #19 (**PR #24**), **Issue #25 bước B phần dữ liệu** (`clean_val.csv`/`clean_test.csv`, **PR #29**), xuất đủ 4 tệp CSV dự đoán từng crop FP32 & INT8 (commit `1817477` — gỡ chặn **PR #26**), **Issue #25 bước B phần chấm mô hình + 4 kịch bản thời tiết YOLO** (**PR #30**, đã review & khớp `0,00 pp` với đối chiếu ROI `[H11]`), đồng bộ truy vết / Báo cáo Word / Slide / kịch bản demo (`[H11]`).

@@ -1,6 +1,13 @@
 # Kế hoạch công việc còn lại — Phạm Thành Trung (`26410141`)
 
 - **Vai trò:** Huấn luyện và đánh giá mô hình AI (`03_models_benchmark/`).
+- **Cập nhật phần việc còn lại — 15/12/2026 (ưu tiên hơn các mốc đã qua bên dưới):**
+  - **Đến 18/12:** đối chiếu bảng metric ROI FP32/INT8, YOLO 640 và các kịch bản thời tiết với artefact nguồn; ghi rõ split, số mẫu/lớp, metric, ngưỡng và ngày đo. Phân biệt test đầy đủ với test sạch, crop classifier với detector/toàn pipeline, host với kết quả trên ESP32.
+  - **Đến 19/12:** gửi Hôn ghi chú chênh lệch hoặc xác nhận không có sai lệch; rà kết luận không tuyên bố đạt mục tiêu khi số liệu không đạt/không đủ lớp. Không chọn lại ngưỡng từ test, không gọi test dùng lại là holdout mới.
+  - **Nếu Duy cần bản model nhẹ:** chỉ phối hợp Sơn/Duy khi có lý do kỹ thuật cụ thể, kiểm tra hồi quy và ghi riêng cấu hình; không thay model demo đã khóa nếu chưa đủ thời gian kiểm thử.
+  - **21–22/12:** chuẩn bị trả lời về split, ngưỡng, metric sạch và giới hạn khái quát hóa; review slide và diễn tập phần mô hình.
+  - **Kiểm thử:** nếu có sửa mã/script mô hình, chạy các test liên quan trong `03_models_benchmark/tests` và bàn giao kết quả; nếu không có thay đổi thì không cần train/evaluate lại toàn bộ.
+- **Lưu ý:** Bảng công việc và lịch ngày ở các phần sau là kế hoạch nền lập trước 15/12; các đầu việc có hạn đã qua không còn là việc phải làm lại nếu đã có artefact, còn đầu việc chưa có bằng chứng được chuyển sang các hạn mới ở trên.
 - **Bổ sung 11/12 — Issue #25 B (PR #30 đã merge & review):** Đã chấm lại ROI FP32/INT8 từ CSV dự đoán đã merge tại `1817477` (đã đối chiếu độc lập khớp tuyệt đối `0,00 pp`), và YOLO epoch 17 từ cache inference đã kiểm chứng SHA256. Giữ nguyên checkpoint, ROI argmax và confidence YOLO `0,531`; không train/tune lại. Test sạch: ROI FP32 Top-1 `71,06%`, Macro-F1 `70,55%`; INT8 `68,09% / 66,32%`; YOLO mAP50 `83,07%` trên 6 lớp có mẫu (không đại diện đủ 10 lớp). Chi tiết và 4 kịch bản thời tiết tại [báo cáo mới](../03_models_benchmark/comparison/issue25_clean_weather/README.md). Chênh lệch nhẹ của CSV INT8 so với PR #23 đã được giải thích ở commit `1817477` / PR #26 (`quantize_tensor/lroundf` khớp firmware); script `evaluate_clean_weather.py` đã vá thêm chuyển đổi `BGR→RGB→BGR`, xuất `summary.csv` và chuẩn hóa đường dẫn POSIX sau review.
 - **Thời gian thực hiện:** `08/12/2026` → `23/12/2026` (Bảo vệ ngày 23/12/2026).
 - **Trạng thái hiện tại (cập nhật 11/12):**

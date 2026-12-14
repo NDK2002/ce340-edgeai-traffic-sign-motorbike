@@ -1,6 +1,13 @@
 # Kế hoạch công việc còn lại — Vũ Văn Duy (`26410031`)
 
 - **Vai trò:** Phần cứng, firmware `ESP32-S3-CAM N16R8` (`05_firmware_esp32s3/`) và thực nghiệm bo thật / demo.
+- **Cập nhật phần việc còn lại — 15/12/2026 (ưu tiên hơn các mốc đã qua bên dưới):**
+  - **Đến 18/12:** nếu bo và dụng cụ sẵn sàng, build sạch/nạp firmware sau PR #32, chạy smoke test; lưu log gốc kèm ngày, firmware/model version hoặc checksum, cấu hình, điều kiện đo và kết quả. Ghi rõ build không đồng nghĩa với xác minh chạy trên bo. Đo dòng điện chỉ khi có thiết bị đo phù hợp.
+  - **Nếu không đo lại được:** báo Hôn và Sơn trước 18/12; giữ số liệu đã xác minh ngày 12/12 với chú thích “trước PR #32”, đánh dấu trạng thái sau PR #32 và mA là chưa đo/chưa xác minh. Không để việc này chặn đóng hồ sơ.
+  - **Đến 20/12:** khóa demo bàn test ROI; kiểm tra camera, nguồn/cáp, OLED/LED/buzzer/Mute, thao tác khởi động và mẫu vào; bảo đảm có video/log dự phòng đã xác minh. Demo không tuyên bố tự định vị và không thử trên đường công cộng.
+  - **21–22/12:** tổ chức/ghi nhận ít nhất hai lượt diễn tập phần cứng; chuẩn bị nguồn/cáp/model/firmware dự phòng và hướng dẫn phục hồi; chỉ sửa lỗi cần thiết rồi xác nhận lại.
+  - **Bàn giao:** Hôn/Sơn nhận log hoặc xác nhận chưa đo trước 18/12; cả nhóm nhận checklist demo/fallback trước 20/12.
+- **Lưu ý:** Bảng công việc và lịch ngày ở các phần sau là kế hoạch nền lập trước 15/12; các đầu việc có hạn đã qua không còn là việc phải làm lại nếu đã có artefact, còn đầu việc chưa có bằng chứng được chuyển sang các hạn mới ở trên.
 - **Thời gian thực hiện:** `08/12/2026` → `23/12/2026` (Bảo vệ ngày 23/12/2026).
 - **Trạng thái hiện tại (cập nhật 11/12):**
   - Đã xong `[D5]` và `[D6]` (PR #17, log `04/12`): nạp `SSD INT8` (`1,85 MB`) trên `ESP32-S3-CAM N16R8 + OV3660`, đo `Arena 657 KB` (PSRAM), `Invoke 719 ms`, Pipeline B `767 ms` (`1,3 FPS`), soak test 30 phút đạt `180` mốc, `0` lỗi, `0` reset, `38,8–39,8 °C`, PSRAM trống `7.142 KB`; đã chốt `CE340_SOAK_CFG = 1` (Phương án B: QVGA + ROI 160).

@@ -1,6 +1,14 @@
 # Kế hoạch công việc còn lại — Trần Hoàng Hôn (`26410046`)
 
 - **Vai trò:** Trưởng nhóm, điều phối tích hợp, driver ngoại vi (`OLED SH1106`, `Buzzer`, `LED`, `nút Mute`) và tổng hợp Báo cáo / Slide.
+- **Cập nhật phần việc còn lại — 15/12/2026 (ưu tiên hơn các mốc đã qua bên dưới):**
+  - **16/12:** kiểm kê cùng nhóm các phiên bản Word/PDF, 15 slide, speaker notes, bảng truy vết, firmware/model, log và video; hỏi rõ chủ sở hữu/hạn cho mọi mục còn mở.
+  - **17–18/12:** nhận log sau PR #32 hoặc xác nhận bằng văn bản rằng chưa có đo lại; chỉ cập nhật số liệu có nguồn. Nếu không có log mới, giữ số đo ngày 12/12 và ghi rõ đó là trước PR #32; đánh dấu mA/trạng thái sau PR #32 chưa đo hoặc chưa xác minh.
+  - **19–20/12:** ghép ứng viên hồ sơ; rà chéo mọi con số, nguồn hình/bảng, phạm vi 10 lớp, giới hạn tự định vị và placeholder; xuất PDF, kiểm tra mở file và sao lưu bộ nộp/artefact.
+  - **21–22/12:** điều hành ít nhất hai lượt diễn tập; kiểm tra thời lượng, phân vai, chuyển slide, demo và fallback; đóng băng tài liệu/mã/model tối 22/12.
+  - **23/12:** điều phối nộp và bảo vệ; ghi nhận câu hỏi/góp ý sau buổi.
+  - **Bàn giao cần nhận:** Khang (dữ liệu/giới hạn) và Trung (metric) trước 19/12; Sơn (metadata/TinyML) trước 19/12; Duy (log sau PR #32 hoặc xác nhận chưa đo, trạng thái demo/video) trước 18–20/12. Mục thiếu minh chứng không được điền bằng ước lượng.
+- **Lưu ý:** Bảng công việc và lịch ngày ở các phần sau là kế hoạch nền lập trước 15/12; các đầu việc có hạn đã qua không còn là việc phải làm lại nếu đã có artefact, còn đầu việc chưa có bằng chứng được chuyển sang các hạn mới ở trên.
 - **Thời gian thực hiện:** `08/12/2026` → `23/12/2026` (đã đăng ký bảo vệ ngày `23/12/2026`).
 - **Trạng thái hiện tại (cập nhật 11/12):**
   - Đã xong `[H9]`, `[H10]`: kiểm tra `295/295` SHA256 gói Tuần 6, hợp nhất PR #13–#18 lên `main`, mở Issue #19 (`P.104`/`P.111`), dựng khung `Báo cáo Đồ án CE340 Nhóm 007.docx`, bộ `15` Slide thuyết trình, các biểu đồ 300 DPI, lập `bang_truy_vet_so_lieu.md` và xuất bản `Báo cáo Tuần 7 CE340.docx` / `.pdf`.
