@@ -1,0 +1,1123 @@
+file,class_id,class_name,source_class,source_image,picked_file,split,augmented,noise_frac,group,box_w,box_h
+10_background/0314-jpg_00.jpg,10,background,No U-turn,0314-jpg,0314-jpg_jpg.rf.6dfea5a12727df53e8030e2677fa6fd2.jpg,train,1,0.00677,0314-jpg,423.9,380.0
+10_background/0315-jpg_00.jpg,10,background,No U-turn,0315-jpg,0315-jpg_jpg.rf.1b51025dd95c14e6e27cbc895626cf09.jpg,train,1,0.00267,0315-jpg,286.6,267.6
+08_toc_do_60/10_00.jpg,8,toc_do_60,Speed limit 60kmh,10,10_jpg.rf.fe245722c9f90ade15bb47816ea946ed.jpg,train,1,0.03027,10,63.6,65.0
+08_toc_do_60/11_00.jpg,8,toc_do_60,Speed limit 60kmh,11,11_jpg.rf.3154f2e37e088f8bef663fae329632ad.jpg,train,1,0.05195,11,54.0,54.1
+08_toc_do_60/12_00.jpg,8,toc_do_60,Speed limit 60kmh,12,12_jpg.rf.ab894de4cfdcb3fa4d19452cf00a396e.jpg,train,1,0.06220,12,31.9,33.0
+08_toc_do_60/12_01.jpg,8,toc_do_60,Speed limit 60kmh,12,12_jpg.rf.ab894de4cfdcb3fa4d19452cf00a396e.jpg,train,1,0.06220,12,32.9,36.0
+08_toc_do_60/13_00.jpg,8,toc_do_60,Speed limit 60kmh,13,13_jpg.rf.752ce07ee668f86bf2bfddaff02f9f9e.jpg,train,1,0.00883,13,23.9,24.2
+08_toc_do_60/13_01.jpg,8,toc_do_60,Speed limit 60kmh,13,13_jpg.rf.752ce07ee668f86bf2bfddaff02f9f9e.jpg,train,1,0.00883,13,23.1,24.7
+08_toc_do_60/13_02.jpg,8,toc_do_60,Speed limit 60kmh,13,13_jpg.rf.752ce07ee668f86bf2bfddaff02f9f9e.jpg,train,1,0.00883,13,23.1,22.9
+08_toc_do_60/14_00.jpg,8,toc_do_60,Speed limit 60kmh,14,14_jpg.rf.327f90ab24a3c1c6164992b9e9d4a6d3.jpg,train,1,0.07556,14,41.1,39.2
+08_toc_do_60/15_00.jpg,8,toc_do_60,Speed limit 60kmh,15,15_jpg.rf.cc245c369b85408014d79dd6cc898c2d.jpg,train,1,0.01320,15,263.0,255.0
+08_toc_do_60/16_00.jpg,8,toc_do_60,Speed limit 60kmh,16,16_JPG.rf.7840e4aa223e53877bb91e1c9098e9f3.jpg,train,1,0.00089,16,113.0,115.0
+08_toc_do_60/17_00.jpg,8,toc_do_60,Speed limit 60kmh,17,17_jpg.rf.d4df161c3848bc02baf49e5bf489792d.jpg,train,1,0.00572,17,78.1,80.0
+08_toc_do_60/18_00.jpg,8,toc_do_60,Speed limit 60kmh,18,18_jpg.rf.e664285df4b971dc7eeeeccb50d54369.jpg,train,1,0.00069,18,94.0,91.2
+08_toc_do_60/2_00.jpg,8,toc_do_60,Speed limit 60kmh,2,2_jpg.rf.953418aef5124acc0cc03c85361a8526.jpg,train,1,0.00075,2,66.2,74.0
+10_background/2-16666652204341074136892-16666653231171985206735_00.jpg,10,background,No U-turn,2-16666652204341074136892-16666653231171985206735,2-16666652204341074136892-16666653231171985206735_jpeg.rf.dca71c22dbee0e11094402c8d00f06ee.jpg,valid,0,0.42430,2-16666652204341074136892-16666653231171985206735,955.9,926.7
+08_toc_do_60/3_00.jpg,8,toc_do_60,Speed limit 60kmh,3,3_jpg.rf.68ff8287ad6015217510fb8e11b7dcc0.jpg,train,1,0.00082,3,48.2,49.2
+08_toc_do_60/4_00.jpg,8,toc_do_60,Speed limit 60kmh,4,4_jpg.rf.383642463bb1f1d26ca04ca5036d450b.jpg,train,1,0.00887,4,25.0,24.2
+08_toc_do_60/4_01.jpg,8,toc_do_60,Speed limit 60kmh,4,4_jpg.rf.383642463bb1f1d26ca04ca5036d450b.jpg,train,1,0.00887,4,22.7,23.1
+08_toc_do_60/4_02.jpg,8,toc_do_60,Speed limit 60kmh,4,4_jpg.rf.383642463bb1f1d26ca04ca5036d450b.jpg,train,1,0.00887,4,21.1,24.2
+08_toc_do_60/5_00.jpg,8,toc_do_60,Speed limit 60kmh,5,5_JPG.rf.cc73317f209aa063e2efdbd4c39caf89.jpg,train,1,0.00150,5,54.1,49.2
+08_toc_do_60/5_01.jpg,8,toc_do_60,Speed limit 60kmh,5,5_JPG.rf.cc73317f209aa063e2efdbd4c39caf89.jpg,train,1,0.00150,5,49.9,47.8
+08_toc_do_60/6_00.jpg,8,toc_do_60,Speed limit 60kmh,6,6_jpg.rf.88be5da0d6d72af545004202dc5c8671.jpg,train,1,0.00527,6,58.8,60.0
+08_toc_do_60/7_00.jpg,8,toc_do_60,Speed limit 60kmh,7,7_JPG.rf.c586811d845845fef654ee80f64a42fc.jpg,train,1,0.00137,7,74.0,75.9
+08_toc_do_60/8_00.jpg,8,toc_do_60,Speed limit 60kmh,8,8_jpg.rf.614088bf362c455202018c2b6099a143.jpg,train,1,0.00706,8,54.3,58.9
+08_toc_do_60/9_00.jpg,8,toc_do_60,Speed limit 60kmh,9,9_jpg.rf.a1d05f99fb5e34f8bb1689ea217ffc5f.jpg,train,1,0.04214,9,48.7,51.7
+08_toc_do_60/9_01.jpg,8,toc_do_60,Speed limit 60kmh,9,9_jpg.rf.a1d05f99fb5e34f8bb1689ea217ffc5f.jpg,train,1,0.04214,9,49.9,50.9
+08_toc_do_60/IMG_1318_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1318,IMG_1318_JPG.rf.6d8c3cf930e70d94c4fae064151a910e.jpg,valid,0,0.00999,IMG_1318,37.0,39.0
+10_background/IMG_1318_01.jpg,10,background,No stopping,IMG_1318,IMG_1318_JPG.rf.6d8c3cf930e70d94c4fae064151a910e.jpg,valid,0,0.00999,IMG_1318,31.0,32.0
+08_toc_do_60/IMG_1319_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1319,IMG_1319_JPG.rf.9911fce3c274b24f355b5d1d9800f5d5.jpg,train,1,0.00853,IMG_1319,59.5,62.0
+10_background/IMG_1319_01.jpg,10,background,No stopping,IMG_1319,IMG_1319_JPG.rf.9911fce3c274b24f355b5d1d9800f5d5.jpg,train,1,0.00853,IMG_1319,44.5,45.5
+10_background/IMG_1319_02.jpg,10,background,No stopping,IMG_1319,IMG_1319_JPG.rf.9911fce3c274b24f355b5d1d9800f5d5.jpg,train,1,0.00853,IMG_1319,42.5,41.5
+08_toc_do_60/IMG_1320_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1320,IMG_1320_JPG.rf.4b4cd01bad37107b7d2805a0ade07872.jpg,train,1,0.00198,IMG_1320,100.5,104.0
+10_background/IMG_1320_01.jpg,10,background,No stopping,IMG_1320,IMG_1320_JPG.rf.4b4cd01bad37107b7d2805a0ade07872.jpg,train,1,0.00198,IMG_1320,62.0,64.0
+10_background/IMG_1320_02.jpg,10,background,No stopping,IMG_1320,IMG_1320_JPG.rf.4b4cd01bad37107b7d2805a0ade07872.jpg,train,1,0.00198,IMG_1320,70.0,62.0
+08_toc_do_60/IMG_1321_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1321,IMG_1321_JPG.rf.7dd8e5561c3892d584743731a242ac37.jpg,train,1,0.00258,IMG_1321,124.0,125.5
+10_background/IMG_1321_01.jpg,10,background,No stopping,IMG_1321,IMG_1321_JPG.rf.7dd8e5561c3892d584743731a242ac37.jpg,train,1,0.00258,IMG_1321,74.0,74.0
+10_background/IMG_1321_02.jpg,10,background,No stopping,IMG_1321,IMG_1321_JPG.rf.7dd8e5561c3892d584743731a242ac37.jpg,train,1,0.00258,IMG_1321,82.5,70.5
+08_toc_do_60/IMG_1326_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1326,IMG_1326_JPG.rf.0f3a6014307f5baba82778221e1e4220.jpg,train,1,0.02282,IMG_1326,26.0,27.5
+10_background/IMG_1326_01.jpg,10,background,No stopping,IMG_1326,IMG_1326_JPG.rf.0f3a6014307f5baba82778221e1e4220.jpg,train,1,0.02282,IMG_1326,24.0,22.5
+08_toc_do_60/IMG_1327_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1327,IMG_1327_JPG.rf.e0774af1017cc7788c3f4f809d167dff.jpg,test,0,0.03214,IMG_1327,28.0,30.0
+10_background/IMG_1327_01.jpg,10,background,No stopping,IMG_1327,IMG_1327_JPG.rf.e0774af1017cc7788c3f4f809d167dff.jpg,test,0,0.03214,IMG_1327,26.0,25.0
+08_toc_do_60/IMG_1328_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1328,IMG_1328_JPG.rf.80fba15dfb03616a65b0fa1805e26df4.jpg,valid,0,0.02505,IMG_1328,33.0,34.0
+10_background/IMG_1328_01.jpg,10,background,No stopping,IMG_1328,IMG_1328_JPG.rf.80fba15dfb03616a65b0fa1805e26df4.jpg,valid,0,0.02505,IMG_1328,32.0,31.0
+08_toc_do_60/IMG_1329_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1329,IMG_1329_JPG.rf.fe88a8d66681d9b38ddb12ef710fa41e.jpg,train,1,0.01561,IMG_1329,42.5,38.5
+10_background/IMG_1329_01.jpg,10,background,No stopping,IMG_1329,IMG_1329_JPG.rf.fe88a8d66681d9b38ddb12ef710fa41e.jpg,train,1,0.01561,IMG_1329,36.0,36.0
+08_toc_do_60/IMG_1330_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1330,IMG_1330_JPG.rf.4ddcd11608d3649edb81283e0c79acce.jpg,train,1,0.01652,IMG_1330,48.0,48.0
+10_background/IMG_1330_01.jpg,10,background,No stopping,IMG_1330,IMG_1330_JPG.rf.4ddcd11608d3649edb81283e0c79acce.jpg,train,1,0.01652,IMG_1330,40.0,42.0
+08_toc_do_60/IMG_1331_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1331,IMG_1331_JPG.rf.aa6101f44fb3034141ec9745cdff29bb.jpg,train,1,0.05169,IMG_1331,63.5,60.0
+10_background/IMG_1331_01.jpg,10,background,No stopping,IMG_1331,IMG_1331_JPG.rf.aa6101f44fb3034141ec9745cdff29bb.jpg,train,1,0.05169,IMG_1331,54.0,53.5
+08_toc_do_60/IMG_1332_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1332,IMG_1332_JPG.rf.930c9c16b76639601c877485b821680b.jpg,train,1,0.02297,IMG_1332,86.5,84.0
+10_background/IMG_1332_01.jpg,10,background,No stopping,IMG_1332,IMG_1332_JPG.rf.930c9c16b76639601c877485b821680b.jpg,train,1,0.02297,IMG_1332,72.0,71.5
+08_toc_do_60/IMG_1333_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1333,IMG_1333_JPG.rf.4100cfb662e57d86bfcb1cdba94a899c.jpg,valid,0,0.02168,IMG_1333,145.0,138.0
+10_background/IMG_1333_01.jpg,10,background,No stopping,IMG_1333,IMG_1333_JPG.rf.4100cfb662e57d86bfcb1cdba94a899c.jpg,valid,0,0.02168,IMG_1333,106.0,104.0
+08_toc_do_60/IMG_1342_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1342,IMG_1342_JPG.rf.d677155adf1221d7bf4b741082e810dd.jpg,valid,0,0.01214,IMG_1342,66.0,70.0
+10_background/IMG_1342_01.jpg,10,background,No stopping,IMG_1342,IMG_1342_JPG.rf.d677155adf1221d7bf4b741082e810dd.jpg,valid,0,0.01214,IMG_1342,101.0,106.0
+08_toc_do_60/IMG_1343_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1343,IMG_1343_JPG.rf.a6a77b1bc86cd530589f9f2df475bb1f.jpg,train,1,0.00545,IMG_1343,108.5,110.0
+08_toc_do_60/IMG_1352_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1352,IMG_1352_JPG.rf.d130c91dec9e8343d9769771f5aed06c.jpg,train,1,0.00946,IMG_1352,31.5,30.0
+00_cam_di_nguoc_chieu/IMG_1352_01.jpg,0,cam_di_nguoc_chieu,No going opposite,IMG_1352,IMG_1352_JPG.rf.d130c91dec9e8343d9769771f5aed06c.jpg,train,1,0.00946,IMG_1352,22.5,22.5
+08_toc_do_60/IMG_1354_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1354,IMG_1354_JPG.rf.216b4d9b3cc3c78e6c98553513d1bce8.jpg,test,0,0.05715,IMG_1354,48.0,46.0
+00_cam_di_nguoc_chieu/IMG_1354_01.jpg,0,cam_di_nguoc_chieu,No going opposite,IMG_1354,IMG_1354_JPG.rf.216b4d9b3cc3c78e6c98553513d1bce8.jpg,test,0,0.05715,IMG_1354,36.0,35.0
+10_background/IMG_1354_02.jpg,10,background,No waiting,IMG_1354,IMG_1354_JPG.rf.216b4d9b3cc3c78e6c98553513d1bce8.jpg,test,0,0.05715,IMG_1354,33.0,34.0
+10_background/IMG_1354_03.jpg,10,background,No stopping,IMG_1354,IMG_1354_JPG.rf.216b4d9b3cc3c78e6c98553513d1bce8.jpg,test,0,0.05715,IMG_1354,33.0,34.0
+08_toc_do_60/IMG_1355_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1355,IMG_1355_JPG.rf.33bf1333112ff99ec41535c03f174138.jpg,train,1,0.04136,IMG_1355,64.5,66.0
+10_background/IMG_1355_01.jpg,10,background,No stopping,IMG_1355,IMG_1355_JPG.rf.33bf1333112ff99ec41535c03f174138.jpg,train,1,0.04136,IMG_1355,48.0,54.0
+10_background/IMG_1355_02.jpg,10,background,No waiting,IMG_1355,IMG_1355_JPG.rf.33bf1333112ff99ec41535c03f174138.jpg,train,1,0.04136,IMG_1355,46.5,51.5
+00_cam_di_nguoc_chieu/IMG_1355_03.jpg,0,cam_di_nguoc_chieu,No going opposite,IMG_1355,IMG_1355_JPG.rf.33bf1333112ff99ec41535c03f174138.jpg,train,1,0.04136,IMG_1355,58.0,57.5
+08_toc_do_60/IMG_1356_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1356,IMG_1356_JPG.rf.845efe05bf300b0a6d3d32ad9eff59fd.jpg,test,0,0.02672,IMG_1356,91.0,90.0
+10_background/IMG_1356_01.jpg,10,background,No stopping,IMG_1356,IMG_1356_JPG.rf.845efe05bf300b0a6d3d32ad9eff59fd.jpg,test,0,0.02672,IMG_1356,30.0,30.0
+08_toc_do_60/IMG_1357_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1357,IMG_1357_JPG.rf.f3deb6f51da1a3fd604d0b770f611448.jpg,train,1,0.00683,IMG_1357,134.0,132.0
+10_background/IMG_1357_01.jpg,10,background,No stopping,IMG_1357,IMG_1357_JPG.rf.f3deb6f51da1a3fd604d0b770f611448.jpg,train,1,0.00683,IMG_1357,37.5,36.0
+08_toc_do_60/IMG_1370_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1370,IMG_1370_JPG.rf.8041b4790b44bd2575b4ff71644c240b.jpg,train,1,0.00254,IMG_1370,50.5,52.5
+10_background/IMG_1370_01.jpg,10,background,No stopping,IMG_1370,IMG_1370_JPG.rf.8041b4790b44bd2575b4ff71644c240b.jpg,train,1,0.00254,IMG_1370,122.5,120.5
+10_background/IMG_1370_02.jpg,10,background,No waiting,IMG_1370,IMG_1370_JPG.rf.8041b4790b44bd2575b4ff71644c240b.jpg,train,1,0.00254,IMG_1370,118.5,116.0
+00_cam_di_nguoc_chieu/IMG_1370_03.jpg,0,cam_di_nguoc_chieu,No going opposite,IMG_1370,IMG_1370_JPG.rf.8041b4790b44bd2575b4ff71644c240b.jpg,train,1,0.00254,IMG_1370,44.0,42.5
+08_toc_do_60/IMG_1371_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1371,IMG_1371_JPG.rf.df0a8cbdf3d4dec04cad4f681c6c84e8.jpg,train,1,0.00195,IMG_1371,72.5,72.0
+08_toc_do_60/IMG_1372_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1372,IMG_1372_JPG.rf.5d4d39ac4863df0e78b5b960742df2fb.jpg,train,1,0.01089,IMG_1372,98.0,106.5
+10_background/IMG_1372_01.jpg,10,background,No stopping,IMG_1372,IMG_1372_JPG.rf.5d4d39ac4863df0e78b5b960742df2fb.jpg,train,1,0.01089,IMG_1372,36.0,35.5
+08_toc_do_60/IMG_1373_00.jpg,8,toc_do_60,Speed limit 60kmh,IMG_1373,IMG_1373_JPG.rf.0aaa63aae59f699d52cdbd8c21eaa3e6.jpg,train,1,0.01366,IMG_1373,125.5,133.5
+10_background/IMG_1373_01.jpg,10,background,No stopping,IMG_1373,IMG_1373_JPG.rf.0aaa63aae59f699d52cdbd8c21eaa3e6.jpg,train,1,0.01366,IMG_1373,41.5,38.5
+10_background/bien-bao-giao-thong_wprc_00.jpg,10,background,No U-turn,bien-bao-giao-thong_wprc,bien-bao-giao-thong_wprc_jpg.rf.dc37495628b6d3266e7065259753087b.jpg,train,1,0.04640,bien-bao-giao-thong_wprc,638.9,301.9
+10_background/v1-103_00.jpg,10,background,No stopping,v1-103,v1-103_jpeg.rf.2f5bd403d1331d93b728f913b68cd706.jpg,test,0,0.01550,v1,29.7,35.0
+10_background/v1-104_00.jpg,10,background,No stopping,v1-104,v1-104_jpeg.rf.c354c41231fb4480d96d53c1e526352b.jpg,train,1,0.01514,v1,31.0,43.8
+10_background/v1-105_00.jpg,10,background,No stopping,v1-105,v1-105_jpeg.rf.327ac68526d1a2eaef54d90264fe4574.jpg,train,1,0.01505,v1,29.0,56.7
+10_background/v100-003_00.jpg,10,background,No waiting,v100-003,v100-003_jpeg.rf.0fb01517dcb6ef4da4f28823a0795ee1.jpg,valid,0,0.01806,v100,49.7,57.1
+10_background/v100-004_00.jpg,10,background,No waiting,v100-004,v100-004_jpeg.rf.f2a162d9c31c33f0c0795c57999c67ed.jpg,valid,0,0.01763,v100,66.8,77.1
+10_background/v100-005_00.jpg,10,background,No waiting,v100-005,v100-005_jpeg.rf.b69906d99fc2afb66f320a542b314b0c.jpg,train,1,0.01989,v100,78.1,105.9
+10_background/v101-043_00.jpg,10,background,No waiting,v101-043,v101-043_jpeg.rf.f3ac0b8d4c07ae0b68197cfd7f9cbe11.jpg,valid,0,0.01583,v101,49.8,84.3
+10_background/v101-044_00.jpg,10,background,No waiting,v101-044,v101-044_jpeg.rf.a205c16645b18f430f40ed05ecc470d8.jpg,train,1,0.01848,v101,75.2,130.0
+10_background/v101-051_00.jpg,10,background,No waiting,v101-051,v101-051_jpeg.rf.660986fe23046521a045d48a96069780.jpg,train,1,0.02854,v101,38.1,40.0
+10_background/v101-052_00.jpg,10,background,No waiting,v101-052,v101-052_jpeg.rf.6457d1009c88c7ee18872b2ffc3270b7.jpg,train,1,0.01739,v101,51.1,55.9
+10_background/v101-053_00.jpg,10,background,No waiting,v101-053,v101-053_jpeg.rf.2e4ffd93c75ff9dd124a31997bd8fa6b.jpg,valid,0,0.01365,v101,75.4,84.3
+10_background/v101-054_00.jpg,10,background,No waiting,v101-054,v101-054_jpeg.rf.087ba6d0060e7a4325e2336b7668252c.jpg,valid,0,0.01483,v101,103.9,130.0
+10_background/v101-063_00.jpg,10,background,No waiting,v101-063,v101-063_jpeg.rf.68c609e34a7906ef7feb9932878ec036.jpg,valid,0,0.01550,v101,61.1,58.6
+10_background/v101-064_00.jpg,10,background,No waiting,v101-064,v101-064_jpeg.rf.f664245e522f8514cb18bb5227e5be0d.jpg,valid,0,0.01500,v101,79.7,85.7
+10_background/v101-065_00.jpg,10,background,No waiting,v101-065,v101-065_jpeg.rf.c7e337495b3d075b0f5325cb0f10e905.jpg,train,1,0.01164,v101,123.9,151.2
+10_background/v101-091_00.jpg,10,background,No waiting,v101-091,v101-091_jpeg.rf.d0dc6d4ae84a6c2ba8e9faecc02638f1.jpg,train,1,0.02012,v101,68.1,81.7
+10_background/v101-092_00.jpg,10,background,No waiting,v101-092,v101-092_jpeg.rf.c738425483aaa626d74862badee40ee6.jpg,train,1,0.01579,v101,85.1,98.3
+10_background/v101-093_00.jpg,10,background,No waiting,v101-093,v101-093_jpeg.rf.b61d1e2e2fc286192d57be0ba84bd40c.jpg,train,1,0.01384,v101,112.2,124.1
+10_background/v101-126_00.jpg,10,background,No stopping,v101-126,v101-126_jpeg.rf.97ba56014e03b91a3bd0f443b1ec9d00.jpg,train,1,0.02014,v101,38.2,61.2
+10_background/v101-127_00.jpg,10,background,No stopping,v101-127,v101-127_jpeg.rf.a7d419403341cf1521b3182c2a89d97b.jpg,valid,0,0.01585,v101,46.8,75.7
+10_background/v102-021_00.jpg,10,background,No waiting,v102-021,v102-021_jpeg.rf.fab98b4e83e26131c385bed0199f31bd.jpg,train,1,0.01576,v102,46.9,51.7
+10_background/v102-022_00.jpg,10,background,No waiting,v102-022,v102-022_jpeg.rf.2a0c213c3c8cbd9b42d418fc8e525c54.jpg,train,1,0.02104,v102,52.2,55.9
+10_background/v102-023_00.jpg,10,background,No waiting,v102-023,v102-023_jpeg.rf.27fa9e9cc9001bf7eab6618b25d0bc86.jpg,test,0,0.01602,v102,53.9,68.6
+10_background/v102-026_00.jpg,10,background,No waiting,v102-026,v102-026_jpeg.rf.f6aa013ff374ba4aafe0c871db9e3543.jpg,train,1,0.01497,v102,72.2,98.8
+10_background/v102-151_00.jpg,10,background,No waiting,v102-151,v102-151_jpeg.rf.caf63ea514434677a87bd53dfb176148.jpg,valid,0,0.01514,v102,55.4,54.3
+10_background/v102-152_00.jpg,10,background,No waiting,v102-152,v102-152_jpeg.rf.26767032d820c1f401fae342ae03278d.jpg,valid,0,0.01507,v102,66.8,72.9
+10_background/v102-153_00.jpg,10,background,No waiting,v102-153,v102-153_jpeg.rf.8e953be798c6fbd6753b2b657030ae64.jpg,train,1,0.02480,v102,83.9,110.0
+10_background/v102-170_00.jpg,10,background,No stopping,v102-170,v102-170_jpeg.rf.e40f2c7dd86d0f6197298d5b2743f6fe.jpg,valid,0,0.01562,v102,36.8,37.1
+10_background/v102-172_00.jpg,10,background,No stopping,v102-172,v102-172_jpeg.rf.32becba138de563b474fc77a95e26151.jpg,train,1,0.02633,v102,56.9,58.8
+10_background/v102-173_00.jpg,10,background,No stopping,v102-173,v102-173_jpeg.rf.b24912bb4d4c75c501f6531f08e00bdc.jpg,train,1,0.01639,v102,62.7,75.4
+10_background/v103-054_00.jpg,10,background,No waiting,v103-054,v103-054_jpeg.rf.01cde057faa835c169fc59af4a491a76.jpg,test,0,0.01464,v103,32.6,38.6
+10_background/v103-056_00.jpg,10,background,No waiting,v103-056,v103-056_jpeg.rf.3b533ff6d83d69668cfc899aa176f74b.jpg,train,1,0.01529,v103,45.7,47.1
+10_background/v103-057_00.jpg,10,background,No waiting,v103-057,v103-057_jpeg.rf.52fef626498265cafc7b641e7273f02d.jpg,train,1,0.01381,v103,53.5,62.4
+10_background/v103-058_00.jpg,10,background,No waiting,v103-058,v103-058_jpeg.rf.aaf64c3f965aa14d54631d7673d1a8a6.jpg,train,1,0.01775,v103,69.8,91.7
+10_background/v103-062_00.jpg,10,background,No waiting,v103-062,v103-062_jpeg.rf.9848148398cf13e152b0c0d1b535bc02.jpg,train,1,0.01726,v103,52.2,70.0
+10_background/v104-076_00.jpg,10,background,No stopping,v104-076,v104-076_jpeg.rf.430fbc9ecb1820d46627192e571d5c9a.jpg,train,1,0.01642,v104,49.8,54.6
+10_background/v104-077_00.jpg,10,background,No stopping,v104-077,v104-077_jpeg.rf.83682868a2b30003118795aa8259230d.jpg,train,1,0.01849,v104,83.9,98.3
+00_cam_di_nguoc_chieu/v104-077_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v104-077,v104-077_jpeg.rf.83682868a2b30003118795aa8259230d.jpg,train,1,0.01849,v104,24.0,27.1
+10_background/v104-127_00.jpg,10,background,No waiting,v104-127,v104-127_jpeg.rf.47d9b91cf11d44d9d2d9836516b495c9.jpg,valid,0,0.01390,v104,61.0,67.1
+10_background/v106-106_00.jpg,10,background,No waiting,v106-106,v106-106_jpeg.rf.ced01c7f53d71f608687fd576946607a.jpg,test,0,0.02190,v106,41.0,55.7
+10_background/v106-107_00.jpg,10,background,No waiting,v106-107,v106-107_jpeg.rf.807b369578bf99aa76be6dd954a11ff5.jpg,train,1,0.01842,v106,51.0,62.4
+10_background/v107-012_00.jpg,10,background,No waiting,v107-012,v107-012_jpeg.rf.556e046ae96f6d137c7398c19c91a873.jpg,train,1,0.01435,v107,49.8,58.3
+10_background/v107-013_00.jpg,10,background,No waiting,v107-013,v107-013_jpeg.rf.659e1ae868d47137836ed8b894991510.jpg,train,1,0.02237,v107,58.1,72.9
+10_background/v107-021_00.jpg,10,background,No waiting,v107-021,v107-021_jpeg.rf.f30c7cb9d2c61a208b12ddc89d52ca86.jpg,valid,0,0.01511,v107,42.5,45.7
+10_background/v107-022_00.jpg,10,background,No waiting,v107-022,v107-022_jpeg.rf.d3269413eeb5ee38a3d1d75016145028.jpg,train,1,0.01293,v107,53.9,55.4
+10_background/v107-023_00.jpg,10,background,No waiting,v107-023,v107-023_jpeg.rf.24d9732e4d3d95a0af3b58563062dcf3.jpg,train,1,0.01956,v107,68.1,82.9
+10_background/v107-085_00.jpg,10,background,No waiting,v107-085,v107-085_jpeg.rf.126f8a1220585fe8d801705f20d7c99e.jpg,train,1,0.02785,v107,38.1,44.1
+10_background/v107-085_01.jpg,10,background,No stopping,v107-085,v107-085_jpeg.rf.126f8a1220585fe8d801705f20d7c99e.jpg,train,1,0.02785,v107,36.9,47.1
+00_cam_di_nguoc_chieu/v107-085_02.jpg,0,cam_di_nguoc_chieu,No going opposite,v107-085,v107-085_jpeg.rf.126f8a1220585fe8d801705f20d7c99e.jpg,train,1,0.02785,v107,41.1,42.9
+00_cam_di_nguoc_chieu/v107-086_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v107-086,v107-086_jpeg.rf.9c9148c4898f7a823dbb94a04903d53c.jpg,train,1,0.02889,v107,49.9,52.4
+10_background/v107-086_01.jpg,10,background,No stopping,v107-086,v107-086_jpeg.rf.9c9148c4898f7a823dbb94a04903d53c.jpg,train,1,0.02889,v107,48.1,55.4
+10_background/v107-086_02.jpg,10,background,No waiting,v107-086,v107-086_jpeg.rf.9c9148c4898f7a823dbb94a04903d53c.jpg,train,1,0.02889,v107,46.9,57.1
+10_background/v107-087_00.jpg,10,background,No waiting,v107-087,v107-087_jpeg.rf.96be25659612ca5fdf020e279a55cef8.jpg,train,1,0.01923,v107,49.3,68.8
+10_background/v107-087_01.jpg,10,background,No stopping,v107-087,v107-087_jpeg.rf.96be25659612ca5fdf020e279a55cef8.jpg,train,1,0.01923,v107,49.3,61.2
+00_cam_di_nguoc_chieu/v107-087_02.jpg,0,cam_di_nguoc_chieu,No going opposite,v107-087,v107-087_jpeg.rf.96be25659612ca5fdf020e279a55cef8.jpg,train,1,0.01923,v107,71.1,70.0
+00_cam_di_nguoc_chieu/v107-088_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v107-088,v107-088_jpeg.rf.b6300ed802726607e9d7641a23d8e4ba.jpg,train,1,0.01834,v107,97.0,100.0
+00_cam_di_nguoc_chieu/v107-110_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v107-110,v107-110_jpeg.rf.4d75e679b1be08df35cceeddbcf7de8f.jpg,test,0,0.01468,v107,58.4,60.0
+00_cam_di_nguoc_chieu/v107-111_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v107-111,v107-111_jpeg.rf.3ea681baa26585357058b6447eef0269.jpg,train,1,0.02597,v107,111.1,127.1
+00_cam_di_nguoc_chieu/v107-119_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v107-119,v107-119_jpeg.rf.24d3b880aacc00cb632da3f67b01eb8d.jpg,train,1,0.01152,v107,52.8,57.6
+00_cam_di_nguoc_chieu/v107-120_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v107-120,v107-120_jpeg.rf.35e5411203af925ed09977556794bed3.jpg,train,1,0.01610,v107,95.3,110.0
+00_cam_di_nguoc_chieu/v107-157_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v107-157,v107-157_jpeg.rf.6407fecb29f4a2828c44323c0f46d5a1.jpg,train,1,0.02919,v107,45.3,48.3
+10_background/v107-157_01.jpg,10,background,No stopping,v107-157,v107-157_jpeg.rf.6407fecb29f4a2828c44323c0f46d5a1.jpg,train,1,0.02919,v107,41.0,47.1
+10_background/v107-157_02.jpg,10,background,No waiting,v107-157,v107-157_jpeg.rf.6407fecb29f4a2828c44323c0f46d5a1.jpg,train,1,0.02919,v107,39.3,44.1
+10_background/v107-158_00.jpg,10,background,No waiting,v107-158,v107-158_jpeg.rf.35aff232f224763a7bb4e63482a34197.jpg,valid,0,0.01578,v107,45.3,55.7
+10_background/v107-158_01.jpg,10,background,No stopping,v107-158,v107-158_jpeg.rf.35aff232f224763a7bb4e63482a34197.jpg,valid,0,0.01578,v107,42.5,48.6
+00_cam_di_nguoc_chieu/v107-158_02.jpg,0,cam_di_nguoc_chieu,No going opposite,v107-158,v107-158_jpeg.rf.35aff232f224763a7bb4e63482a34197.jpg,valid,0,0.01578,v107,56.9,60.0
+00_cam_di_nguoc_chieu/v107-159_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v107-159,v107-159_jpeg.rf.3e54e77c90360ce480a11d450c658bc4.jpg,test,0,0.01588,v107,67.0,70.0
+10_background/v107-159_01.jpg,10,background,No stopping,v107-159,v107-159_jpeg.rf.3e54e77c90360ce480a11d450c658bc4.jpg,test,0,0.01588,v107,49.6,60.0
+10_background/v107-159_02.jpg,10,background,No waiting,v107-159,v107-159_jpeg.rf.3e54e77c90360ce480a11d450c658bc4.jpg,test,0,0.01588,v107,46.7,62.9
+10_background/v107-160_00.jpg,10,background,No waiting,v107-160,v107-160_jpeg.rf.9f1663c9302984ae882662f49ce95741.jpg,train,1,0.01601,v107,49.3,70.0
+10_background/v107-160_01.jpg,10,background,No stopping,v107-160,v107-160_jpeg.rf.9f1663c9302984ae882662f49ce95741.jpg,train,1,0.01601,v107,55.1,68.8
+00_cam_di_nguoc_chieu/v107-160_02.jpg,0,cam_di_nguoc_chieu,No going opposite,v107-160,v107-160_jpeg.rf.9f1663c9302984ae882662f49ce95741.jpg,train,1,0.01601,v107,79.9,85.9
+00_cam_di_nguoc_chieu/v107-161_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v107-161,v107-161_jpeg.rf.7fc3213a386d4bdc3bf3fa7bcced58c4.jpg,train,1,0.01854,v107,102.9,114.6
+10_background/v107-161_01.jpg,10,background,No stopping,v107-161,v107-161_jpeg.rf.7fc3213a386d4bdc3bf3fa7bcced58c4.jpg,train,1,0.01854,v107,53.4,82.9
+10_background/v107-161_02.jpg,10,background,No waiting,v107-161,v107-161_jpeg.rf.7fc3213a386d4bdc3bf3fa7bcced58c4.jpg,train,1,0.01854,v107,46.8,84.1
+10_background/v108-095_00.jpg,10,background,No waiting,v108-095,v108-095_jpeg.rf.d98136fe0d9f420fe56760ccfcbb29cc.jpg,train,1,0.01919,v108,46.9,52.4
+10_background/v108-095_01.jpg,10,background,No stopping,v108-095,v108-095_jpeg.rf.d98136fe0d9f420fe56760ccfcbb29cc.jpg,train,1,0.01919,v108,43.5,52.4
+00_cam_di_nguoc_chieu/v108-095_02.jpg,0,cam_di_nguoc_chieu,No going opposite,v108-095,v108-095_jpeg.rf.d98136fe0d9f420fe56760ccfcbb29cc.jpg,train,1,0.01919,v108,55.3,55.9
+00_cam_di_nguoc_chieu/v108-096_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v108-096,v108-096_jpeg.rf.9c5cd417fc4cb4a6b4be31db2b9f6627.jpg,train,1,0.01210,v108,77.0,78.8
+10_background/v108-096_01.jpg,10,background,No stopping,v108-096,v108-096_jpeg.rf.9c5cd417fc4cb4a6b4be31db2b9f6627.jpg,train,1,0.01210,v108,49.8,65.9
+10_background/v108-096_02.jpg,10,background,No waiting,v108-096,v108-096_jpeg.rf.9c5cd417fc4cb4a6b4be31db2b9f6627.jpg,train,1,0.01210,v108,49.8,70.0
+10_background/v109-017_00.jpg,10,background,No waiting,v109-017,v109-017_jpeg.rf.a518c6caaeafc2f98e4cb87ef6526623.jpg,train,1,0.02005,v109,59.8,58.3
+10_background/v109-017_01.jpg,10,background,No stopping,v109-017,v109-017_jpeg.rf.a518c6caaeafc2f98e4cb87ef6526623.jpg,train,1,0.02005,v109,52.8,57.1
+10_background/v109-018_00.jpg,10,background,No stopping,v109-018,v109-018_jpeg.rf.6e25dca18ba86d1b39f5a067f32615d3.jpg,test,0,0.01596,v109,65.4,65.7
+10_background/v109-018_01.jpg,10,background,No waiting,v109-018,v109-018_jpeg.rf.6e25dca18ba86d1b39f5a067f32615d3.jpg,test,0,0.01596,v109,68.2,71.4
+10_background/v109-019_00.jpg,10,background,No waiting,v109-019,v109-019_jpeg.rf.731e0f25d1218db9978be07d2358505f.jpg,test,0,0.01567,v109,81.1,80.0
+10_background/v109-019_01.jpg,10,background,No stopping,v109-019,v109-019_jpeg.rf.731e0f25d1218db9978be07d2358505f.jpg,test,0,0.01567,v109,75.4,74.3
+10_background/v109-020_00.jpg,10,background,No stopping,v109-020,v109-020_jpeg.rf.3585e972c4cbf68b53928e505c19fbb0.jpg,test,0,0.01563,v109,89.6,85.7
+10_background/v109-020_01.jpg,10,background,No waiting,v109-020,v109-020_jpeg.rf.3585e972c4cbf68b53928e505c19fbb0.jpg,test,0,0.01563,v109,93.9,98.6
+10_background/v109-021_00.jpg,10,background,No waiting,v109-021,v109-021_jpeg.rf.deba2d88cc78d019e64b35d95c920148.jpg,train,1,0.02009,v109,112.7,121.2
+10_background/v110-048_00.jpg,10,background,No waiting,v110-048,v110-048_jpeg.rf.38b5326eed688d0f116a6faf5b9e91d8.jpg,train,1,0.01371,v110,32.2,38.3
+10_background/v110-049_00.jpg,10,background,No waiting,v110-049,v110-049_jpeg.rf.b3f99990947e4e2b8f874cdb8f3a45c1.jpg,train,1,0.01886,v110,32.7,37.1
+10_background/v110-052_00.jpg,10,background,No waiting,v110-052,v110-052_jpeg.rf.a3b1d4382dffb1ecabe2730a46995185.jpg,valid,0,0.01498,v110,36.7,44.3
+10_background/v110-055_00.jpg,10,background,No waiting,v110-055,v110-055_jpeg.rf.098a891d2eb9234fa3343c75323c26cc.jpg,valid,0,0.01541,v110,41.0,50.0
+10_background/v110-057_00.jpg,10,background,No waiting,v110-057,v110-057_jpeg.rf.02111279bc61621c92d0e566c828ff87.jpg,valid,0,0.01474,v110,51.0,57.1
+10_background/v110-059_00.jpg,10,background,No waiting,v110-059,v110-059_jpeg.rf.d05b4604df0465774c27b8fe131c5403.jpg,train,1,0.01744,v110,53.9,70.0
+10_background/v110-092_00.jpg,10,background,No waiting,v110-092,v110-092_jpeg.rf.e9df70662344477aec6bf629018bb4c2.jpg,train,1,0.01654,v110,34.0,34.1
+10_background/v110-094_00.jpg,10,background,No waiting,v110-094,v110-094_jpeg.rf.dff850951d30f1be7432aa5c8104f829.jpg,train,1,0.01757,v110,42.3,44.1
+10_background/v110-096_00.jpg,10,background,No waiting,v110-096,v110-096_jpeg.rf.a7186dafac765c6951388f0745a9e749.jpg,test,0,0.01544,v110,52.5,60.0
+10_background/v110-097_00.jpg,10,background,No waiting,v110-097,v110-097_jpeg.rf.a74257154a520fdd4f2dff3d4cb6d05c.jpg,valid,0,0.01565,v110,62.4,77.1
+10_background/v111-032_00.jpg,10,background,No waiting,v111-032,v111-032_jpeg.rf.6e927ff507d282cf36144f04771efd93.jpg,test,0,0.01806,v111,55.3,62.9
+00_cam_di_nguoc_chieu/v111-032_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v111-032,v111-032_jpeg.rf.6e927ff507d282cf36144f04771efd93.jpg,test,0,0.01806,v111,21.3,32.9
+10_background/v111-033_00.jpg,10,background,No waiting,v111-033,v111-033_jpeg.rf.5ef4c138941f2b712596593ba1061396.jpg,valid,0,0.01714,v111,69.5,85.7
+10_background/v111-047_00.jpg,10,background,No waiting,v111-047,v111-047_jpeg.rf.2cbe46775cb3cd2bdc05ecd8ba74e5f1.jpg,train,1,0.03323,v111,51.0,57.1
+10_background/v111-089_00.jpg,10,background,No waiting,v111-089,v111-089_jpeg.rf.7781fc2e3069d58501c1ae2457d37724.jpg,train,1,0.02062,v111,35.7,38.3
+00_cam_di_nguoc_chieu/v111-089_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v111-089,v111-089_jpeg.rf.7781fc2e3069d58501c1ae2457d37724.jpg,train,1,0.02062,v111,22.9,28.8
+00_cam_di_nguoc_chieu/v111-090_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v111-090,v111-090_jpeg.rf.16499ac20b7c0e4512771d60a056eb6a.jpg,test,0,0.01701,v111,25.6,32.9
+10_background/v111-090_01.jpg,10,background,No waiting,v111-090,v111-090_jpeg.rf.16499ac20b7c0e4512771d60a056eb6a.jpg,test,0,0.01701,v111,41.1,45.7
+10_background/v111-091_00.jpg,10,background,No waiting,v111-091,v111-091_jpeg.rf.f1166c4d4f31100c99d7dc0747bfc4d3.jpg,train,1,0.02211,v111,48.1,52.9
+00_cam_di_nguoc_chieu/v111-091_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v111-091,v111-091_jpeg.rf.f1166c4d4f31100c99d7dc0747bfc4d3.jpg,train,1,0.02211,v111,30.0,35.4
+00_cam_di_nguoc_chieu/v111-092_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v111-092,v111-092_jpeg.rf.540fe029388f410881f3d460335513fe.jpg,train,1,0.01769,v111,27.0,35.9
+10_background/v111-092_01.jpg,10,background,No waiting,v111-092,v111-092_jpeg.rf.540fe029388f410881f3d460335513fe.jpg,train,1,0.01769,v111,49.3,64.1
+10_background/v111-118_00.jpg,10,background,No waiting,v111-118,v111-118_jpeg.rf.694e79465cd998516ae8800457612205.jpg,train,1,0.01996,v111,45.2,51.7
+00_cam_di_nguoc_chieu/v111-118_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v111-118,v111-118_jpeg.rf.694e79465cd998516ae8800457612205.jpg,train,1,0.01996,v111,28.8,40.0
+10_background/v111-119_00.jpg,10,background,No waiting,v111-119,v111-119_jpeg.rf.d27965af1ad186438c97011c6aab3bb9.jpg,valid,0,0.01721,v111,48.2,58.6
+10_background/v111-120_00.jpg,10,background,No waiting,v111-120,v111-120_jpeg.rf.37e876d1f54bf948de9db78a2df9e643.jpg,valid,0,0.01670,v111,45.2,77.1
+10_background/v116-080_00.jpg,10,background,No waiting,v116-080,v116-080_jpeg.rf.b29a35be060d80119647aa3ab7002972.jpg,train,1,0.00822,v116,55.6,74.1
+10_background/v116-090_00.jpg,10,background,No waiting,v116-090,v116-090_jpeg.rf.832e0da41c3a5a70e7bad20910b77ba4.jpg,train,1,0.01807,v116,35.7,40.0
+10_background/v116-091_00.jpg,10,background,No waiting,v116-091,v116-091_jpeg.rf.c964a4a7813dba4287e555363a0d4156.jpg,train,1,0.02239,v116,46.9,58.8
+00_cam_di_nguoc_chieu/v116-175_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v116-175,v116-175_jpeg.rf.8b0a1f48ccc8fbbf9d57e331a4e77323.jpg,train,1,0.02167,v116,74.0,75.9
+00_cam_di_nguoc_chieu/v116-176_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v116-176,v116-176_jpeg.rf.4d38f8bd4e33a4f4081c16dcde0772e4.jpg,valid,0,0.03358,v116,114.1,117.1
+00_cam_di_nguoc_chieu/v118-005_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v118-005,v118-005_jpeg.rf.f1236e77c507bca817be67bf5a8d5b73.jpg,test,0,0.01473,v118,45.5,50.0
+00_cam_di_nguoc_chieu/v118-006_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v118-006,v118-006_jpeg.rf.c18918e594b1e8bd425d3832d9b4b945.jpg,test,0,0.01637,v118,75.5,75.7
+10_background/v118-006_01.jpg,10,background,No waiting,v118-006,v118-006_jpeg.rf.c18918e594b1e8bd425d3832d9b4b945.jpg,test,0,0.01637,v118,26.9,22.9
+10_background/v118-008_00.jpg,10,background,No waiting,v118-008,v118-008_jpeg.rf.a9dcb95c45222184c1afbd7249ca42f7.jpg,train,1,0.01724,v118,39.8,40.0
+10_background/v118-009_00.jpg,10,background,No waiting,v118-009,v118-009_jpeg.rf.f3070d8713957431cb5597601e128336.jpg,train,1,0.01625,v118,56.9,57.1
+10_background/v118-010_00.jpg,10,background,No waiting,v118-010,v118-010_jpeg.rf.88e5b92fdcb96bd4a16c28a719e24106.jpg,train,1,0.01874,v118,79.3,102.9
+00_cam_di_nguoc_chieu/v118-037_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v118-037,v118-037_jpeg.rf.5527ff6a13a93fd87c0717987e039b9c.jpg,train,1,0.02135,v118,118.7,138.3
+10_background/v118-040_00.jpg,10,background,No waiting,v118-040,v118-040_jpeg.rf.8ed800030142d704f32e727ebf212470.jpg,train,1,0.01282,v118,51.1,51.2
+10_background/v118-041_00.jpg,10,background,No waiting,v118-041,v118-041_jpeg.rf.15b0276a1d158c948cca1ce764b2ffbb.jpg,train,1,0.01766,v118,78.1,85.9
+08_toc_do_60/v118-095_00.jpg,8,toc_do_60,Speed limit 60kmh,v118-095,v118-095_jpeg.rf.7b0f753fa11d0cecd305aa6b27c2d517.jpg,train,1,0.03471,v118,45.2,55.9
+10_background/v118-168_00.jpg,10,background,No waiting,v118-168,v118-168_jpeg.rf.b111d51b0d2356916655f2b924564af4.jpg,train,1,0.02015,v118,48.6,52.9
+00_cam_di_nguoc_chieu/v118-168_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v118-168,v118-168_jpeg.rf.b111d51b0d2356916655f2b924564af4.jpg,train,1,0.02015,v118,64.0,68.8
+00_cam_di_nguoc_chieu/v118-169_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v118-169,v118-169_jpeg.rf.d62a6d3be28c847b0c0220383db175cc.jpg,train,1,0.01892,v118,104.1,110.0
+10_background/v118-169_01.jpg,10,background,No waiting,v118-169,v118-169_jpeg.rf.d62a6d3be28c847b0c0220383db175cc.jpg,train,1,0.01892,v118,73.4,77.1
+10_background/v119-115_00.jpg,10,background,No stopping,v119-115,v119-115_jpeg.rf.79c3d5a2b57ec585e7fa34c5546f5fc6.jpg,test,0,0.03573,v119,54.0,54.3
+00_cam_di_nguoc_chieu/v120-035_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v120-035,v120-035_jpeg.rf.c16de33b0d6e98853104532bac1e5834.jpg,test,0,0.02568,v120,51.2,60.0
+08_toc_do_60/v120-090_00.jpg,8,toc_do_60,Speed limit 60kmh,v120-090,v120-090_jpeg.rf.cd3141f47a15e4f860d71f3d62bd9de9.jpg,valid,0,0.04465,v120,45.4,47.1
+10_background/v120-090_01.jpg,10,background,No stopping,v120-090,v120-090_jpeg.rf.cd3141f47a15e4f860d71f3d62bd9de9.jpg,valid,0,0.04465,v120,45.4,44.3
+00_cam_di_nguoc_chieu/v120-090_02.jpg,0,cam_di_nguoc_chieu,No going opposite,v120-090,v120-090_jpeg.rf.cd3141f47a15e4f860d71f3d62bd9de9.jpg,valid,0,0.04465,v120,55.6,52.9
+10_background/v120-091_00.jpg,10,background,No stopping,v120-091,v120-091_jpeg.rf.5003e154a9f198aa453eb7f0659da914.jpg,test,0,0.03473,v120,59.7,61.4
+00_cam_di_nguoc_chieu/v120-175_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v120-175,v120-175_jpeg.rf.d4174cbd3a06a56bcb6a0e1d167d73e7.jpg,train,1,0.02480,v120,55.8,48.3
+08_toc_do_60/v120-175_01.jpg,8,toc_do_60,Speed limit 60kmh,v120-175,v120-175_jpeg.rf.d4174cbd3a06a56bcb6a0e1d167d73e7.jpg,train,1,0.02480,v120,25.2,21.7
+08_toc_do_60/v120-176_00.jpg,8,toc_do_60,Speed limit 60kmh,v120-176,v120-176_jpeg.rf.2447f08508aa1d4b55fcd2ebfe0b58b4.jpg,train,1,0.02428,v120,26.9,32.9
+00_cam_di_nguoc_chieu/v120-176_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v120-176,v120-176_jpeg.rf.2447f08508aa1d4b55fcd2ebfe0b58b4.jpg,train,1,0.02428,v120,81.2,70.0
+08_toc_do_60/v120-177_00.jpg,8,toc_do_60,Speed limit 60kmh,v120-177,v120-177_jpeg.rf.ecf446d32abaf3177c0c9f5c8cb67ea1.jpg,train,1,0.01651,v120,38.6,40.0
+08_toc_do_60/v120-178_00.jpg,8,toc_do_60,Speed limit 60kmh,v120-178,v120-178_jpeg.rf.ab88efa38489ebe7137ad204c4d73a22.jpg,train,1,0.02560,v120,49.8,50.0
+10_background/v120-178_01.jpg,10,background,No stopping,v120-178,v120-178_jpeg.rf.ab88efa38489ebe7137ad204c4d73a22.jpg,train,1,0.02560,v120,46.9,45.9
+08_toc_do_60/v121-056_00.jpg,8,toc_do_60,Speed limit 60kmh,v121-056,v121-056_jpeg.rf.de3e879d4b43fc247337c841e71e273c.jpg,train,1,0.02898,v121,51.0,50.0
+10_background/v121-056_01.jpg,10,background,No stopping,v121-056,v121-056_jpeg.rf.de3e879d4b43fc247337c841e71e273c.jpg,train,1,0.02898,v121,52.3,52.4
+08_toc_do_60/v121-164_00.jpg,8,toc_do_60,Speed limit 60kmh,v121-164,v121-164_jpeg.rf.b541d5a79d98b666a8e4628a8e713eea.jpg,train,1,0.03406,v121,42.3,44.6
+10_background/v121-164_01.jpg,10,background,No stopping,v121-164,v121-164_jpeg.rf.b541d5a79d98b666a8e4628a8e713eea.jpg,train,1,0.03406,v121,55.7,60.0
+10_background/v121-165_00.jpg,10,background,No stopping,v121-165,v121-165_jpeg.rf.daad66f6ad1fcdcc1872afddc366cbba.jpg,train,1,0.02383,v121,62.2,62.9
+08_toc_do_60/v121-165_01.jpg,8,toc_do_60,Speed limit 60kmh,v121-165,v121-165_jpeg.rf.daad66f6ad1fcdcc1872afddc366cbba.jpg,train,1,0.02383,v121,45.2,47.1
+08_toc_do_60/v121-167_00.jpg,8,toc_do_60,Speed limit 60kmh,v121-167,v121-167_jpeg.rf.96de1839e12940bbcc5b72a08a94b391.jpg,train,1,0.03037,v121,46.9,45.4
+10_background/v121-167_01.jpg,10,background,No stopping,v121-167,v121-167_jpeg.rf.96de1839e12940bbcc5b72a08a94b391.jpg,train,1,0.03037,v121,71.0,64.1
+08_toc_do_60/v121-168_00.jpg,8,toc_do_60,Speed limit 60kmh,v121-168,v121-168_jpeg.rf.6b927258958e53c2b14f0b5f67a78f3c.jpg,train,1,0.14331,v121,44.0,45.9
+10_background/v121-168_01.jpg,10,background,No stopping,v121-168,v121-168_jpeg.rf.6b927258958e53c2b14f0b5f67a78f3c.jpg,train,1,0.14331,v121,56.9,65.9
+08_toc_do_60/v121-170_00.jpg,8,toc_do_60,Speed limit 60kmh,v121-170,v121-170_jpeg.rf.8bdad8ec9a57a0c2d092a065ecfb33c9.jpg,test,0,0.04203,v121,49.7,60.0
+10_background/v121-170_01.jpg,10,background,No stopping,v121-170,v121-170_jpeg.rf.8bdad8ec9a57a0c2d092a065ecfb33c9.jpg,test,0,0.04203,v121,66.8,80.0
+08_toc_do_60/v121-171_00.jpg,8,toc_do_60,Speed limit 60kmh,v121-171,v121-171_jpeg.rf.9e38f58f3c3745806d46077d37854276.jpg,train,1,0.02560,v121,58.6,57.1
+10_background/v121-171_01.jpg,10,background,No stopping,v121-171,v121-171_jpeg.rf.9e38f58f3c3745806d46077d37854276.jpg,train,1,0.02560,v121,73.4,84.1
+08_toc_do_60/v121-173_00.jpg,8,toc_do_60,Speed limit 60kmh,v121-173,v121-173_jpeg.rf.24a702417298fa0bd61a91c2f7acae21.jpg,train,1,0.09517,v121,66.9,67.6
+10_background/v121-173_01.jpg,10,background,No stopping,v121-173,v121-173_jpeg.rf.24a702417298fa0bd61a91c2f7acae21.jpg,train,1,0.09517,v121,83.4,104.1
+08_toc_do_60/v121-174_00.jpg,8,toc_do_60,Speed limit 60kmh,v121-174,v121-174_jpeg.rf.3c21fc9fcd78b5623d28dafdc6b537f9.jpg,train,1,0.03549,v121,69.8,72.9
+08_toc_do_60/v121-176_00.jpg,8,toc_do_60,Speed limit 60kmh,v121-176,v121-176_jpeg.rf.7f933f4afd08b112b4b2cec644e1a487.jpg,train,1,0.05239,v121,71.0,80.0
+08_toc_do_60/v121-177_00.jpg,8,toc_do_60,Speed limit 60kmh,v121-177,v121-177_jpeg.rf.8a5c037618ef5a9a47fdd856ef4d42d8.jpg,train,1,0.07592,v121,82.7,90.0
+08_toc_do_60/v122-098_00.jpg,8,toc_do_60,Speed limit 60kmh,v122-098,v122-098_jpeg.rf.83f1ac73b6a17b892ddddcaeae56b957.jpg,train,1,0.09328,v122,42.3,44.6
+00_cam_di_nguoc_chieu/v122-098_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v122-098,v122-098_jpeg.rf.83f1ac73b6a17b892ddddcaeae56b957.jpg,train,1,0.09328,v122,35.8,37.1
+00_cam_di_nguoc_chieu/v122-099_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v122-099,v122-099_jpeg.rf.6bed37e96df61baaf4299c84e4f805a6.jpg,train,1,0.02790,v122,48.2,52.9
+08_toc_do_60/v122-099_01.jpg,8,toc_do_60,Speed limit 60kmh,v122-099,v122-099_jpeg.rf.6bed37e96df61baaf4299c84e4f805a6.jpg,train,1,0.02790,v122,62.8,54.6
+10_background/v122-099_02.jpg,10,background,No stopping,v122-099,v122-099_jpeg.rf.6bed37e96df61baaf4299c84e4f805a6.jpg,train,1,0.02790,v122,31.1,27.1
+00_cam_di_nguoc_chieu/v122-100_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v122-100,v122-100_jpeg.rf.6abfd6facdaf8a4750c673549db90646.jpg,train,1,0.02997,v122,78.2,78.8
+10_background/v122-100_01.jpg,10,background,No stopping,v122-100,v122-100_jpeg.rf.6abfd6facdaf8a4750c673549db90646.jpg,train,1,0.02997,v122,28.6,31.2
+08_toc_do_60/v123-030_00.jpg,8,toc_do_60,Speed limit 60kmh,v123-030,v123-030_jpeg.rf.b615de7812d3694679f9fd2e98d59094.jpg,train,1,0.08167,v123,39.9,34.6
+00_cam_di_nguoc_chieu/v123-030_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v123-030,v123-030_jpeg.rf.b615de7812d3694679f9fd2e98d59094.jpg,train,1,0.08167,v123,34.0,30.0
+08_toc_do_60/v123-031_00.jpg,8,toc_do_60,Speed limit 60kmh,v123-031,v123-031_jpeg.rf.a401e8b63d582013dee49bca453f8675.jpg,valid,0,0.08806,v123,42.6,48.6
+00_cam_di_nguoc_chieu/v123-031_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v123-031,v123-031_jpeg.rf.a401e8b63d582013dee49bca453f8675.jpg,valid,0,0.08806,v123,31.2,32.9
+00_cam_di_nguoc_chieu/v123-032_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v123-032,v123-032_jpeg.rf.74b894d675216ba040042f24d7fd1685.jpg,train,1,0.03556,v123,35.3,38.8
+08_toc_do_60/v123-032_01.jpg,8,toc_do_60,Speed limit 60kmh,v123-032,v123-032_jpeg.rf.74b894d675216ba040042f24d7fd1685.jpg,train,1,0.03556,v123,46.9,41.2
+08_toc_do_60/v123-033_00.jpg,8,toc_do_60,Speed limit 60kmh,v123-033,v123-033_jpeg.rf.c72c08e430f359b749c19cf786324327.jpg,train,1,0.07008,v123,59.3,61.7
+00_cam_di_nguoc_chieu/v123-033_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v123-033,v123-033_jpeg.rf.c72c08e430f359b749c19cf786324327.jpg,train,1,0.07008,v123,42.8,44.6
+00_cam_di_nguoc_chieu/v123-034_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v123-034,v123-034_jpeg.rf.206f51aeca37ab0a4c337e8556edcc1f.jpg,train,1,0.12790,v123,51.1,57.1
+10_background/v123-034_01.jpg,10,background,No stopping,v123-034,v123-034_jpeg.rf.206f51aeca37ab0a4c337e8556edcc1f.jpg,train,1,0.12790,v123,33.5,31.2
+05_vong_xuyen/v160-070_00.jpg,5,vong_xuyen,Roundabout ahead,v160-070,v160-070_jpeg.rf.92a3e28da0bf77e7771fb2ac84d7a731.jpg,train,1,0.01415,v160,15.8,15.1
+05_vong_xuyen/v160-071_00.jpg,5,vong_xuyen,Roundabout ahead,v160-071,v160-071_jpeg.rf.636d03ec76432ab7a59a3b169514b131.jpg,valid,0,0.01719,v160,19.3,19.1
+05_vong_xuyen/v160-072_00.jpg,5,vong_xuyen,Roundabout ahead,v160-072,v160-072_jpeg.rf.b39f28a567d7d9c3890fce7d8dba4c85.jpg,train,1,0.01479,v160,23.0,25.4
+05_vong_xuyen/v160-073_00.jpg,5,vong_xuyen,Roundabout ahead,v160-073,v160-073_jpeg.rf.30801a12e7e70373ddbb7924629e72bd.jpg,train,1,0.01220,v160,31.0,30.4
+05_vong_xuyen/v160-074_00.jpg,5,vong_xuyen,Roundabout ahead,v160-074,v160-074_jpeg.rf.432203db3591603e861ff7f18c71800b.jpg,train,1,0.01490,v160,40.2,44.1
+05_vong_xuyen/v160-075_00.jpg,5,vong_xuyen,Roundabout ahead,v160-075,v160-075_jpeg.rf.ef7864f6ba2707722bc8ccc682354878.jpg,train,1,0.01695,v160,53.1,67.6
+00_cam_di_nguoc_chieu/v20-025_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v20-025,v20-025_jpeg.rf.b7e457fabe39734f84dd4c813d2050fd.jpg,train,1,0.01779,v20,37.3,37.9
+00_cam_di_nguoc_chieu/v20-026_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v20-026,v20-026_jpeg.rf.f1f22fe0c99ecf76bbac900e9ab86d4d.jpg,train,1,0.01842,v20,35.8,39.5
+10_background/v217-015_00.jpg,10,background,No U-turn,v217-015,v217-015-Copy_jpeg.rf.212052ea94109f7a64f5265a58abb061.jpg,train,1,0.01012,v217,40.8,36.4
+10_background/v217-016_00.jpg,10,background,No U-turn,v217-016,v217-016-Copy_jpeg.rf.ba5016b92753e867c96beacb45a029c9.jpg,valid,0,0.01420,v217,43.0,40.0
+10_background/v217-017_00.jpg,10,background,No U-turn,v217-017,v217-017-Copy_jpeg.rf.0106acfd950eb7c1bda522ff5bb95981.jpg,train,1,0.01325,v217,41.0,41.1
+10_background/v217-018_00.jpg,10,background,No U-turn,v217-018,v217-018-Copy_jpeg.rf.723fe67daf2682127ee116cfe8a8eaff.jpg,test,0,0.01444,v217,44.8,50.6
+10_background/v217-019_00.jpg,10,background,No U-turn,v217-019,v217-019-Copy_jpeg.rf.673db0f9da4b3784137b707f5c5b39ab.jpg,test,0,0.01352,v217,53.4,55.7
+10_background/v217-020_00.jpg,10,background,No U-turn,v217-020,v217-020-Copy_jpeg.rf.29d5139e717551a6aa1a2ab00f584b63.jpg,train,1,0.01533,v217,62.3,63.8
+10_background/v217-021_00.jpg,10,background,No U-turn,v217-021,v217-021-Copy_jpeg.rf.8550fd12ac3d7badd37fbc0090f75977.jpg,train,1,0.01619,v217,63.8,71.9
+10_background/v217-022_00.jpg,10,background,No U-turn,v217-022,v217-022-Copy_jpeg.rf.e7a0a1bac52c8c3628194564a1a68421.jpg,train,1,0.01403,v217,72.7,88.4
+10_background/v217-023_00.jpg,10,background,No U-turn,v217-023,v217-023-Copy_jpeg.rf.6a67d764f34fa888ea636a0978e28fcb.jpg,train,1,0.01741,v217,74.1,103.3
+10_background/v217-064_00.jpg,10,background,No U-turn,v217-064,v217-064-Copy_jpeg.rf.b53aaf75480ba2cce68d0202d843bc59.jpg,valid,0,0.01351,v217,36.1,34.2
+10_background/v217-065_00.jpg,10,background,No U-turn,v217-065,v217-065-Copy_jpeg.rf.c41c7e0dc1a4122c0cb13f2aec544495.jpg,test,0,0.01438,v217,43.4,41.8
+10_background/v217-066_00.jpg,10,background,No U-turn,v217-066,v217-066-Copy_jpeg.rf.4dc1c535871c97d372b27848f8819f9c.jpg,train,1,0.01569,v217,53.2,56.0
+10_background/v217-067_00.jpg,10,background,No U-turn,v217-067,v217-067-Copy_jpeg.rf.935a9e846860ddada8ebfc144bccdb4c.jpg,train,1,0.01790,v217,64.2,67.9
+10_background/v217-068_00.jpg,10,background,No U-turn,v217-068,v217-068-Copy_jpeg.rf.15b4f494fb051d8a5353e6f95b1290be.jpg,test,0,0.01370,v217,74.2,98.3
+10_background/v217-086_00.jpg,10,background,No U-turn,v217-086,v217-086-Copy_jpeg.rf.9d8d2aae9f62493c99adb7398d193374.jpg,train,1,0.01122,v217,36.9,36.2
+10_background/v217-087_00.jpg,10,background,No U-turn,v217-087,v217-087-Copy_jpeg.rf.9a821f0a766426fea677acd8c0dc71b5.jpg,valid,0,0.01284,v217,52.9,53.1
+10_background/v217-088_00.jpg,10,background,No U-turn,v217-088,v217-088-Copy_jpeg.rf.8df69e2479f27e4e980e947e44b15198.jpg,valid,0,0.01227,v217,62.3,72.8
+10_background/v217-089_00.jpg,10,background,No U-turn,v217-089,v217-089-Copy_jpeg.rf.21a89c4364392c98469ac9e4ebeeaa5e.jpg,valid,0,0.01216,v217,79.4,101.6
+10_background/v217-135_00.jpg,10,background,No U-turn,v217-135,v217-135-Copy_jpeg.rf.4102da31bfa91af51ab0b5ed17edc9c7.jpg,valid,0,0.01489,v217,33.8,34.3
+10_background/v217-136_00.jpg,10,background,No U-turn,v217-136,v217-136-Copy_jpeg.rf.866ea8e275bc96f0e79c502234d45cba.jpg,test,0,0.01482,v217,37.8,37.1
+10_background/v217-137_00.jpg,10,background,No U-turn,v217-137,v217-137-Copy_jpeg.rf.9faa03508f04ea3226e0253cec25cf00.jpg,valid,0,0.01538,v217,37.4,38.7
+10_background/v217-138_00.jpg,10,background,No U-turn,v217-138,v217-138-Copy_jpeg.rf.1c9ee76c1bbaaa991333f54558029b02.jpg,train,1,0.01439,v217,40.1,42.8
+10_background/v217-139_00.jpg,10,background,No U-turn,v217-139,v217-139-Copy_jpeg.rf.10be485e0f0607105a73a555faf241ee.jpg,train,1,0.01637,v217,43.0,46.8
+10_background/v217-140_00.jpg,10,background,No U-turn,v217-140,v217-140-Copy_jpeg.rf.726f69859f808eea997c9f4810e5f88e.jpg,valid,0,0.01582,v217,47.2,49.9
+10_background/v217-141_00.jpg,10,background,No U-turn,v217-141,v217-141-Copy_jpeg.rf.26806d0359d1246b68b4a5b7cb6fc2f0.jpg,valid,0,0.01474,v217,51.4,56.6
+10_background/v217-142_00.jpg,10,background,No U-turn,v217-142,v217-142-Copy_jpeg.rf.0a36ae495ad11e0994d639ab265d0f35.jpg,test,0,0.01427,v217,56.8,61.2
+10_background/v217-143_00.jpg,10,background,No U-turn,v217-143,v217-143-Copy_jpeg.rf.4737b38a25464a7a5d13100aaadca253.jpg,train,1,0.01554,v217,59.3,69.9
+10_background/v217-144_00.jpg,10,background,No U-turn,v217-144,v217-144-Copy_jpeg.rf.6cb0d921beeaedbaefc233ba3a553a19.jpg,train,1,0.01266,v217,64.0,74.1
+10_background/v217-145_00.jpg,10,background,No U-turn,v217-145,v217-145-Copy_jpeg.rf.ef6a6a53c38afb157ebaef0e46aaf8e1.jpg,test,0,0.01412,v217,70.1,83.1
+10_background/v217-146_00.jpg,10,background,No U-turn,v217-146,v217-146-Copy_jpeg.rf.5d127345d0676962beeb86d120935cb4.jpg,valid,0,0.01510,v217,75.6,99.9
+05_vong_xuyen/v24-138_00.jpg,5,vong_xuyen,Roundabout ahead,v24-138,v24-138_jpeg.rf.44f850bcf838d45970cc0936934096c6.jpg,valid,0,0.01712,v24,51.9,59.9
+05_vong_xuyen/v24-139_00.jpg,5,vong_xuyen,Roundabout ahead,v24-139,v24-139_jpeg.rf.f911ac7dc677e84cae64e843c22c4860.jpg,valid,0,0.01772,v24,61.9,84.4
+05_vong_xuyen/v25-068_00.jpg,5,vong_xuyen,Roundabout ahead,v25-068,v25-068_jpeg.rf.9830d6eaf1186142efa6056ad3d1ef31.jpg,valid,0,0.01290,v25,54.7,65.1
+05_vong_xuyen/v25-069_00.jpg,5,vong_xuyen,Roundabout ahead,v25-069,v25-069_jpeg.rf.42fabc1a2e12964016b24475df2069bb.jpg,valid,0,0.01300,v25,60.6,86.5
+05_vong_xuyen/v26-067_00.jpg,5,vong_xuyen,Roundabout ahead,v26-067,v26-067_jpeg.rf.44933cc84c2bb5c621402a338ca52ec7.jpg,test,0,0.01538,v26,38.1,39.2
+05_vong_xuyen/v26-068_00.jpg,5,vong_xuyen,Roundabout ahead,v26-068,v26-068_jpeg.rf.2f459f2b26006aeec719e81b63717286.jpg,valid,0,0.01309,v26,57.8,62.4
+05_vong_xuyen/v26-069_00.jpg,5,vong_xuyen,Roundabout ahead,v26-069,v26-069_jpeg.rf.8bf3231c2f23df1acd2cff5990ad0837.jpg,valid,0,0.01595,v26,86.5,119.1
+00_cam_di_nguoc_chieu/v26-092_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v26-092,v26-092_jpeg.rf.2247ba4fdcec78480d3844fe9863f2cb.jpg,train,1,0.01433,v26,32.0,42.9
+10_background/v26-092_01.jpg,10,background,No stopping,v26-092,v26-092_jpeg.rf.2247ba4fdcec78480d3844fe9863f2cb.jpg,train,1,0.01433,v26,45.6,53.0
+10_background/v26-092_02.jpg,10,background,No waiting,v26-092,v26-092_jpeg.rf.2247ba4fdcec78480d3844fe9863f2cb.jpg,train,1,0.01433,v26,46.6,50.9
+00_cam_di_nguoc_chieu/v26-093_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v26-093,v26-093_jpeg.rf.a3e3f70df679062ef2c50fb91e222bad.jpg,test,0,0.01531,v26,40.5,46.3
+10_background/v26-093_01.jpg,10,background,No stopping,v26-093,v26-093_jpeg.rf.a3e3f70df679062ef2c50fb91e222bad.jpg,test,0,0.01531,v26,49.4,55.6
+10_background/v26-093_02.jpg,10,background,No waiting,v26-093,v26-093_jpeg.rf.a3e3f70df679062ef2c50fb91e222bad.jpg,test,0,0.01531,v26,48.5,59.0
+00_cam_di_nguoc_chieu/v26-094_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v26-094,v26-094_jpeg.rf.2f23384caf1d9f08122c44ec3cccdd83.jpg,train,1,0.01751,v26,48.6,60.2
+10_background/v26-094_01.jpg,10,background,No stopping,v26-094,v26-094_jpeg.rf.2f23384caf1d9f08122c44ec3cccdd83.jpg,train,1,0.01751,v26,59.3,71.1
+10_background/v26-094_02.jpg,10,background,No waiting,v26-094,v26-094_jpeg.rf.2f23384caf1d9f08122c44ec3cccdd83.jpg,train,1,0.01751,v26,55.9,71.7
+00_cam_di_nguoc_chieu/v26-095_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v26-095,v26-095_jpeg.rf.7116c1fb1c918ea717383e895d9ae5f6.jpg,train,1,0.01715,v26,56.7,75.2
+10_background/v26-095_01.jpg,10,background,No stopping,v26-095,v26-095_jpeg.rf.7116c1fb1c918ea717383e895d9ae5f6.jpg,train,1,0.01715,v26,79.6,85.1
+10_background/v26-095_02.jpg,10,background,No waiting,v26-095,v26-095_jpeg.rf.7116c1fb1c918ea717383e895d9ae5f6.jpg,train,1,0.01715,v26,75.0,87.2
+05_vong_xuyen/v29-062_00.jpg,5,vong_xuyen,Roundabout ahead,v29-062,v29-062_jpeg.rf.752fc5cc91666d1fff5a1b4bdd4ef688.jpg,test,0,0.01515,v29,38.5,53.6
+05_vong_xuyen/v3-054_00.jpg,5,vong_xuyen,Roundabout ahead,v3-054,v3-054_jpeg.rf.32514f421e972ad282092d25155b4956.jpg,valid,0,0.01523,v3,35.6,39.8
+05_vong_xuyen/v3-055_00.jpg,5,vong_xuyen,Roundabout ahead,v3-055,v3-055_jpeg.rf.bb4019d632e6ca9242de8bd4eb59aa21.jpg,valid,0,0.01602,v3,42.2,50.0
+05_vong_xuyen/v3-056_00.jpg,5,vong_xuyen,Roundabout ahead,v3-056,v3-056_jpeg.rf.8c8d4953953f3a75a445abc6e38405fe.jpg,train,1,0.01136,v3,53.9,73.4
+05_vong_xuyen/v3-057_00.jpg,5,vong_xuyen,Roundabout ahead,v3-057,v3-057_jpeg.rf.1ce96405ffbed9f6d847e52eb4095319.jpg,valid,0,0.01715,v3,55.3,98.4
+00_cam_di_nguoc_chieu/v3-075_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v3-075,v3-075_jpeg.rf.f26863f7a2a3bd054f0423810aadd437.jpg,test,0,0.02013,v3,37.0,44.3
+00_cam_di_nguoc_chieu/v3-076_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v3-076,v3-076_jpeg.rf.84a3352b872ac82c62ed9c7c8e483ae9.jpg,valid,0,0.02076,v3,45.2,64.8
+00_cam_di_nguoc_chieu/v3-077_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v3-077,v3-077_jpeg.rf.33149f6f7bd6f9afea246eb669641cdd.jpg,train,1,0.02452,v3,55.0,91.9
+08_toc_do_60/v34-105_00.jpg,8,toc_do_60,Speed limit 60kmh,v34-105,v34-105_jpeg.rf.2b8ad52e84ceb3f4f768b264f64e5418.jpg,train,1,0.01476,v34,32.9,52.8
+10_background/v41-109_00.jpg,10,background,No waiting,v41-109,v41-109_jpeg.rf.5ef304a0f6ee637cb31f95665530646a.jpg,valid,0,0.01445,v41,81.7,85.0
+08_toc_do_60/v42-127_00.jpg,8,toc_do_60,Speed limit 60kmh,v42-127,v42-127_jpeg.rf.316c367b3f6e46b7c5f28fb3e44a9c73.jpg,train,1,0.01413,v42,75.8,95.5
+10_background/v42-127_01.jpg,10,background,No stopping,v42-127,v42-127_jpeg.rf.316c367b3f6e46b7c5f28fb3e44a9c73.jpg,train,1,0.01413,v42,59.9,77.8
+10_background/v42-127_02.jpg,10,background,No waiting,v42-127,v42-127_jpeg.rf.316c367b3f6e46b7c5f28fb3e44a9c73.jpg,train,1,0.01413,v42,31.7,40.0
+10_background/v42-128_00.jpg,10,background,No stopping,v42-128,v42-128_jpeg.rf.7415fc5d70321913097c5fdfce243630.jpg,valid,0,0.01327,v42,77.4,62.5
+08_toc_do_60/v42-128_01.jpg,8,toc_do_60,Speed limit 60kmh,v42-128,v42-128_jpeg.rf.7415fc5d70321913097c5fdfce243630.jpg,valid,0,0.01327,v42,99.8,117.5
+10_background/v42-128_02.jpg,10,background,No waiting,v42-128,v42-128_jpeg.rf.7415fc5d70321913097c5fdfce243630.jpg,valid,0,0.01327,v42,44.6,45.0
+08_toc_do_60/v42-129_00.jpg,8,toc_do_60,Speed limit 60kmh,v42-129,v42-129_jpeg.rf.b75651deac1df161b0eff0368c3cfa48.jpg,train,1,0.01032,v42,163.0,127.0
+10_background/v42-129_01.jpg,10,background,No waiting,v42-129,v42-129_jpeg.rf.b75651deac1df161b0eff0368c3cfa48.jpg,train,1,0.01032,v42,49.8,52.2
+10_background/v42-130_00.jpg,10,background,No waiting,v42-130,v42-130_jpeg.rf.cc00cb64621b1c79c05e02990d8d2fa2.jpg,test,0,0.01345,v42,54.4,55.0
+10_background/v42-131_00.jpg,10,background,No waiting,v42-131,v42-131_jpeg.rf.564ae630a8a42a3e906412bf2fd19e80.jpg,train,1,0.01103,v42,54.1,77.2
+08_toc_do_60/v42-164_00.jpg,8,toc_do_60,Speed limit 60kmh,v42-164,v42-164_jpeg.rf.29760c1d10aaa27e9fc74974139f24d9.jpg,valid,0,0.01480,v42,92.2,95.0
+10_background/v42-164_01.jpg,10,background,No waiting,v42-164,v42-164_jpeg.rf.29760c1d10aaa27e9fc74974139f24d9.jpg,valid,0,0.01480,v42,54.3,62.5
+10_background/v43-013_00.jpg,10,background,No waiting,v43-013,v43-013_jpeg.rf.b4cd20289f660a5d2c35e753dc4e5ad4.jpg,train,1,0.02219,v43,58.1,61.2
+10_background/v43-014_00.jpg,10,background,No waiting,v43-014,v43-014_jpeg.rf.d7893b3f8316de91b2e128542cfa628f.jpg,train,1,0.01763,v43,81.8,100.9
+00_cam_di_nguoc_chieu/v43-130_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v43-130,v43-130_jpeg.rf.60d2d51704ffa7d386ab88d967689f7b.jpg,train,1,0.01399,v43,31.9,33.8
+00_cam_di_nguoc_chieu/v43-131_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v43-131,v43-131_jpeg.rf.3a7c01ce1e77b1e39f6ce2437296a060.jpg,test,0,0.01410,v43,37.2,37.4
+00_cam_di_nguoc_chieu/v43-132_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v43-132,v43-132_jpeg.rf.b52cd63b4fcaf20436c145bbfc72d020.jpg,train,1,0.01559,v43,40.6,41.4
+00_cam_di_nguoc_chieu/v43-133_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v43-133,v43-133_jpeg.rf.d88bb3b443e36327f67ca2f6beaf91f2.jpg,valid,0,0.01293,v43,49.5,46.9
+00_cam_di_nguoc_chieu/v43-134_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v43-134,v43-134_jpeg.rf.e19cee4c4d75a835d6e7e2156b5d22f2.jpg,train,1,0.02182,v43,63.0,59.8
+00_cam_di_nguoc_chieu/v43-135_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v43-135,v43-135_jpeg.rf.de8fbeafa7293be455fdc426dc1b12f1.jpg,train,1,0.00857,v43,84.3,83.0
+00_cam_di_nguoc_chieu/v43-136_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v43-136,v43-136_jpeg.rf.a6d869923bcb558b3ca366cc80540d89.jpg,test,0,0.01156,v43,121.0,121.2
+10_background/v43-144_00.jpg,10,background,No stopping,v43-144,v43-144_jpeg.rf.e09bdbb333e0beab95513afeb3e20c54.jpg,valid,0,0.01446,v43,114.4,108.1
+10_background/v44-002_00.jpg,10,background,No stopping,v44-002,v44-002_jpeg.rf.a9ffc9582ede1e4cc12aba515f40b3f1.jpg,train,1,0.01879,v44,73.3,68.9
+00_cam_di_nguoc_chieu/v44-002_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v44-002,v44-002_jpeg.rf.a9ffc9582ede1e4cc12aba515f40b3f1.jpg,train,1,0.01879,v44,44.0,49.2
+00_cam_di_nguoc_chieu/v44-003_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v44-003,v44-003_jpeg.rf.d85985cc33024b890a4caf50d108fd2b.jpg,valid,0,0.01371,v44,84.1,81.2
+00_cam_di_nguoc_chieu/v44-020_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v44-020,v44-020_jpeg.rf.e51031d25d1a279ee9ffa04f501252cc.jpg,valid,0,0.01432,v44,30.7,30.1
+00_cam_di_nguoc_chieu/v44-021_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v44-021,v44-021_jpeg.rf.3c6ac08a7afd6b4184f9ae59420b0b06.jpg,train,1,0.01233,v44,31.1,33.0
+00_cam_di_nguoc_chieu/v44-022_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v44-022,v44-022_jpeg.rf.0b09ddbd12ae570153cef5fe89eb8318.jpg,train,1,0.01024,v44,33.6,36.7
+00_cam_di_nguoc_chieu/v44-023_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v44-023,v44-023_jpeg.rf.818d2e0d35f87fa1976382c6781bc30e.jpg,train,1,0.02761,v44,38.9,39.0
+00_cam_di_nguoc_chieu/v44-024_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v44-024,v44-024_jpeg.rf.5209cbdab0d1ab3f8e0811fb886d47b8.jpg,test,0,0.01451,v44,45.6,46.8
+00_cam_di_nguoc_chieu/v44-025_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v44-025,v44-025_jpeg.rf.285c4d6cf2f05102d041e675a19d65fc.jpg,train,1,0.01555,v44,53.1,50.1
+00_cam_di_nguoc_chieu/v44-026_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v44-026,v44-026_jpeg.rf.10061782cad65dbf0411563982016fb3.jpg,train,1,0.01592,v44,62.0,59.0
+00_cam_di_nguoc_chieu/v44-027_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v44-027,v44-027_jpeg.rf.dec71ad4a254fc8db740a24abe90fea4.jpg,train,1,0.01469,v44,71.3,70.9
+00_cam_di_nguoc_chieu/v44-028_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v44-028,v44-028_jpeg.rf.cbb49f9ab40fac0ed22e6225eed4f38f.jpg,train,1,0.02007,v44,96.0,90.0
+00_cam_di_nguoc_chieu/v44-140_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v44-140,v44-140_jpeg.rf.55a5f7e44eebfc433c8d1196e5a0473f.jpg,train,1,0.01664,v44,34.0,39.3
+10_background/v44-140_01.jpg,10,background,No waiting,v44-140,v44-140_jpeg.rf.55a5f7e44eebfc433c8d1196e5a0473f.jpg,train,1,0.01664,v44,26.7,27.9
+00_cam_di_nguoc_chieu/v44-141_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v44-141,v44-141_jpeg.rf.f65bab02af21e8d0c480c26cce210d78.jpg,train,1,0.01626,v44,41.0,47.0
+10_background/v44-141_01.jpg,10,background,No waiting,v44-141,v44-141_jpeg.rf.f65bab02af21e8d0c480c26cce210d78.jpg,train,1,0.01626,v44,29.1,36.9
+00_cam_di_nguoc_chieu/v44-142_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v44-142,v44-142_jpeg.rf.07686099a9c8490a953ed5d915bb7120.jpg,train,1,0.01831,v44,54.0,59.2
+10_background/v44-142_01.jpg,10,background,No waiting,v44-142,v44-142_jpeg.rf.07686099a9c8490a953ed5d915bb7120.jpg,train,1,0.01831,v44,33.0,45.8
+00_cam_di_nguoc_chieu/v44-143_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v44-143,v44-143_jpeg.rf.35c4526ef48cbc8ccb7d993c1c4c824f.jpg,train,1,0.01435,v44,77.8,86.0
+10_background/v44-143_01.jpg,10,background,No waiting,v44-143,v44-143_jpeg.rf.35c4526ef48cbc8ccb7d993c1c4c824f.jpg,train,1,0.01435,v44,41.2,62.7
+00_cam_di_nguoc_chieu/v44-144_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v44-144,v44-144_jpeg.rf.ceeed88b3484df90f04efdd2b0f0918d.jpg,train,1,0.01937,v44,144.9,147.8
+00_cam_di_nguoc_chieu/v44-154_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v44-154,v44-154_jpeg.rf.6a0cedf30e34d25cf6ae555924801c76.jpg,train,1,0.01477,v44,47.0,41.3
+10_background/v44-154_01.jpg,10,background,No waiting,v44-154,v44-154_jpeg.rf.6a0cedf30e34d25cf6ae555924801c76.jpg,train,1,0.01477,v44,39.8,43.7
+00_cam_di_nguoc_chieu/v44-155_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v44-155,v44-155_jpeg.rf.77782e75a5b1adb0874374f288fddf08.jpg,valid,0,0.01579,v44,74.8,72.1
+10_background/v44-155_01.jpg,10,background,No waiting,v44-155,v44-155_jpeg.rf.77782e75a5b1adb0874374f288fddf08.jpg,valid,0,0.01579,v44,52.4,55.5
+00_cam_di_nguoc_chieu/v44-170_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v44-170,v44-170_jpeg.rf.1a4caf6e3f3ae05bdeefd51643bbae4a.jpg,test,0,0.01436,v44,109.7,105.0
+00_cam_di_nguoc_chieu/v45-006_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v45-006,v45-006_jpeg.rf.8f8d99e4ce883bbf2874f1a1a733739d.jpg,train,1,0.01189,v45,102.6,107.2
+00_cam_di_nguoc_chieu/v45-029_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v45-029,v45-029_jpeg.rf.3332432f92e8c7bb83ebd447bbd2fa41.jpg,train,1,0.01518,v45,46.0,42.2
+10_background/v45-029_01.jpg,10,background,No waiting,v45-029,v45-029_jpeg.rf.3332432f92e8c7bb83ebd447bbd2fa41.jpg,train,1,0.01518,v45,38.6,48.6
+00_cam_di_nguoc_chieu/v45-030_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v45-030,v45-030_jpeg.rf.dbf7968fbdd359b84e772d962c4e98a4.jpg,valid,0,0.01496,v45,63.2,70.0
+00_cam_di_nguoc_chieu/v45-038_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v45-038,v45-038_jpeg.rf.a2adaef9efa936b5a490df3ac23e72d4.jpg,valid,0,0.01680,v45,28.8,37.1
+00_cam_di_nguoc_chieu/v45-122_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v45-122,v45-122_jpeg.rf.8ea18bff2f90068df540a97949bca2ae.jpg,train,1,0.01659,v45,45.2,61.2
+10_background/v46-083_00.jpg,10,background,No waiting,v46-083,v46-083_jpeg.rf.7e85077b6c3f6fcb18a29199a1a38b3e.jpg,test,0,0.01657,v46,32.1,55.7
+10_background/v46-084_00.jpg,10,background,No waiting,v46-084,v46-084_jpeg.rf.e2dc4101d2a8c44832dd5c83ccba9e58.jpg,train,1,0.01317,v46,42.8,58.7
+10_background/v46-085_00.jpg,10,background,No waiting,v46-085,v46-085_jpeg.rf.65994579a4ddb045956b252aa52877d1.jpg,train,1,0.01427,v46,42.6,64.8
+10_background/v46-086_00.jpg,10,background,No waiting,v46-086,v46-086_jpeg.rf.7a4a8a182513ee7e4db08fee0e507623.jpg,train,1,0.01801,v46,47.6,69.0
+10_background/v46-087_00.jpg,10,background,No waiting,v46-087,v46-087_jpeg.rf.d050c7f47cf246209b88c3dfcb63327f.jpg,train,1,0.01583,v46,48.8,73.9
+10_background/v46-088_00.jpg,10,background,No waiting,v46-088,v46-088_jpeg.rf.0cf5085436db2b64b51a85522b5cbaf3.jpg,train,1,0.01840,v46,46.2,73.0
+10_background/v46-089_00.jpg,10,background,No waiting,v46-089,v46-089_jpeg.rf.38f2aa00539b67f9fc88d804d1c93ceb.jpg,valid,0,0.01629,v46,56.6,78.1
+10_background/v46-105_00.jpg,10,background,No waiting,v46-105,v46-105_jpeg.rf.03a373fc2e496d4bfade16a8af28160d.jpg,train,1,0.02884,v46,117.1,140.0
+10_background/v46-118_00.jpg,10,background,No waiting,v46-118,v46-118_jpeg.rf.4a92b6e11238a44efdd93f22f562f134.jpg,train,1,0.02286,v46,57.2,75.0
+10_background/v46-156_00.jpg,10,background,No waiting,v46-156,v46-156_jpeg.rf.e924a9285b011cf012ba9bac0a37b8f6.jpg,train,1,0.01908,v46,51.4,65.0
+00_cam_di_nguoc_chieu/v46-156_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v46-156,v46-156_jpeg.rf.e924a9285b011cf012ba9bac0a37b8f6.jpg,train,1,0.01908,v46,24.9,37.1
+10_background/v46-180_00.jpg,10,background,No waiting,v46-180,v46-180_jpeg.rf.26e491004ea596ef5f343f41682e7d72.jpg,valid,0,0.01645,v46,49.9,50.1
+10_background/v46-181_00.jpg,10,background,No waiting,v46-181,v46-181_jpeg.rf.7521308d995283506f8325e303a7d1c9.jpg,train,1,0.01847,v46,60.9,70.0
+10_background/v47-002_00.jpg,10,background,No waiting,v47-002,v47-002_jpeg.rf.9820d7b8f1becbf9ac04dc7f21376edf.jpg,test,0,0.01507,v47,64.9,96.1
+00_cam_di_nguoc_chieu/v47-019_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v47-019,v47-019_jpeg.rf.47d5c08af101c4f0048752b3551201cd.jpg,train,1,0.01199,v47,82.4,114.1
+00_cam_di_nguoc_chieu/v47-049_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v47-049,v47-049_jpeg.rf.2f0e6adba1abf52410b9192502984f9b.jpg,train,1,0.02652,v47,85.9,91.4
+10_background/v48-006_00.jpg,10,background,No waiting,v48-006,v48-006_jpeg.rf.773e7ebf44f7f8ac74e4a59063d03483.jpg,train,1,0.02612,v48,47.0,53.4
+10_background/v48-029_00.jpg,10,background,No waiting,v48-029,v48-029_jpeg.rf.f2b6e4c9ce6d6554ebd05cc6295bfe4b.jpg,test,0,0.01315,v48,45.8,50.5
+00_cam_di_nguoc_chieu/v48-065_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v48-065,v48-065_jpeg.rf.b3e8cbfe6465ebbdece4051d9aae9756.jpg,valid,0,0.01399,v48,30.9,41.5
+00_cam_di_nguoc_chieu/v48-066_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v48-066,v48-066_jpeg.rf.f628f15253a7aafcb31cafa25519bd0e.jpg,valid,0,0.01605,v48,37.6,55.6
+00_cam_di_nguoc_chieu/v48-067_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v48-067,v48-067_jpeg.rf.028920fa4d15dcea05ef27c51996c345.jpg,train,1,0.01492,v48,45.1,80.4
+10_background/v48-111_00.jpg,10,background,No waiting,v48-111,v48-111_jpeg.rf.6f1a445630cec107b5b5b620e5f035ba.jpg,valid,0,0.01228,v48,78.8,97.0
+10_background/v48-120_00.jpg,10,background,No U-turn,v48-120,v48-120-Copy_jpeg.rf.e57bb029590be2f65246b66e72744d73.jpg,valid,0,0.01113,v48,67.3,71.8
+10_background/v48-151_00.jpg,10,background,No U-turn,v48-151,v48-151_jpeg.rf.eeaf540b1f6f01460c67c61af0835509.jpg,train,1,0.00922,v48,59.1,64.1
+10_background/v48-167_00.jpg,10,background,No U-turn,v48-167,v48-167-Copy_jpeg.rf.c9f49b3c85c2ed263311d0e641efbadb.jpg,valid,0,0.01121,v48,72.0,86.5
+10_background/v49-014_00.jpg,10,background,No U-turn,v49-014,v49-014-Copy_jpeg.rf.ef963da51b075da4806520c7254198c4.jpg,train,1,0.01262,v49,39.2,43.9
+00_cam_di_nguoc_chieu/v49-044_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v49-044,v49-044_jpeg.rf.c7d06b4371bd76308c1b08d3f3d324f3.jpg,train,1,0.01065,v49,36.1,42.4
+00_cam_di_nguoc_chieu/v49-044_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v49-044,v49-044_jpeg.rf.c7d06b4371bd76308c1b08d3f3d324f3.jpg,train,1,0.01065,v49,42.8,46.2
+00_cam_di_nguoc_chieu/v49-048_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v49-048,v49-048_jpeg.rf.9be14501a75fb34986796aab4d04f60c.jpg,train,1,0.01015,v49,37.9,46.9
+10_background/v49-122_00.jpg,10,background,No stopping,v49-122,v49-122_jpeg.rf.07540c8fe7832a68027cb1736d9524ae.jpg,test,0,0.01299,v49,42.1,51.6
+10_background/v49-122_01.jpg,10,background,No waiting,v49-122,v49-122_jpeg.rf.07540c8fe7832a68027cb1736d9524ae.jpg,test,0,0.01299,v49,42.1,50.5
+10_background/v49-129_00.jpg,10,background,No waiting,v49-129,v49-129_jpeg.rf.63f24dd38b939ee4c0938c0a88141d8b.jpg,train,1,0.01560,v49,31.8,51.8
+10_background/v49-160_00.jpg,10,background,No stopping,v49-160,v49-160_jpeg.rf.c34c7855f2895ed2f3b5d4bfb7dfa3f6.jpg,train,1,0.01127,v49,50.9,69.8
+10_background/v49-160_01.jpg,10,background,No waiting,v49-160,v49-160_jpeg.rf.c34c7855f2895ed2f3b5d4bfb7dfa3f6.jpg,train,1,0.01127,v49,51.4,72.8
+00_cam_di_nguoc_chieu/v49-174_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v49-174,v49-174_jpeg.rf.90c67282619e75959934d72088c35a56.jpg,train,1,0.01590,v49,31.1,31.7
+00_cam_di_nguoc_chieu/v49-175_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v49-175,v49-175_jpeg.rf.5c782e7ba7e8bc24b14c72d32e755d87.jpg,test,0,0.01422,v49,43.7,48.8
+10_background/v49-175_01.jpg,10,background,No stopping,v49-175,v49-175_jpeg.rf.5c782e7ba7e8bc24b14c72d32e755d87.jpg,test,0,0.01422,v49,33.5,32.8
+10_background/v49-175_02.jpg,10,background,No waiting,v49-175,v49-175_jpeg.rf.5c782e7ba7e8bc24b14c72d32e755d87.jpg,test,0,0.01422,v49,31.9,32.8
+00_cam_di_nguoc_chieu/v49-176_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v49-176,v49-176_jpeg.rf.72cd6cf7700c364784a0e280f85256eb.jpg,test,0,0.01394,v49,86.1,97.8
+10_background/v49-176_01.jpg,10,background,No stopping,v49-176,v49-176_jpeg.rf.72cd6cf7700c364784a0e280f85256eb.jpg,test,0,0.01394,v49,42.2,47.6
+10_background/v49-176_02.jpg,10,background,No waiting,v49-176,v49-176_jpeg.rf.72cd6cf7700c364784a0e280f85256eb.jpg,test,0,0.01394,v49,43.5,51.5
+00_cam_di_nguoc_chieu/v5-049_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-049,v5-049_jpeg.rf.ea54ce57ad205ca8ecb68a66d78e4448.jpg,valid,0,0.01354,v5,52.6,59.5
+10_background/v5-049_01.jpg,10,background,No stopping,v5-049,v5-049_jpeg.rf.ea54ce57ad205ca8ecb68a66d78e4448.jpg,valid,0,0.01354,v5,35.7,40.1
+10_background/v5-049_02.jpg,10,background,No waiting,v5-049,v5-049_jpeg.rf.ea54ce57ad205ca8ecb68a66d78e4448.jpg,valid,0,0.01354,v5,33.7,38.4
+00_cam_di_nguoc_chieu/v5-050_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-050,v5-050_jpeg.rf.38493327ab1d63cb8701c43932bf0b8a.jpg,train,1,0.01571,v5,66.4,104.8
+10_background/v5-050_01.jpg,10,background,No stopping,v5-050,v5-050_jpeg.rf.38493327ab1d63cb8701c43932bf0b8a.jpg,train,1,0.01571,v5,49.2,56.8
+10_background/v5-050_02.jpg,10,background,No waiting,v5-050,v5-050_jpeg.rf.38493327ab1d63cb8701c43932bf0b8a.jpg,train,1,0.01571,v5,46.1,55.8
+00_cam_di_nguoc_chieu/v5-077_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-077,v5-077_jpeg.rf.930a59680059f67cf78c90085caab3ff.jpg,train,1,0.01641,v5,40.3,42.9
+10_background/v5-077_01.jpg,10,background,No stopping,v5-077,v5-077_jpeg.rf.930a59680059f67cf78c90085caab3ff.jpg,train,1,0.01641,v5,33.3,33.1
+10_background/v5-077_02.jpg,10,background,No waiting,v5-077,v5-077_jpeg.rf.930a59680059f67cf78c90085caab3ff.jpg,train,1,0.01641,v5,31.2,30.0
+00_cam_di_nguoc_chieu/v5-078_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-078,v5-078_jpeg.rf.97277dab31e5b5d6e334678ea94eec1f.jpg,train,1,0.02309,v5,49.8,52.6
+10_background/v5-078_01.jpg,10,background,No stopping,v5-078,v5-078_jpeg.rf.97277dab31e5b5d6e334678ea94eec1f.jpg,train,1,0.02309,v5,35.8,35.8
+10_background/v5-078_02.jpg,10,background,No waiting,v5-078,v5-078_jpeg.rf.97277dab31e5b5d6e334678ea94eec1f.jpg,train,1,0.02309,v5,34.3,37.7
+00_cam_di_nguoc_chieu/v5-079_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-079,v5-079_jpeg.rf.376a3222d0dceb399bd09da37c22e657.jpg,test,0,0.01551,v5,69.0,74.6
+10_background/v5-079_01.jpg,10,background,No stopping,v5-079,v5-079_jpeg.rf.376a3222d0dceb399bd09da37c22e657.jpg,test,0,0.01551,v5,40.6,47.2
+10_background/v5-079_02.jpg,10,background,No waiting,v5-079,v5-079_jpeg.rf.376a3222d0dceb399bd09da37c22e657.jpg,test,0,0.01551,v5,43.2,47.9
+00_cam_di_nguoc_chieu/v5-080_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-080,v5-080_jpeg.rf.e065e0734fa57dfc70854b44a71fcf4d.jpg,train,1,0.01214,v5,119.9,131.7
+10_background/v5-080_01.jpg,10,background,No stopping,v5-080,v5-080_jpeg.rf.e065e0734fa57dfc70854b44a71fcf4d.jpg,train,1,0.01214,v5,57.2,68.8
+10_background/v5-080_02.jpg,10,background,No waiting,v5-080,v5-080_jpeg.rf.e065e0734fa57dfc70854b44a71fcf4d.jpg,train,1,0.01214,v5,59.0,73.0
+00_cam_di_nguoc_chieu/v5-107_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-107,v5-107_jpeg.rf.5ab73e93d546018a5a8d7a16360b3a7a.jpg,train,1,0.01664,v5,43.7,47.0
+10_background/v5-107_01.jpg,10,background,No stopping,v5-107,v5-107_jpeg.rf.5ab73e93d546018a5a8d7a16360b3a7a.jpg,train,1,0.01664,v5,39.7,41.0
+10_background/v5-107_02.jpg,10,background,No waiting,v5-107,v5-107_jpeg.rf.5ab73e93d546018a5a8d7a16360b3a7a.jpg,train,1,0.01664,v5,36.0,42.8
+00_cam_di_nguoc_chieu/v5-108_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-108,v5-108_jpeg.rf.46783d51bdc828702724bdc353ee95b3.jpg,train,1,0.02260,v5,72.1,75.1
+10_background/v5-108_01.jpg,10,background,No stopping,v5-108,v5-108_jpeg.rf.46783d51bdc828702724bdc353ee95b3.jpg,train,1,0.02260,v5,54.9,57.9
+10_background/v5-108_02.jpg,10,background,No waiting,v5-108,v5-108_jpeg.rf.46783d51bdc828702724bdc353ee95b3.jpg,train,1,0.02260,v5,50.8,62.1
+00_cam_di_nguoc_chieu/v5-118_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-118,v5-118_jpeg.rf.da23ed2c4804aca1b0e83b9cb7b1c3d3.jpg,train,1,0.01717,v5,28.0,33.8
+00_cam_di_nguoc_chieu/v5-119_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-119,v5-119_jpeg.rf.03f9cb114d218770b22562980440bf8a.jpg,train,1,0.01198,v5,45.4,46.0
+00_cam_di_nguoc_chieu/v5-120_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-120,v5-120_jpeg.rf.326215a513e4340bbf5fcf594312ece1.jpg,train,1,0.01641,v5,75.8,74.1
+00_cam_di_nguoc_chieu/v5-141_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-141,v5-141_jpeg.rf.5b8f97b01f32c8ff31250cd22aa43a9a.jpg,test,0,0.01521,v5,30.7,33.2
+00_cam_di_nguoc_chieu/v5-142_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-142,v5-142_jpeg.rf.cdc4d5346e00e2c9c63c5bd445147044.jpg,train,1,0.01399,v5,37.0,40.0
+00_cam_di_nguoc_chieu/v5-143_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-143,v5-143_jpeg.rf.e7030298a5aa3c3031cb6ecd93d85169.jpg,valid,0,0.01337,v5,38.7,43.5
+00_cam_di_nguoc_chieu/v5-144_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-144,v5-144_jpeg.rf.5d82b24292ea89431dee4a39f28c8487.jpg,train,1,0.02267,v5,43.2,42.1
+00_cam_di_nguoc_chieu/v5-145_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-145,v5-145_jpeg.rf.f7ac6a090621112933e66b162373be9c.jpg,train,1,0.01598,v5,46.1,49.9
+00_cam_di_nguoc_chieu/v5-146_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-146,v5-146_jpeg.rf.492dede416e120ca3f691db4deaf27d7.jpg,train,1,0.01386,v5,47.2,48.4
+00_cam_di_nguoc_chieu/v5-147_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-147,v5-147_jpeg.rf.bb30adae485f86e2d5e94c92a088dabc.jpg,valid,0,0.01394,v5,46.6,49.6
+00_cam_di_nguoc_chieu/v5-148_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-148,v5-148_jpeg.rf.10e90e218d539b8dd40f083b89bf0380.jpg,train,1,0.01914,v5,48.2,53.0
+00_cam_di_nguoc_chieu/v5-149_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-149,v5-149_jpeg.rf.430969a4ee9ef183a5c34fe0b9fb2741.jpg,train,1,0.01411,v5,53.3,56.9
+00_cam_di_nguoc_chieu/v5-152_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-152,v5-152_jpeg.rf.8d9751e9ae90554e7462b691f47b4e07.jpg,train,1,0.01835,v5,131.0,135.0
+00_cam_di_nguoc_chieu/v5-156_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-156,v5-156_jpeg.rf.a96ab5d9e9bec32ab797525c1a10fa8c.jpg,valid,0,0.01371,v5,36.2,38.7
+00_cam_di_nguoc_chieu/v5-157_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-157,v5-157_jpeg.rf.10b3e5b28d8671f99188a6470bbdf62d.jpg,train,1,0.02710,v5,57.0,55.1
+00_cam_di_nguoc_chieu/v5-158_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v5-158,v5-158_jpeg.rf.129ca89055867539c2480d72aca75177.jpg,train,1,0.01747,v5,133.2,133.0
+05_vong_xuyen/v5-168_00.jpg,5,vong_xuyen,Roundabout ahead,v5-168,v5-168_jpeg.rf.1ad323b196cb2b200ce905822f1aefe3.jpg,valid,0,0.01606,v5,38.1,47.1
+05_vong_xuyen/v5-169_00.jpg,5,vong_xuyen,Roundabout ahead,v5-169,v5-169_jpeg.rf.e6352166f804bf53436639c5f4e7a3f4.jpg,valid,0,0.01656,v5,48.3,79.9
+00_cam_di_nguoc_chieu/v50-033_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-033,v50-033_jpeg.rf.c2e8b0f28b4ab890d22eb300c5f2f341.jpg,train,1,0.01359,v50,38.7,37.4
+10_background/v50-033_01.jpg,10,background,No stopping,v50-033,v50-033_jpeg.rf.c2e8b0f28b4ab890d22eb300c5f2f341.jpg,train,1,0.01359,v50,31.2,29.9
+10_background/v50-033_02.jpg,10,background,No waiting,v50-033,v50-033_jpeg.rf.c2e8b0f28b4ab890d22eb300c5f2f341.jpg,train,1,0.01359,v50,31.5,30.7
+10_background/v50-034_00.jpg,10,background,No waiting,v50-034,v50-034_jpeg.rf.e6844d26a15e63d2f1a24873a8bbeb0c.jpg,train,1,0.02285,v50,32.0,33.1
+10_background/v50-034_01.jpg,10,background,No stopping,v50-034,v50-034_jpeg.rf.e6844d26a15e63d2f1a24873a8bbeb0c.jpg,train,1,0.02285,v50,32.0,31.2
+00_cam_di_nguoc_chieu/v50-034_02.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-034,v50-034_jpeg.rf.e6844d26a15e63d2f1a24873a8bbeb0c.jpg,train,1,0.02285,v50,46.0,41.3
+00_cam_di_nguoc_chieu/v50-035_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-035,v50-035_jpeg.rf.c851cd359554baa8ba5f6d58485b5ea5.jpg,train,1,0.02373,v50,46.7,49.2
+10_background/v50-035_01.jpg,10,background,No stopping,v50-035,v50-035_jpeg.rf.c851cd359554baa8ba5f6d58485b5ea5.jpg,train,1,0.02373,v50,33.0,37.7
+10_background/v50-035_02.jpg,10,background,No waiting,v50-035,v50-035_jpeg.rf.c851cd359554baa8ba5f6d58485b5ea5.jpg,train,1,0.02373,v50,36.0,36.2
+00_cam_di_nguoc_chieu/v50-036_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-036,v50-036_jpeg.rf.1667af83fc83876df1ed06ea17e990be.jpg,train,1,0.02170,v50,49.8,49.4
+10_background/v50-036_01.jpg,10,background,No waiting,v50-036,v50-036_jpeg.rf.1667af83fc83876df1ed06ea17e990be.jpg,train,1,0.02170,v50,39.1,37.3
+10_background/v50-036_02.jpg,10,background,No stopping,v50-036,v50-036_jpeg.rf.1667af83fc83876df1ed06ea17e990be.jpg,train,1,0.02170,v50,38.1,40.2
+00_cam_di_nguoc_chieu/v50-037_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-037,v50-037_jpeg.rf.3c8170da3897a0faa6056c0d7e5b7097.jpg,train,1,0.02475,v50,57.9,51.9
+10_background/v50-037_01.jpg,10,background,No stopping,v50-037,v50-037_jpeg.rf.3c8170da3897a0faa6056c0d7e5b7097.jpg,train,1,0.02475,v50,39.6,43.1
+10_background/v50-037_02.jpg,10,background,No waiting,v50-037,v50-037_jpeg.rf.3c8170da3897a0faa6056c0d7e5b7097.jpg,train,1,0.02475,v50,40.2,38.1
+00_cam_di_nguoc_chieu/v50-038_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-038,v50-038_jpeg.rf.892ddec8b03db8d1bfac858a138bc030.jpg,test,0,0.02555,v50,55.7,59.5
+10_background/v50-038_01.jpg,10,background,No stopping,v50-038,v50-038_jpeg.rf.892ddec8b03db8d1bfac858a138bc030.jpg,test,0,0.02555,v50,42.3,44.4
+10_background/v50-038_02.jpg,10,background,No waiting,v50-038,v50-038_jpeg.rf.892ddec8b03db8d1bfac858a138bc030.jpg,test,0,0.02555,v50,42.3,43.5
+00_cam_di_nguoc_chieu/v50-039_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-039,v50-039_jpeg.rf.b7dbbb25a88051212241c50c2836ad91.jpg,test,0,0.02995,v50,61.6,65.4
+10_background/v50-039_01.jpg,10,background,No waiting,v50-039,v50-039_jpeg.rf.b7dbbb25a88051212241c50c2836ad91.jpg,test,0,0.02995,v50,42.8,46.9
+10_background/v50-039_02.jpg,10,background,No stopping,v50-039,v50-039_jpeg.rf.b7dbbb25a88051212241c50c2836ad91.jpg,test,0,0.02995,v50,46.5,45.7
+00_cam_di_nguoc_chieu/v50-040_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-040,v50-040_jpeg.rf.0e47a2d9a370af89a6eebf449acac834.jpg,valid,0,0.01424,v50,72.2,77.5
+10_background/v50-040_01.jpg,10,background,No waiting,v50-040,v50-040_jpeg.rf.0e47a2d9a370af89a6eebf449acac834.jpg,valid,0,0.01424,v50,50.5,46.9
+10_background/v50-040_02.jpg,10,background,No stopping,v50-040,v50-040_jpeg.rf.0e47a2d9a370af89a6eebf449acac834.jpg,valid,0,0.01424,v50,49.3,49.4
+00_cam_di_nguoc_chieu/v50-041_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-041,v50-041_jpeg.rf.45d2e6e254b11414849e62e87ec2fd92.jpg,test,0,0.01337,v50,86.9,93.5
+10_background/v50-041_01.jpg,10,background,No waiting,v50-041,v50-041_jpeg.rf.45d2e6e254b11414849e62e87ec2fd92.jpg,test,0,0.01337,v50,55.3,55.5
+10_background/v50-041_02.jpg,10,background,No stopping,v50-041,v50-041_jpeg.rf.45d2e6e254b11414849e62e87ec2fd92.jpg,test,0,0.01337,v50,55.3,55.5
+00_cam_di_nguoc_chieu/v50-042_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-042,v50-042_jpeg.rf.2a471236b1347c52da528957b91f59d7.jpg,train,1,0.01430,v50,119.0,125.7
+10_background/v50-042_01.jpg,10,background,No stopping,v50-042,v50-042_jpeg.rf.2a471236b1347c52da528957b91f59d7.jpg,train,1,0.01430,v50,66.9,65.9
+10_background/v50-042_02.jpg,10,background,No waiting,v50-042,v50-042_jpeg.rf.2a471236b1347c52da528957b91f59d7.jpg,train,1,0.01430,v50,60.8,69.8
+10_background/v50-043_00.jpg,10,background,No waiting,v50-043,v50-043_jpeg.rf.ce5bff4b742fe454c0d174c5e8bb6f2b.jpg,train,1,0.01019,v50,76.1,90.8
+10_background/v50-043_01.jpg,10,background,No stopping,v50-043,v50-043_jpeg.rf.ce5bff4b742fe454c0d174c5e8bb6f2b.jpg,train,1,0.01019,v50,77.0,67.0
+00_cam_di_nguoc_chieu/v50-043_02.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-043,v50-043_jpeg.rf.ce5bff4b742fe454c0d174c5e8bb6f2b.jpg,train,1,0.01019,v50,32.9,31.3
+00_cam_di_nguoc_chieu/v50-044_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-044,v50-044_jpeg.rf.b97b044d67676a15657504d1a36f653c.jpg,train,1,0.00476,v50,27.1,34.7
+10_background/v50-070_00.jpg,10,background,No stopping,v50-070,v50-070_jpeg.rf.feb2bec7801e9ffcb32fd389992abd16.jpg,train,1,0.01060,v50,80.8,94.9
+00_cam_di_nguoc_chieu/v50-074_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-074,v50-074_jpeg.rf.67e153ad3f016a8bbadb0b751945ac74.jpg,train,1,0.00964,v50,43.7,42.9
+10_background/v50-074_01.jpg,10,background,No waiting,v50-074,v50-074_jpeg.rf.67e153ad3f016a8bbadb0b751945ac74.jpg,train,1,0.00964,v50,39.6,38.8
+00_cam_di_nguoc_chieu/v50-074_02.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-074,v50-074_jpeg.rf.67e153ad3f016a8bbadb0b751945ac74.jpg,train,1,0.00964,v50,22.2,33.1
+00_cam_di_nguoc_chieu/v50-075_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-075,v50-075_jpeg.rf.ac81ff70f263585944b7ff5e40b8e84c.jpg,train,1,0.01696,v50,65.3,67.2
+10_background/v50-075_01.jpg,10,background,No stopping,v50-075,v50-075_jpeg.rf.ac81ff70f263585944b7ff5e40b8e84c.jpg,train,1,0.01696,v50,65.8,59.0
+10_background/v50-075_02.jpg,10,background,No waiting,v50-075,v50-075_jpeg.rf.ac81ff70f263585944b7ff5e40b8e84c.jpg,train,1,0.01696,v50,62.1,59.9
+00_cam_di_nguoc_chieu/v50-086_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-086,v50-086_jpeg.rf.953446a4b395bdb583466ef97052685f.jpg,train,1,0.01556,v50,79.1,81.9
+00_cam_di_nguoc_chieu/v50-101_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-101,v50-101_jpeg.rf.dd2dd9206eebfbb2437fad9893c4fbc5.jpg,test,0,0.01107,v50,47.0,47.1
+00_cam_di_nguoc_chieu/v50-102_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-102,v50-102_jpeg.rf.757ef6b0abc6cafd2aa3b9aca2abe3b1.jpg,train,1,0.01785,v50,77.1,79.0
+00_cam_di_nguoc_chieu/v50-106_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-106,v50-106_jpeg.rf.eb45c742291f8cb5abdd5960374667bd.jpg,valid,0,0.00996,v50,37.2,37.3
+00_cam_di_nguoc_chieu/v50-107_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-107,v50-107_jpeg.rf.62169a6d0a62822138a9cac607fd76a6.jpg,valid,0,0.00967,v50,59.9,56.4
+00_cam_di_nguoc_chieu/v50-108_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v50-108,v50-108_jpeg.rf.d771a85e7286f2d03e2db477c5a7bcf1.jpg,train,1,0.00847,v50,97.1,105.0
+10_background/v50-181_00.jpg,10,background,No waiting,v50-181,v50-181_jpeg.rf.f70e4b5bb4ffa169df951dcc60b54790.jpg,valid,0,0.01679,v50,64.0,91.4
+10_background/v51-051_00.jpg,10,background,No waiting,v51-051,v51-051_jpeg.rf.4c62a4b0598a37652f284699100675c6.jpg,valid,0,0.01612,v51,43.8,57.4
+10_background/v51-075_00.jpg,10,background,No waiting,v51-075,v51-075_jpeg.rf.402ca3d11a6a99a664a67a0b479e72ed.jpg,train,1,0.01965,v51,65.9,81.0
+00_cam_di_nguoc_chieu/v51-128_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v51-128,v51-128_jpeg.rf.2f2ce53d4e638160f6d4fd02444f9f8c.jpg,train,1,0.01707,v51,32.2,30.9
+00_cam_di_nguoc_chieu/v51-129_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v51-129,v51-129_jpeg.rf.95265ba06ac09790f434de8c0ff93f0d.jpg,train,1,0.01511,v51,27.8,31.5
+10_background/v52-041_00.jpg,10,background,No U-turn,v52-041,v52-041-Copy_jpeg.rf.a4a5c41f1626d3a9469213fac86ca185.jpg,train,1,0.01430,v52,46.8,50.8
+10_background/v52-042_00.jpg,10,background,No U-turn,v52-042,v52-042-Copy_jpeg.rf.b2f8ef6d9ce17c0b6ccbdc43b120b726.jpg,valid,0,0.01712,v52,60.4,86.0
+00_cam_di_nguoc_chieu/v52-049_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v52-049,v52-049_jpeg.rf.6fdb370db636e46060e453ffee84140e.jpg,train,1,0.01823,v52,61.9,64.0
+00_cam_di_nguoc_chieu/v52-050_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v52-050,v52-050_jpeg.rf.ed7c2cce366cd43fbb5ec2b026a4d4c4.jpg,train,1,0.01969,v52,99.0,98.0
+10_background/v52-099_00.jpg,10,background,No waiting,v52-099,v52-099_jpeg.rf.576330b3d060b166751d66d9d21666bc.jpg,train,1,0.02521,v52,68.1,76.0
+10_background/v52-120_00.jpg,10,background,No stopping,v52-120,v52-120_jpeg.rf.63f1d3037122c0b20e0cf29e291d24e0.jpg,train,1,0.00630,v52,92.8,113.0
+10_background/v52-125_00.jpg,10,background,No waiting,v52-125,v52-125_jpeg.rf.fd4b49f7f2dad65b4ea0977493c926b9.jpg,train,1,0.01202,v52,78.3,96.3
+10_background/v52-134_00.jpg,10,background,No stopping,v52-134,v52-134_jpeg.rf.1a002cea416ac55ba74b717fabf64bb8.jpg,train,1,0.01470,v52,54.8,62.8
+10_background/v52-135_00.jpg,10,background,No stopping,v52-135,v52-135_jpeg.rf.632e860cb0773d1e7e1d2724eedd54a4.jpg,train,1,0.00676,v52,96.9,109.8
+10_background/v52-167_00.jpg,10,background,No stopping,v52-167,v52-167_jpeg.rf.bca376ddfd014e7fc1a434b1a6b4dbe5.jpg,test,0,0.01138,v52,65.7,61.0
+10_background/v52-168_00.jpg,10,background,No waiting,v52-168,v52-168_jpeg.rf.c177dc58244c3b8c9477e3398e24f764.jpg,train,1,0.00943,v52,84.1,131.1
+10_background/v52-181_00.jpg,10,background,No waiting,v52-181,v52-181_jpeg.rf.5e06aa3891399d606333d741ac4e3814.jpg,valid,0,0.01334,v52,56.1,55.5
+10_background/v53-003_00.jpg,10,background,No waiting,v53-003,v53-003_jpeg.rf.e6abf138b81227fc99f72a780bfccad4.jpg,valid,0,0.01237,v53,75.4,127.1
+00_cam_di_nguoc_chieu/v53-076_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v53-076,v53-076_jpeg.rf.e2395e5c8df926c26a38967b2113d59a.jpg,valid,0,0.01524,v53,41.6,56.7
+00_cam_di_nguoc_chieu/v53-077_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v53-077,v53-077_jpeg.rf.d16eb6da3aa3a0b82369ab9948e6740b.jpg,train,1,0.01557,v53,48.2,60.9
+10_background/v53-133_00.jpg,10,background,No waiting,v53-133,v53-133_jpeg.rf.01398e06485a838af03a91ee3125fe29.jpg,test,0,0.01371,v53,59.1,76.5
+10_background/v53-134_00.jpg,10,background,No waiting,v53-134,v53-134_jpeg.rf.0e6cbea2f6bbe673409326a1109c85bf.jpg,train,1,0.01048,v53,73.3,89.0
+10_background/v53-135_00.jpg,10,background,No waiting,v53-135,v53-135_jpeg.rf.bfd7c6955917f697c71d852bee6745c0.jpg,valid,0,0.01376,v53,124.7,120.0
+10_background/v53-144_00.jpg,10,background,No waiting,v53-144,v53-144_jpeg.rf.6322264f7bff8facb04f9ee1f5cb947f.jpg,train,1,0.01401,v53,51.7,49.1
+10_background/v53-145_00.jpg,10,background,No waiting,v53-145,v53-145_jpeg.rf.e1ea1467ccfb247e9263e3425824f2fd.jpg,train,1,0.01238,v53,81.0,80.0
+10_background/v53-152_00.jpg,10,background,No waiting,v53-152,v53-152_jpeg.rf.dc59e30842523c634c3548fe9a5a82c2.jpg,train,1,0.01526,v53,46.9,47.0
+10_background/v53-153_00.jpg,10,background,No waiting,v53-153,v53-153_jpeg.rf.e275cb24ebeb619f6ce3b364c3914325.jpg,valid,0,0.01151,v53,86.4,90.0
+10_background/v53-159_00.jpg,10,background,No waiting,v53-159,v53-159_jpeg.rf.6d2fe56262740538da66b8592e461a97.jpg,valid,0,0.01284,v53,49.9,48.5
+10_background/v53-160_00.jpg,10,background,No waiting,v53-160,v53-160_jpeg.rf.176ffd89437f9ff74640d71e70969155.jpg,train,1,0.01347,v53,94.2,92.2
+10_background/v53-168_00.jpg,10,background,No waiting,v53-168,v53-168_jpeg.rf.e40a0e5feb69b25d5b160088fc736f2d.jpg,train,1,0.01712,v53,59.9,58.9
+10_background/v53-169_00.jpg,10,background,No waiting,v53-169,v53-169_jpeg.rf.f0da8653cddb931bc62a74e5b1a73442.jpg,train,1,0.01354,v53,80.1,78.1
+10_background/v54-168_00.jpg,10,background,No waiting,v54-168,v54-168_jpeg.rf.54c0e0b28d2ddee3174bd26e34a60634.jpg,train,1,0.01739,v54,39.9,64.0
+10_background/v55-015_00.jpg,10,background,No waiting,v55-015,v55-015_jpeg.rf.ab49f490f8edde1184aa9cd440d72e8a.jpg,train,1,0.01920,v55,70.9,74.0
+10_background/v55-016_00.jpg,10,background,No waiting,v55-016,v55-016_jpeg.rf.28f2fd64803b204917edb858bd9d440d.jpg,train,1,0.01901,v55,96.2,112.1
+10_background/v55-072_00.jpg,10,background,No waiting,v55-072,v55-072_jpeg.rf.d8ed35cb3be20f659331183744942501.jpg,train,1,0.01139,v55,72.3,81.9
+10_background/v56-026_00.jpg,10,background,No waiting,v56-026,v56-026_jpeg.rf.3da33ac977c444c5a35683cdb825bea6.jpg,train,1,0.01451,v56,75.9,86.0
+10_background/v56-074_00.jpg,10,background,No waiting,v56-074,v56-074_jpeg.rf.df3245d7f9656322379f1099bec3839d.jpg,test,0,0.01618,v56,74.9,77.4
+10_background/v56-074_01.jpg,10,background,No stopping,v56-074,v56-074_jpeg.rf.df3245d7f9656322379f1099bec3839d.jpg,test,0,0.01618,v56,79.5,74.3
+10_background/v56-075_00.jpg,10,background,No stopping,v56-075,v56-075_jpeg.rf.b388f41eb84b5b08351d9cd51543d7bf.jpg,train,1,0.01380,v56,112.7,135.9
+00_cam_di_nguoc_chieu/v56-085_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v56-085,v56-085_jpeg.rf.10af06b6eaa7657ca9230e389423cfbe.jpg,valid,0,0.01516,v56,43.5,45.5
+00_cam_di_nguoc_chieu/v56-085_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v56-085,v56-085_jpeg.rf.10af06b6eaa7657ca9230e389423cfbe.jpg,valid,0,0.01516,v56,18.1,20.9
+00_cam_di_nguoc_chieu/v56-086_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v56-086,v56-086_jpeg.rf.0f9951ff045f56142f61a3bf406c5cc6.jpg,test,0,0.01559,v56,59.9,65.6
+00_cam_di_nguoc_chieu/v56-086_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v56-086,v56-086_jpeg.rf.0f9951ff045f56142f61a3bf406c5cc6.jpg,test,0,0.01559,v56,24.3,25.6
+10_background/v56-095_00.jpg,10,background,No stopping,v56-095,v56-095_jpeg.rf.4a536c0d4126eb454929dd9dd0d69d09.jpg,valid,0,0.01871,v56,65.3,69.1
+10_background/v56-095_01.jpg,10,background,No waiting,v56-095,v56-095_jpeg.rf.4a536c0d4126eb454929dd9dd0d69d09.jpg,valid,0,0.01871,v56,68.9,77.3
+10_background/v57-066_00.jpg,10,background,No stopping,v57-066,v57-066_jpeg.rf.90950400882e66300c58218bf5594c59.jpg,valid,0,0.01800,v57,82.2,81.2
+10_background/v57-066_01.jpg,10,background,No waiting,v57-066,v57-066_jpeg.rf.90950400882e66300c58218bf5594c59.jpg,valid,0,0.01800,v57,81.0,85.0
+10_background/v57-095_00.jpg,10,background,No waiting,v57-095,v57-095_jpeg.rf.6851927c21c9c7bddfe56487646403c1.jpg,valid,0,0.01737,v57,67.2,81.2
+10_background/v57-095_01.jpg,10,background,No stopping,v57-095,v57-095_jpeg.rf.6851927c21c9c7bddfe56487646403c1.jpg,valid,0,0.01737,v57,71.0,80.0
+10_background/v57-096_00.jpg,10,background,No waiting,v57-096,v57-096_jpeg.rf.b689ce207635b55c496353e2f7b627e1.jpg,train,1,0.01793,v57,77.6,132.2
+10_background/v57-096_01.jpg,10,background,No stopping,v57-096,v57-096_jpeg.rf.b689ce207635b55c496353e2f7b627e1.jpg,train,1,0.01793,v57,83.0,83.0
+10_background/v57-148_00.jpg,10,background,No waiting,v57-148,v57-148_jpeg.rf.f24cd4667c65e7928c23602b1aef0520.jpg,train,1,0.01665,v57,61.3,62.8
+10_background/v57-148_01.jpg,10,background,No stopping,v57-148,v57-148_jpeg.rf.f24cd4667c65e7928c23602b1aef0520.jpg,train,1,0.01665,v57,59.0,60.0
+10_background/v57-149_00.jpg,10,background,No waiting,v57-149,v57-149_jpeg.rf.c386f40c1d870e80b913b0257c0d880b.jpg,train,1,0.02000,v57,87.0,111.1
+10_background/v58-032_00.jpg,10,background,No waiting,v58-032,v58-032_jpeg.rf.51ffc0d92aea98b3f44f0d7f41534b32.jpg,train,1,0.02278,v58,59.4,73.9
+10_background/v58-112_00.jpg,10,background,No waiting,v58-112,v58-112_jpeg.rf.03c7f061888f073938d814496ad9c396.jpg,valid,0,0.01532,v58,58.0,68.2
+10_background/v58-113_00.jpg,10,background,No waiting,v58-113,v58-113_jpeg.rf.4426c6b21fc6eeebc1fea0984084d783.jpg,train,1,0.01037,v58,56.6,92.9
+10_background/v58-172_00.jpg,10,background,No waiting,v58-172,v58-172_jpeg.rf.9bef48d7d29c462ca634d804d5bf8bff.jpg,test,0,0.01643,v58,77.5,100.0
+10_background/v58-173_00.jpg,10,background,No waiting,v58-173,v58-173_jpeg.rf.fd07b56c2f4bc59997fe60e8fd9c1d5a.jpg,valid,0,0.01684,v58,47.2,50.5
+10_background/v58-174_00.jpg,10,background,No waiting,v58-174,v58-174_jpeg.rf.9599486b699b3153a2ea899ace714598.jpg,train,1,0.01091,v58,50.9,61.1
+10_background/v59-014_00.jpg,10,background,No waiting,v59-014,v59-014_jpeg.rf.c0b16bc351b55f032dcbd4a652135925.jpg,train,1,0.00804,v59,59.9,64.0
+10_background/v59-015_00.jpg,10,background,No waiting,v59-015,v59-015_jpeg.rf.5bf5e69abe3c44cd2faab78cf88aeebf.jpg,train,1,0.00786,v59,95.7,95.9
+05_vong_xuyen/v6-128_00.jpg,5,vong_xuyen,Roundabout ahead,v6-128,v6-128_jpeg.rf.7036ac266dec5c322e01c5d5cf8e4a3c.jpg,valid,0,0.01443,v6,32.5,33.1
+05_vong_xuyen/v6-129_00.jpg,5,vong_xuyen,Roundabout ahead,v6-129,v6-129_jpeg.rf.6d5d8b81175d7807890f33e58e868b80.jpg,train,1,0.01479,v6,35.9,43.4
+05_vong_xuyen/v6-130_00.jpg,5,vong_xuyen,Roundabout ahead,v6-130,v6-130_jpeg.rf.a7bcbc18db7a68d34233054f5ecb6a4e.jpg,train,1,0.01401,v6,50.8,63.1
+05_vong_xuyen/v6-131_00.jpg,5,vong_xuyen,Roundabout ahead,v6-131,v6-131_jpeg.rf.851f2f042c16d3f848776622f131d37d.jpg,valid,0,0.01659,v6,47.8,96.1
+00_cam_di_nguoc_chieu/v62-043_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v62-043,v62-043_jpeg.rf.af0a1848204c233fce916c7b08f72947.jpg,train,1,0.01498,v62,27.0,27.2
+00_cam_di_nguoc_chieu/v62-045_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v62-045,v62-045_jpeg.rf.d746e208532c1ab549733f008c0b0a52.jpg,train,1,0.01227,v62,42.0,40.2
+00_cam_di_nguoc_chieu/v62-046_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v62-046,v62-046_jpeg.rf.d658be1d7fa59d8695eff803c6797d03.jpg,train,1,0.01421,v62,50.2,84.1
+00_cam_di_nguoc_chieu/v62-046_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v62-046,v62-046_jpeg.rf.d658be1d7fa59d8695eff803c6797d03.jpg,train,1,0.01421,v62,47.0,50.8
+00_cam_di_nguoc_chieu/v62-047_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v62-047,v62-047_jpeg.rf.bde85b330242b094b8509a6da33cb0eb.jpg,train,1,0.01655,v62,62.1,62.3
+00_cam_di_nguoc_chieu/v62-048_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v62-048,v62-048_jpeg.rf.e14eb1d43271528db222f901132bc6df.jpg,train,1,0.02592,v62,71.0,78.0
+00_cam_di_nguoc_chieu/v62-049_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v62-049,v62-049_jpeg.rf.a4bb5a25230cf10685b8cf871ddfff8c.jpg,train,1,0.01838,v62,82.3,94.6
+00_cam_di_nguoc_chieu/v62-055_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v62-055,v62-055_jpeg.rf.58ebe4654c04d711bd2865469e832284.jpg,train,1,0.01749,v62,64.0,64.1
+00_cam_di_nguoc_chieu/v62-056_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v62-056,v62-056_jpeg.rf.3a38eacbb49a0cf67abc5475d2a6284b.jpg,train,1,0.01713,v62,65.2,85.9
+10_background/v62-101_00.jpg,10,background,No waiting,v62-101,v62-101_jpeg.rf.9b93b1f2bdebc0501c03a7f2d0ce0770.jpg,train,1,0.02820,v62,82.3,97.1
+10_background/v62-101_01.jpg,10,background,No stopping,v62-101,v62-101_jpeg.rf.9b93b1f2bdebc0501c03a7f2d0ce0770.jpg,train,1,0.02820,v62,81.1,95.4
+00_cam_di_nguoc_chieu/v62-101_02.jpg,0,cam_di_nguoc_chieu,No going opposite,v62-101,v62-101_jpeg.rf.9b93b1f2bdebc0501c03a7f2d0ce0770.jpg,train,1,0.02820,v62,32.8,27.1
+00_cam_di_nguoc_chieu/v62-102_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v62-102,v62-102_jpeg.rf.6e0182265e9faedff0d185d93017acbb.jpg,train,1,0.01194,v62,37.2,35.2
+10_background/v62-135_00.jpg,10,background,No stopping,v62-135,v62-135_jpeg.rf.916885196d8d088ccdcc746460ad114c.jpg,train,1,0.02198,v62,36.8,38.1
+10_background/v62-136_00.jpg,10,background,No stopping,v62-136,v62-136_jpeg.rf.62e61d184e2c0957f91072c5329c8690.jpg,train,1,0.01997,v62,34.4,57.0
+10_background/v62-138_00.jpg,10,background,No stopping,v62-138,v62-138_jpeg.rf.8f21e16fadaa6ae894da9aff5bdf0ad1.jpg,valid,0,0.02483,v62,40.6,51.7
+10_background/v63-022_00.jpg,10,background,No stopping,v63-022,v63-022_jpeg.rf.8754e3a4612c34ff2d2c3e14f8eb198f.jpg,train,1,0.02422,v63,32.5,43.9
+10_background/v63-023_00.jpg,10,background,No stopping,v63-023,v63-023_jpeg.rf.cf82e54bae0354c371f6e9d526183382.jpg,train,1,0.02142,v63,35.8,58.2
+00_cam_di_nguoc_chieu/v63-089_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v63-089,v63-089_jpeg.rf.c97120f8fcb61a07a99199c52b062232.jpg,test,0,0.01262,v63,33.9,32.0
+00_cam_di_nguoc_chieu/v63-090_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v63-090,v63-090_jpeg.rf.0e6cd295a4d8b236b7b14314b3aab262.jpg,train,1,0.01218,v63,45.9,48.2
+00_cam_di_nguoc_chieu/v63-091_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v63-091,v63-091_jpeg.rf.c57056742df20457d521c17b6ef44e1b.jpg,train,1,0.01113,v63,62.1,87.3
+10_background/v63-111_00.jpg,10,background,No stopping,v63-111,v63-111_jpeg.rf.5d79fc46f675988a915d8125a6beb1c8.jpg,valid,0,0.01405,v63,62.2,66.2
+10_background/v63-111_01.jpg,10,background,No waiting,v63-111,v63-111_jpeg.rf.5d79fc46f675988a915d8125a6beb1c8.jpg,valid,0,0.01405,v63,62.2,75.0
+10_background/v63-131_00.jpg,10,background,No waiting,v63-131,v63-131_jpeg.rf.e04fce7fdba74fce739f2cab3db06407.jpg,train,1,0.01442,v63,56.2,90.0
+10_background/v63-131_01.jpg,10,background,No stopping,v63-131,v63-131_jpeg.rf.e04fce7fdba74fce739f2cab3db06407.jpg,train,1,0.01442,v63,57.8,81.1
+10_background/v63-132_00.jpg,10,background,No waiting,v63-132,v63-132_jpeg.rf.d6faae6f7cd13f1a570e996a8db87b7b.jpg,valid,0,0.01451,v63,111.8,137.5
+10_background/v63-157_00.jpg,10,background,No waiting,v63-157,v63-157_jpeg.rf.1c5f49ae5cfdabe544956b7409286366.jpg,train,1,0.01654,v63,65.1,60.8
+10_background/v63-157_01.jpg,10,background,No stopping,v63-157,v63-157_jpeg.rf.1c5f49ae5cfdabe544956b7409286366.jpg,train,1,0.01654,v63,61.1,59.2
+10_background/v63-158_00.jpg,10,background,No waiting,v63-158,v63-158_jpeg.rf.cc1ca5c38966bdad2eb8fa995e709491.jpg,train,1,0.01135,v63,69.8,80.0
+10_background/v63-158_01.jpg,10,background,No stopping,v63-158,v63-158_jpeg.rf.cc1ca5c38966bdad2eb8fa995e709491.jpg,train,1,0.01135,v63,77.6,72.2
+10_background/v63-177_00.jpg,10,background,No waiting,v63-177,v63-177_jpeg.rf.5979d3a483f664cc90dc55fc1059093a.jpg,train,1,0.01613,v63,94.2,100.0
+10_background/v63-178_00.jpg,10,background,No waiting,v63-178,v63-178_jpeg.rf.fb4c7c26eec521c4d771c7291f36649d.jpg,valid,0,0.01435,v63,116.8,145.0
+10_background/v64-011_00.jpg,10,background,No waiting,v64-011,v64-011_jpeg.rf.4fe3ea310ebab87fc57b3ed7da84aec1.jpg,valid,0,0.01641,v64,99.3,115.0
+10_background/v64-028_00.jpg,10,background,No waiting,v64-028,v64-028_jpeg.rf.1bf07e09b87456be37cab8e143d0aab1.jpg,train,1,0.01277,v64,81.9,87.2
+10_background/v64-069_00.jpg,10,background,No waiting,v64-069,v64-069_jpeg.rf.d8af206619c157b53a7b78c77ca32d51.jpg,train,1,0.01757,v64,81.9,72.8
+00_cam_di_nguoc_chieu/v64-073_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v64-073,v64-073_jpeg.rf.753537ed90033f86ff77c156b4177550.jpg,test,0,0.01627,v64,49.6,52.5
+00_cam_di_nguoc_chieu/v64-074_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v64-074,v64-074_jpeg.rf.8c1b4b9dea12a8943c2e0a163af8b990.jpg,train,1,0.01928,v64,39.9,42.8
+10_background/v64-162_00.jpg,10,background,No stopping,v64-162,v64-162_jpeg.rf.88053d8cff5eaa86f2b8b9951067cedf.jpg,train,1,0.02375,v64,45.2,50.0
+10_background/v64-163_00.jpg,10,background,No stopping,v64-163,v64-163_jpeg.rf.2528b1c570f9c410e7a25bbfc92c6465.jpg,train,1,0.02223,v64,45.9,66.0
+00_cam_di_nguoc_chieu/v65-046_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v65-046,v65-046_jpeg.rf.18a0dc9ec42dedbc65b1bcd1d6db19a6.jpg,test,0,0.02217,v65,65.2,65.4
+00_cam_di_nguoc_chieu/v65-047_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v65-047,v65-047_jpeg.rf.0987147438b454f4ae6974ea95653042.jpg,train,1,0.02284,v65,67.1,65.5
+00_cam_di_nguoc_chieu/v65-048_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v65-048,v65-048_jpeg.rf.0976ff0c217811015df275bfd057a9ab.jpg,train,1,0.02152,v65,82.0,73.1
+00_cam_di_nguoc_chieu/v65-049_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v65-049,v65-049_jpeg.rf.ea35dc166e40d518a1bacb167ba2cb11.jpg,train,1,0.02050,v65,71.8,74.1
+00_cam_di_nguoc_chieu/v65-050_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v65-050,v65-050_jpeg.rf.788f714846e688091dcc0607b14ed955.jpg,train,1,0.01892,v65,72.7,72.8
+00_cam_di_nguoc_chieu/v65-051_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v65-051,v65-051_jpeg.rf.a532d70fe7f62bd2043cb4acb4bb2ad9.jpg,train,1,0.02198,v65,68.1,71.3
+00_cam_di_nguoc_chieu/v65-052_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v65-052,v65-052_jpeg.rf.ded3a322761390b3043100e65562d501.jpg,train,1,0.02283,v65,72.9,77.1
+00_cam_di_nguoc_chieu/v65-053_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v65-053,v65-053_jpeg.rf.2bd7e4673d4b380b1a22ecbae1cbe410.jpg,train,1,0.01790,v65,93.3,92.8
+00_cam_di_nguoc_chieu/v65-054_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v65-054,v65-054_jpeg.rf.eee1be3592aa2c0927a80910d88f2bf7.jpg,train,1,0.01599,v65,122.1,132.9
+10_background/v65-058_00.jpg,10,background,No waiting,v65-058,v65-058_jpeg.rf.37193ade7b49306d5d9d3cd671b62232.jpg,train,1,0.02056,v65,62.3,92.1
+10_background/v65-058_01.jpg,10,background,No stopping,v65-058,v65-058_jpeg.rf.37193ade7b49306d5d9d3cd671b62232.jpg,train,1,0.02056,v65,53.2,86.0
+10_background/v65-113_00.jpg,10,background,No waiting,v65-113,v65-113_jpeg.rf.0c6feb177e6af593a73f5a58d08dd12f.jpg,train,1,0.01730,v65,59.7,80.0
+10_background/v65-114_00.jpg,10,background,No waiting,v65-114,v65-114_jpeg.rf.e7132705a14292a9eafcc5c05218b9bf.jpg,train,1,0.01619,v65,66.9,97.2
+10_background/v65-151_00.jpg,10,background,No waiting,v65-151,v65-151_jpeg.rf.680f6b0c7250f868db371e407da01df4.jpg,train,1,0.02029,v65,63.1,73.8
+10_background/v65-151_01.jpg,10,background,No stopping,v65-151,v65-151_jpeg.rf.680f6b0c7250f868db371e407da01df4.jpg,train,1,0.02029,v65,61.8,70.7
+10_background/v65-172_00.jpg,10,background,No waiting,v65-172,v65-172_jpeg.rf.4f9e0f85ff28aaafde6afda374b38f00.jpg,train,1,0.01261,v65,63.2,72.2
+10_background/v65-173_00.jpg,10,background,No waiting,v65-173,v65-173_jpeg.rf.78955eb93c82639762c0593ab0e8526c.jpg,test,0,0.01506,v65,94.3,110.0
+10_background/v66-015_00.jpg,10,background,No waiting,v66-015,v66-015_jpeg.rf.ed20d9b394466662eda3fc00796858db.jpg,valid,0,0.01326,v66,53.4,50.0
+10_background/v66-017_00.jpg,10,background,No waiting,v66-017,v66-017_jpeg.rf.ac3d365dd17f1d80a597d414499b10c1.jpg,train,1,0.01134,v66,72.9,78.2
+10_background/v66-018_00.jpg,10,background,No waiting,v66-018,v66-018_jpeg.rf.b40726a32d8ce3881a702861436cbeee.jpg,train,1,0.01015,v66,91.0,101.7
+10_background/v66-070_00.jpg,10,background,No waiting,v66-070,v66-070_jpeg.rf.0510e1968e0d8989c8d656b28d9e9765.jpg,train,1,0.01499,v66,101.9,127.2
+10_background/v67-103_00.jpg,10,background,No waiting,v67-103,v67-103_jpeg.rf.009c05daad63303b4c4c642517dd2f50.jpg,train,1,0.01510,v67,73.0,104.9
+10_background/v67-103_01.jpg,10,background,No waiting,v67-103,v67-103_jpeg.rf.009c05daad63303b4c4c642517dd2f50.jpg,train,1,0.01510,v67,35.8,47.7
+10_background/v67-106_00.jpg,10,background,No waiting,v67-106,v67-106_jpeg.rf.7621e5e08da6a1228ba97242b7923e45.jpg,train,1,0.01785,v67,74.3,112.8
+10_background/v67-118_00.jpg,10,background,No waiting,v67-118,v67-118_jpeg.rf.5578da88d6087f0839a8995c31779eca.jpg,train,1,0.01768,v67,94.2,107.2
+10_background/v67-127_00.jpg,10,background,No waiting,v67-127,v67-127_jpeg.rf.c77a752cba7233bb1f9080d8a5309697.jpg,train,1,0.01453,v67,94.7,97.2
+10_background/v67-128_00.jpg,10,background,No waiting,v67-128,v67-128_jpeg.rf.f9d9adc55567e19520d95630f72d303b.jpg,train,1,0.01047,v67,184.1,204.5
+10_background/v68-042_00.jpg,10,background,No waiting,v68-042,v68-042_jpeg.rf.2db648ab34e540c568a6c68694ad742b.jpg,train,1,0.01548,v68,65.9,63.9
+10_background/v68-043_00.jpg,10,background,No waiting,v68-043,v68-043_jpeg.rf.d91ec25e1ec44aaf8dbda28c30d5ef9d.jpg,train,1,0.02182,v68,67.1,72.2
+10_background/v68-044_00.jpg,10,background,No waiting,v68-044,v68-044_jpeg.rf.6ad4bcf1bb702491bbf2327528c55110.jpg,train,1,0.01647,v68,75.7,82.9
+10_background/v68-045_00.jpg,10,background,No waiting,v68-045,v68-045_jpeg.rf.02d95152320b6822a3d693797eb45fb8.jpg,train,1,0.01521,v68,85.2,97.6
+10_background/v68-046_00.jpg,10,background,No waiting,v68-046,v68-046_jpeg.rf.7c1f899f7e9b1dadd969fb11794f57ea.jpg,valid,0,0.01538,v68,93.9,112.9
+10_background/v68-047_00.jpg,10,background,No waiting,v68-047,v68-047_jpeg.rf.2fe6c7a5bd136d20863ef12f858fb078.jpg,train,1,0.01703,v68,90.4,136.0
+10_background/v68-118_00.jpg,10,background,No waiting,v68-118,v68-118_jpeg.rf.62e6bc2e149d9eadf116939672fff96a.jpg,train,1,0.02083,v68,59.9,65.3
+10_background/v68-119_00.jpg,10,background,No waiting,v68-119,v68-119_jpeg.rf.fd0de73eb87876ef67035d7bac60e08d.jpg,train,1,0.02178,v68,81.0,82.2
+10_background/v68-120_00.jpg,10,background,No waiting,v68-120,v68-120_jpeg.rf.b4613bf7eb4f7fc2fb83fc8312cc0f4d.jpg,train,1,0.01571,v68,82.7,90.0
+10_background/v68-121_00.jpg,10,background,No waiting,v68-121,v68-121_jpeg.rf.d7451f4481bcf9a20ff5d188e307fd5e.jpg,train,1,0.01469,v68,86.9,110.0
+10_background/v68-122_00.jpg,10,background,No waiting,v68-122,v68-122_jpeg.rf.8481a98cbc2af7d9908dc7e8cb905c73.jpg,train,1,0.01464,v68,91.0,117.8
+10_background/v68-153_00.jpg,10,background,No stopping,v68-153,v68-153_jpeg.rf.1f2a65c80de89c893355c5d29f09ea42.jpg,train,1,0.01887,v68,77.1,85.0
+10_background/v69-022_00.jpg,10,background,No waiting,v69-022,v69-022_jpeg.rf.6b29b7a920917468824094d567392b14.jpg,valid,0,0.01615,v69,53.8,55.0
+10_background/v69-023_00.jpg,10,background,No waiting,v69-023,v69-023_jpeg.rf.9cfc7295d3b5e473621924e8288fc807.jpg,valid,0,0.01523,v69,63.2,68.9
+10_background/v69-024_00.jpg,10,background,No waiting,v69-024,v69-024_jpeg.rf.57b6f93788eb3552489d618b260ec322.jpg,valid,0,0.01438,v69,74.8,93.8
+10_background/v69-025_00.jpg,10,background,No waiting,v69-025,v69-025_jpeg.rf.de0679d83c30ce7a1d24cd67be12455d.jpg,valid,0,0.01472,v69,76.1,125.2
+10_background/v69-159_00.jpg,10,background,No stopping,v69-159,v69-159_jpeg.rf.b536c4c1552af149968dffb280b2f3d4.jpg,train,1,0.01554,v69,49.4,52.8
+00_cam_di_nguoc_chieu/v69-159_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v69-159,v69-159_jpeg.rf.b536c4c1552af149968dffb280b2f3d4.jpg,train,1,0.01554,v69,18.3,18.4
+10_background/v69-160_00.jpg,10,background,No stopping,v69-160,v69-160_jpeg.rf.528909d316b5cbd1cd9cecdaec8dc825.jpg,valid,0,0.01477,v69,63.7,79.8
+00_cam_di_nguoc_chieu/v69-160_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v69-160,v69-160_jpeg.rf.528909d316b5cbd1cd9cecdaec8dc825.jpg,valid,0,0.01477,v69,24.0,20.6
+00_cam_di_nguoc_chieu/v69-162_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v69-162,v69-162_jpeg.rf.f4b982855bdcf1ec133eeda3d74f1c0e.jpg,train,1,0.02250,v69,30.3,32.6
+00_cam_di_nguoc_chieu/v69-163_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v69-163,v69-163_jpeg.rf.23f9615291f9e6face616c5e80c91aff.jpg,train,1,0.01760,v69,41.2,43.0
+00_cam_di_nguoc_chieu/v69-164_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v69-164,v69-164_jpeg.rf.f9f797f58335a2d54b7702bedad91a17.jpg,test,0,0.01595,v69,66.5,67.8
+10_background/v69-164_01.jpg,10,background,No stopping,v69-164,v69-164_jpeg.rf.f9f797f58335a2d54b7702bedad91a17.jpg,test,0,0.01595,v69,46.4,51.1
+00_cam_di_nguoc_chieu/v69-165_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v69-165,v69-165_jpeg.rf.69b0ced9f66efdd3bdeb4f6d40247241.jpg,valid,0,0.01618,v69,127.2,142.5
+10_background/v69-165_01.jpg,10,background,No stopping,v69-165,v69-165_jpeg.rf.69b0ced9f66efdd3bdeb4f6d40247241.jpg,valid,0,0.01618,v69,64.7,75.0
+00_cam_di_nguoc_chieu/v7-052_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v7-052,v7-052_jpeg.rf.5646da948175215e39d0c39cfec63aa4.jpg,train,1,0.01275,v7,39.0,39.9
+00_cam_di_nguoc_chieu/v7-053_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v7-053,v7-053_jpeg.rf.51500f1421765966682ab0854fdfc6f7.jpg,train,1,0.00986,v7,43.0,46.6
+00_cam_di_nguoc_chieu/v7-054_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v7-054,v7-054_jpeg.rf.3f58590c964a4efe6709fad6e669de71.jpg,test,0,0.01508,v7,50.8,52.7
+00_cam_di_nguoc_chieu/v7-055_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v7-055,v7-055_jpeg.rf.8572d64738cb49e69562c35150e6378f.jpg,train,1,0.01570,v7,58.2,59.3
+00_cam_di_nguoc_chieu/v7-056_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v7-056,v7-056_jpeg.rf.e188aa09b5a4436385471047c7587a16.jpg,valid,0,0.01514,v7,68.5,69.1
+00_cam_di_nguoc_chieu/v7-057_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v7-057,v7-057_jpeg.rf.7f70f0c3aaff7beb3c51f215cc9ba50b.jpg,train,1,0.02475,v7,77.0,80.7
+00_cam_di_nguoc_chieu/v7-058_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v7-058,v7-058_jpeg.rf.533a5eaafa417d0885527ce3ff16204b.jpg,valid,0,0.01521,v7,92.5,92.3
+00_cam_di_nguoc_chieu/v7-059_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v7-059,v7-059_jpeg.rf.3f4081972e3d766f8049450e2119dcb6.jpg,train,1,0.01537,v7,108.1,109.0
+00_cam_di_nguoc_chieu/v7-060_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v7-060,v7-060_jpeg.rf.0dd7ab255214b5227afe5947e8adc467.jpg,valid,0,0.01460,v7,125.8,128.6
+05_vong_xuyen/v7-074_00.jpg,5,vong_xuyen,Roundabout ahead,v7-074,v7-074_jpeg.rf.8210956e981e47415e86e925dad5bc4e.jpg,valid,0,0.01691,v7,36.8,43.5
+05_vong_xuyen/v7-075_00.jpg,5,vong_xuyen,Roundabout ahead,v7-075,v7-075_jpeg.rf.870a6d491082d7d48925ae7ef12ffe66.jpg,test,0,0.01615,v7,43.8,56.0
+10_background/v70-010_00.jpg,10,background,No waiting,v70-010,v70-010_jpeg.rf.2fccd7de992e8527ac0f44962d172014.jpg,train,1,0.01675,v70,71.0,71.7
+10_background/v70-011_00.jpg,10,background,No waiting,v70-011,v70-011_jpeg.rf.a86da98046bc7406c53336567b59255c.jpg,train,1,0.01319,v70,80.7,91.0
+00_cam_di_nguoc_chieu/v70-053_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v70-053,v70-053_jpeg.rf.72a9b23738ff6fdac36fea9881293dfc.jpg,train,1,0.03632,v70,31.1,30.8
+00_cam_di_nguoc_chieu/v70-054_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v70-054,v70-054_jpeg.rf.ea1861267534089b8e4246b3b2de8590.jpg,train,1,0.03448,v70,34.9,36.0
+00_cam_di_nguoc_chieu/v70-055_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v70-055,v70-055_jpeg.rf.c08c846d58e8c34c965a41f340b0580c.jpg,train,1,0.03931,v70,33.5,33.2
+00_cam_di_nguoc_chieu/v70-056_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v70-056,v70-056_jpeg.rf.3b590b973f952ac16cc90bbdc2d6475d.jpg,valid,0,0.04224,v70,32.6,35.5
+00_cam_di_nguoc_chieu/v70-057_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v70-057,v70-057_jpeg.rf.0b4c31a2d4e617f70490121a6d647959.jpg,train,1,0.04308,v70,27.9,36.0
+10_background/v70-072_00.jpg,10,background,No waiting,v70-072,v70-072_jpeg.rf.b53b25941d72aa567cbb28374a6e9842.jpg,valid,0,0.03534,v70,48.4,63.8
+10_background/v70-094_00.jpg,10,background,No waiting,v70-094,v70-094_jpeg.rf.5aa8087f32fbb098c75a2227476ed688.jpg,test,0,0.01660,v70,53.1,57.8
+10_background/v70-095_00.jpg,10,background,No waiting,v70-095,v70-095_jpeg.rf.85e6b04d17f2f6f202e5f47546341cbb.jpg,valid,0,0.01616,v70,59.8,62.5
+10_background/v70-164_00.jpg,10,background,No waiting,v70-164,v70-164_jpeg.rf.33d60f09e995d258f97df5c0f167fce0.jpg,train,1,0.01675,v70,70.2,74.6
+10_background/v70-170_00.jpg,10,background,No waiting,v70-170,v70-170_jpeg.rf.d0c992f36def0240123c2bf3c8980fb1.jpg,train,1,0.01746,v70,65.9,73.0
+10_background/v71-031_00.jpg,10,background,No stopping,v71-031,v71-031_jpeg.rf.fa2f2cce55bdd0f81c527e7ed0432052.jpg,train,1,0.03063,v71,31.6,32.2
+10_background/v71-031_01.jpg,10,background,No waiting,v71-031,v71-031_jpeg.rf.fa2f2cce55bdd0f81c527e7ed0432052.jpg,train,1,0.03063,v71,30.7,35.3
+00_cam_di_nguoc_chieu/v71-031_02.jpg,0,cam_di_nguoc_chieu,No going opposite,v71-031,v71-031_jpeg.rf.fa2f2cce55bdd0f81c527e7ed0432052.jpg,train,1,0.03063,v71,31.7,31.8
+00_cam_di_nguoc_chieu/v71-032_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v71-032,v71-032_jpeg.rf.ce19548b2b57a1cff3becbe5de268786.jpg,train,1,0.01790,v71,33.1,36.7
+10_background/v71-032_01.jpg,10,background,No stopping,v71-032,v71-032_jpeg.rf.ce19548b2b57a1cff3becbe5de268786.jpg,train,1,0.01790,v71,36.4,40.8
+10_background/v71-032_02.jpg,10,background,No waiting,v71-032,v71-032_jpeg.rf.ce19548b2b57a1cff3becbe5de268786.jpg,train,1,0.01790,v71,34.1,39.3
+00_cam_di_nguoc_chieu/v71-033_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v71-033,v71-033_jpeg.rf.44829645115055d0ec274c3ed3f5ffa7.jpg,train,1,0.01285,v71,37.1,40.0
+10_background/v71-033_01.jpg,10,background,No stopping,v71-033,v71-033_jpeg.rf.44829645115055d0ec274c3ed3f5ffa7.jpg,train,1,0.01285,v71,41.0,47.1
+10_background/v71-033_02.jpg,10,background,No waiting,v71-033,v71-033_jpeg.rf.44829645115055d0ec274c3ed3f5ffa7.jpg,train,1,0.01285,v71,37.1,44.7
+00_cam_di_nguoc_chieu/v71-034_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v71-034,v71-034_jpeg.rf.bc3932a75d0c5d9b4c84bbed1f7906fa.jpg,train,1,0.01278,v71,45.7,46.8
+10_background/v71-034_01.jpg,10,background,No stopping,v71-034,v71-034_jpeg.rf.bc3932a75d0c5d9b4c84bbed1f7906fa.jpg,train,1,0.01278,v71,43.0,51.0
+10_background/v71-034_02.jpg,10,background,No waiting,v71-034,v71-034_jpeg.rf.bc3932a75d0c5d9b4c84bbed1f7906fa.jpg,train,1,0.01278,v71,44.0,51.0
+00_cam_di_nguoc_chieu/v71-035_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v71-035,v71-035_jpeg.rf.6d9f0d32b674baf79fb8743710642283.jpg,train,1,0.01501,v71,61.3,62.7
+10_background/v71-035_01.jpg,10,background,No stopping,v71-035,v71-035_jpeg.rf.6d9f0d32b674baf79fb8743710642283.jpg,train,1,0.01501,v71,51.0,63.0
+10_background/v71-035_02.jpg,10,background,No waiting,v71-035,v71-035_jpeg.rf.6d9f0d32b674baf79fb8743710642283.jpg,train,1,0.01501,v71,56.0,62.7
+00_cam_di_nguoc_chieu/v71-036_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v71-036,v71-036_jpeg.rf.06c26f0d975d764c978cfe8f69df7117.jpg,train,1,0.02181,v71,86.7,86.8
+10_background/v71-036_01.jpg,10,background,No stopping,v71-036,v71-036_jpeg.rf.06c26f0d975d764c978cfe8f69df7117.jpg,train,1,0.02181,v71,53.0,77.0
+00_cam_di_nguoc_chieu/v71-037_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v71-037,v71-037_jpeg.rf.119541c8aac77d039266ed39e1e5f623.jpg,train,1,0.02149,v71,142.9,108.2
+00_cam_di_nguoc_chieu/v71-066_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v71-066,v71-066_jpeg.rf.40452cf67046a3e655cf4663d568b9bd.jpg,test,0,0.01784,v71,44.4,46.9
+00_cam_di_nguoc_chieu/v71-067_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v71-067,v71-067_jpeg.rf.9f16abd175579e58ca56521e6fa98aa8.jpg,train,1,0.01875,v71,66.3,63.8
+00_cam_di_nguoc_chieu/v71-068_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v71-068,v71-068_jpeg.rf.35d9370e1a68f26b7343a9b608a2be8c.jpg,train,1,0.02046,v71,106.1,100.0
+00_cam_di_nguoc_chieu/v71-077_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v71-077,v71-077_jpeg.rf.841dd2ca5931533dfd7dd861960a9ece.jpg,train,1,0.01834,v71,101.9,98.9
+00_cam_di_nguoc_chieu/v71-148_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v71-148,v71-148_jpeg.rf.0b779e2828dbc47ac0f49b69808d30c9.jpg,valid,0,0.01771,v71,85.9,88.2
+10_background/v71-148_01.jpg,10,background,No waiting,v71-148,v71-148_jpeg.rf.0b779e2828dbc47ac0f49b69808d30c9.jpg,valid,0,0.01771,v71,51.7,63.7
+10_background/v71-148_02.jpg,10,background,No stopping,v71-148,v71-148_jpeg.rf.0b779e2828dbc47ac0f49b69808d30c9.jpg,valid,0,0.01771,v71,53.2,63.0
+00_cam_di_nguoc_chieu/v72-113_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v72-113,v72-113_jpeg.rf.e52bcda1af16a858ded6f75f2ad76fce.jpg,valid,0,0.01684,v72,43.2,36.5
+10_background/v72-113_01.jpg,10,background,No stopping,v72-113,v72-113_jpeg.rf.e52bcda1af16a858ded6f75f2ad76fce.jpg,valid,0,0.01684,v72,29.8,32.9
+10_background/v72-113_02.jpg,10,background,No waiting,v72-113,v72-113_jpeg.rf.e52bcda1af16a858ded6f75f2ad76fce.jpg,valid,0,0.01684,v72,28.5,31.1
+00_cam_di_nguoc_chieu/v72-114_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v72-114,v72-114_jpeg.rf.9dac3d9fd66e19db7d4663dd2dc725b0.jpg,train,1,0.01972,v72,38.9,38.9
+10_background/v72-114_01.jpg,10,background,No stopping,v72-114,v72-114_jpeg.rf.9dac3d9fd66e19db7d4663dd2dc725b0.jpg,train,1,0.01972,v72,30.7,32.9
+00_cam_di_nguoc_chieu/v72-115_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v72-115,v72-115_jpeg.rf.88fb8bbe219fc77cee7708d2b23cae8f.jpg,train,1,0.01677,v72,40.8,40.4
+10_background/v72-115_01.jpg,10,background,No stopping,v72-115,v72-115_jpeg.rf.88fb8bbe219fc77cee7708d2b23cae8f.jpg,train,1,0.01677,v72,34.0,38.3
+00_cam_di_nguoc_chieu/v72-116_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v72-116,v72-116_jpeg.rf.44a1f90fb1c92b494f1b008e7e8b484a.jpg,train,1,0.02930,v72,48.1,45.0
+10_background/v72-116_01.jpg,10,background,No stopping,v72-116,v72-116_jpeg.rf.44a1f90fb1c92b494f1b008e7e8b484a.jpg,train,1,0.02930,v72,34.1,39.2
+10_background/v72-116_02.jpg,10,background,No waiting,v72-116,v72-116_jpeg.rf.44a1f90fb1c92b494f1b008e7e8b484a.jpg,train,1,0.02930,v72,32.3,32.0
+00_cam_di_nguoc_chieu/v72-117_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v72-117,v72-117_jpeg.rf.a3eeb1ec3ed40f51a911f8176af5e600.jpg,train,1,0.02201,v72,46.2,47.2
+10_background/v72-117_01.jpg,10,background,No stopping,v72-117,v72-117_jpeg.rf.a3eeb1ec3ed40f51a911f8176af5e600.jpg,train,1,0.02201,v72,38.3,42.3
+10_background/v72-117_02.jpg,10,background,No waiting,v72-117,v72-117_jpeg.rf.a3eeb1ec3ed40f51a911f8176af5e600.jpg,train,1,0.02201,v72,36.3,41.8
+00_cam_di_nguoc_chieu/v72-118_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v72-118,v72-118_jpeg.rf.3830cc24eda95262628dfd38466bc246.jpg,train,1,0.02246,v72,58.1,52.3
+10_background/v72-118_01.jpg,10,background,No stopping,v72-118,v72-118_jpeg.rf.3830cc24eda95262628dfd38466bc246.jpg,train,1,0.02246,v72,41.0,45.9
+10_background/v72-118_02.jpg,10,background,No waiting,v72-118,v72-118_jpeg.rf.3830cc24eda95262628dfd38466bc246.jpg,train,1,0.02246,v72,39.0,48.8
+00_cam_di_nguoc_chieu/v72-119_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v72-119,v72-119_jpeg.rf.d60cd7569fc4bdb85e527b63b28b3b97.jpg,train,1,0.02473,v72,70.9,65.2
+10_background/v72-119_01.jpg,10,background,No stopping,v72-119,v72-119_jpeg.rf.d60cd7569fc4bdb85e527b63b28b3b97.jpg,train,1,0.02473,v72,47.0,56.2
+10_background/v72-119_02.jpg,10,background,No waiting,v72-119,v72-119_jpeg.rf.d60cd7569fc4bdb85e527b63b28b3b97.jpg,train,1,0.02473,v72,45.1,55.2
+00_cam_di_nguoc_chieu/v72-120_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v72-120,v72-120_jpeg.rf.83e2b984bdc92e95689cdc96dc87a356.jpg,train,1,0.02381,v72,95.4,94.3
+10_background/v72-120_01.jpg,10,background,No waiting,v72-120,v72-120_jpeg.rf.83e2b984bdc92e95689cdc96dc87a356.jpg,train,1,0.02381,v72,44.9,70.3
+10_background/v72-120_02.jpg,10,background,No stopping,v72-120,v72-120_jpeg.rf.83e2b984bdc92e95689cdc96dc87a356.jpg,train,1,0.02381,v72,50.9,70.3
+10_background/v73-052_00.jpg,10,background,No stopping,v73-052,v73-052_jpeg.rf.766da02112bd75cbc88ee20059255b61.jpg,train,1,0.03016,v73,70.9,67.0
+10_background/v73-052_01.jpg,10,background,No waiting,v73-052,v73-052_jpeg.rf.766da02112bd75cbc88ee20059255b61.jpg,train,1,0.03016,v73,62.8,71.0
+10_background/v73-053_00.jpg,10,background,No stopping,v73-053,v73-053_jpeg.rf.0f5d4faa1bf01eac15344b96532b21b8.jpg,train,1,0.01480,v73,74.9,79.4
+10_background/v73-053_01.jpg,10,background,No waiting,v73-053,v73-053_jpeg.rf.0f5d4faa1bf01eac15344b96532b21b8.jpg,train,1,0.01480,v73,76.8,91.0
+10_background/v73-054_00.jpg,10,background,No stopping,v73-054,v73-054_jpeg.rf.b47aa01009d41e4f706b4cba12fc332e.jpg,train,1,0.03287,v73,87.2,93.1
+10_background/v73-054_01.jpg,10,background,No waiting,v73-054,v73-054_jpeg.rf.b47aa01009d41e4f706b4cba12fc332e.jpg,train,1,0.03287,v73,86.7,106.0
+10_background/v74-043_00.jpg,10,background,No U-turn,v74-043,v74-043-Copy_jpeg.rf.d1dafaffbe43a4f7b3dfe929d603d804.jpg,test,0,0.02774,v74,38.1,39.6
+10_background/v74-044_00.jpg,10,background,No U-turn,v74-044,v74-044-Copy_jpeg.rf.ff62ee0df1f05f8b3e7959d1663a6848.jpg,train,1,0.03547,v74,55.9,67.9
+10_background/v74-053_00.jpg,10,background,No waiting,v74-053,v74-053_jpeg.rf.8386ccdaa309cdc4212f3638d327a73f.jpg,valid,0,0.01708,v74,56.1,57.2
+10_background/v74-054_00.jpg,10,background,No waiting,v74-054,v74-054_jpeg.rf.8f4fc66b182c106a860fcb554f7bb778.jpg,train,1,0.01698,v74,62.4,82.1
+10_background/v74-064_00.jpg,10,background,No U-turn,v74-064,v74-064_jpeg.rf.2de11c117257dedbd1faff480d0ea448.jpg,valid,0,0.01948,v74,48.5,54.2
+10_background/v74-065_00.jpg,10,background,No U-turn,v74-065,v74-065-Copy_jpeg.rf.60f448233a7b68ef9589a98e044de7b8.jpg,valid,0,0.01834,v74,73.5,89.0
+10_background/v74-069_00.jpg,10,background,No waiting,v74-069,v74-069_jpeg.rf.a13631b8724f3d3988fcdc10f6ce1292.jpg,train,1,0.02574,v74,75.9,81.1
+10_background/v74-093_00.jpg,10,background,No U-turn,v74-093,v74-093-Copy_jpeg.rf.cbd7da81d37b282acfb9654621d47e38.jpg,valid,0,0.02258,v74,86.0,94.5
+10_background/v75-073_00.jpg,10,background,No waiting,v75-073,v75-073_jpeg.rf.144955a2bdcbcf56a6c16a3f24af4929.jpg,train,1,0.02914,v75,63.3,63.1
+00_cam_di_nguoc_chieu/v75-093_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v75-093,v75-093_jpeg.rf.912a0f9ad97d75c62f2e8059d9a73396.jpg,train,1,0.02136,v75,81.1,92.1
+10_background/v77-003_00.jpg,10,background,No waiting,v77-003,v77-003_jpeg.rf.0d1e79ef6ff1091d827ef123ce71e3b7.jpg,test,0,0.01386,v77,41.8,48.4
+10_background/v77-004_00.jpg,10,background,No waiting,v77-004,v77-004_jpeg.rf.54313e802366680e6bfbfe9dfb5b6107.jpg,train,1,0.01282,v77,51.9,57.3
+10_background/v77-005_00.jpg,10,background,No waiting,v77-005,v77-005_jpeg.rf.9ee1ab57bbfca2b08911c296d46eec8d.jpg,train,1,0.01633,v77,54.9,72.0
+10_background/v77-006_00.jpg,10,background,No waiting,v77-006,v77-006_jpeg.rf.b25be4d51e455ceb7ad7d140fa09fa96.jpg,train,1,0.01141,v77,54.0,88.0
+10_background/v77-036_00.jpg,10,background,No waiting,v77-036,v77-036_jpeg.rf.9d6f4c745288914f5f0b6bdedb958d71.jpg,valid,0,0.01471,v77,45.6,59.2
+00_cam_di_nguoc_chieu/v77-078_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v77-078,v77-078_jpeg.rf.4297d3cfdcb3c883f5bd01c4a8b8b8e9.jpg,train,1,0.01987,v77,37.8,45.9
+00_cam_di_nguoc_chieu/v77-079_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v77-079,v77-079_jpeg.rf.6e4d91e3bfa984b3ac67f6c56663af9a.jpg,train,1,0.01755,v77,45.6,53.1
+00_cam_di_nguoc_chieu/v77-080_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v77-080,v77-080_jpeg.rf.660db5f8bbbbd3ceb869998d3a9b0fd7.jpg,train,1,0.02843,v77,51.1,64.7
+00_cam_di_nguoc_chieu/v77-081_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v77-081,v77-081_jpeg.rf.ebb2b03ae12b78b0d1310b403952032f.jpg,test,0,0.01677,v77,66.7,77.7
+00_cam_di_nguoc_chieu/v77-082_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v77-082,v77-082_jpeg.rf.20386e5a998ccf33177e03764b8df727.jpg,valid,0,0.01647,v77,89.1,92.0
+00_cam_di_nguoc_chieu/v77-083_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v77-083,v77-083_jpeg.rf.b837e4bdb202c5f2da140e987b5ac8b1.jpg,train,1,0.01457,v77,112.0,118.9
+00_cam_di_nguoc_chieu/v77-084_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v77-084,v77-084_jpeg.rf.32ac3b5d753c846ce72297b749f61506.jpg,train,1,0.02958,v77,138.8,159.8
+10_background/v78-155_00.jpg,10,background,No waiting,v78-155,v78-155_jpeg.rf.ee04e1faa4a2f15223d3ea5bcf1008aa.jpg,train,1,0.02831,v78,66.7,68.0
+10_background/v78-156_00.jpg,10,background,No waiting,v78-156,v78-156_jpeg.rf.e0ee01790128ad1082d9fbf6a66c6bf0.jpg,train,1,0.01276,v78,69.0,80.0
+10_background/v78-157_00.jpg,10,background,No waiting,v78-157,v78-157_jpeg.rf.f071f16c5d184cbc9f3a332e0e81a146.jpg,valid,0,0.01548,v78,73.5,91.8
+10_background/v79-062_00.jpg,10,background,No U-turn,v79-062,v79-062-Copy_jpeg.rf.d2623874711f6ac2bfad31d09135336d.jpg,valid,0,0.01501,v79,54.9,59.6
+10_background/v79-063_00.jpg,10,background,No U-turn,v79-063,v79-063_jpeg.rf.607af4804c3dc9eebf82db64eaae0745.jpg,train,1,0.01285,v79,59.9,65.2
+10_background/v79-064_00.jpg,10,background,No U-turn,v79-064,v79-064-Copy_jpeg.rf.a8a0a0d6bc2cf674627a59f286280e79.jpg,valid,0,0.01556,v79,77.9,83.6
+10_background/v79-065_00.jpg,10,background,No U-turn,v79-065,v79-065_jpeg.rf.077b678763639c46c94a87f2f2a33015.jpg,train,1,0.01304,v79,75.2,95.9
+10_background/v79-081_00.jpg,10,background,No waiting,v79-081,v79-081_jpeg.rf.d67a84644003a49eb0b13cb13bd09f02.jpg,train,1,0.01208,v79,63.3,83.9
+10_background/v79-092_00.jpg,10,background,No U-turn,v79-092,v79-092_jpeg.rf.a733e82762f85a161a1e39e690f2846f.jpg,train,1,0.01329,v79,58.9,65.8
+10_background/v79-093_00.jpg,10,background,No U-turn,v79-093,v79-093-Copy_jpeg.rf.ef144fc8fe15a32b9a3214ac153ddd25.jpg,train,1,0.01352,v79,75.3,90.7
+10_background/v79-108_00.jpg,10,background,No waiting,v79-108,v79-108_jpeg.rf.3d302ce8c058dab0b2ce6e0c638e4818.jpg,train,1,0.02229,v79,44.2,53.0
+10_background/v79-109_00.jpg,10,background,No waiting,v79-109,v79-109_jpeg.rf.c2182ad2569bd977a84b64a21ba2d8e2.jpg,train,1,0.02700,v79,53.7,67.0
+10_background/v79-133_00.jpg,10,background,No U-turn,v79-133,v79-133-Copy_jpeg.rf.d9846a0f17b4926f3eaf7a28115c02df.jpg,train,1,0.01561,v79,48.2,63.1
+10_background/v79-134_00.jpg,10,background,No U-turn,v79-134,v79-134-Copy_jpeg.rf.0ace6a7bb380350ff424e3be2d98e874.jpg,valid,0,0.01520,v79,47.8,66.3
+10_background/v79-135_00.jpg,10,background,No U-turn,v79-135,v79-135_jpeg.rf.235d99459f2e965302f18200a45552f5.jpg,test,0,0.01533,v79,44.6,74.2
+00_cam_di_nguoc_chieu/v80-133_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v80-133,v80-133_jpeg.rf.fcc23d5eb31c9e34b190be597ddfa164.jpg,valid,0,0.01526,v80,40.2,45.6
+10_background/v80-133_01.jpg,10,background,No waiting,v80-133,v80-133_jpeg.rf.fcc23d5eb31c9e34b190be597ddfa164.jpg,valid,0,0.01526,v80,42.3,51.0
+10_background/v82-038_00.jpg,10,background,No stopping,v82-038,v82-038_jpeg.rf.8549893072868d63992ed6e954868dac.jpg,train,1,0.01759,v82,40.9,60.9
+10_background/v82-038_01.jpg,10,background,No waiting,v82-038,v82-038_jpeg.rf.8549893072868d63992ed6e954868dac.jpg,train,1,0.01759,v82,44.9,63.8
+10_background/v82-058_00.jpg,10,background,No waiting,v82-058,v82-058_jpeg.rf.2d8348f7d6c1240022cb4a9cf08bb30d.jpg,train,1,0.02145,v82,31.2,60.0
+10_background/v82-145_00.jpg,10,background,No stopping,v82-145,v82-145_jpeg.rf.91db53caf34eead65bf007e1e5abd67e.jpg,train,1,0.01657,v82,31.9,37.2
+10_background/v82-145_01.jpg,10,background,No waiting,v82-145,v82-145_jpeg.rf.91db53caf34eead65bf007e1e5abd67e.jpg,train,1,0.01657,v82,31.2,37.1
+10_background/v82-146_00.jpg,10,background,No waiting,v82-146,v82-146_jpeg.rf.b8e20d34e057a105bcd905a3cc43d15f.jpg,train,1,0.01888,v82,38.9,40.8
+10_background/v82-146_01.jpg,10,background,No stopping,v82-146,v82-146_jpeg.rf.b8e20d34e057a105bcd905a3cc43d15f.jpg,train,1,0.01888,v82,37.3,42.2
+10_background/v82-147_00.jpg,10,background,No waiting,v82-147,v82-147_jpeg.rf.9d2a842cc07991cc8158cd2785cc77f1.jpg,valid,0,0.01584,v82,49.0,58.5
+10_background/v82-147_01.jpg,10,background,No stopping,v82-147,v82-147_jpeg.rf.9d2a842cc07991cc8158cd2785cc77f1.jpg,valid,0,0.01584,v82,47.3,53.7
+10_background/v82-148_00.jpg,10,background,No waiting,v82-148,v82-148_jpeg.rf.49c32ef4eada6ee1849d6eeba66bc683.jpg,train,1,0.01578,v82,56.5,76.2
+10_background/v82-148_01.jpg,10,background,No stopping,v82-148,v82-148_jpeg.rf.49c32ef4eada6ee1849d6eeba66bc683.jpg,train,1,0.01578,v82,59.0,76.8
+00_cam_di_nguoc_chieu/v82-170_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v82-170,v82-170_jpeg.rf.885a7172af406593c81bb7147ae653e8.jpg,train,1,0.01649,v82,58.1,57.0
+10_background/v82-170_01.jpg,10,background,No waiting,v82-170,v82-170_jpeg.rf.885a7172af406593c81bb7147ae653e8.jpg,train,1,0.01649,v82,30.4,35.8
+10_background/v82-170_02.jpg,10,background,No stopping,v82-170,v82-170_jpeg.rf.885a7172af406593c81bb7147ae653e8.jpg,train,1,0.01649,v82,28.3,36.0
+10_background/v82-171_00.jpg,10,background,No stopping,v82-171,v82-171_jpeg.rf.c90165d5058221d61ef2313829506f0b.jpg,test,0,0.01383,v82,34.6,46.5
+10_background/v82-171_01.jpg,10,background,No waiting,v82-171,v82-171_jpeg.rf.c90165d5058221d61ef2313829506f0b.jpg,test,0,0.01383,v82,39.8,57.5
+00_cam_di_nguoc_chieu/v82-171_02.jpg,0,cam_di_nguoc_chieu,No going opposite,v82-171,v82-171_jpeg.rf.c90165d5058221d61ef2313829506f0b.jpg,test,0,0.01383,v82,115.5,117.6
+10_background/v84-019_00.jpg,10,background,No stopping,v84-019,v84-019_jpeg.rf.ac60d510caa7c7ef841b4ad832978d7c.jpg,train,1,0.01954,v84,38.9,47.8
+00_cam_di_nguoc_chieu/v84-021_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v84-021,v84-021_jpeg.rf.2f680dfdca871fbd787f836b5b599b1a.jpg,valid,0,0.01609,v84,20.2,19.2
+10_background/v84-023_00.jpg,10,background,No stopping,v84-023,v84-023_jpeg.rf.6720cdb35164256970154b26f206e6d0.jpg,train,1,0.01486,v84,50.4,80.8
+00_cam_di_nguoc_chieu/v84-028_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v84-028,v84-028_jpeg.rf.6dd3e8c936d33c6710aa8887d41ac2b8.jpg,train,1,0.01549,v84,27.1,33.2
+00_cam_di_nguoc_chieu/v84-029_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v84-029,v84-029_jpeg.rf.d42284169d15b862a0f8d8fa5ef5456d.jpg,train,1,0.01430,v84,33.0,40.2
+00_cam_di_nguoc_chieu/v84-030_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v84-030,v84-030_jpeg.rf.123d0d74875a95de6862db9c602a7e32.jpg,train,1,0.01327,v84,37.2,44.1
+10_background/v84-030_01.jpg,10,background,No waiting,v84-030,v84-030_jpeg.rf.123d0d74875a95de6862db9c602a7e32.jpg,train,1,0.01327,v84,39.1,41.0
+10_background/v84-030_02.jpg,10,background,No stopping,v84-030,v84-030_jpeg.rf.123d0d74875a95de6862db9c602a7e32.jpg,train,1,0.01327,v84,34.1,37.8
+10_background/v84-031_00.jpg,10,background,No stopping,v84-031,v84-031_jpeg.rf.84a8849846078dd4bc8fb960a1450cb3.jpg,test,0,0.01445,v84,42.6,44.0
+10_background/v84-031_01.jpg,10,background,No waiting,v84-031,v84-031_jpeg.rf.84a8849846078dd4bc8fb960a1450cb3.jpg,test,0,0.01445,v84,45.1,47.3
+00_cam_di_nguoc_chieu/v84-031_02.jpg,0,cam_di_nguoc_chieu,No going opposite,v84-031,v84-031_jpeg.rf.84a8849846078dd4bc8fb960a1450cb3.jpg,test,0,0.01445,v84,51.1,56.1
+00_cam_di_nguoc_chieu/v84-032_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v84-032,v84-032_jpeg.rf.766fd0412e24cbb9a0644eb13b198313.jpg,train,1,0.01925,v84,82.0,83.8
+10_background/v84-032_01.jpg,10,background,No waiting,v84-032,v84-032_jpeg.rf.766fd0412e24cbb9a0644eb13b198313.jpg,train,1,0.01925,v84,55.0,64.6
+10_background/v84-032_02.jpg,10,background,No stopping,v84-032,v84-032_jpeg.rf.766fd0412e24cbb9a0644eb13b198313.jpg,train,1,0.01925,v84,58.8,58.9
+00_cam_di_nguoc_chieu/v84-045_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v84-045,v84-045_jpeg.rf.32fd93c421b3f0221e7fff5a192f314f.jpg,train,1,0.01321,v84,53.0,51.0
+00_cam_di_nguoc_chieu/v84-046_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v84-046,v84-046_jpeg.rf.232d0c44209d33e8b841441361668a14.jpg,valid,0,0.01362,v84,108.1,108.9
+00_cam_di_nguoc_chieu/v84-066_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v84-066,v84-066_jpeg.rf.821deeef4bb31f3cd28782f53fc78d9f.jpg,train,1,0.01131,v84,60.0,66.3
+00_cam_di_nguoc_chieu/v84-067_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v84-067,v84-067_jpeg.rf.5d05a96aa2f8906d0f0c61de06aaf7e7.jpg,train,1,0.01280,v84,119.0,119.0
+00_cam_di_nguoc_chieu/v84-070_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v84-070,v84-070_jpeg.rf.e311e79ac638707554ff160d0946d26b.jpg,train,1,0.01654,v84,30.9,31.6
+00_cam_di_nguoc_chieu/v84-071_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v84-071,v84-071_jpeg.rf.b3f927f30e7be1c7df40d24db2f9610e.jpg,train,1,0.01466,v84,35.4,36.8
+00_cam_di_nguoc_chieu/v84-072_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v84-072,v84-072_jpeg.rf.be8ebcdbd438f289dc8d8d38e0c75f73.jpg,valid,0,0.01304,v84,51.7,54.4
+00_cam_di_nguoc_chieu/v84-073_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v84-073,v84-073_jpeg.rf.51ef182721cfdd9653d13207dd2831cb.jpg,train,1,0.01187,v84,82.7,76.3
+05_vong_xuyen/v84-085_00.jpg,5,vong_xuyen,Roundabout ahead,v84-085,v84-085_jpeg.rf.0ecdc551a5620a86faa2ea868b37e189.jpg,train,1,0.01519,v84,16.3,17.6
+05_vong_xuyen/v84-085_01.jpg,5,vong_xuyen,Roundabout ahead,v84-085,v84-085_jpeg.rf.0ecdc551a5620a86faa2ea868b37e189.jpg,train,1,0.01519,v84,14.2,15.9
+05_vong_xuyen/v84-086_00.jpg,5,vong_xuyen,Roundabout ahead,v84-086,v84-086_jpeg.rf.8fb996b001d2d6c69ece5c389ab75f52.jpg,train,1,0.01707,v84,18.0,21.9
+05_vong_xuyen/v84-087_00.jpg,5,vong_xuyen,Roundabout ahead,v84-087,v84-087_jpeg.rf.2025daa49bbdd2fbe39411b80b2108ce.jpg,valid,0,0.01586,v84,15.1,19.3
+05_vong_xuyen/v84-088_00.jpg,5,vong_xuyen,Roundabout ahead,v84-088,v84-088_jpeg.rf.1c0577673a9871bbba79a8eaaa91c942.jpg,train,1,0.01967,v84,22.6,30.7
+05_vong_xuyen/v84-088_01.jpg,5,vong_xuyen,Roundabout ahead,v84-088,v84-088_jpeg.rf.1c0577673a9871bbba79a8eaaa91c942.jpg,train,1,0.01967,v84,24.2,23.2
+05_vong_xuyen/v84-089_00.jpg,5,vong_xuyen,Roundabout ahead,v84-089,v84-089_jpeg.rf.4a068e02ce2a43be68cadab566ec7321.jpg,train,1,0.02321,v84,28.6,41.8
+05_vong_xuyen/v84-089_01.jpg,5,vong_xuyen,Roundabout ahead,v84-089,v84-089_jpeg.rf.4a068e02ce2a43be68cadab566ec7321.jpg,train,1,0.02321,v84,27.1,26.9
+05_vong_xuyen/v84-091_00.jpg,5,vong_xuyen,Roundabout ahead,v84-091,v84-091_jpeg.rf.ef7b5ee7d8301690f013316320fd5616.jpg,test,0,0.01504,v84,33.9,38.7
+05_vong_xuyen/v84-092_00.jpg,5,vong_xuyen,Roundabout ahead,v84-092,v84-092_jpeg.rf.c0331678a83c416402660cce13555520.jpg,valid,0,0.01639,v84,38.7,47.1
+05_vong_xuyen/v84-093_00.jpg,5,vong_xuyen,Roundabout ahead,v84-093,v84-093_jpeg.rf.5a47b245f3c05979f9b9f33e3e12706c.jpg,train,1,0.01816,v84,43.4,55.7
+05_vong_xuyen/v84-094_00.jpg,5,vong_xuyen,Roundabout ahead,v84-094,v84-094_jpeg.rf.9eb01adce67345f57c955feb6a1f9c1d.jpg,train,1,0.01169,v84,44.1,63.7
+05_vong_xuyen/v84-095_00.jpg,5,vong_xuyen,Roundabout ahead,v84-095,v84-095_jpeg.rf.90e34a3300f82ca3ce055d94f6764d03.jpg,train,1,0.02061,v84,47.2,69.0
+05_vong_xuyen/v84-096_00.jpg,5,vong_xuyen,Roundabout ahead,v84-096,v84-096_jpeg.rf.9120357888b4e084fc42ae9d7e23f573.jpg,valid,0,0.01817,v84,45.3,80.1
+05_vong_xuyen/v84-097_00.jpg,5,vong_xuyen,Roundabout ahead,v84-097,v84-097_jpeg.rf.d99daf9207fbcd309f36ac6b669531e0.jpg,train,1,0.02787,v84,46.6,82.1
+05_vong_xuyen/v84-098_00.jpg,5,vong_xuyen,Roundabout ahead,v84-098,v84-098_jpeg.rf.eb88085b0dc341a7eb896aef69a031f3.jpg,test,0,0.01848,v84,43.5,84.1
+10_background/v84-150_00.jpg,10,background,No waiting,v84-150,v84-150_jpeg.rf.0f3bae67bada5b2697024f31af5401db.jpg,train,1,0.01308,v84,30.2,39.9
+10_background/v84-151_00.jpg,10,background,No waiting,v84-151,v84-151_jpeg.rf.15f714d5eeee8fe8b0df3fc4f7aedae3.jpg,train,1,0.01743,v84,32.3,46.2
+10_background/v84-152_00.jpg,10,background,No waiting,v84-152,v84-152_jpeg.rf.d064040e0daf64961152112608ff715e.jpg,valid,0,0.01572,v84,41.5,56.4
+10_background/v84-153_00.jpg,10,background,No waiting,v84-153,v84-153_jpeg.rf.c782726d9b1d0f9d07d8fd33176db8f1.jpg,valid,0,0.01575,v84,46.4,65.5
+10_background/v84-157_00.jpg,10,background,No waiting,v84-157,v84-157_jpeg.rf.1fb8f4ca834723bf51e0b51bc1fa03ef.jpg,train,1,0.01363,v84,39.0,48.1
+10_background/v84-158_00.jpg,10,background,No waiting,v84-158,v84-158_jpeg.rf.afa2431b3bfb55be32ae14fa936f77db.jpg,valid,0,0.01398,v84,44.6,57.0
+10_background/v84-159_00.jpg,10,background,No waiting,v84-159,v84-159_jpeg.rf.353d8328ffff48abe38b4c31c6ebe87e.jpg,train,1,0.01004,v84,55.2,80.9
+10_background/v84-180_00.jpg,10,background,No waiting,v84-180,v84-180_jpeg.rf.658f66c88f894a9efc5688ca36ad7e3b.jpg,train,1,0.01849,v84,37.2,40.0
+10_background/v84-180_01.jpg,10,background,No waiting,v84-180,v84-180_jpeg.rf.658f66c88f894a9efc5688ca36ad7e3b.jpg,train,1,0.01849,v84,31.0,45.1
+10_background/v84-181_00.jpg,10,background,No waiting,v84-181,v84-181_jpeg.rf.a7d16a16cecfe517a9071f0edc0c6656.jpg,train,1,0.01544,v84,44.3,49.8
+10_background/v85-002_00.jpg,10,background,No waiting,v85-002,v85-002_jpeg.rf.f19285775afca27ab65c598ca0e08e32.jpg,train,1,0.01198,v85,62.9,75.8
+10_background/v85-054_00.jpg,10,background,No waiting,v85-054,v85-054_jpeg.rf.9b18219ac9ade622246476e5d499284b.jpg,train,1,0.01417,v85,42.0,51.9
+10_background/v85-055_00.jpg,10,background,No waiting,v85-055,v85-055_jpeg.rf.e02299f260bceadccffd4c3b7b7348ec.jpg,train,1,0.01374,v85,44.4,64.2
+10_background/v85-061_00.jpg,10,background,No waiting,v85-061,v85-061_jpeg.rf.e6a8043211d5aad46594feae082c56d7.jpg,valid,0,0.01292,v85,28.5,39.8
+10_background/v85-096_00.jpg,10,background,No waiting,v85-096,v85-096_jpeg.rf.47d8c5be5ee69aa3534fa549caa0a0f4.jpg,train,1,0.01418,v85,46.9,56.9
+10_background/v85-097_00.jpg,10,background,No waiting,v85-097,v85-097_jpeg.rf.797c85f8744be7f45c7b7d6df1ac2038.jpg,train,1,0.01230,v85,58.9,73.1
+10_background/v85-098_00.jpg,10,background,No waiting,v85-098,v85-098_jpeg.rf.308f478bd5028fa680181455b55f4629.jpg,train,1,0.01893,v85,48.7,86.0
+05_vong_xuyen/v85-118_00.jpg,5,vong_xuyen,Roundabout ahead,v85-118,v85-118_jpeg.rf.d4670b56cc2ad30fd336758d9cf845f6.jpg,train,1,0.01786,v85,17.4,22.0
+05_vong_xuyen/v85-119_00.jpg,5,vong_xuyen,Roundabout ahead,v85-119,v85-119_jpeg.rf.ac511b1c34c225dc6df9ab9fd9de4c99.jpg,train,1,0.01083,v85,21.2,25.3
+05_vong_xuyen/v85-120_00.jpg,5,vong_xuyen,Roundabout ahead,v85-120,v85-120_jpeg.rf.6962e5660d5b2f0463c7f066c70b00da.jpg,train,1,0.01204,v85,30.7,30.3
+05_vong_xuyen/v85-121_00.jpg,5,vong_xuyen,Roundabout ahead,v85-121,v85-121_jpeg.rf.7806a42a680f99b537e391e1a8ddcc88.jpg,test,0,0.01471,v85,33.5,38.5
+05_vong_xuyen/v85-122_00.jpg,5,vong_xuyen,Roundabout ahead,v85-122,v85-122_jpeg.rf.f6699f53fa787f40dfa2b9dfc9cf8a88.jpg,train,1,0.01817,v85,43.0,57.3
+05_vong_xuyen/v85-123_00.jpg,5,vong_xuyen,Roundabout ahead,v85-123,v85-123_jpeg.rf.da8e1e0201e105c2cf3ad869424b1cfe.jpg,train,1,0.01870,v85,50.8,74.7
+00_cam_di_nguoc_chieu/v85-159_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v85-159,v85-159_jpeg.rf.693554e3a19e466946e27fc74107774b.jpg,valid,0,0.01391,v85,24.4,28.5
+00_cam_di_nguoc_chieu/v85-160_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v85-160,v85-160_jpeg.rf.6333936b9f995fabefd1b0d666694f63.jpg,test,0,0.01455,v85,25.2,27.7
+00_cam_di_nguoc_chieu/v85-162_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v85-162,v85-162_jpeg.rf.4a7bec7d9818e722a83fc5b8b769231b.jpg,valid,0,0.01468,v85,29.9,35.0
+00_cam_di_nguoc_chieu/v85-163_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v85-163,v85-163_jpeg.rf.75cbe9a8c63b9d5577ee3ef37ff4a59a.jpg,train,1,0.01737,v85,35.8,38.2
+10_background/v85-174_00.jpg,10,background,No waiting,v85-174,v85-174_jpeg.rf.390b560014ba0579d42a7f5d81d35962.jpg,train,1,0.02352,v85,36.3,41.1
+10_background/v85-175_00.jpg,10,background,No waiting,v85-175,v85-175_jpeg.rf.e8d52bf7265abe4c79a4471ee7811b37.jpg,valid,0,0.01570,v85,37.6,36.5
+10_background/v85-176_00.jpg,10,background,No waiting,v85-176,v85-176_jpeg.rf.807bc8eb70a25ca12b9b0be6fb8978fb.jpg,valid,0,0.01546,v85,36.8,40.7
+10_background/v85-177_00.jpg,10,background,No waiting,v85-177,v85-177_jpeg.rf.c3774a0e459286b0f99313b1f1ce02e9.jpg,train,1,0.01746,v85,44.9,42.2
+10_background/v85-178_00.jpg,10,background,No waiting,v85-178,v85-178_jpeg.rf.91d6379c48f9921830172f5e70951d07.jpg,train,1,0.00956,v85,46.2,44.7
+10_background/v85-179_00.jpg,10,background,No waiting,v85-179,v85-179_jpeg.rf.d2eef2cc9538f6860b3a0f97a85d8f74.jpg,train,1,0.01926,v85,45.4,47.9
+10_background/v85-180_00.jpg,10,background,No waiting,v85-180,v85-180_jpeg.rf.de2d559b46febc7675496092539eab89.jpg,valid,0,0.01369,v85,43.7,47.1
+10_background/v85-181_00.jpg,10,background,No waiting,v85-181,v85-181_jpeg.rf.b7717ca4be9c026ef1e9251e4176bf26.jpg,train,1,0.01302,v85,49.8,53.9
+10_background/v86-002_00.jpg,10,background,No waiting,v86-002,v86-002_jpeg.rf.5cdec9dd5eaaadd732f568d9f3681e2c.jpg,train,1,0.01439,v86,53.0,61.0
+10_background/v86-003_00.jpg,10,background,No waiting,v86-003,v86-003_jpeg.rf.c5843a7aaf8a44dcb65464193b9ab877.jpg,valid,0,0.01378,v86,62.3,73.6
+10_background/v86-060_00.jpg,10,background,No waiting,v86-060,v86-060_jpeg.rf.7ea8aaf6ff227f2dafab7efb7ded3504.jpg,test,0,0.01563,v86,39.7,47.0
+10_background/v86-061_00.jpg,10,background,No waiting,v86-061,v86-061_jpeg.rf.d850aa39e16dec4d86c598396f423cc2.jpg,valid,0,0.01590,v86,44.5,52.1
+10_background/v86-062_00.jpg,10,background,No waiting,v86-062,v86-062_jpeg.rf.026c67e86d63906e40cba69f26dfc872.jpg,test,0,0.01526,v86,46.6,53.9
+10_background/v86-063_00.jpg,10,background,No waiting,v86-063,v86-063_jpeg.rf.84f667a6f877fbf1be868fea7d9f3f10.jpg,train,1,0.01099,v86,51.2,60.6
+10_background/v86-064_00.jpg,10,background,No waiting,v86-064,v86-064_jpeg.rf.068fa74d9c6a92e0db481607b46f83cc.jpg,train,1,0.01440,v86,56.3,72.2
+10_background/v86-077_00.jpg,10,background,No stopping,v86-077,v86-077_jpeg.rf.9f01e9b73687a52d335476652ab281f0.jpg,train,1,0.01478,v86,47.9,61.7
+10_background/v86-136_00.jpg,10,background,No stopping,v86-136,v86-136_jpeg.rf.6537828e16102523e1690e1baa3f10a3.jpg,train,1,0.01229,v86,32.2,36.0
+00_cam_di_nguoc_chieu/v86-136_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v86-136,v86-136_jpeg.rf.6537828e16102523e1690e1baa3f10a3.jpg,train,1,0.01229,v86,46.9,48.0
+00_cam_di_nguoc_chieu/v86-137_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v86-137,v86-137_jpeg.rf.2dbf2552e7b35e06c9b08c6572347f94.jpg,train,1,0.01180,v86,49.0,54.1
+10_background/v86-137_01.jpg,10,background,No stopping,v86-137,v86-137_jpeg.rf.2dbf2552e7b35e06c9b08c6572347f94.jpg,train,1,0.01180,v86,31.8,38.9
+10_background/v86-138_00.jpg,10,background,No stopping,v86-138,v86-138_jpeg.rf.5fe6019cd4b90c521490d172fc6e8219.jpg,train,1,0.01507,v86,28.8,35.3
+00_cam_di_nguoc_chieu/v86-138_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v86-138,v86-138_jpeg.rf.5fe6019cd4b90c521490d172fc6e8219.jpg,train,1,0.01507,v86,55.9,59.2
+00_cam_di_nguoc_chieu/v86-139_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v86-139,v86-139_jpeg.rf.a5d0009a76025fe49f3d6709a3b36163.jpg,train,1,0.01121,v86,62.0,63.9
+10_background/v86-139_01.jpg,10,background,No stopping,v86-139,v86-139_jpeg.rf.a5d0009a76025fe49f3d6709a3b36163.jpg,train,1,0.01121,v86,30.1,36.0
+10_background/v86-140_00.jpg,10,background,No stopping,v86-140,v86-140_jpeg.rf.13255e3efa70c3053e76faf393fcbd13.jpg,train,1,0.01470,v86,32.6,39.3
+00_cam_di_nguoc_chieu/v86-140_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v86-140,v86-140_jpeg.rf.13255e3efa70c3053e76faf393fcbd13.jpg,train,1,0.01470,v86,62.0,66.9
+00_cam_di_nguoc_chieu/v86-141_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v86-141,v86-141_jpeg.rf.404215f48afb46f74c7b107c19c9d8a8.jpg,train,1,0.01769,v86,66.8,67.6
+10_background/v86-141_01.jpg,10,background,No stopping,v86-141,v86-141_jpeg.rf.404215f48afb46f74c7b107c19c9d8a8.jpg,train,1,0.01769,v86,38.0,40.7
+10_background/v86-150_00.jpg,10,background,No stopping,v86-150,v86-150_jpeg.rf.178c00db97f8743a5882c487f73ce8bc.jpg,valid,0,0.01576,v86,39.9,49.1
+00_cam_di_nguoc_chieu/v86-150_01.jpg,0,cam_di_nguoc_chieu,No going opposite,v86-150,v86-150_jpeg.rf.178c00db97f8743a5882c487f73ce8bc.jpg,valid,0,0.01576,v86,108.0,93.9
+00_cam_di_nguoc_chieu/v86-151_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v86-151,v86-151_jpeg.rf.cb74487b6a34e2df34e1f0ffa6e1e1f9.jpg,train,1,0.01531,v86,113.3,118.0
+10_background/v86-151_01.jpg,10,background,No stopping,v86-151,v86-151_jpeg.rf.cb74487b6a34e2df34e1f0ffa6e1e1f9.jpg,train,1,0.01531,v86,43.4,48.6
+10_background/v86-155_00.jpg,10,background,No stopping,v86-155,v86-155_jpeg.rf.2292707301897707d4ea7d306df55266.jpg,train,1,0.01375,v86,61.2,71.9
+10_background/v86-156_00.jpg,10,background,No stopping,v86-156,v86-156_jpeg.rf.2b40dd2a46dc8b126eecca9e087d6674.jpg,train,1,0.01693,v86,68.1,90.2
+05_vong_xuyen/v86-165_00.jpg,5,vong_xuyen,Roundabout ahead,v86-165,v86-165_jpeg.rf.cbe67f6049c7b8cc5b94468ceadab8f6.jpg,valid,0,0.01610,v86,38.0,43.6
+05_vong_xuyen/v86-166_00.jpg,5,vong_xuyen,Roundabout ahead,v86-166,v86-166_jpeg.rf.a7b047a18385a23a9203d3f27f6f9721.jpg,test,0,0.01546,v86,45.6,70.0
+10_background/v87-021_00.jpg,10,background,No waiting,v87-021,v87-021_jpeg.rf.be6d24f857d8c8e63958de9a6a0657a6.jpg,test,0,0.01474,v87,37.0,48.3
+10_background/v87-022_00.jpg,10,background,No waiting,v87-022,v87-022_jpeg.rf.4f7ee0f47b7cc79e0d8d7fee8f05d37c.jpg,valid,0,0.01489,v87,55.2,62.6
+10_background/v87-023_00.jpg,10,background,No waiting,v87-023,v87-023_jpeg.rf.25b6d7663f663f7e4ff31957eabe9b8e.jpg,test,0,0.01568,v87,70.1,90.5
+10_background/v87-061_00.jpg,10,background,No stopping,v87-061,v87-061_jpeg.rf.0571b06364454e16c2226c89f7b862bf.jpg,train,1,0.00960,v87,24.8,27.3
+10_background/v87-062_00.jpg,10,background,No stopping,v87-062,v87-062_jpeg.rf.2367d5c9ba4f7b84e5163774b887b3be.jpg,train,1,0.01061,v87,23.1,29.7
+10_background/v87-072_00.jpg,10,background,No stopping,v87-072,v87-072_jpeg.rf.0e91ac98b29ff1da9521aa06b72f4fb7.jpg,valid,0,0.01300,v87,32.4,37.7
+10_background/v87-073_00.jpg,10,background,No stopping,v87-073,v87-073_jpeg.rf.b081ceba2ea161619911ae0a3a1c00f7.jpg,train,1,0.01245,v87,30.8,37.7
+10_background/v87-074_00.jpg,10,background,No stopping,v87-074,v87-074_jpeg.rf.948e150859134a55ec4350b92eee1129.jpg,train,1,0.01530,v87,40.8,43.0
+10_background/v87-075_00.jpg,10,background,No stopping,v87-075,v87-075_jpeg.rf.2fab40ab0eca724c621cf4cb66cf29d7.jpg,train,1,0.01984,v87,43.0,49.0
+10_background/v87-076_00.jpg,10,background,No stopping,v87-076,v87-076_jpeg.rf.1f0cf600068b083cf32b7cdaba7f0069.jpg,valid,0,0.01457,v87,51.3,53.0
+10_background/v87-077_00.jpg,10,background,No stopping,v87-077,v87-077_jpeg.rf.c217c0ff3f6fc4cada993b4f0dc2d517.jpg,train,1,0.01070,v87,55.3,62.4
+10_background/v87-078_00.jpg,10,background,No stopping,v87-078,v87-078_jpeg.rf.147e58409ad3e679a6f3add1231c60c4.jpg,train,1,0.01707,v87,64.2,73.0
+10_background/v87-079_00.jpg,10,background,No stopping,v87-079,v87-079_jpeg.rf.43c046e4b8a218f3620fe37b64ea751d.jpg,train,1,0.00783,v87,66.9,81.2
+10_background/v87-080_00.jpg,10,background,No stopping,v87-080,v87-080_jpeg.rf.47e9baa5073b9505b5c67eabce3090bc.jpg,train,1,0.01180,v87,72.1,98.1
+10_background/v87-081_00.jpg,10,background,No stopping,v87-081,v87-081_jpeg.rf.a951217d2e896c41c4aaa4ba0ea6677a.jpg,train,1,0.01754,v87,76.2,117.6
+10_background/v87-087_00.jpg,10,background,No waiting,v87-087,v87-087_jpeg.rf.577e96406a7b7dcdb6ebdd0c3bae92f8.jpg,train,1,0.01936,v87,35.2,33.2
+10_background/v87-088_00.jpg,10,background,No waiting,v87-088,v87-088_jpeg.rf.adf40444e92455349feefa970918a52e.jpg,train,1,0.01954,v87,46.7,43.2
+10_background/v87-089_00.jpg,10,background,No waiting,v87-089,v87-089_jpeg.rf.960ac84c90d41bd6ad89a6adeabb4c67.jpg,train,1,0.01253,v87,50.3,58.0
+10_background/v87-090_00.jpg,10,background,No waiting,v87-090,v87-090_jpeg.rf.990dbbbba22de669d5e57e081bca829c.jpg,test,0,0.01443,v87,72.8,85.5
+10_background/v87-099_00.jpg,10,background,No stopping,v87-099,v87-099_jpeg.rf.cdcc18f4d0da6c7474c16190de8d6632.jpg,valid,0,0.01333,v87,52.4,52.4
+10_background/v87-100_00.jpg,10,background,No stopping,v87-100,v87-100_jpeg.rf.d5696206c3a8a28189e2642b47bff879.jpg,train,1,0.00805,v87,72.0,73.8
+10_background/v87-101_00.jpg,10,background,No stopping,v87-101,v87-101_jpeg.rf.b4c4083fbb21bf4cb29090a8544839e2.jpg,valid,0,0.01309,v87,86.5,90.1
+10_background/v87-145_00.jpg,10,background,No waiting,v87-145,v87-145_jpeg.rf.174a75ce3be6aea164205ada166d5dc3.jpg,test,0,0.01199,v87,44.5,43.7
+10_background/v87-146_00.jpg,10,background,No waiting,v87-146,v87-146_jpeg.rf.8ff2ca1c284a2bc81cb3fe671e02bd11.jpg,train,1,0.01272,v87,60.3,61.7
+10_background/v87-147_00.jpg,10,background,No waiting,v87-147,v87-147_jpeg.rf.d53c502f62d66b6d203b6e710a2d5761.jpg,train,1,0.01191,v87,78.2,99.0
+10_background/v87-175_00.jpg,10,background,No waiting,v87-175,v87-175_jpeg.rf.7b6e1d78380e7572c3238b929d3a6f16.jpg,train,1,0.01381,v87,30.1,37.9
+10_background/v87-176_00.jpg,10,background,No waiting,v87-176,v87-176_jpeg.rf.acbeadb921dab3d303b16180c6bfe51a.jpg,train,1,0.01495,v87,39.0,39.0
+10_background/v87-177_00.jpg,10,background,No waiting,v87-177,v87-177_jpeg.rf.f790c023c8e4439d452944e40b654b03.jpg,valid,0,0.01441,v87,43.7,48.6
+10_background/v87-178_00.jpg,10,background,No waiting,v87-178,v87-178_jpeg.rf.2837007323ecf14f680a19d52e8905ed.jpg,valid,0,0.01400,v87,50.0,58.4
+10_background/v87-179_00.jpg,10,background,No waiting,v87-179,v87-179_jpeg.rf.795d417f4f39c4492a96e3efa3f7f10a.jpg,test,0,0.01320,v87,72.8,77.6
+10_background/v87-180_00.jpg,10,background,No waiting,v87-180,v87-180_jpeg.rf.e1ef2cedf4bce12cf531db2a16dabe4e.jpg,train,1,0.01411,v87,82.9,111.6
+00_cam_di_nguoc_chieu/v88-087_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v88-087,v88-087_jpeg.rf.719f8b2db042ff61b557e58549820adb.jpg,train,1,0.01421,v88,43.8,62.8
+10_background/v88-092_00.jpg,10,background,No waiting,v88-092,v88-092_jpeg.rf.9fd55e3b317d2a2a0ecc7feea96b7c46.jpg,valid,0,0.01476,v88,46.2,50.0
+10_background/v88-092_01.jpg,10,background,No stopping,v88-092,v88-092_jpeg.rf.9fd55e3b317d2a2a0ecc7feea96b7c46.jpg,valid,0,0.01476,v88,26.9,28.6
+10_background/v88-099_00.jpg,10,background,No stopping,v88-099,v88-099_jpeg.rf.5328a7490da4082074b555274e10d3b0.jpg,train,1,0.01521,v88,46.8,68.8
+10_background/v88-131_00.jpg,10,background,No stopping,v88-131,v88-131_jpeg.rf.e88c893ecb6b53e2ac33955d85bb9beb.jpg,train,1,0.01340,v88,31.1,32.9
+10_background/v88-132_00.jpg,10,background,No stopping,v88-132,v88-132_jpeg.rf.0ddd1e5b647166e3e71197873225ffdf.jpg,train,1,0.01568,v88,38.0,37.4
+10_background/v88-154_00.jpg,10,background,No waiting,v88-154,v88-154_jpeg.rf.80612d39ccb2fb7250a641f1ae528b0e.jpg,train,1,0.01143,v88,46.2,58.1
+10_background/v88-155_00.jpg,10,background,No waiting,v88-155,v88-155_jpeg.rf.ea3667754b0fee8b52dce5da3450cd73.jpg,train,1,0.02153,v88,64.3,78.2
+10_background/v88-156_00.jpg,10,background,No waiting,v88-156,v88-156_jpeg.rf.0813188efe3dd2ebc7631f05a7ea5daa.jpg,test,0,0.01644,v88,96.8,124.3
+10_background/v88-165_00.jpg,10,background,No waiting,v88-165,v88-165_jpeg.rf.72f718462023303dc34b577cbfa89252.jpg,test,0,0.01439,v88,34.3,36.8
+10_background/v88-166_00.jpg,10,background,No waiting,v88-166,v88-166_jpeg.rf.f0c804a53fd7b864063a5aeedfd3ab11.jpg,valid,0,0.01426,v88,44.0,45.7
+10_background/v88-167_00.jpg,10,background,No waiting,v88-167,v88-167_jpeg.rf.5da82fdf358ba7ee13cae59b62916af0.jpg,train,1,0.01556,v88,46.9,50.0
+10_background/v88-168_00.jpg,10,background,No waiting,v88-168,v88-168_jpeg.rf.747fbbf5130b225da79519093d82a710.jpg,train,1,0.01387,v88,61.9,58.8
+10_background/v88-169_00.jpg,10,background,No waiting,v88-169,v88-169_jpeg.rf.3038477703045c6512449b31f15222f7.jpg,train,1,0.01280,v88,75.0,78.1
+10_background/v88-170_00.jpg,10,background,No waiting,v88-170,v88-170_jpeg.rf.a06be07f35fb2b81e21e1eeaed8e120b.jpg,train,1,0.01216,v88,124.0,121.7
+10_background/v88-181_00.jpg,10,background,No waiting,v88-181,v88-181_jpeg.rf.1ccad4354a593d4f8f6e045854ab4079.jpg,train,1,0.00914,v88,37.2,38.9
+10_background/v89-003_00.jpg,10,background,No waiting,v89-003,v89-003_jpeg.rf.cf0d593844666a135837a0ea2f5e74f7.jpg,train,1,0.01368,v89,54.0,55.9
+10_background/v89-004_00.jpg,10,background,No waiting,v89-004,v89-004_jpeg.rf.771b5dddb296091164d2a2201bd0b65e.jpg,train,1,0.01212,v89,66.9,68.8
+10_background/v89-005_00.jpg,10,background,No waiting,v89-005,v89-005_jpeg.rf.5d35a63c2dcae2c5d70eae264b225b94.jpg,train,1,0.01144,v89,91.0,94.1
+10_background/v89-006_00.jpg,10,background,No waiting,v89-006,v89-006_jpeg.rf.871f506c1fdc039b74d7a01c64e49d1a.jpg,valid,0,0.01316,v89,143.8,181.4
+10_background/v89-014_00.jpg,10,background,No waiting,v89-014,v89-014_jpeg.rf.515341a4ea029901159dde70d6fa8fbe.jpg,train,1,0.01072,v89,49.9,54.6
+10_background/v89-015_00.jpg,10,background,No waiting,v89-015,v89-015_jpeg.rf.ea61f1e24d97831a70fecc47ffd9ee92.jpg,train,1,0.01063,v89,58.6,65.9
+10_background/v89-016_00.jpg,10,background,No waiting,v89-016,v89-016_jpeg.rf.8571d9b208a043e1a6c053dc74c2cdb2.jpg,test,0,0.01339,v89,79.7,81.4
+10_background/v89-017_00.jpg,10,background,No waiting,v89-017,v89-017_jpeg.rf.1bde7d1f18bb6aa26429f466f2ff3995.jpg,train,1,0.01475,v89,95.2,102.9
+10_background/v89-018_00.jpg,10,background,No waiting,v89-018,v89-018_jpeg.rf.809c8c9f6f0a01bdc31f6ccce14f35f5.jpg,train,1,0.01078,v89,121.0,131.2
+10_background/v89-019_00.jpg,10,background,No waiting,v89-019,v89-019_jpeg.rf.ab455704a81c8f6d89c4f9c69c8a50e3.jpg,valid,0,0.01178,v89,151.0,187.1
+10_background/v89-028_00.jpg,10,background,No waiting,v89-028,v89-028_jpeg.rf.c06b16456478e7f05ca0296878deb5e8.jpg,train,1,0.01194,v89,29.9,34.6
+10_background/v89-029_00.jpg,10,background,No waiting,v89-029,v89-029_jpeg.rf.09b8eb56b7ea8d677ea484cf5d03a3cd.jpg,test,0,0.01526,v89,34.0,35.7
+10_background/v89-030_00.jpg,10,background,No waiting,v89-030,v89-030_jpeg.rf.3266039f8691a01ea305a11e86c696f4.jpg,train,1,0.01398,v89,42.8,35.9
+10_background/v89-031_00.jpg,10,background,No waiting,v89-031,v89-031_jpeg.rf.55ec3ba6ebc18ccb69b74c628510e2f5.jpg,train,1,0.00990,v89,36.9,42.9
+10_background/v89-037_00.jpg,10,background,No waiting,v89-037,v89-037_jpeg.rf.a74f90055c8f7665dde27fb5266e6da0.jpg,valid,0,0.01878,v89,49.7,52.9
+10_background/v89-038_00.jpg,10,background,No waiting,v89-038,v89-038_jpeg.rf.1448c18b2ef927d9a3883a1103987d4a.jpg,valid,0,0.01779,v89,55.4,60.0
+10_background/v89-039_00.jpg,10,background,No waiting,v89-039,v89-039_jpeg.rf.21d182f6eb7fd69719f2a9927d0e8dfd.jpg,train,1,0.01844,v89,61.1,58.3
+10_background/v89-042_00.jpg,10,background,No waiting,v89-042,v89-042_jpeg.rf.ac73c8726e01dcbf031ce6ea74d4de87.jpg,train,1,0.02487,v89,71.1,75.9
+10_background/v89-043_00.jpg,10,background,No waiting,v89-043,v89-043_jpeg.rf.49776491ace15eadd6c35384e126c5bb.jpg,train,1,0.01373,v89,82.8,88.8
+10_background/v89-044_00.jpg,10,background,No waiting,v89-044,v89-044_jpeg.rf.b2985fe327b4247643980dc4b2165b1d.jpg,train,1,0.01618,v89,77.0,98.8
+10_background/v90-139_00.jpg,10,background,No waiting,v90-139,v90-139_jpeg.rf.6cf59e04906ca10dbe2b44f495b12a89.jpg,train,1,0.02019,v90,71.0,80.0
+10_background/v90-140_00.jpg,10,background,No waiting,v90-140,v90-140_jpeg.rf.47b40fd0ca2e9d2f2150f3d7f2912b0b.jpg,valid,0,0.01333,v90,82.4,117.1
+10_background/v91-005_00.jpg,10,background,No waiting,v91-005,v91-005_jpeg.rf.03fc689253d7e80d9f8a38f5ed5675b9.jpg,train,1,0.01548,v91,41.1,45.9
+10_background/v91-006_00.jpg,10,background,No waiting,v91-006,v91-006_jpeg.rf.702b273f2bab03aafef1b43598e57314.jpg,train,1,0.01504,v91,61.0,70.0
+10_background/v91-007_00.jpg,10,background,No waiting,v91-007,v91-007_jpeg.rf.d8c29e65a7e5c28c319f39c18bad8d4b.jpg,train,1,0.01312,v91,95.6,127.1
+10_background/v91-054_00.jpg,10,background,No waiting,v91-054,v91-054_jpeg.rf.3fb17973e83f7bb6341f03f3bc965e79.jpg,train,1,0.01976,v91,41.1,42.9
+10_background/v91-054_01.jpg,10,background,No stopping,v91-054,v91-054_jpeg.rf.3fb17973e83f7bb6341f03f3bc965e79.jpg,train,1,0.01976,v91,38.1,42.9
+10_background/v91-055_00.jpg,10,background,No stopping,v91-055,v91-055_jpeg.rf.eb4f3521039692c16020fc0f36db68a9.jpg,valid,0,0.01842,v91,39.7,50.0
+10_background/v91-055_01.jpg,10,background,No waiting,v91-055,v91-055_jpeg.rf.eb4f3521039692c16020fc0f36db68a9.jpg,valid,0,0.01842,v91,43.9,44.3
+10_background/v91-056_00.jpg,10,background,No waiting,v91-056,v91-056_jpeg.rf.b2ced21f25b77a2291991c16f77e3b56.jpg,train,1,0.02107,v91,49.8,54.1
+10_background/v91-056_01.jpg,10,background,No stopping,v91-056,v91-056_jpeg.rf.b2ced21f25b77a2291991c16f77e3b56.jpg,train,1,0.02107,v91,52.8,52.9
+10_background/v91-057_00.jpg,10,background,No stopping,v91-057,v91-057_jpeg.rf.a82902763beb8c969afc8bdea9495001.jpg,train,1,0.02391,v91,54.0,62.4
+10_background/v91-057_01.jpg,10,background,No waiting,v91-057,v91-057_jpeg.rf.a82902763beb8c969afc8bdea9495001.jpg,train,1,0.02391,v91,59.8,67.1
+10_background/v91-058_00.jpg,10,background,No waiting,v91-058,v91-058_jpeg.rf.a11bc9932c1ce7ccb9411e4eb2b63f0f.jpg,train,1,0.01438,v91,71.0,72.9
+10_background/v91-058_01.jpg,10,background,No stopping,v91-058,v91-058_jpeg.rf.a11bc9932c1ce7ccb9411e4eb2b63f0f.jpg,train,1,0.01438,v91,66.9,72.9
+10_background/v91-059_00.jpg,10,background,No stopping,v91-059,v91-059_jpeg.rf.cd93ef77603858d41c8c5f1edb734cdd.jpg,train,1,0.02216,v91,73.9,82.9
+10_background/v91-059_01.jpg,10,background,No waiting,v91-059,v91-059_jpeg.rf.cd93ef77603858d41c8c5f1edb734cdd.jpg,train,1,0.02216,v91,73.9,92.9
+10_background/v91-115_00.jpg,10,background,No waiting,v91-115,v91-115_jpeg.rf.51cc1efd5316ef04be35ddc634d4596c.jpg,test,0,0.01343,v91,53.9,58.6
+10_background/v91-116_00.jpg,10,background,No waiting,v91-116,v91-116_jpeg.rf.3aeab3669ac94ca2078a964ed5aa27e8.jpg,train,1,0.01527,v91,95.1,147.6
+10_background/v91-157_00.jpg,10,background,No waiting,v91-157,v91-157_jpeg.rf.6a1eb9827c2430655b3e4baf12b9ccbb.jpg,train,1,0.00863,v91,49.8,52.9
+10_background/v91-157_01.jpg,10,background,No stopping,v91-157,v91-157_jpeg.rf.6a1eb9827c2430655b3e4baf12b9ccbb.jpg,train,1,0.00863,v91,48.1,55.4
+10_background/v91-158_00.jpg,10,background,No stopping,v91-158,v91-158_jpeg.rf.16f472ada298250389633697b7cd02d9.jpg,train,1,0.01441,v91,83.4,87.1
+10_background/v91-158_01.jpg,10,background,No waiting,v91-158,v91-158_jpeg.rf.16f472ada298250389633697b7cd02d9.jpg,train,1,0.01441,v91,85.7,100.0
+00_cam_di_nguoc_chieu/v91-164_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v91-164,v91-164_jpeg.rf.73b58bf126fee663a266888e3dd1e045.jpg,valid,0,0.01378,v91,32.7,31.4
+00_cam_di_nguoc_chieu/v91-165_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v91-165,v91-165_jpeg.rf.9c0592869bb1d2cc3b888ecc1e7e4acb.jpg,train,1,0.01347,v91,42.9,42.9
+00_cam_di_nguoc_chieu/v91-166_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v91-166,v91-166_jpeg.rf.57e1f6f11665cb69dafe765a20e8a6b9.jpg,train,1,0.01448,v91,51.7,62.9
+10_background/v93-034_00.jpg,10,background,No waiting,v93-034,v93-034_jpeg.rf.4c33de6737090a5135b1eb775a41c2a7.jpg,valid,0,0.01504,v93,45.3,62.9
+10_background/v93-035_00.jpg,10,background,No waiting,v93-035,v93-035_jpeg.rf.a33315b478f327552edea117685d6dd5.jpg,train,1,0.01973,v93,52.2,74.1
+10_background/v93-043_00.jpg,10,background,No waiting,v93-043,v93-043_jpeg.rf.a71c81cd1b5247d0f6fcd3c6646a2a3c.jpg,train,1,0.01725,v93,48.1,47.1
+10_background/v93-043_01.jpg,10,background,No stopping,v93-043,v93-043_jpeg.rf.a71c81cd1b5247d0f6fcd3c6646a2a3c.jpg,train,1,0.01725,v93,49.8,47.1
+10_background/v93-044_00.jpg,10,background,No stopping,v93-044,v93-044_jpeg.rf.b96de00f91295eae93448fb797b31d9f.jpg,valid,0,0.01666,v93,61.1,64.3
+10_background/v93-044_01.jpg,10,background,No waiting,v93-044,v93-044_jpeg.rf.b96de00f91295eae93448fb797b31d9f.jpg,valid,0,0.01666,v93,68.2,70.0
+10_background/v93-045_00.jpg,10,background,No waiting,v93-045,v93-045_jpeg.rf.f4a33d8eec7a6e94f58e00da5ce35e41.jpg,train,1,0.01642,v93,89.8,114.1
+10_background/v93-045_01.jpg,10,background,No stopping,v93-045,v93-045_jpeg.rf.f4a33d8eec7a6e94f58e00da5ce35e41.jpg,train,1,0.01642,v93,85.1,101.7
+10_background/v93-065_00.jpg,10,background,No stopping,v93-065,v93-065_jpeg.rf.ce832fbe72354f7d4d7c8fb63196e22f.jpg,valid,0,0.01789,v93,34.0,34.3
+10_background/v93-065_01.jpg,10,background,No waiting,v93-065,v93-065_jpeg.rf.ce832fbe72354f7d4d7c8fb63196e22f.jpg,valid,0,0.01789,v93,32.6,34.3
+10_background/v93-066_00.jpg,10,background,No waiting,v93-066,v93-066_jpeg.rf.11776a9754ab899b0114d1771a71a1b0.jpg,train,1,0.02060,v93,41.1,45.9
+10_background/v93-066_01.jpg,10,background,No stopping,v93-066,v93-066_jpeg.rf.11776a9754ab899b0114d1771a71a1b0.jpg,train,1,0.02060,v93,41.1,44.6
+10_background/v93-067_00.jpg,10,background,No stopping,v93-067,v93-067_jpeg.rf.fa93d9e206d96bee2c285c2e4547cde5.jpg,train,1,0.02724,v93,52.8,52.9
+10_background/v93-067_01.jpg,10,background,No waiting,v93-067,v93-067_jpeg.rf.fa93d9e206d96bee2c285c2e4547cde5.jpg,train,1,0.02724,v93,48.1,52.4
+10_background/v93-068_00.jpg,10,background,No waiting,v93-068,v93-068_jpeg.rf.c3e9712e009b943de2f2b180ca192028.jpg,train,1,0.02264,v93,63.9,74.6
+10_background/v93-068_01.jpg,10,background,No stopping,v93-068,v93-068_jpeg.rf.c3e9712e009b943de2f2b180ca192028.jpg,train,1,0.02264,v93,64.0,75.9
+10_background/v93-069_00.jpg,10,background,No stopping,v93-069,v93-069_jpeg.rf.b04f4f666d6889425c816d94af414442.jpg,train,1,0.02113,v93,78.1,104.1
+10_background/v93-069_01.jpg,10,background,No waiting,v93-069,v93-069_jpeg.rf.b04f4f666d6889425c816d94af414442.jpg,train,1,0.02113,v93,70.5,111.2
+10_background/v93-100_00.jpg,10,background,No waiting,v93-100,v93-100_jpeg.rf.9f937b70a085e9ef3ac16aa3830e0674.jpg,train,1,0.02521,v93,35.2,40.0
+10_background/v93-100_01.jpg,10,background,No stopping,v93-100,v93-100_jpeg.rf.9f937b70a085e9ef3ac16aa3830e0674.jpg,train,1,0.02521,v93,36.9,37.6
+10_background/v93-101_00.jpg,10,background,No stopping,v93-101,v93-101_jpeg.rf.ff9ce39e0c011f4606c3b317c2f36640.jpg,train,1,0.01330,v93,59.8,62.9
+10_background/v93-101_01.jpg,10,background,No waiting,v93-101,v93-101_jpeg.rf.ff9ce39e0c011f4606c3b317c2f36640.jpg,train,1,0.01330,v93,56.9,67.1
+10_background/v93-114_00.jpg,10,background,No waiting,v93-114,v93-114_jpeg.rf.55cee302b58b6ebff23ca5e8a257615f.jpg,train,1,0.03310,v93,36.9,48.3
+10_background/v93-120_00.jpg,10,background,No waiting,v93-120,v93-120_jpeg.rf.689bfa41a356267baf3c220369b4cf6d.jpg,train,1,0.01939,v93,38.1,41.7
+10_background/v93-121_00.jpg,10,background,No waiting,v93-121,v93-121_jpeg.rf.8dc0ede258f86533a937ccdef2922720.jpg,test,0,0.01586,v93,46.0,44.3
+10_background/v93-122_00.jpg,10,background,No waiting,v93-122,v93-122_jpeg.rf.cfd159758a65ab0f10d280c72f35bd79.jpg,train,1,0.01182,v93,46.4,50.0
+10_background/v93-124_00.jpg,10,background,No waiting,v93-124,v93-124_jpeg.rf.0bbf5dd746b759d75a165b2c4c711310.jpg,train,1,0.01205,v93,62.2,64.1
+10_background/v93-125_00.jpg,10,background,No waiting,v93-125,v93-125_jpeg.rf.2a2f0560d8543addfad6e3cc3f40df08.jpg,train,1,0.02301,v93,69.8,71.2
+10_background/v93-127_00.jpg,10,background,No waiting,v93-127,v93-127_jpeg.rf.63bce6444e3045812a5b84f9d86c45ad.jpg,train,1,0.01567,v93,82.2,95.9
+10_background/v93-128_00.jpg,10,background,No waiting,v93-128,v93-128_jpeg.rf.fbfd744e78a73dd41c88e490d72e4fb0.jpg,train,1,0.01238,v93,81.0,112.9
+10_background/v93-154_00.jpg,10,background,No waiting,v93-154,v93-154_jpeg.rf.de36931818dc3e07e2b3fa43755fd094.jpg,train,1,0.01597,v93,54.0,61.7
+10_background/v93-155_00.jpg,10,background,No waiting,v93-155,v93-155_jpeg.rf.7e89937ba5d158349aa2df932ec558dd.jpg,train,1,0.01300,v93,65.1,90.0
+10_background/v94-028_00.jpg,10,background,No waiting,v94-028,v94-028_jpeg.rf.d9a93a514d6ddae0bb98f6370472e114.jpg,train,1,0.01277,v94,52.7,62.9
+10_background/v94-029_00.jpg,10,background,No waiting,v94-029,v94-029_jpeg.rf.6a9dffce639baab76a13878cb046c4bb.jpg,test,0,0.01275,v94,59.6,80.0
+10_background/v94-095_00.jpg,10,background,No waiting,v94-095,v94-095_jpeg.rf.ab47ed3de5016950b79e195e4352e221.jpg,train,1,0.01830,v94,34.0,32.9
+10_background/v94-097_00.jpg,10,background,No waiting,v94-097,v94-097_jpeg.rf.79044635bdd43279e24f7c07b007aea0.jpg,valid,0,0.01605,v94,58.2,92.9
+10_background/v94-097_01.jpg,10,background,No waiting,v94-097,v94-097_jpeg.rf.79044635bdd43279e24f7c07b007aea0.jpg,valid,0,0.01605,v94,39.8,42.9
+10_background/v94-098_00.jpg,10,background,No waiting,v94-098,v94-098_jpeg.rf.a7322156dcc133a1033559f2fa99d995.jpg,train,1,0.01578,v94,44.1,50.0
+10_background/v94-098_01.jpg,10,background,No waiting,v94-098,v94-098_jpeg.rf.a7322156dcc133a1033559f2fa99d995.jpg,train,1,0.01578,v94,91.0,118.8
+10_background/v94-099_00.jpg,10,background,No waiting,v94-099,v94-099_jpeg.rf.7b1536d2184773a64e097f5dc52231d5.jpg,train,1,0.01521,v94,51.2,55.9
+10_background/v94-117_00.jpg,10,background,No waiting,v94-117,v94-117_jpeg.rf.94dddc687f39ce85f8930d354e982b4d.jpg,test,0,0.01309,v94,38.4,42.9
+10_background/v94-118_00.jpg,10,background,No waiting,v94-118,v94-118_jpeg.rf.4a0802850a884bdafb835bfbb978e62b.jpg,valid,0,0.01208,v94,44.1,50.0
+10_background/v94-119_00.jpg,10,background,No waiting,v94-119,v94-119_jpeg.rf.20e52ce1466cbed024fe98137bfea2f0.jpg,train,1,0.01426,v94,61.1,60.0
+10_background/v94-120_00.jpg,10,background,No waiting,v94-120,v94-120_jpeg.rf.c06b776316cc51776ce6498bc7c578a1.jpg,valid,0,0.01705,v94,84.0,85.7
+10_background/v94-121_00.jpg,10,background,No waiting,v94-121,v94-121_jpeg.rf.2ca068f9e2b860a34d2de6b95b8c6a21.jpg,train,1,0.01478,v94,116.4,142.9
+10_background/v96-016_00.jpg,10,background,No stopping,v96-016,v96-016_jpeg.rf.ded5f2a6b270d04ff6d6d596d8fd583b.jpg,valid,0,0.03080,v96,41.0,38.6
+10_background/v96-028_00.jpg,10,background,No stopping,v96-028,v96-028_jpeg.rf.b1196e330f821298b20bce05fef49838.jpg,train,1,0.03416,v96,41.0,48.8
+10_background/v96-028_01.jpg,10,background,No waiting,v96-028,v96-028_jpeg.rf.b1196e330f821298b20bce05fef49838.jpg,train,1,0.03416,v96,36.9,45.4
+10_background/v96-033_00.jpg,10,background,No waiting,v96-033,v96-033_jpeg.rf.3ad7f548aaa1fd4c74ff62e1791ee506.jpg,train,1,0.03036,v96,34.0,32.9
+10_background/v96-033_01.jpg,10,background,No stopping,v96-033,v96-033_jpeg.rf.3ad7f548aaa1fd4c74ff62e1791ee506.jpg,train,1,0.03036,v96,32.8,32.9
+10_background/v96-034_00.jpg,10,background,No stopping,v96-034,v96-034_jpeg.rf.108ee10f2c12082031eab2362eecaed8.jpg,valid,0,0.01621,v96,43.9,50.0
+10_background/v96-034_01.jpg,10,background,No waiting,v96-034,v96-034_jpeg.rf.108ee10f2c12082031eab2362eecaed8.jpg,valid,0,0.01621,v96,43.9,52.9
+10_background/v96-047_00.jpg,10,background,No stopping,v96-047,v96-047_jpeg.rf.2cd176a1ec9e5db4e3af232511bdbcd1.jpg,train,1,0.03221,v96,43.4,47.1
+10_background/v96-058_00.jpg,10,background,No waiting,v96-058,v96-058_jpeg.rf.894f0ca0cf45666281cff3c35ed40a3f.jpg,valid,0,0.02907,v96,25.4,25.7
+10_background/v96-058_01.jpg,10,background,No stopping,v96-058,v96-058_jpeg.rf.894f0ca0cf45666281cff3c35ed40a3f.jpg,valid,0,0.02907,v96,25.4,30.0
+10_background/v96-059_00.jpg,10,background,No stopping,v96-059,v96-059_jpeg.rf.899027b82fbcb1e67313fb35b6a6588f.jpg,train,1,0.02724,v96,35.2,40.0
+10_background/v96-059_01.jpg,10,background,No waiting,v96-059,v96-059_jpeg.rf.899027b82fbcb1e67313fb35b6a6588f.jpg,train,1,0.02724,v96,34.0,38.3
+10_background/v96-060_00.jpg,10,background,No waiting,v96-060,v96-060_jpeg.rf.96a92957a4564e7a695b5afff2535b5d.jpg,train,1,0.02761,v96,45.1,58.3
+10_background/v96-060_01.jpg,10,background,No stopping,v96-060,v96-060_jpeg.rf.96a92957a4564e7a695b5afff2535b5d.jpg,train,1,0.02761,v96,42.2,60.0
+10_background/v96-091_00.jpg,10,background,No stopping,v96-091,v96-091_jpeg.rf.297040418bf7576131482d1631f760b3.jpg,train,1,0.01316,v96,32.8,32.9
+10_background/v96-091_01.jpg,10,background,No waiting,v96-091,v96-091_jpeg.rf.297040418bf7576131482d1631f760b3.jpg,train,1,0.01316,v96,31.1,30.0
+10_background/v96-092_00.jpg,10,background,No waiting,v96-092,v96-092_jpeg.rf.8278086c4a9479c91cb8d3979425647d.jpg,train,1,0.01581,v96,39.8,35.9
+10_background/v96-092_01.jpg,10,background,No stopping,v96-092,v96-092_jpeg.rf.8278086c4a9479c91cb8d3979425647d.jpg,train,1,0.01581,v96,34.0,38.8
+10_background/v96-093_00.jpg,10,background,No stopping,v96-093,v96-093_jpeg.rf.e5db4adc5a7ed7b29e1f87821215688a.jpg,train,1,0.01136,v96,39.8,41.7
+10_background/v96-093_01.jpg,10,background,No waiting,v96-093,v96-093_jpeg.rf.e5db4adc5a7ed7b29e1f87821215688a.jpg,train,1,0.01136,v96,41.1,42.9
+10_background/v96-096_00.jpg,10,background,No waiting,v96-096,v96-096_jpeg.rf.e1bd1d2346d4f032b5d0f89a21741517.jpg,valid,0,0.01454,v96,56.8,64.3
+10_background/v96-096_01.jpg,10,background,No stopping,v96-096,v96-096_jpeg.rf.e1bd1d2346d4f032b5d0f89a21741517.jpg,valid,0,0.01454,v96,52.5,61.4
+10_background/v96-097_00.jpg,10,background,No stopping,v96-097,v96-097_jpeg.rf.c52caa5ccda99717414489795f6642a8.jpg,train,1,0.01130,v96,65.2,71.2
+10_background/v96-097_01.jpg,10,background,No waiting,v96-097,v96-097_jpeg.rf.c52caa5ccda99717414489795f6642a8.jpg,train,1,0.01130,v96,66.9,75.9
+10_background/v96-098_00.jpg,10,background,No waiting,v96-098,v96-098_jpeg.rf.735c4cc3811f52075da16fc10fa254b8.jpg,train,1,0.01783,v96,79.3,97.1
+10_background/v96-098_01.jpg,10,background,No stopping,v96-098,v96-098_jpeg.rf.735c4cc3811f52075da16fc10fa254b8.jpg,train,1,0.01783,v96,69.3,85.4
+10_background/v96-153_00.jpg,10,background,No waiting,v96-153,v96-153_jpeg.rf.a7085f169cfcccea63f03c4f01087875.jpg,train,1,0.02853,v96,108.1,135.9
+10_background/v96-174_00.jpg,10,background,No waiting,v96-174,v96-174_jpeg.rf.b6d09e14423367f956fd4b0fb44faba6.jpg,train,1,0.01607,v96,32.3,31.2
+10_background/v97-025_00.jpg,10,background,No waiting,v97-025,v97-025_jpeg.rf.ed136c0e5f2438c05748497349c1b6c8.jpg,valid,0,0.01382,v97,37.4,31.4
+10_background/v97-029_00.jpg,10,background,No waiting,v97-029,v97-029_jpeg.rf.56b398d4ab6d2097bb0368270d1eab70.jpg,train,1,0.01401,v97,39.8,41.2
+10_background/v97-032_00.jpg,10,background,No waiting,v97-032,v97-032_jpeg.rf.a53327b411ca41b080066a7eb61b51ee.jpg,valid,0,0.01599,v97,49.7,52.9
+10_background/v97-034_00.jpg,10,background,No waiting,v97-034,v97-034_jpeg.rf.07a9c811fa581afc0e59eb75dbc2f5d9.jpg,train,1,0.01566,v97,62.8,64.1
+10_background/v97-036_00.jpg,10,background,No waiting,v97-036,v97-036_jpeg.rf.b1d07f65cea3c89f1e08790ed0c31ffc.jpg,train,1,0.01918,v97,75.2,75.9
+10_background/v97-036_01.jpg,10,background,No stopping,v97-036,v97-036_jpeg.rf.b1d07f65cea3c89f1e08790ed0c31ffc.jpg,train,1,0.01918,v97,71.1,72.9
+10_background/v97-038_00.jpg,10,background,No stopping,v97-038,v97-038_jpeg.rf.a4d926209869106ea3923b0ac85dc688.jpg,test,0,0.01450,v97,79.9,85.7
+10_background/v97-038_01.jpg,10,background,No waiting,v97-038,v97-038_jpeg.rf.a4d926209869106ea3923b0ac85dc688.jpg,test,0,0.01450,v97,84.2,90.0
+10_background/v97-057_00.jpg,10,background,No waiting,v97-057,v97-057_jpeg.rf.24072a4f46609a849100a37ce36722f1.jpg,train,1,0.01436,v97,65.1,85.9
+10_background/v97-058_00.jpg,10,background,No waiting,v97-058,v97-058_jpeg.rf.1f1dd3cbdaf72bd764d9f424805a4de5.jpg,train,1,0.00947,v97,96.9,110.0
+10_background/v97-068_00.jpg,10,background,No waiting,v97-068,v97-068_jpeg.rf.69f378ef807f15ca066e42bc8f691e6c.jpg,train,1,0.00978,v97,41.1,42.9
+10_background/v97-069_00.jpg,10,background,No waiting,v97-069,v97-069_jpeg.rf.0a4a09d601276a9aab13a34c40a598fb.jpg,test,0,0.02631,v97,68.2,74.3
+10_background/v97-070_00.jpg,10,background,No waiting,v97-070,v97-070_jpeg.rf.ca6cbb48e443d9c95a90f122429f574f.jpg,train,1,0.02220,v97,116.8,152.9
+10_background/v97-087_00.jpg,10,background,No waiting,v97-087,v97-087_jpeg.rf.09583477932bb4eae8956f82c7969dec.jpg,valid,0,0.01358,v97,34.0,31.4
+10_background/v97-088_00.jpg,10,background,No waiting,v97-088,v97-088_jpeg.rf.b23be4e35d725b95c090f5a43671ccca.jpg,valid,0,0.01293,v97,49.7,47.1
+10_background/v97-089_00.jpg,10,background,No waiting,v97-089,v97-089_jpeg.rf.9099c43cece70dadf7512ee18ddea63f.jpg,train,1,0.00961,v97,71.0,78.3
+00_cam_di_nguoc_chieu/v98-127_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v98-127,v98-127_jpeg.rf.1b2812b453dae6075c1acded158eaad7.jpg,train,1,0.02165,v98,32.8,30.0
+00_cam_di_nguoc_chieu/v98-129_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v98-129,v98-129_jpeg.rf.f35d03d9adf10af5a0aff93f1d435cbc.jpg,train,1,0.02018,v98,37.0,40.0
+00_cam_di_nguoc_chieu/v98-130_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v98-130,v98-130_jpeg.rf.c3b65b666c5968cb01dab878129f4635.jpg,valid,0,0.02480,v98,48.4,50.0
+10_background/v98-130_01.jpg,10,background,No stopping,v98-130,v98-130_jpeg.rf.c3b65b666c5968cb01dab878129f4635.jpg,valid,0,0.02480,v98,25.4,21.4
+10_background/v98-130_02.jpg,10,background,No waiting,v98-130,v98-130_jpeg.rf.c3b65b666c5968cb01dab878129f4635.jpg,valid,0,0.02480,v98,21.2,27.1
+00_cam_di_nguoc_chieu/v98-132_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v98-132,v98-132_jpeg.rf.76358a5e78a38dc0acc38dcf2cc16598.jpg,train,1,0.02143,v98,64.1,77.6
+10_background/v98-132_01.jpg,10,background,No stopping,v98-132,v98-132_jpeg.rf.76358a5e78a38dc0acc38dcf2cc16598.jpg,train,1,0.02143,v98,26.9,28.3
+10_background/v98-132_02.jpg,10,background,No waiting,v98-132,v98-132_jpeg.rf.76358a5e78a38dc0acc38dcf2cc16598.jpg,train,1,0.02143,v98,25.7,27.1
+10_background/v98-133_00.jpg,10,background,No waiting,v98-133,v98-133_jpeg.rf.35900c64d33b035eedcc24fb40f210f8.jpg,train,1,0.02449,v98,28.1,27.6
+10_background/v98-133_01.jpg,10,background,No stopping,v98-133,v98-133_jpeg.rf.35900c64d33b035eedcc24fb40f210f8.jpg,train,1,0.02449,v98,26.9,30.0
+00_cam_di_nguoc_chieu/v98-133_02.jpg,0,cam_di_nguoc_chieu,No going opposite,v98-133,v98-133_jpeg.rf.35900c64d33b035eedcc24fb40f210f8.jpg,train,1,0.02449,v98,72.3,80.0
+00_cam_di_nguoc_chieu/v98-135_00.jpg,0,cam_di_nguoc_chieu,No going opposite,v98-135,v98-135_jpeg.rf.3d6754c86467832e048eca27fe8f4851.jpg,train,1,0.02117,v98,78.2,91.2
+10_background/v98-135_01.jpg,10,background,No waiting,v98-135,v98-135_jpeg.rf.3d6754c86467832e048eca27fe8f4851.jpg,train,1,0.02117,v98,28.1,34.1
+10_background/v98-135_02.jpg,10,background,No stopping,v98-135,v98-135_jpeg.rf.3d6754c86467832e048eca27fe8f4851.jpg,train,1,0.02117,v98,29.9,32.9
+10_background/v98-136_00.jpg,10,background,No stopping,v98-136,v98-136_jpeg.rf.aad90a0fb6f97783bfe197a8a6ebd1ea.jpg,train,1,0.02095,v98,31.1,31.7
+10_background/v98-136_01.jpg,10,background,No waiting,v98-136,v98-136_jpeg.rf.aad90a0fb6f97783bfe197a8a6ebd1ea.jpg,train,1,0.02095,v98,31.1,30.0
+00_cam_di_nguoc_chieu/v98-136_02.jpg,0,cam_di_nguoc_chieu,No going opposite,v98-136,v98-136_jpeg.rf.aad90a0fb6f97783bfe197a8a6ebd1ea.jpg,train,1,0.02095,v98,92.4,105.9
+10_background/v98-138_00.jpg,10,background,No waiting,v98-138,v98-138_jpeg.rf.de9d3c1d26bc4b9a9f4f9f7dca4427f9.jpg,train,1,0.02167,v98,35.2,44.6
+10_background/v98-138_01.jpg,10,background,No stopping,v98-138,v98-138_jpeg.rf.de9d3c1d26bc4b9a9f4f9f7dca4427f9.jpg,train,1,0.02167,v98,36.9,41.2
+10_background/v98-139_00.jpg,10,background,No stopping,v98-139,v98-139_jpeg.rf.0b2af89f637cd5d736c143c666dec1bb.jpg,train,1,0.02914,v98,41.0,50.0
+10_background/v98-139_01.jpg,10,background,No waiting,v98-139,v98-139_jpeg.rf.0b2af89f637cd5d736c143c666dec1bb.jpg,train,1,0.02914,v98,44.0,54.1
+10_background/v98-140_00.jpg,10,background,No waiting,v98-140,v98-140_jpeg.rf.defec2b7235f13a4a3546101ffb52455.jpg,valid,0,0.02363,v98,52.4,77.1
+10_background/v98-140_01.jpg,10,background,No stopping,v98-140,v98-140_jpeg.rf.defec2b7235f13a4a3546101ffb52455.jpg,valid,0,0.02363,v98,48.2,74.3
+10_background/v99-007_00.jpg,10,background,No waiting,v99-007,v99-007_jpeg.rf.801448754dd186cd0b9a6bade66d9c1b.jpg,train,1,0.01245,v99,59.8,65.4
+10_background/v99-038_00.jpg,10,background,No waiting,v99-038,v99-038_jpeg.rf.3615189405c0b6db910c95a43a52ff8a.jpg,train,1,0.01788,v99,32.8,30.0
+10_background/v99-039_00.jpg,10,background,No waiting,v99-039,v99-039_jpeg.rf.11cdd81b70a70dd8850099f9636c06ee.jpg,test,0,0.01716,v99,38.2,41.4
+10_background/v99-040_00.jpg,10,background,No waiting,v99-040,v99-040_jpeg.rf.227abbddd452412337b8b3c65a8b3a06.jpg,valid,0,0.03073,v99,45.4,54.3
+10_background/v99-041_00.jpg,10,background,No waiting,v99-041,v99-041_jpeg.rf.b03097fccadf1ebe26e687399c43e6e2.jpg,train,1,0.01944,v99,56.4,67.1
+10_background/v99-087_00.jpg,10,background,No waiting,v99-087,v99-087_jpeg.rf.6d950c9185dcf06065eb06a051a68eeb.jpg,train,1,0.01556,v99,65.2,71.7
+10_background/v99-088_00.jpg,10,background,No waiting,v99-088,v99-088_jpeg.rf.36ff85db63c054fdcb5414905d5f04a8.jpg,train,1,0.01571,v99,103.9,118.3
+10_background/v99-115_00.jpg,10,background,No waiting,v99-115,v99-115_jpeg.rf.ccfb313194bd52cd159fd7b29be3a7eb.jpg,valid,0,0.01616,v99,48.2,55.7
+10_background/v99-116_00.jpg,10,background,No waiting,v99-116,v99-116_jpeg.rf.fae5d4376be1fbeadd8722c7bd860606.jpg,valid,0,0.01665,v99,63.9,75.7
+10_background/v99-117_00.jpg,10,background,No waiting,v99-117,v99-117_jpeg.rf.679fa6f78ff287c10b29c2ca73cd258f.jpg,train,1,0.01832,v99,85.1,120.0
