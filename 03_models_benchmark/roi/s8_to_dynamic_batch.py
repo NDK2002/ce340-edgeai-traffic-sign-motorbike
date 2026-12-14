@@ -30,6 +30,16 @@ def main() -> int:
     ap.add_argument("--npz", type=Path, required=True)
     ap.add_argument("--out", type=Path)
     a = ap.parse_args()
+
+    if a.mode == "dump" and a.src is None:
+        ap.error("--src is required when mode=dump")
+    if a.mode == "dump" and not a.src.is_file():
+        ap.error(f"--src does not exist: {a.src}")
+    if a.mode == "build" and a.out is None:
+        ap.error("--out is required when mode=build")
+    if not a.npz.is_file():
+        ap.error(f"--npz does not exist: {a.npz}")
+
     import keras
 
     if a.mode == "dump":
