@@ -20,7 +20,7 @@
 | Tập sạch | Val 208/655 ảnh (332 crop, 9/11 lớp); test 149/327 ảnh (235 crop, 7/11 lớp) | [Issue #25](../01_dataset/issue25_tap_val_test_sach.md) |
 | Chênh đầy đủ → sạch (test) | ROI FP32 Macro-F1 78,03% → 70,55%; INT8 73,51% → 66,32%; YOLO mAP@0.5 90,13% → 83,07% (so trên cùng tập lớp) | [`issue25_clean_weather/README.md`](../03_models_benchmark/comparison/issue25_clean_weather/README.md) |
 | Dữ liệu ngoài (jbfbz) | ROI INT8 đúng 93/113 crop biển (82,3%, 3 lớp); 25/239 crop nền (10,5%) bị nhận thành biển | [`external_jbfbz/summary.md`](../03_models_benchmark/comparison/external_jbfbz/summary.md) |
-| Bộ 63 mẫu demo | 27 dễ / 24 khó / 12 nền, từ 15 chuỗi biển và 19 nhóm cảnh. Trên bo: 20/27, 9/24, 8/12 | [`k5_3_bo_mau_demo_ban_test.md`](../01_dataset/k5_3_bo_mau_demo_ban_test.md), `run1_63mau/score.md` |
+| Bộ 63 mẫu demo | 27 dễ / 24 khó / 12 nền, từ 15 chuỗi biển và 19 nhóm cảnh. Trên bo: 20/27, 9/24, 8/12 | [`k5_3_bo_mau_demo_ban_test.md`](../01_dataset/k5_3_bo_mau_demo_ban_test.md), [`run1_63mau/score.md`](../05_firmware_esp32s3/traffic_sign_alert/results/bench_2026-12-12/run1_63mau/score.md) |
 
 ## 2. Nguồn và quy mô dữ liệu
 
@@ -83,7 +83,7 @@
 
 **H12. Rò rỉ cảnh là gì, phát hiện thế nào?**
 - Cùng một biển, cùng một xe xuất hiện ở cả train lẫn val/test, dù không có ảnh nào trùng pixel.
-- Nhóm phát hiện khi rà lớp 4 (Issue #19). Ở `vn_dashcam`, số thứ tự ảnh xen kẽ nhiều đoạn video, nên frame của một cảnh không nằm liền nhau và không được gộp nhóm.
+- Nhóm phát hiện khi rà lớp 4 (Issue #19). Ở `vn_dashcam`, rò rỉ xảy ra theo hai cơ chế: phổ biến nhất là một đoạn video liên tục bị cắt thành nhiều nhóm khi `scene_merge` đứt chuỗi dưới ngưỡng 0,6 (xe rẽ, bị che); ngoài ra số thứ tự ảnh còn xen kẽ nhiều đoạn video nên frame cùng cảnh không nằm liền nhau.
 - Ví dụ: chuỗi xe container có ảnh 2068 ở val, ảnh 2081 ở train và ảnh 2104 ở test.
 
 **H13. Tập sạch là gì?**
@@ -122,7 +122,7 @@
 - Vì vậy recall theo lớp dao động mạnh giữa val và test (ví dụ `toc_do_50`: 81% ở val, 23% ở test). Một biển sai thì cả chuỗi frame sai theo.
 
 **H19. Mất cân bằng lớp xử lý thế nào?**
-- Gán trọng số theo lớp khi train: (trung vị số mẫu / số mẫu của lớp) mũ 0,25, giới hạn tối đa 4. Lớp hiếm nhất, `vong_xuyen`, có trọng số khoảng 1,42.
+- Với ROI Classifier, nhóm gán trọng số theo lớp khi train: `(trung vị số mẫu / số mẫu của lớp)^0,25`, giới hạn tối đa 4, rồi chuẩn hóa về trung bình trọng số mẫu bằng 1. Lớp hiếm nhất, `vong_xuyen`, có trọng số khoảng 1,42.
 - Thêm 2.728 crop ghép biển lên nền ảnh **train** (`roi_context_v2`), chỉ dùng cho train. Val/test giữ nguyên.
 - Không lật ảnh, vì nhiều biển có hướng (cấm rẽ trái/phải).
 - Ảnh ghép chỉ tăng đa dạng nền, không tạo thêm quan sát đường thật.
@@ -130,13 +130,13 @@
 **H20. Model có chạy được trên dữ liệu khác không?**
 - Nhóm thử model INT8 đã đóng băng trên ảnh valid/test của một bộ Roboflow độc lập (jbfbz):
   - 3 lớp có trong bộ này đúng 93/113 crop (82,3%); cấm đi ngược chiều đúng 75/75.
-  - 25/239 crop nền (10,5%) bị nhận thành biển, chủ yếu do biển cấm ô tô quay đầu (P.124b) bị đọc thành cấm quay đầu (22/29).
+  - 25/239 crop nền (10,5%) bị nhận thành biển, chủ yếu do nhóm biển cấm ô tô quay đầu (`No U-turn`, P.124b) có 22/29 crop bị nhận thành biển (trong đó 14 lần thành cấm quay đầu, 5 lần thành tốc độ 50).
 - **Giới hạn:** chỉ 3 lớp; ảnh nguồn đã qua tăng tương phản của Roboflow; crop lấy từ bbox có sẵn. Đây không phải chạy toàn pipeline trên bo.
 
 **H21. Model hay sai ở đâu?**
 - Rà bằng mắt toàn bộ 401 crop biển test không thấy nhãn sai, nên lỗi nằm ở model và điều kiện ảnh. Các lỗi chính (phân tích `[K5]-3`):
   - Biển 50 bị đọc thành 40: trên test sạch, FP32 chỉ đúng 4/35.
-  - P.104 đứng riêng: đúng 9/24 crop sạch.
+  - P.104 đứng riêng: đúng 9/24 crop sạch (gộp val + test).
   - Ngược sáng: sai 8/9 crop.
   - Biển bị che: sai 4/4 crop.
 - Trên crop biển test, FP32 đúng 62% crop sạch so với 88% crop trùng cảnh với train.
@@ -162,6 +162,7 @@
 
 - Đây là crop **chiếu qua màn hình trước camera**, không phải chạy trên đường.
 - 63 crop chỉ đến từ 15 chuỗi biển. E03/K01 và E06/K08 là cùng một biển chụp ở hai điều kiện, nên không cộng thành 63 mẫu độc lập.
+- Kết quả giữa các lượt đo màn hình có dao động theo môi trường: ở lượt đo lặp lại ngày 13/12 ([`bench_2026-12-13_ab_s8_s9b/README.md`](../05_firmware_esp32s3/traffic_sign_alert/results/bench_2026-12-13_ab_s8_s9b/README.md)), cùng bản S8 đạt 18–22/27 dễ, 11–12/24 khó và 8/12 nền.
 
 **H25. Sao demo không có biển cấm rẽ trái?**
 - Lớp này không còn crop sạch nào. Mọi crop có sẵn đều trùng cảnh với train, nên không đưa vào để tính kết quả.
@@ -170,7 +171,7 @@
 
 **H26. Nếu làm tiếp thì làm gì với dữ liệu?**
 - **Dataset v4:** gom nhóm cảnh toàn cục (không chỉ ảnh liền kề) trên cả hai nguồn, rà bằng mắt, rồi chia lại.
-- **Thêm nguồn:** đã khảo sát sơ bộ 3 bộ CC BY 4.0 độc lập ([`khao_sat_nguon_du_lieu_v4.md`](../01_dataset/khao_sat_nguon_du_lieu_v4.md)), ưu tiên biển 50, P.104 đứng riêng, vòng xuyến. Cần khử ảnh trùng giữa các nguồn trước khi chia.
+- **Thêm nguồn:** đã khảo sát sơ bộ 3 bộ độc lập trên Roboflow ([`khao_sat_nguon_du_lieu_v4.md`](../01_dataset/khao_sat_nguon_du_lieu_v4.md)), ưu tiên biển 50, P.104 đứng riêng, vòng xuyến. Khi tải sẽ kiểm tra, lưu giấy phép và khử ảnh trùng giữa các nguồn trước khi chia.
 - Thu thêm ảnh ban đêm và mưa thật, R.301a, W.209.
 - Sau đó train, lượng tử hóa và đo lại trên bo.
 
