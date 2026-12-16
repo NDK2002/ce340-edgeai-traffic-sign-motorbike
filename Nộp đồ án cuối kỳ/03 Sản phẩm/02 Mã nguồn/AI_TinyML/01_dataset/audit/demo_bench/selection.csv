@@ -1,0 +1,30 @@
+sample_id,case,sequence_id,frame_from,frame_to,n,file,reason
+E01,de,00-val-02,,,3,,Biển cấm đi ngược chiều to rõ trên nền trời
+E02,de,02-test-02,85,95,3,,Cấm rẽ phải gần camera (88-180 px)
+E03,de,03-test-01,2,16,3,,Cấm quay đầu thuận sáng (39-58 px)
+E04,de,04-val-01,2,33,3,,P.104 rõ trên trụ cầu (39-62 px)
+E05,de,05-val-02,1,28,3,,Vòng xuyến rõ (42-144 px)
+E06,de,06-val-01,579,593,3,,Biển 40 rõ (28-132 px)
+E07,de,07-test-01,,,3,,Biển 50 rõ (47-84 px)
+E08,de,08-test-02,58,89,3,,Biển 60 rõ (28-59 px)
+E09,de,09-val-03,,,3,,Biển đi chậm rõ (48-137 px)
+K01,kho,03-test-01,20,34,3,,Ngược sáng: biển gần như đen (H3)
+K02,kho,07-test-02,56,111,4,,Biển 50 đọc rõ nhưng ở test model hay nhầm sang 40 (H1)
+K03,kho,04-test-01,4,12,3,,P.104 nhỏ và mờ (8-12 px)
+K04,kho,02-test-01,20,23,3,,Cấm rẽ phải bị nóc xe buýt che phần dưới (H4)
+K05,kho,09-val-05,,,3,,Đi chậm mờ và tương phản thấp
+K06,kho,07-val-02,32,36,2,,Biển 50 theo làn trên bảng xanh và có biển 50 thứ hai sát bên
+K07,kho,00-test-08,,,3,,Cấm đi ngược chiều màu nhạt và hơi mờ (vn_dashcam)
+K08,kho,06-val-01,554,565,3,,Biển 40 ở xa (12-16 px)
+N01,nen,,,,,val/10_background/roboflow_vn__IMG_4054-MOV_out0004_png.rf.c2daa07b347e913ba60a95dc01936722__neg0.jpg,Biển tốc độ 80 (không thuộc 10 lớp; dễ bị nhầm sang 40/50/60)
+N02,nen,,,,,test/10_background/roboflow_vn__IMG_4166-MOV_out0069_png.rf.51449f893446371a45cb9b9643224eb9__neg0.jpg,Biển cấm dừng và đỗ xe có biển phụ ZONE (viền đỏ tròn)
+N03,nen,,,,,val/10_background/roboflow_vn__IMG_4025-MOV_out0009_png.rf.9b120e4aa41df7e792bffcec368b2fe4__neg0.jpg,Biển cấm ô tô (viền đỏ tròn)
+N04,nen,,,,,test/10_background/roboflow_vn__IMG_4162-MOV_out0082_png.rf.0019073b5a2880eec13bc9d6d62d3943__neg0.jpg,Biển hạn chế chiều cao 4.3 m (viền đỏ tròn)
+N05,nen,,,,,test/10_background/roboflow_vn__IMG_4162-MOV_out0044_png.rf.35b4e19a3eb698cfea3ec0ce50d4e1d7__neg0.jpg,Biển tam giác vàng hạn chế chiều cao (di_cham hay bị báo nhầm từ nền)
+N06,nen,,,,,test/10_background/roboflow_vn__IMG_4190-MOV_out0016_png.rf.140609e010f105cb5921fd47af64cd5a__neg0.jpg,Biển tam giác vàng người đi bộ cắt ngang
+N07,nen,,,,,val/10_background/roboflow_vn__IMG_4032-MOV_out0040_png.rf.8ac394ce3e38cab14eb7cc19a31a3fe6__neg0.jpg,Biển tam giác vàng đường bị thu hẹp
+N08,nen,,,,,val/10_background/roboflow_vn__IMG_4014-MOV_out0005_png.rf.c77c7fc7e2bd78659deca1cbaa1bfe49__neg0.jpg,Biển xanh đường một chiều
+N09,nen,,,,,test/10_background/roboflow_vn__image_99_jpg.rf.dddc3b0005e8f837e5ae6bc66445536a__bg0.jpg,Cảnh: người đi xe máy bên đường
+N10,nen,,,,,val/10_background/roboflow_vn__IMG_4145-MOV_out0007_png.rf.2071cbdc0ddc01d7b818479da956c382__bg2.jpg,Cảnh: xe tải
+N11,nen,,,,,val/10_background/vn_dashcam__3181__bg0.jpg,Cảnh: đèn hậu đỏ xe máy
+N12,nen,,,,,test/10_background/vn_dashcam__3208__bg0.jpg,Cảnh: mặt đường và dải phân cách

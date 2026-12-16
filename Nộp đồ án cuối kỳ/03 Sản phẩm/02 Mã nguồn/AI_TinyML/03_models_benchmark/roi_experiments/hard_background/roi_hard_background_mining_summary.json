@@ -1,0 +1,29 @@
+{
+  "source": "01_dataset/processed/roi_context_aug_v2",
+  "source_frames": "01_dataset/processed/images/train only",
+  "train_frames_scanned": 2307,
+  "candidates_above_threshold": 499,
+  "added_hard_negatives": 382,
+  "selected_by_predicted_class": {
+    "0": 151,
+    "2": 45,
+    "3": 1,
+    "6": 9,
+    "7": 10,
+    "8": 4,
+    "9": 1,
+    "10": 5,
+    "11": 153,
+    "4": 3
+  },
+  "unique_source_frames": 382,
+  "margin_pixels_vga": 8,
+  "held_out_unchanged": true,
+  "mining_model": "runs\\roi_classifier_context_balanced\\best.keras",
+  "note": "No annotated target bbox overlap, one crop per source frame. Annotation-derived background labels; review for missing annotations. No detector recall claim or new camera observations.",
+  "visual_exclusions": 18,
+  "visual_review": "400 thumbnails inspected; conservative exclusions; not independently double-annotated",
+  "selected_before_review": 400,
+  "excluded_by_review": 18,
+  "mining_model_sha256": "c5f247757da26ff512f6c6759c36340384aa04d019de6d45542bd5fb071b6704"
+}

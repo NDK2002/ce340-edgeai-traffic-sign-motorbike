@@ -1,0 +1,1123 @@
+file,true,pred,conf,pred2,conf2,source_class,split,augmented,group
+10_background/0314-jpg_00.jpg,background,cam_re_phai,0.804688,cam_xe_mo_to,0.128906,No U-turn,train,1,0314-jpg
+10_background/0315-jpg_00.jpg,background,cam_re_phai,0.785156,background,0.078125,No U-turn,train,1,0315-jpg
+08_toc_do_60/10_00.jpg,toc_do_60,toc_do_40,0.992188,background,0.003906,Speed limit 60kmh,train,1,10
+08_toc_do_60/11_00.jpg,toc_do_60,toc_do_40,0.992188,cam_quay_dau,0.003906,Speed limit 60kmh,train,1,11
+08_toc_do_60/12_00.jpg,toc_do_60,toc_do_60,0.492188,toc_do_40,0.265625,Speed limit 60kmh,train,1,12
+08_toc_do_60/12_01.jpg,toc_do_60,toc_do_40,0.816406,toc_do_60,0.109375,Speed limit 60kmh,train,1,12
+08_toc_do_60/13_00.jpg,toc_do_60,toc_do_50,0.570312,background,0.417969,Speed limit 60kmh,train,1,13
+08_toc_do_60/13_01.jpg,toc_do_60,toc_do_50,0.835938,toc_do_40,0.097656,Speed limit 60kmh,train,1,13
+08_toc_do_60/13_02.jpg,toc_do_60,toc_do_50,0.898438,background,0.046875,Speed limit 60kmh,train,1,13
+08_toc_do_60/14_00.jpg,toc_do_60,background,0.746094,toc_do_50,0.160156,Speed limit 60kmh,train,1,14
+08_toc_do_60/15_00.jpg,toc_do_60,toc_do_40,0.859375,cam_quay_dau,0.136719,Speed limit 60kmh,train,1,15
+08_toc_do_60/16_00.jpg,toc_do_60,toc_do_40,0.585938,toc_do_60,0.371094,Speed limit 60kmh,train,1,16
+08_toc_do_60/17_00.jpg,toc_do_60,toc_do_60,0.953125,toc_do_40,0.042969,Speed limit 60kmh,train,1,17
+08_toc_do_60/18_00.jpg,toc_do_60,toc_do_40,0.875000,background,0.101562,Speed limit 60kmh,train,1,18
+08_toc_do_60/2_00.jpg,toc_do_60,toc_do_40,0.859375,toc_do_60,0.136719,Speed limit 60kmh,train,1,2
+10_background/2-16666652204341074136892-16666653231171985206735_00.jpg,background,cam_re_phai,0.539062,cam_quay_dau,0.292969,No U-turn,valid,0,2-16666652204341074136892-16666653231171985206735
+08_toc_do_60/3_00.jpg,toc_do_60,toc_do_60,0.910156,background,0.050781,Speed limit 60kmh,train,1,3
+08_toc_do_60/4_00.jpg,toc_do_60,toc_do_60,0.878906,toc_do_50,0.066406,Speed limit 60kmh,train,1,4
+08_toc_do_60/4_01.jpg,toc_do_60,toc_do_60,0.839844,toc_do_50,0.132812,Speed limit 60kmh,train,1,4
+08_toc_do_60/4_02.jpg,toc_do_60,toc_do_50,0.808594,toc_do_60,0.128906,Speed limit 60kmh,train,1,4
+08_toc_do_60/5_00.jpg,toc_do_60,background,0.445312,toc_do_60,0.445312,Speed limit 60kmh,train,1,5
+08_toc_do_60/5_01.jpg,toc_do_60,toc_do_60,0.750000,cam_quay_dau,0.101562,Speed limit 60kmh,train,1,5
+08_toc_do_60/6_00.jpg,toc_do_60,toc_do_60,0.445312,cam_quay_dau,0.378906,Speed limit 60kmh,train,1,6
+08_toc_do_60/7_00.jpg,toc_do_60,toc_do_40,0.718750,background,0.210938,Speed limit 60kmh,train,1,7
+08_toc_do_60/8_00.jpg,toc_do_60,toc_do_40,0.625000,toc_do_50,0.250000,Speed limit 60kmh,train,1,8
+08_toc_do_60/9_00.jpg,toc_do_60,toc_do_40,0.996094,di_cham,0.000000,Speed limit 60kmh,train,1,9
+08_toc_do_60/9_01.jpg,toc_do_60,toc_do_40,0.875000,toc_do_60,0.101562,Speed limit 60kmh,train,1,9
+08_toc_do_60/IMG_1318_00.jpg,toc_do_60,toc_do_60,0.984375,toc_do_40,0.011719,Speed limit 60kmh,valid,0,IMG_1318
+10_background/IMG_1318_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,IMG_1318
+08_toc_do_60/IMG_1319_00.jpg,toc_do_60,toc_do_40,0.562500,toc_do_50,0.355469,Speed limit 60kmh,train,1,IMG_1319
+10_background/IMG_1319_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,IMG_1319
+10_background/IMG_1319_02.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,IMG_1319
+08_toc_do_60/IMG_1320_00.jpg,toc_do_60,toc_do_40,0.957031,toc_do_60,0.023438,Speed limit 60kmh,train,1,IMG_1320
+10_background/IMG_1320_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,IMG_1320
+10_background/IMG_1320_02.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,IMG_1320
+08_toc_do_60/IMG_1321_00.jpg,toc_do_60,toc_do_60,0.742188,toc_do_40,0.253906,Speed limit 60kmh,train,1,IMG_1321
+10_background/IMG_1321_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,IMG_1321
+10_background/IMG_1321_02.jpg,background,background,0.984375,vong_xuyen,0.015625,No stopping,train,1,IMG_1321
+08_toc_do_60/IMG_1326_00.jpg,toc_do_60,toc_do_40,0.851562,toc_do_60,0.085938,Speed limit 60kmh,train,1,IMG_1326
+10_background/IMG_1326_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,IMG_1326
+08_toc_do_60/IMG_1327_00.jpg,toc_do_60,toc_do_60,0.914062,toc_do_40,0.078125,Speed limit 60kmh,test,0,IMG_1327
+10_background/IMG_1327_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,IMG_1327
+08_toc_do_60/IMG_1328_00.jpg,toc_do_60,toc_do_60,0.710938,toc_do_40,0.285156,Speed limit 60kmh,valid,0,IMG_1328
+10_background/IMG_1328_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,IMG_1328
+08_toc_do_60/IMG_1329_00.jpg,toc_do_60,toc_do_40,0.968750,background,0.015625,Speed limit 60kmh,train,1,IMG_1329
+10_background/IMG_1329_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,IMG_1329
+08_toc_do_60/IMG_1330_00.jpg,toc_do_60,toc_do_40,0.957031,toc_do_60,0.042969,Speed limit 60kmh,train,1,IMG_1330
+10_background/IMG_1330_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,IMG_1330
+08_toc_do_60/IMG_1331_00.jpg,toc_do_60,toc_do_40,0.570312,toc_do_60,0.421875,Speed limit 60kmh,train,1,IMG_1331
+10_background/IMG_1331_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,IMG_1331
+08_toc_do_60/IMG_1332_00.jpg,toc_do_60,toc_do_40,0.890625,toc_do_60,0.089844,Speed limit 60kmh,train,1,IMG_1332
+10_background/IMG_1332_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,IMG_1332
+08_toc_do_60/IMG_1333_00.jpg,toc_do_60,toc_do_40,0.957031,toc_do_60,0.039062,Speed limit 60kmh,valid,0,IMG_1333
+10_background/IMG_1333_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,IMG_1333
+08_toc_do_60/IMG_1342_00.jpg,toc_do_60,toc_do_40,0.988281,toc_do_60,0.011719,Speed limit 60kmh,valid,0,IMG_1342
+10_background/IMG_1342_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,IMG_1342
+08_toc_do_60/IMG_1343_00.jpg,toc_do_60,toc_do_40,0.996094,toc_do_60,0.003906,Speed limit 60kmh,train,1,IMG_1343
+08_toc_do_60/IMG_1352_00.jpg,toc_do_60,toc_do_60,0.425781,toc_do_40,0.425781,Speed limit 60kmh,train,1,IMG_1352
+00_cam_di_nguoc_chieu/IMG_1352_01.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.757812,background,0.222656,No going opposite,train,1,IMG_1352
+08_toc_do_60/IMG_1354_00.jpg,toc_do_60,toc_do_60,0.648438,toc_do_40,0.351562,Speed limit 60kmh,test,0,IMG_1354
+00_cam_di_nguoc_chieu/IMG_1354_01.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,IMG_1354
+10_background/IMG_1354_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,IMG_1354
+10_background/IMG_1354_03.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,IMG_1354
+08_toc_do_60/IMG_1355_00.jpg,toc_do_60,toc_do_40,0.843750,toc_do_60,0.132812,Speed limit 60kmh,train,1,IMG_1355
+10_background/IMG_1355_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,IMG_1355
+10_background/IMG_1355_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,IMG_1355
+00_cam_di_nguoc_chieu/IMG_1355_03.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,IMG_1355
+08_toc_do_60/IMG_1356_00.jpg,toc_do_60,toc_do_60,0.816406,toc_do_40,0.175781,Speed limit 60kmh,test,0,IMG_1356
+10_background/IMG_1356_01.jpg,background,background,0.992188,cam_quay_dau,0.003906,No stopping,test,0,IMG_1356
+08_toc_do_60/IMG_1357_00.jpg,toc_do_60,toc_do_40,0.996094,background,0.003906,Speed limit 60kmh,train,1,IMG_1357
+10_background/IMG_1357_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,IMG_1357
+08_toc_do_60/IMG_1370_00.jpg,toc_do_60,toc_do_40,0.843750,toc_do_60,0.156250,Speed limit 60kmh,train,1,IMG_1370
+10_background/IMG_1370_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,IMG_1370
+10_background/IMG_1370_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,IMG_1370
+00_cam_di_nguoc_chieu/IMG_1370_03.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,IMG_1370
+08_toc_do_60/IMG_1371_00.jpg,toc_do_60,toc_do_60,0.679688,toc_do_40,0.316406,Speed limit 60kmh,train,1,IMG_1371
+08_toc_do_60/IMG_1372_00.jpg,toc_do_60,toc_do_40,0.992188,toc_do_60,0.007812,Speed limit 60kmh,train,1,IMG_1372
+10_background/IMG_1372_01.jpg,background,background,0.996094,vong_xuyen,0.003906,No stopping,train,1,IMG_1372
+08_toc_do_60/IMG_1373_00.jpg,toc_do_60,toc_do_40,0.960938,cam_quay_dau,0.019531,Speed limit 60kmh,train,1,IMG_1373
+10_background/IMG_1373_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,IMG_1373
+10_background/bien-bao-giao-thong_wprc_00.jpg,background,background,0.929688,cam_re_phai,0.070312,No U-turn,train,1,bien-bao-giao-thong_wprc
+10_background/v1-103_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v1
+10_background/v1-104_00.jpg,background,background,0.929688,di_cham,0.070312,No stopping,train,1,v1
+10_background/v1-105_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v1
+10_background/v100-003_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v100
+10_background/v100-004_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v100
+10_background/v100-005_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v100
+10_background/v101-043_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v101
+10_background/v101-044_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v101
+10_background/v101-051_00.jpg,background,background,0.992188,cam_xe_mo_to,0.007812,No waiting,train,1,v101
+10_background/v101-052_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v101
+10_background/v101-053_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v101
+10_background/v101-054_00.jpg,background,background,0.882812,cam_di_nguoc_chieu,0.074219,No waiting,valid,0,v101
+10_background/v101-063_00.jpg,background,background,0.992188,vong_xuyen,0.003906,No waiting,valid,0,v101
+10_background/v101-064_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v101
+10_background/v101-065_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v101
+10_background/v101-091_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v101
+10_background/v101-092_00.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No waiting,train,1,v101
+10_background/v101-093_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v101
+10_background/v101-126_00.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No stopping,train,1,v101
+10_background/v101-127_00.jpg,background,background,0.925781,cam_re_phai,0.058594,No stopping,valid,0,v101
+10_background/v102-021_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v102
+10_background/v102-022_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v102
+10_background/v102-023_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v102
+10_background/v102-026_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v102
+10_background/v102-151_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v102
+10_background/v102-152_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v102
+10_background/v102-153_00.jpg,background,background,0.960938,vong_xuyen,0.031250,No waiting,train,1,v102
+10_background/v102-170_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v102
+10_background/v102-172_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v102
+10_background/v102-173_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v102
+10_background/v103-054_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v103
+10_background/v103-056_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v103
+10_background/v103-057_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v103
+10_background/v103-058_00.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No waiting,train,1,v103
+10_background/v103-062_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v103
+10_background/v104-076_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v104
+10_background/v104-077_00.jpg,background,background,0.878906,cam_xe_mo_to,0.121094,No stopping,train,1,v104
+00_cam_di_nguoc_chieu/v104-077_01.jpg,cam_di_nguoc_chieu,background,0.988281,cam_di_nguoc_chieu,0.011719,No going opposite,train,1,v104
+10_background/v104-127_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v104
+10_background/v106-106_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v106
+10_background/v106-107_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v106
+10_background/v107-012_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v107
+10_background/v107-013_00.jpg,background,background,0.992188,toc_do_40,0.003906,No waiting,train,1,v107
+10_background/v107-021_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v107
+10_background/v107-022_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v107
+10_background/v107-023_00.jpg,background,background,0.882812,cam_xe_mo_to,0.101562,No waiting,train,1,v107
+10_background/v107-085_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v107
+10_background/v107-085_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v107
+00_cam_di_nguoc_chieu/v107-085_02.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,background,0.003906,No going opposite,train,1,v107
+00_cam_di_nguoc_chieu/v107-086_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v107
+10_background/v107-086_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v107
+10_background/v107-086_02.jpg,background,background,0.941406,vong_xuyen,0.058594,No waiting,train,1,v107
+10_background/v107-087_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v107
+10_background/v107-087_01.jpg,background,background,0.746094,cam_xe_mo_to,0.253906,No stopping,train,1,v107
+00_cam_di_nguoc_chieu/v107-087_02.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v107
+00_cam_di_nguoc_chieu/v107-088_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.992188,background,0.007812,No going opposite,train,1,v107
+00_cam_di_nguoc_chieu/v107-110_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v107
+00_cam_di_nguoc_chieu/v107-111_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,background,0.003906,No going opposite,train,1,v107
+00_cam_di_nguoc_chieu/v107-119_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v107
+00_cam_di_nguoc_chieu/v107-120_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v107
+00_cam_di_nguoc_chieu/v107-157_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v107
+10_background/v107-157_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v107
+10_background/v107-157_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v107
+10_background/v107-158_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v107
+10_background/v107-158_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v107
+00_cam_di_nguoc_chieu/v107-158_02.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v107
+00_cam_di_nguoc_chieu/v107-159_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v107
+10_background/v107-159_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v107
+10_background/v107-159_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v107
+10_background/v107-160_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v107
+10_background/v107-160_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v107
+00_cam_di_nguoc_chieu/v107-160_02.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v107
+00_cam_di_nguoc_chieu/v107-161_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v107
+10_background/v107-161_01.jpg,background,background,0.957031,di_cham,0.039062,No stopping,train,1,v107
+10_background/v107-161_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v107
+10_background/v108-095_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v108
+10_background/v108-095_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v108
+00_cam_di_nguoc_chieu/v108-095_02.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v108
+00_cam_di_nguoc_chieu/v108-096_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v108
+10_background/v108-096_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v108
+10_background/v108-096_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v108
+10_background/v109-017_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v109
+10_background/v109-017_01.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No stopping,train,1,v109
+10_background/v109-018_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v109
+10_background/v109-018_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v109
+10_background/v109-019_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v109
+10_background/v109-019_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v109
+10_background/v109-020_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v109
+10_background/v109-020_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v109
+10_background/v109-021_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v109
+10_background/v110-048_00.jpg,background,background,0.984375,vong_xuyen,0.015625,No waiting,train,1,v110
+10_background/v110-049_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v110
+10_background/v110-052_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v110
+10_background/v110-055_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v110
+10_background/v110-057_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v110
+10_background/v110-059_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v110
+10_background/v110-092_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v110
+10_background/v110-094_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v110
+10_background/v110-096_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v110
+10_background/v110-097_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v110
+10_background/v111-032_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v111
+00_cam_di_nguoc_chieu/v111-032_01.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.917969,background,0.078125,No going opposite,test,0,v111
+10_background/v111-033_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v111
+10_background/v111-047_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v111
+10_background/v111-089_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v111
+00_cam_di_nguoc_chieu/v111-089_01.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v111
+00_cam_di_nguoc_chieu/v111-090_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v111
+10_background/v111-090_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v111
+10_background/v111-091_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v111
+00_cam_di_nguoc_chieu/v111-091_01.jpg,cam_di_nguoc_chieu,background,0.902344,cam_di_nguoc_chieu,0.089844,No going opposite,train,1,v111
+00_cam_di_nguoc_chieu/v111-092_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.988281,background,0.011719,No going opposite,train,1,v111
+10_background/v111-092_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v111
+10_background/v111-118_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v111
+00_cam_di_nguoc_chieu/v111-118_01.jpg,cam_di_nguoc_chieu,background,0.773438,cam_di_nguoc_chieu,0.226562,No going opposite,train,1,v111
+10_background/v111-119_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v111
+10_background/v111-120_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v111
+10_background/v116-080_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v116
+10_background/v116-090_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v116
+10_background/v116-091_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v116
+00_cam_di_nguoc_chieu/v116-175_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.984375,background,0.015625,No going opposite,train,1,v116
+00_cam_di_nguoc_chieu/v116-176_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v116
+00_cam_di_nguoc_chieu/v118-005_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v118
+00_cam_di_nguoc_chieu/v118-006_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v118
+10_background/v118-006_01.jpg,background,background,0.996094,cam_di_nguoc_chieu,0.003906,No waiting,test,0,v118
+10_background/v118-008_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v118
+10_background/v118-009_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v118
+10_background/v118-010_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v118
+00_cam_di_nguoc_chieu/v118-037_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v118
+10_background/v118-040_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v118
+10_background/v118-041_00.jpg,background,background,0.996094,di_cham,0.003906,No waiting,train,1,v118
+08_toc_do_60/v118-095_00.jpg,toc_do_60,toc_do_40,0.589844,toc_do_50,0.371094,Speed limit 60kmh,train,1,v118
+10_background/v118-168_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v118
+00_cam_di_nguoc_chieu/v118-168_01.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v118
+00_cam_di_nguoc_chieu/v118-169_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.683594,background,0.316406,No going opposite,train,1,v118
+10_background/v118-169_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v118
+10_background/v119-115_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v119
+00_cam_di_nguoc_chieu/v120-035_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v120
+08_toc_do_60/v120-090_00.jpg,toc_do_60,background,0.941406,toc_do_50,0.058594,Speed limit 60kmh,valid,0,v120
+10_background/v120-090_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v120
+00_cam_di_nguoc_chieu/v120-090_02.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v120
+10_background/v120-091_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v120
+00_cam_di_nguoc_chieu/v120-175_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.773438,background,0.226562,No going opposite,train,1,v120
+08_toc_do_60/v120-175_01.jpg,toc_do_60,toc_do_40,0.996094,toc_do_50,0.003906,Speed limit 60kmh,train,1,v120
+08_toc_do_60/v120-176_00.jpg,toc_do_60,toc_do_40,0.992188,background,0.007812,Speed limit 60kmh,train,1,v120
+00_cam_di_nguoc_chieu/v120-176_01.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v120
+08_toc_do_60/v120-177_00.jpg,toc_do_60,toc_do_50,0.785156,background,0.167969,Speed limit 60kmh,train,1,v120
+08_toc_do_60/v120-178_00.jpg,toc_do_60,toc_do_50,0.566406,background,0.308594,Speed limit 60kmh,train,1,v120
+10_background/v120-178_01.jpg,background,background,0.988281,di_cham,0.011719,No stopping,train,1,v120
+08_toc_do_60/v121-056_00.jpg,toc_do_60,toc_do_50,0.417969,background,0.265625,Speed limit 60kmh,train,1,v121
+10_background/v121-056_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v121
+08_toc_do_60/v121-164_00.jpg,toc_do_60,toc_do_40,0.996094,toc_do_60,0.003906,Speed limit 60kmh,train,1,v121
+10_background/v121-164_01.jpg,background,background,0.964844,cam_xe_mo_to,0.031250,No stopping,train,1,v121
+10_background/v121-165_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v121
+08_toc_do_60/v121-165_01.jpg,toc_do_60,toc_do_40,0.972656,toc_do_50,0.019531,Speed limit 60kmh,train,1,v121
+08_toc_do_60/v121-167_00.jpg,toc_do_60,toc_do_40,0.976562,toc_do_60,0.023438,Speed limit 60kmh,train,1,v121
+10_background/v121-167_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v121
+08_toc_do_60/v121-168_00.jpg,toc_do_60,toc_do_40,0.531250,toc_do_60,0.289062,Speed limit 60kmh,train,1,v121
+10_background/v121-168_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v121
+08_toc_do_60/v121-170_00.jpg,toc_do_60,toc_do_40,0.894531,toc_do_60,0.105469,Speed limit 60kmh,test,0,v121
+10_background/v121-170_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v121
+08_toc_do_60/v121-171_00.jpg,toc_do_60,toc_do_40,0.996094,background,0.003906,Speed limit 60kmh,train,1,v121
+10_background/v121-171_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v121
+08_toc_do_60/v121-173_00.jpg,toc_do_60,toc_do_40,0.984375,toc_do_50,0.007812,Speed limit 60kmh,train,1,v121
+10_background/v121-173_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v121
+08_toc_do_60/v121-174_00.jpg,toc_do_60,toc_do_40,0.945312,toc_do_50,0.050781,Speed limit 60kmh,train,1,v121
+08_toc_do_60/v121-176_00.jpg,toc_do_60,toc_do_40,0.468750,background,0.343750,Speed limit 60kmh,train,1,v121
+08_toc_do_60/v121-177_00.jpg,toc_do_60,toc_do_40,0.996094,di_cham,0.000000,Speed limit 60kmh,train,1,v121
+08_toc_do_60/v122-098_00.jpg,toc_do_60,toc_do_40,0.953125,toc_do_60,0.042969,Speed limit 60kmh,train,1,v122
+00_cam_di_nguoc_chieu/v122-098_01.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v122
+00_cam_di_nguoc_chieu/v122-099_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v122
+08_toc_do_60/v122-099_01.jpg,toc_do_60,toc_do_40,0.937500,cam_xe_mo_to,0.039062,Speed limit 60kmh,train,1,v122
+10_background/v122-099_02.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v122
+00_cam_di_nguoc_chieu/v122-100_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,background,0.003906,No going opposite,train,1,v122
+10_background/v122-100_01.jpg,background,background,0.925781,cam_xe_mo_to,0.066406,No stopping,train,1,v122
+08_toc_do_60/v123-030_00.jpg,toc_do_60,toc_do_40,0.601562,toc_do_60,0.378906,Speed limit 60kmh,train,1,v123
+00_cam_di_nguoc_chieu/v123-030_01.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v123
+08_toc_do_60/v123-031_00.jpg,toc_do_60,toc_do_40,0.953125,toc_do_60,0.042969,Speed limit 60kmh,valid,0,v123
+00_cam_di_nguoc_chieu/v123-031_01.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v123
+00_cam_di_nguoc_chieu/v123-032_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v123
+08_toc_do_60/v123-032_01.jpg,toc_do_60,toc_do_40,0.796875,toc_do_60,0.199219,Speed limit 60kmh,train,1,v123
+08_toc_do_60/v123-033_00.jpg,toc_do_60,toc_do_40,0.863281,background,0.136719,Speed limit 60kmh,train,1,v123
+00_cam_di_nguoc_chieu/v123-033_01.jpg,cam_di_nguoc_chieu,background,0.996094,cam_di_nguoc_chieu,0.003906,No going opposite,train,1,v123
+00_cam_di_nguoc_chieu/v123-034_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v123
+10_background/v123-034_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v123
+05_vong_xuyen/v160-070_00.jpg,vong_xuyen,toc_do_40,0.968750,toc_do_60,0.027344,Roundabout ahead,train,1,v160
+05_vong_xuyen/v160-071_00.jpg,vong_xuyen,toc_do_40,0.996094,di_cham,0.000000,Roundabout ahead,valid,0,v160
+05_vong_xuyen/v160-072_00.jpg,vong_xuyen,toc_do_40,0.746094,vong_xuyen,0.253906,Roundabout ahead,train,1,v160
+05_vong_xuyen/v160-073_00.jpg,vong_xuyen,background,0.519531,toc_do_40,0.328125,Roundabout ahead,train,1,v160
+05_vong_xuyen/v160-074_00.jpg,vong_xuyen,cam_xe_mo_to,0.550781,background,0.296875,Roundabout ahead,train,1,v160
+05_vong_xuyen/v160-075_00.jpg,vong_xuyen,vong_xuyen,0.539062,background,0.460938,Roundabout ahead,train,1,v160
+00_cam_di_nguoc_chieu/v20-025_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,cam_xe_mo_to,0.003906,No going opposite,train,1,v20
+00_cam_di_nguoc_chieu/v20-026_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v20
+10_background/v217-015_00.jpg,background,background,0.742188,cam_quay_dau,0.136719,No U-turn,train,1,v217
+10_background/v217-016_00.jpg,background,background,0.863281,toc_do_50,0.074219,No U-turn,valid,0,v217
+10_background/v217-017_00.jpg,background,cam_quay_dau,0.964844,background,0.031250,No U-turn,train,1,v217
+10_background/v217-018_00.jpg,background,background,0.804688,toc_do_50,0.171875,No U-turn,test,0,v217
+10_background/v217-019_00.jpg,background,toc_do_50,0.660156,background,0.195312,No U-turn,test,0,v217
+10_background/v217-020_00.jpg,background,background,0.550781,cam_quay_dau,0.218750,No U-turn,train,1,v217
+10_background/v217-021_00.jpg,background,cam_quay_dau,0.945312,background,0.027344,No U-turn,train,1,v217
+10_background/v217-022_00.jpg,background,cam_re_trai,0.718750,cam_quay_dau,0.246094,No U-turn,train,1,v217
+10_background/v217-023_00.jpg,background,cam_re_trai,0.644531,cam_re_phai,0.140625,No U-turn,train,1,v217
+10_background/v217-064_00.jpg,background,cam_quay_dau,0.937500,background,0.058594,No U-turn,valid,0,v217
+10_background/v217-065_00.jpg,background,cam_quay_dau,0.843750,background,0.132812,No U-turn,test,0,v217
+10_background/v217-066_00.jpg,background,cam_quay_dau,0.667969,background,0.308594,No U-turn,train,1,v217
+10_background/v217-067_00.jpg,background,cam_xe_mo_to,0.535156,cam_quay_dau,0.250000,No U-turn,train,1,v217
+10_background/v217-068_00.jpg,background,cam_re_phai,0.281250,toc_do_50,0.238281,No U-turn,test,0,v217
+10_background/v217-086_00.jpg,background,toc_do_50,0.835938,background,0.132812,No U-turn,train,1,v217
+10_background/v217-087_00.jpg,background,cam_quay_dau,0.675781,background,0.312500,No U-turn,valid,0,v217
+10_background/v217-088_00.jpg,background,toc_do_50,0.476562,background,0.351562,No U-turn,valid,0,v217
+10_background/v217-089_00.jpg,background,cam_quay_dau,0.812500,cam_re_trai,0.128906,No U-turn,valid,0,v217
+10_background/v217-135_00.jpg,background,background,0.851562,cam_quay_dau,0.101562,No U-turn,valid,0,v217
+10_background/v217-136_00.jpg,background,background,0.859375,cam_quay_dau,0.101562,No U-turn,test,0,v217
+10_background/v217-137_00.jpg,background,background,0.859375,cam_quay_dau,0.136719,No U-turn,valid,0,v217
+10_background/v217-138_00.jpg,background,cam_quay_dau,0.988281,background,0.011719,No U-turn,train,1,v217
+10_background/v217-139_00.jpg,background,cam_quay_dau,0.894531,background,0.105469,No U-turn,train,1,v217
+10_background/v217-140_00.jpg,background,cam_quay_dau,0.964844,background,0.031250,No U-turn,valid,0,v217
+10_background/v217-141_00.jpg,background,cam_quay_dau,0.976562,background,0.019531,No U-turn,valid,0,v217
+10_background/v217-142_00.jpg,background,cam_quay_dau,0.976562,background,0.015625,No U-turn,test,0,v217
+10_background/v217-143_00.jpg,background,cam_quay_dau,0.765625,background,0.191406,No U-turn,train,1,v217
+10_background/v217-144_00.jpg,background,cam_quay_dau,0.839844,cam_xe_mo_to,0.062500,No U-turn,train,1,v217
+10_background/v217-145_00.jpg,background,cam_quay_dau,0.875000,toc_do_40,0.066406,No U-turn,test,0,v217
+10_background/v217-146_00.jpg,background,toc_do_50,0.281250,toc_do_40,0.207031,No U-turn,valid,0,v217
+05_vong_xuyen/v24-138_00.jpg,vong_xuyen,background,0.929688,vong_xuyen,0.058594,Roundabout ahead,valid,0,v24
+05_vong_xuyen/v24-139_00.jpg,vong_xuyen,vong_xuyen,0.925781,toc_do_40,0.031250,Roundabout ahead,valid,0,v24
+05_vong_xuyen/v25-068_00.jpg,vong_xuyen,vong_xuyen,0.574219,background,0.421875,Roundabout ahead,valid,0,v25
+05_vong_xuyen/v25-069_00.jpg,vong_xuyen,cam_re_phai,0.433594,toc_do_40,0.320312,Roundabout ahead,valid,0,v25
+05_vong_xuyen/v26-067_00.jpg,vong_xuyen,background,0.742188,vong_xuyen,0.117188,Roundabout ahead,test,0,v26
+05_vong_xuyen/v26-068_00.jpg,vong_xuyen,background,0.535156,vong_xuyen,0.460938,Roundabout ahead,valid,0,v26
+05_vong_xuyen/v26-069_00.jpg,vong_xuyen,vong_xuyen,0.894531,background,0.105469,Roundabout ahead,valid,0,v26
+00_cam_di_nguoc_chieu/v26-092_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v26
+10_background/v26-092_01.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No stopping,train,1,v26
+10_background/v26-092_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v26
+00_cam_di_nguoc_chieu/v26-093_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v26
+10_background/v26-093_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v26
+10_background/v26-093_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v26
+00_cam_di_nguoc_chieu/v26-094_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v26
+10_background/v26-094_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v26
+10_background/v26-094_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v26
+00_cam_di_nguoc_chieu/v26-095_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v26
+10_background/v26-095_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v26
+10_background/v26-095_02.jpg,background,background,0.992188,cam_xe_mo_to,0.007812,No waiting,train,1,v26
+05_vong_xuyen/v29-062_00.jpg,vong_xuyen,toc_do_40,0.492188,vong_xuyen,0.492188,Roundabout ahead,test,0,v29
+05_vong_xuyen/v3-054_00.jpg,vong_xuyen,vong_xuyen,0.980469,background,0.015625,Roundabout ahead,valid,0,v3
+05_vong_xuyen/v3-055_00.jpg,vong_xuyen,vong_xuyen,0.546875,background,0.402344,Roundabout ahead,valid,0,v3
+05_vong_xuyen/v3-056_00.jpg,vong_xuyen,background,0.980469,vong_xuyen,0.011719,Roundabout ahead,train,1,v3
+05_vong_xuyen/v3-057_00.jpg,vong_xuyen,background,0.796875,vong_xuyen,0.199219,Roundabout ahead,valid,0,v3
+00_cam_di_nguoc_chieu/v3-075_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v3
+00_cam_di_nguoc_chieu/v3-076_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v3
+00_cam_di_nguoc_chieu/v3-077_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v3
+08_toc_do_60/v34-105_00.jpg,toc_do_60,toc_do_40,0.503906,toc_do_60,0.234375,Speed limit 60kmh,train,1,v34
+10_background/v41-109_00.jpg,background,background,0.929688,vong_xuyen,0.050781,No waiting,valid,0,v41
+08_toc_do_60/v42-127_00.jpg,toc_do_60,toc_do_40,0.941406,toc_do_50,0.031250,Speed limit 60kmh,train,1,v42
+10_background/v42-127_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v42
+10_background/v42-127_02.jpg,background,background,0.976562,cam_xe_mo_to,0.023438,No waiting,train,1,v42
+10_background/v42-128_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v42
+08_toc_do_60/v42-128_01.jpg,toc_do_60,toc_do_40,0.648438,toc_do_60,0.351562,Speed limit 60kmh,valid,0,v42
+10_background/v42-128_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v42
+08_toc_do_60/v42-129_00.jpg,toc_do_60,toc_do_40,0.867188,toc_do_60,0.117188,Speed limit 60kmh,train,1,v42
+10_background/v42-129_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v42
+10_background/v42-130_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v42
+10_background/v42-131_00.jpg,background,background,0.992188,cam_di_nguoc_chieu,0.003906,No waiting,train,1,v42
+08_toc_do_60/v42-164_00.jpg,toc_do_60,toc_do_60,0.695312,toc_do_40,0.203125,Speed limit 60kmh,valid,0,v42
+10_background/v42-164_01.jpg,background,background,0.992188,di_cham,0.007812,No waiting,valid,0,v42
+10_background/v43-013_00.jpg,background,background,0.972656,di_cham,0.011719,No waiting,train,1,v43
+10_background/v43-014_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v43
+00_cam_di_nguoc_chieu/v43-130_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v43
+00_cam_di_nguoc_chieu/v43-131_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v43
+00_cam_di_nguoc_chieu/v43-132_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v43
+00_cam_di_nguoc_chieu/v43-133_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v43
+00_cam_di_nguoc_chieu/v43-134_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v43
+00_cam_di_nguoc_chieu/v43-135_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v43
+00_cam_di_nguoc_chieu/v43-136_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v43
+10_background/v43-144_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v43
+10_background/v44-002_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v44
+00_cam_di_nguoc_chieu/v44-002_01.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v44
+00_cam_di_nguoc_chieu/v44-003_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v44
+00_cam_di_nguoc_chieu/v44-020_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v44
+00_cam_di_nguoc_chieu/v44-021_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v44
+00_cam_di_nguoc_chieu/v44-022_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v44
+00_cam_di_nguoc_chieu/v44-023_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.980469,background,0.019531,No going opposite,train,1,v44
+00_cam_di_nguoc_chieu/v44-024_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v44
+00_cam_di_nguoc_chieu/v44-025_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v44
+00_cam_di_nguoc_chieu/v44-026_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v44
+00_cam_di_nguoc_chieu/v44-027_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v44
+00_cam_di_nguoc_chieu/v44-028_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.992188,background,0.007812,No going opposite,train,1,v44
+00_cam_di_nguoc_chieu/v44-140_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v44
+10_background/v44-140_01.jpg,background,background,0.996094,di_cham,0.003906,No waiting,train,1,v44
+00_cam_di_nguoc_chieu/v44-141_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v44
+10_background/v44-141_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v44
+00_cam_di_nguoc_chieu/v44-142_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v44
+10_background/v44-142_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v44
+00_cam_di_nguoc_chieu/v44-143_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v44
+10_background/v44-143_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v44
+00_cam_di_nguoc_chieu/v44-144_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v44
+00_cam_di_nguoc_chieu/v44-154_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v44
+10_background/v44-154_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v44
+00_cam_di_nguoc_chieu/v44-155_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v44
+10_background/v44-155_01.jpg,background,background,0.992188,di_cham,0.007812,No waiting,valid,0,v44
+00_cam_di_nguoc_chieu/v44-170_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v44
+00_cam_di_nguoc_chieu/v45-006_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v45
+00_cam_di_nguoc_chieu/v45-029_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.980469,background,0.019531,No going opposite,train,1,v45
+10_background/v45-029_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v45
+00_cam_di_nguoc_chieu/v45-030_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v45
+00_cam_di_nguoc_chieu/v45-038_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v45
+00_cam_di_nguoc_chieu/v45-122_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v45
+10_background/v46-083_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v46
+10_background/v46-084_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v46
+10_background/v46-085_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v46
+10_background/v46-086_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v46
+10_background/v46-087_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v46
+10_background/v46-088_00.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No waiting,train,1,v46
+10_background/v46-089_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v46
+10_background/v46-105_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v46
+10_background/v46-118_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v46
+10_background/v46-156_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v46
+00_cam_di_nguoc_chieu/v46-156_01.jpg,cam_di_nguoc_chieu,background,0.988281,cam_di_nguoc_chieu,0.007812,No going opposite,train,1,v46
+10_background/v46-180_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v46
+10_background/v46-181_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v46
+10_background/v47-002_00.jpg,background,background,0.949219,di_cham,0.050781,No waiting,test,0,v47
+00_cam_di_nguoc_chieu/v47-019_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v47
+00_cam_di_nguoc_chieu/v47-049_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v47
+10_background/v48-006_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v48
+10_background/v48-029_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v48
+00_cam_di_nguoc_chieu/v48-065_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v48
+00_cam_di_nguoc_chieu/v48-066_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v48
+00_cam_di_nguoc_chieu/v48-067_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.570312,background,0.421875,No going opposite,train,1,v48
+10_background/v48-111_00.jpg,background,background,0.992188,cam_di_nguoc_chieu,0.003906,No waiting,valid,0,v48
+10_background/v48-120_00.jpg,background,cam_quay_dau,0.835938,cam_re_phai,0.054688,No U-turn,valid,0,v48
+10_background/v48-151_00.jpg,background,background,0.359375,cam_quay_dau,0.308594,No U-turn,train,1,v48
+10_background/v48-167_00.jpg,background,cam_quay_dau,0.355469,toc_do_40,0.261719,No U-turn,valid,0,v48
+10_background/v49-014_00.jpg,background,toc_do_50,0.914062,background,0.078125,No U-turn,train,1,v49
+00_cam_di_nguoc_chieu/v49-044_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v49
+00_cam_di_nguoc_chieu/v49-044_01.jpg,cam_di_nguoc_chieu,background,0.996094,di_cham,0.000000,No going opposite,train,1,v49
+00_cam_di_nguoc_chieu/v49-048_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v49
+10_background/v49-122_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v49
+10_background/v49-122_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v49
+10_background/v49-129_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v49
+10_background/v49-160_00.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No stopping,train,1,v49
+10_background/v49-160_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v49
+00_cam_di_nguoc_chieu/v49-174_00.jpg,cam_di_nguoc_chieu,background,0.843750,cam_di_nguoc_chieu,0.156250,No going opposite,train,1,v49
+00_cam_di_nguoc_chieu/v49-175_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v49
+10_background/v49-175_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v49
+10_background/v49-175_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v49
+00_cam_di_nguoc_chieu/v49-176_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v49
+10_background/v49-176_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v49
+10_background/v49-176_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v49
+00_cam_di_nguoc_chieu/v5-049_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v5
+10_background/v5-049_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v5
+10_background/v5-049_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v5
+00_cam_di_nguoc_chieu/v5-050_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v5
+10_background/v5-050_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v5
+10_background/v5-050_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v5
+00_cam_di_nguoc_chieu/v5-077_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v5
+10_background/v5-077_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v5
+10_background/v5-077_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v5
+00_cam_di_nguoc_chieu/v5-078_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v5
+10_background/v5-078_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v5
+10_background/v5-078_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v5
+00_cam_di_nguoc_chieu/v5-079_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v5
+10_background/v5-079_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v5
+10_background/v5-079_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v5
+00_cam_di_nguoc_chieu/v5-080_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v5
+10_background/v5-080_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v5
+10_background/v5-080_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v5
+00_cam_di_nguoc_chieu/v5-107_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v5
+10_background/v5-107_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v5
+10_background/v5-107_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v5
+00_cam_di_nguoc_chieu/v5-108_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v5
+10_background/v5-108_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v5
+10_background/v5-108_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v5
+00_cam_di_nguoc_chieu/v5-118_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v5
+00_cam_di_nguoc_chieu/v5-119_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v5
+00_cam_di_nguoc_chieu/v5-120_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v5
+00_cam_di_nguoc_chieu/v5-141_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v5
+00_cam_di_nguoc_chieu/v5-142_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v5
+00_cam_di_nguoc_chieu/v5-143_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v5
+00_cam_di_nguoc_chieu/v5-144_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v5
+00_cam_di_nguoc_chieu/v5-145_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v5
+00_cam_di_nguoc_chieu/v5-146_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v5
+00_cam_di_nguoc_chieu/v5-147_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v5
+00_cam_di_nguoc_chieu/v5-148_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v5
+00_cam_di_nguoc_chieu/v5-149_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v5
+00_cam_di_nguoc_chieu/v5-152_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v5
+00_cam_di_nguoc_chieu/v5-156_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v5
+00_cam_di_nguoc_chieu/v5-157_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v5
+00_cam_di_nguoc_chieu/v5-158_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v5
+05_vong_xuyen/v5-168_00.jpg,vong_xuyen,background,0.707031,vong_xuyen,0.281250,Roundabout ahead,valid,0,v5
+05_vong_xuyen/v5-169_00.jpg,vong_xuyen,cam_re_trai,0.500000,background,0.429688,Roundabout ahead,valid,0,v5
+00_cam_di_nguoc_chieu/v50-033_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.984375,background,0.015625,No going opposite,train,1,v50
+10_background/v50-033_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v50
+10_background/v50-033_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v50
+10_background/v50-034_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v50
+10_background/v50-034_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v50
+00_cam_di_nguoc_chieu/v50-034_02.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v50
+00_cam_di_nguoc_chieu/v50-035_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v50
+10_background/v50-035_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v50
+10_background/v50-035_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v50
+00_cam_di_nguoc_chieu/v50-036_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v50
+10_background/v50-036_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v50
+10_background/v50-036_02.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v50
+00_cam_di_nguoc_chieu/v50-037_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v50
+10_background/v50-037_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v50
+10_background/v50-037_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v50
+00_cam_di_nguoc_chieu/v50-038_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v50
+10_background/v50-038_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v50
+10_background/v50-038_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v50
+00_cam_di_nguoc_chieu/v50-039_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v50
+10_background/v50-039_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v50
+10_background/v50-039_02.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v50
+00_cam_di_nguoc_chieu/v50-040_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v50
+10_background/v50-040_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v50
+10_background/v50-040_02.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v50
+00_cam_di_nguoc_chieu/v50-041_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v50
+10_background/v50-041_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v50
+10_background/v50-041_02.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v50
+00_cam_di_nguoc_chieu/v50-042_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.949219,background,0.050781,No going opposite,train,1,v50
+10_background/v50-042_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v50
+10_background/v50-042_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v50
+10_background/v50-043_00.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No waiting,train,1,v50
+10_background/v50-043_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v50
+00_cam_di_nguoc_chieu/v50-043_02.jpg,cam_di_nguoc_chieu,background,0.996094,di_cham,0.000000,No going opposite,train,1,v50
+00_cam_di_nguoc_chieu/v50-044_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.972656,background,0.023438,No going opposite,train,1,v50
+10_background/v50-070_00.jpg,background,background,0.957031,cam_xe_mo_to,0.039062,No stopping,train,1,v50
+00_cam_di_nguoc_chieu/v50-074_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v50
+10_background/v50-074_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v50
+00_cam_di_nguoc_chieu/v50-074_02.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v50
+00_cam_di_nguoc_chieu/v50-075_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v50
+10_background/v50-075_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v50
+10_background/v50-075_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v50
+00_cam_di_nguoc_chieu/v50-086_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v50
+00_cam_di_nguoc_chieu/v50-101_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v50
+00_cam_di_nguoc_chieu/v50-102_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v50
+00_cam_di_nguoc_chieu/v50-106_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v50
+00_cam_di_nguoc_chieu/v50-107_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v50
+00_cam_di_nguoc_chieu/v50-108_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v50
+10_background/v50-181_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v50
+10_background/v51-051_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v51
+10_background/v51-075_00.jpg,background,background,0.679688,vong_xuyen,0.316406,No waiting,train,1,v51
+00_cam_di_nguoc_chieu/v51-128_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v51
+00_cam_di_nguoc_chieu/v51-129_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v51
+10_background/v52-041_00.jpg,background,toc_do_40,0.757812,cam_quay_dau,0.222656,No U-turn,train,1,v52
+10_background/v52-042_00.jpg,background,background,0.988281,cam_re_phai,0.007812,No U-turn,valid,0,v52
+00_cam_di_nguoc_chieu/v52-049_00.jpg,cam_di_nguoc_chieu,background,0.875000,cam_di_nguoc_chieu,0.117188,No going opposite,train,1,v52
+00_cam_di_nguoc_chieu/v52-050_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,background,0.003906,No going opposite,train,1,v52
+10_background/v52-099_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v52
+10_background/v52-120_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v52
+10_background/v52-125_00.jpg,background,background,0.914062,cam_xe_mo_to,0.050781,No waiting,train,1,v52
+10_background/v52-134_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v52
+10_background/v52-135_00.jpg,background,background,0.937500,cam_xe_mo_to,0.042969,No stopping,train,1,v52
+10_background/v52-167_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v52
+10_background/v52-168_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v52
+10_background/v52-181_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v52
+10_background/v53-003_00.jpg,background,background,0.894531,cam_di_nguoc_chieu,0.105469,No waiting,valid,0,v53
+00_cam_di_nguoc_chieu/v53-076_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v53
+00_cam_di_nguoc_chieu/v53-077_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v53
+10_background/v53-133_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v53
+10_background/v53-134_00.jpg,background,background,0.988281,vong_xuyen,0.007812,No waiting,train,1,v53
+10_background/v53-135_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v53
+10_background/v53-144_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v53
+10_background/v53-145_00.jpg,background,background,0.957031,cam_xe_mo_to,0.039062,No waiting,train,1,v53
+10_background/v53-152_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v53
+10_background/v53-153_00.jpg,background,background,0.988281,cam_xe_mo_to,0.007812,No waiting,valid,0,v53
+10_background/v53-159_00.jpg,background,background,0.992188,cam_re_trai,0.003906,No waiting,valid,0,v53
+10_background/v53-160_00.jpg,background,background,0.859375,cam_xe_mo_to,0.136719,No waiting,train,1,v53
+10_background/v53-168_00.jpg,background,background,0.988281,cam_xe_mo_to,0.007812,No waiting,train,1,v53
+10_background/v53-169_00.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No waiting,train,1,v53
+10_background/v54-168_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v54
+10_background/v55-015_00.jpg,background,background,0.992188,di_cham,0.007812,No waiting,train,1,v55
+10_background/v55-016_00.jpg,background,background,0.996094,cam_di_nguoc_chieu,0.003906,No waiting,train,1,v55
+10_background/v55-072_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v55
+10_background/v56-026_00.jpg,background,background,0.972656,vong_xuyen,0.019531,No waiting,train,1,v56
+10_background/v56-074_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v56
+10_background/v56-074_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v56
+10_background/v56-075_00.jpg,background,di_cham,0.523438,background,0.449219,No stopping,train,1,v56
+00_cam_di_nguoc_chieu/v56-085_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v56
+00_cam_di_nguoc_chieu/v56-085_01.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.988281,background,0.011719,No going opposite,valid,0,v56
+00_cam_di_nguoc_chieu/v56-086_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v56
+00_cam_di_nguoc_chieu/v56-086_01.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.679688,background,0.316406,No going opposite,test,0,v56
+10_background/v56-095_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v56
+10_background/v56-095_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v56
+10_background/v57-066_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v57
+10_background/v57-066_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v57
+10_background/v57-095_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v57
+10_background/v57-095_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v57
+10_background/v57-096_00.jpg,background,background,0.632812,toc_do_40,0.343750,No waiting,train,1,v57
+10_background/v57-096_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v57
+10_background/v57-148_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v57
+10_background/v57-148_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v57
+10_background/v57-149_00.jpg,background,background,0.988281,cam_xe_mo_to,0.011719,No waiting,train,1,v57
+10_background/v58-032_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v58
+10_background/v58-112_00.jpg,background,background,0.988281,cam_di_nguoc_chieu,0.007812,No waiting,valid,0,v58
+10_background/v58-113_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v58
+10_background/v58-172_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v58
+10_background/v58-173_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v58
+10_background/v58-174_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v58
+10_background/v59-014_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v59
+10_background/v59-015_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v59
+05_vong_xuyen/v6-128_00.jpg,vong_xuyen,background,0.601562,vong_xuyen,0.378906,Roundabout ahead,valid,0,v6
+05_vong_xuyen/v6-129_00.jpg,vong_xuyen,vong_xuyen,0.996094,di_cham,0.000000,Roundabout ahead,train,1,v6
+05_vong_xuyen/v6-130_00.jpg,vong_xuyen,vong_xuyen,0.996094,di_cham,0.000000,Roundabout ahead,train,1,v6
+05_vong_xuyen/v6-131_00.jpg,vong_xuyen,cam_re_trai,0.714844,vong_xuyen,0.242188,Roundabout ahead,valid,0,v6
+00_cam_di_nguoc_chieu/v62-043_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v62
+00_cam_di_nguoc_chieu/v62-045_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v62
+00_cam_di_nguoc_chieu/v62-046_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v62
+00_cam_di_nguoc_chieu/v62-046_01.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v62
+00_cam_di_nguoc_chieu/v62-047_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v62
+00_cam_di_nguoc_chieu/v62-048_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v62
+00_cam_di_nguoc_chieu/v62-049_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v62
+00_cam_di_nguoc_chieu/v62-055_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v62
+00_cam_di_nguoc_chieu/v62-056_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v62
+10_background/v62-101_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v62
+10_background/v62-101_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v62
+00_cam_di_nguoc_chieu/v62-101_02.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v62
+00_cam_di_nguoc_chieu/v62-102_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v62
+10_background/v62-135_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v62
+10_background/v62-136_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v62
+10_background/v62-138_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v62
+10_background/v63-022_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v63
+10_background/v63-023_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v63
+00_cam_di_nguoc_chieu/v63-089_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v63
+00_cam_di_nguoc_chieu/v63-090_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v63
+00_cam_di_nguoc_chieu/v63-091_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v63
+10_background/v63-111_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v63
+10_background/v63-111_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v63
+10_background/v63-131_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v63
+10_background/v63-131_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v63
+10_background/v63-132_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v63
+10_background/v63-157_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v63
+10_background/v63-157_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v63
+10_background/v63-158_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v63
+10_background/v63-158_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v63
+10_background/v63-177_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v63
+10_background/v63-178_00.jpg,background,background,0.992188,di_cham,0.007812,No waiting,valid,0,v63
+10_background/v64-011_00.jpg,background,background,0.921875,di_cham,0.058594,No waiting,valid,0,v64
+10_background/v64-028_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v64
+10_background/v64-069_00.jpg,background,background,0.996094,vong_xuyen,0.003906,No waiting,train,1,v64
+00_cam_di_nguoc_chieu/v64-073_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v64
+00_cam_di_nguoc_chieu/v64-074_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v64
+10_background/v64-162_00.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No stopping,train,1,v64
+10_background/v64-163_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v64
+00_cam_di_nguoc_chieu/v65-046_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v65
+00_cam_di_nguoc_chieu/v65-047_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v65
+00_cam_di_nguoc_chieu/v65-048_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.988281,background,0.011719,No going opposite,train,1,v65
+00_cam_di_nguoc_chieu/v65-049_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v65
+00_cam_di_nguoc_chieu/v65-050_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v65
+00_cam_di_nguoc_chieu/v65-051_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v65
+00_cam_di_nguoc_chieu/v65-052_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v65
+00_cam_di_nguoc_chieu/v65-053_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v65
+00_cam_di_nguoc_chieu/v65-054_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v65
+10_background/v65-058_00.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No waiting,train,1,v65
+10_background/v65-058_01.jpg,background,background,0.843750,cam_xe_mo_to,0.156250,No stopping,train,1,v65
+10_background/v65-113_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v65
+10_background/v65-114_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v65
+10_background/v65-151_00.jpg,background,background,0.960938,cam_xe_mo_to,0.039062,No waiting,train,1,v65
+10_background/v65-151_01.jpg,background,background,0.878906,vong_xuyen,0.101562,No stopping,train,1,v65
+10_background/v65-172_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v65
+10_background/v65-173_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v65
+10_background/v66-015_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v66
+10_background/v66-017_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v66
+10_background/v66-018_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v66
+10_background/v66-070_00.jpg,background,background,0.988281,cam_re_trai,0.007812,No waiting,train,1,v66
+10_background/v67-103_00.jpg,background,background,0.984375,cam_di_nguoc_chieu,0.011719,No waiting,train,1,v67
+10_background/v67-103_01.jpg,background,background,0.992188,cam_re_trai,0.003906,No waiting,train,1,v67
+10_background/v67-106_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v67
+10_background/v67-118_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v67
+10_background/v67-127_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v67
+10_background/v67-128_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v67
+10_background/v68-042_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v68
+10_background/v68-043_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v68
+10_background/v68-044_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v68
+10_background/v68-045_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v68
+10_background/v68-046_00.jpg,background,background,0.972656,cam_xe_mo_to,0.019531,No waiting,valid,0,v68
+10_background/v68-047_00.jpg,background,background,0.996094,cam_di_nguoc_chieu,0.003906,No waiting,train,1,v68
+10_background/v68-118_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v68
+10_background/v68-119_00.jpg,background,background,0.992188,vong_xuyen,0.007812,No waiting,train,1,v68
+10_background/v68-120_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v68
+10_background/v68-121_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v68
+10_background/v68-122_00.jpg,background,background,0.957031,di_cham,0.023438,No waiting,train,1,v68
+10_background/v68-153_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v68
+10_background/v69-022_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v69
+10_background/v69-023_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v69
+10_background/v69-024_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v69
+10_background/v69-025_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v69
+10_background/v69-159_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v69
+00_cam_di_nguoc_chieu/v69-159_01.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,background,0.003906,No going opposite,train,1,v69
+10_background/v69-160_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v69
+00_cam_di_nguoc_chieu/v69-160_01.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.976562,background,0.019531,No going opposite,valid,0,v69
+00_cam_di_nguoc_chieu/v69-162_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.992188,cam_re_phai,0.003906,No going opposite,train,1,v69
+00_cam_di_nguoc_chieu/v69-163_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v69
+00_cam_di_nguoc_chieu/v69-164_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v69
+10_background/v69-164_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v69
+00_cam_di_nguoc_chieu/v69-165_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v69
+10_background/v69-165_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v69
+00_cam_di_nguoc_chieu/v7-052_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v7
+00_cam_di_nguoc_chieu/v7-053_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v7
+00_cam_di_nguoc_chieu/v7-054_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v7
+00_cam_di_nguoc_chieu/v7-055_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v7
+00_cam_di_nguoc_chieu/v7-056_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v7
+00_cam_di_nguoc_chieu/v7-057_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v7
+00_cam_di_nguoc_chieu/v7-058_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v7
+00_cam_di_nguoc_chieu/v7-059_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.972656,background,0.027344,No going opposite,train,1,v7
+00_cam_di_nguoc_chieu/v7-060_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v7
+05_vong_xuyen/v7-074_00.jpg,vong_xuyen,vong_xuyen,0.691406,background,0.277344,Roundabout ahead,valid,0,v7
+05_vong_xuyen/v7-075_00.jpg,vong_xuyen,vong_xuyen,0.406250,background,0.296875,Roundabout ahead,test,0,v7
+10_background/v70-010_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v70
+10_background/v70-011_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v70
+00_cam_di_nguoc_chieu/v70-053_00.jpg,cam_di_nguoc_chieu,background,0.539062,cam_di_nguoc_chieu,0.460938,No going opposite,train,1,v70
+00_cam_di_nguoc_chieu/v70-054_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.878906,background,0.121094,No going opposite,train,1,v70
+00_cam_di_nguoc_chieu/v70-055_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v70
+00_cam_di_nguoc_chieu/v70-056_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v70
+00_cam_di_nguoc_chieu/v70-057_00.jpg,cam_di_nguoc_chieu,background,0.996094,cam_di_nguoc_chieu,0.003906,No going opposite,train,1,v70
+10_background/v70-072_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v70
+10_background/v70-094_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v70
+10_background/v70-095_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v70
+10_background/v70-164_00.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No waiting,train,1,v70
+10_background/v70-170_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v70
+10_background/v71-031_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v71
+10_background/v71-031_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v71
+00_cam_di_nguoc_chieu/v71-031_02.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v71
+00_cam_di_nguoc_chieu/v71-032_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v71
+10_background/v71-032_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v71
+10_background/v71-032_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v71
+00_cam_di_nguoc_chieu/v71-033_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.984375,background,0.011719,No going opposite,train,1,v71
+10_background/v71-033_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v71
+10_background/v71-033_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v71
+00_cam_di_nguoc_chieu/v71-034_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v71
+10_background/v71-034_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v71
+10_background/v71-034_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v71
+00_cam_di_nguoc_chieu/v71-035_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v71
+10_background/v71-035_01.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No stopping,train,1,v71
+10_background/v71-035_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v71
+00_cam_di_nguoc_chieu/v71-036_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v71
+10_background/v71-036_01.jpg,background,background,0.976562,cam_xe_mo_to,0.023438,No stopping,train,1,v71
+00_cam_di_nguoc_chieu/v71-037_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v71
+00_cam_di_nguoc_chieu/v71-066_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v71
+00_cam_di_nguoc_chieu/v71-067_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v71
+00_cam_di_nguoc_chieu/v71-068_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v71
+00_cam_di_nguoc_chieu/v71-077_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v71
+00_cam_di_nguoc_chieu/v71-148_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v71
+10_background/v71-148_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v71
+10_background/v71-148_02.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v71
+00_cam_di_nguoc_chieu/v72-113_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.941406,background,0.058594,No going opposite,valid,0,v72
+10_background/v72-113_01.jpg,background,background,0.992188,toc_do_50,0.007812,No stopping,valid,0,v72
+10_background/v72-113_02.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No waiting,valid,0,v72
+00_cam_di_nguoc_chieu/v72-114_00.jpg,cam_di_nguoc_chieu,background,0.570312,cam_di_nguoc_chieu,0.417969,No going opposite,train,1,v72
+10_background/v72-114_01.jpg,background,background,0.953125,cam_xe_mo_to,0.023438,No stopping,train,1,v72
+00_cam_di_nguoc_chieu/v72-115_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,background,0.003906,No going opposite,train,1,v72
+10_background/v72-115_01.jpg,background,background,0.996094,toc_do_50,0.003906,No stopping,train,1,v72
+00_cam_di_nguoc_chieu/v72-116_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.878906,background,0.121094,No going opposite,train,1,v72
+10_background/v72-116_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v72
+10_background/v72-116_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v72
+00_cam_di_nguoc_chieu/v72-117_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v72
+10_background/v72-117_01.jpg,background,background,0.910156,toc_do_60,0.042969,No stopping,train,1,v72
+10_background/v72-117_02.jpg,background,background,0.992188,toc_do_60,0.003906,No waiting,train,1,v72
+00_cam_di_nguoc_chieu/v72-118_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.929688,background,0.070312,No going opposite,train,1,v72
+10_background/v72-118_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v72
+10_background/v72-118_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v72
+00_cam_di_nguoc_chieu/v72-119_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v72
+10_background/v72-119_01.jpg,background,background,0.714844,cam_xe_mo_to,0.285156,No stopping,train,1,v72
+10_background/v72-119_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v72
+00_cam_di_nguoc_chieu/v72-120_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,background,0.003906,No going opposite,train,1,v72
+10_background/v72-120_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v72
+10_background/v72-120_02.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v72
+10_background/v73-052_00.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No stopping,train,1,v73
+10_background/v73-052_01.jpg,background,background,0.988281,cam_xe_mo_to,0.011719,No waiting,train,1,v73
+10_background/v73-053_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v73
+10_background/v73-053_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v73
+10_background/v73-054_00.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No stopping,train,1,v73
+10_background/v73-054_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v73
+10_background/v74-043_00.jpg,background,background,0.820312,cam_quay_dau,0.175781,No U-turn,test,0,v74
+10_background/v74-044_00.jpg,background,cam_xe_mo_to,0.507812,cam_re_trai,0.273438,No U-turn,train,1,v74
+10_background/v74-053_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v74
+10_background/v74-054_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v74
+10_background/v74-064_00.jpg,background,cam_quay_dau,0.906250,background,0.089844,No U-turn,valid,0,v74
+10_background/v74-065_00.jpg,background,toc_do_50,0.953125,cam_quay_dau,0.042969,No U-turn,valid,0,v74
+10_background/v74-069_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v74
+10_background/v74-093_00.jpg,background,cam_quay_dau,0.917969,toc_do_50,0.066406,No U-turn,valid,0,v74
+10_background/v75-073_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v75
+00_cam_di_nguoc_chieu/v75-093_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.960938,background,0.039062,No going opposite,train,1,v75
+10_background/v77-003_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v77
+10_background/v77-004_00.jpg,background,background,0.996094,di_cham,0.003906,No waiting,train,1,v77
+10_background/v77-005_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v77
+10_background/v77-006_00.jpg,background,background,0.796875,di_cham,0.125000,No waiting,train,1,v77
+10_background/v77-036_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v77
+00_cam_di_nguoc_chieu/v77-078_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v77
+00_cam_di_nguoc_chieu/v77-079_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v77
+00_cam_di_nguoc_chieu/v77-080_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v77
+00_cam_di_nguoc_chieu/v77-081_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v77
+00_cam_di_nguoc_chieu/v77-082_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v77
+00_cam_di_nguoc_chieu/v77-083_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v77
+00_cam_di_nguoc_chieu/v77-084_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.992188,background,0.007812,No going opposite,train,1,v77
+10_background/v78-155_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v78
+10_background/v78-156_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v78
+10_background/v78-157_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v78
+10_background/v79-062_00.jpg,background,cam_quay_dau,0.812500,background,0.148438,No U-turn,valid,0,v79
+10_background/v79-063_00.jpg,background,cam_quay_dau,0.476562,background,0.300781,No U-turn,train,1,v79
+10_background/v79-064_00.jpg,background,cam_re_trai,0.585938,cam_quay_dau,0.234375,No U-turn,valid,0,v79
+10_background/v79-065_00.jpg,background,cam_xe_mo_to,0.519531,cam_re_trai,0.179688,No U-turn,train,1,v79
+10_background/v79-081_00.jpg,background,background,0.984375,cam_xe_mo_to,0.011719,No waiting,train,1,v79
+10_background/v79-092_00.jpg,background,cam_re_trai,0.957031,toc_do_50,0.031250,No U-turn,train,1,v79
+10_background/v79-093_00.jpg,background,cam_re_trai,0.484375,cam_re_phai,0.222656,No U-turn,train,1,v79
+10_background/v79-108_00.jpg,background,background,0.941406,cam_xe_mo_to,0.058594,No waiting,train,1,v79
+10_background/v79-109_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v79
+10_background/v79-133_00.jpg,background,cam_re_trai,0.867188,cam_xe_mo_to,0.074219,No U-turn,train,1,v79
+10_background/v79-134_00.jpg,background,cam_quay_dau,0.996094,background,0.003906,No U-turn,valid,0,v79
+10_background/v79-135_00.jpg,background,toc_do_50,0.503906,cam_quay_dau,0.273438,No U-turn,test,0,v79
+00_cam_di_nguoc_chieu/v80-133_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v80
+10_background/v80-133_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v80
+10_background/v82-038_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v82
+10_background/v82-038_01.jpg,background,background,0.996094,toc_do_40,0.003906,No waiting,train,1,v82
+10_background/v82-058_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v82
+10_background/v82-145_00.jpg,background,background,0.925781,toc_do_50,0.058594,No stopping,train,1,v82
+10_background/v82-145_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v82
+10_background/v82-146_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v82
+10_background/v82-146_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v82
+10_background/v82-147_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v82
+10_background/v82-147_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v82
+10_background/v82-148_00.jpg,background,background,0.984375,cam_di_nguoc_chieu,0.007812,No waiting,train,1,v82
+10_background/v82-148_01.jpg,background,background,0.949219,cam_xe_mo_to,0.050781,No stopping,train,1,v82
+00_cam_di_nguoc_chieu/v82-170_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v82
+10_background/v82-170_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v82
+10_background/v82-170_02.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v82
+10_background/v82-171_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v82
+10_background/v82-171_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v82
+00_cam_di_nguoc_chieu/v82-171_02.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v82
+10_background/v84-019_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v84
+00_cam_di_nguoc_chieu/v84-021_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.574219,background,0.421875,No going opposite,valid,0,v84
+10_background/v84-023_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v84
+00_cam_di_nguoc_chieu/v84-028_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,background,0.003906,No going opposite,train,1,v84
+00_cam_di_nguoc_chieu/v84-029_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v84
+00_cam_di_nguoc_chieu/v84-030_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v84
+10_background/v84-030_01.jpg,background,background,0.941406,cam_xe_mo_to,0.050781,No waiting,train,1,v84
+10_background/v84-030_02.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No stopping,train,1,v84
+10_background/v84-031_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v84
+10_background/v84-031_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v84
+00_cam_di_nguoc_chieu/v84-031_02.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v84
+00_cam_di_nguoc_chieu/v84-032_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,background,0.003906,No going opposite,train,1,v84
+10_background/v84-032_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v84
+10_background/v84-032_02.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v84
+00_cam_di_nguoc_chieu/v84-045_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v84
+00_cam_di_nguoc_chieu/v84-046_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v84
+00_cam_di_nguoc_chieu/v84-066_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v84
+00_cam_di_nguoc_chieu/v84-067_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v84
+00_cam_di_nguoc_chieu/v84-070_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v84
+00_cam_di_nguoc_chieu/v84-071_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v84
+00_cam_di_nguoc_chieu/v84-072_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v84
+00_cam_di_nguoc_chieu/v84-073_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v84
+05_vong_xuyen/v84-085_00.jpg,vong_xuyen,toc_do_60,0.703125,toc_do_40,0.238281,Roundabout ahead,train,1,v84
+05_vong_xuyen/v84-085_01.jpg,vong_xuyen,toc_do_40,0.996094,di_cham,0.000000,Roundabout ahead,train,1,v84
+05_vong_xuyen/v84-086_00.jpg,vong_xuyen,toc_do_40,0.906250,toc_do_60,0.058594,Roundabout ahead,train,1,v84
+05_vong_xuyen/v84-087_00.jpg,vong_xuyen,background,0.640625,toc_do_40,0.347656,Roundabout ahead,valid,0,v84
+05_vong_xuyen/v84-088_00.jpg,vong_xuyen,cam_xe_mo_to,0.847656,vong_xuyen,0.117188,Roundabout ahead,train,1,v84
+05_vong_xuyen/v84-088_01.jpg,vong_xuyen,vong_xuyen,0.710938,toc_do_40,0.285156,Roundabout ahead,train,1,v84
+05_vong_xuyen/v84-089_00.jpg,vong_xuyen,toc_do_40,0.968750,toc_do_50,0.011719,Roundabout ahead,train,1,v84
+05_vong_xuyen/v84-089_01.jpg,vong_xuyen,toc_do_40,0.996094,toc_do_60,0.003906,Roundabout ahead,train,1,v84
+05_vong_xuyen/v84-091_00.jpg,vong_xuyen,vong_xuyen,0.667969,background,0.312500,Roundabout ahead,test,0,v84
+05_vong_xuyen/v84-092_00.jpg,vong_xuyen,vong_xuyen,0.988281,background,0.011719,Roundabout ahead,valid,0,v84
+05_vong_xuyen/v84-093_00.jpg,vong_xuyen,background,0.859375,vong_xuyen,0.136719,Roundabout ahead,train,1,v84
+05_vong_xuyen/v84-094_00.jpg,vong_xuyen,vong_xuyen,0.648438,background,0.351562,Roundabout ahead,train,1,v84
+05_vong_xuyen/v84-095_00.jpg,vong_xuyen,background,0.761719,vong_xuyen,0.191406,Roundabout ahead,train,1,v84
+05_vong_xuyen/v84-096_00.jpg,vong_xuyen,vong_xuyen,0.753906,background,0.187500,Roundabout ahead,valid,0,v84
+05_vong_xuyen/v84-097_00.jpg,vong_xuyen,cam_re_trai,0.535156,background,0.335938,Roundabout ahead,train,1,v84
+05_vong_xuyen/v84-098_00.jpg,vong_xuyen,background,0.507812,cam_re_trai,0.437500,Roundabout ahead,test,0,v84
+10_background/v84-150_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v84
+10_background/v84-151_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v84
+10_background/v84-152_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v84
+10_background/v84-153_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v84
+10_background/v84-157_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v84
+10_background/v84-158_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v84
+10_background/v84-159_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v84
+10_background/v84-180_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v84
+10_background/v84-180_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v84
+10_background/v84-181_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v84
+10_background/v85-002_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v85
+10_background/v85-054_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v85
+10_background/v85-055_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v85
+10_background/v85-061_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v85
+10_background/v85-096_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v85
+10_background/v85-097_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v85
+10_background/v85-098_00.jpg,background,background,0.984375,cam_di_nguoc_chieu,0.007812,No waiting,train,1,v85
+05_vong_xuyen/v85-118_00.jpg,vong_xuyen,vong_xuyen,0.996094,background,0.003906,Roundabout ahead,train,1,v85
+05_vong_xuyen/v85-119_00.jpg,vong_xuyen,vong_xuyen,0.761719,toc_do_40,0.191406,Roundabout ahead,train,1,v85
+05_vong_xuyen/v85-120_00.jpg,vong_xuyen,vong_xuyen,0.730469,background,0.136719,Roundabout ahead,train,1,v85
+05_vong_xuyen/v85-121_00.jpg,vong_xuyen,vong_xuyen,0.835938,toc_do_40,0.156250,Roundabout ahead,test,0,v85
+05_vong_xuyen/v85-122_00.jpg,vong_xuyen,cam_re_trai,0.906250,toc_do_40,0.031250,Roundabout ahead,train,1,v85
+05_vong_xuyen/v85-123_00.jpg,vong_xuyen,vong_xuyen,0.960938,background,0.031250,Roundabout ahead,train,1,v85
+00_cam_di_nguoc_chieu/v85-159_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v85
+00_cam_di_nguoc_chieu/v85-160_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,test,0,v85
+00_cam_di_nguoc_chieu/v85-162_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v85
+00_cam_di_nguoc_chieu/v85-163_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,background,0.003906,No going opposite,train,1,v85
+10_background/v85-174_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v85
+10_background/v85-175_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v85
+10_background/v85-176_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v85
+10_background/v85-177_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v85
+10_background/v85-178_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v85
+10_background/v85-179_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v85
+10_background/v85-180_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v85
+10_background/v85-181_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v85
+10_background/v86-002_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v86
+10_background/v86-003_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v86
+10_background/v86-060_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v86
+10_background/v86-061_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v86
+10_background/v86-062_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v86
+10_background/v86-063_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v86
+10_background/v86-064_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v86
+10_background/v86-077_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v86
+10_background/v86-136_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v86
+00_cam_di_nguoc_chieu/v86-136_01.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v86
+00_cam_di_nguoc_chieu/v86-137_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v86
+10_background/v86-137_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v86
+10_background/v86-138_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v86
+00_cam_di_nguoc_chieu/v86-138_01.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v86
+00_cam_di_nguoc_chieu/v86-139_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v86
+10_background/v86-139_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v86
+10_background/v86-140_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v86
+00_cam_di_nguoc_chieu/v86-140_01.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v86
+00_cam_di_nguoc_chieu/v86-141_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v86
+10_background/v86-141_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v86
+10_background/v86-150_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v86
+00_cam_di_nguoc_chieu/v86-150_01.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v86
+00_cam_di_nguoc_chieu/v86-151_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v86
+10_background/v86-151_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v86
+10_background/v86-155_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v86
+10_background/v86-156_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v86
+05_vong_xuyen/v86-165_00.jpg,vong_xuyen,vong_xuyen,0.398438,background,0.343750,Roundabout ahead,valid,0,v86
+05_vong_xuyen/v86-166_00.jpg,vong_xuyen,background,0.476562,vong_xuyen,0.410156,Roundabout ahead,test,0,v86
+10_background/v87-021_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v87
+10_background/v87-022_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v87
+10_background/v87-023_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v87
+10_background/v87-061_00.jpg,background,background,0.996094,di_cham,0.003906,No stopping,train,1,v87
+10_background/v87-062_00.jpg,background,background,0.996094,cam_re_trai,0.003906,No stopping,train,1,v87
+10_background/v87-072_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v87
+10_background/v87-073_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v87
+10_background/v87-074_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v87
+10_background/v87-075_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v87
+10_background/v87-076_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v87
+10_background/v87-077_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v87
+10_background/v87-078_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v87
+10_background/v87-079_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v87
+10_background/v87-080_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v87
+10_background/v87-081_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v87
+10_background/v87-087_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v87
+10_background/v87-088_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v87
+10_background/v87-089_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v87
+10_background/v87-090_00.jpg,background,cam_xe_mo_to,0.742188,background,0.253906,No waiting,test,0,v87
+10_background/v87-099_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v87
+10_background/v87-100_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v87
+10_background/v87-101_00.jpg,background,background,0.984375,di_cham,0.011719,No stopping,valid,0,v87
+10_background/v87-145_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v87
+10_background/v87-146_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v87
+10_background/v87-147_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v87
+10_background/v87-175_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v87
+10_background/v87-176_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v87
+10_background/v87-177_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v87
+10_background/v87-178_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v87
+10_background/v87-179_00.jpg,background,background,0.996094,cam_di_nguoc_chieu,0.003906,No waiting,test,0,v87
+10_background/v87-180_00.jpg,background,background,0.957031,cam_re_trai,0.031250,No waiting,train,1,v87
+00_cam_di_nguoc_chieu/v88-087_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v88
+10_background/v88-092_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v88
+10_background/v88-092_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v88
+10_background/v88-099_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v88
+10_background/v88-131_00.jpg,background,background,0.761719,cam_xe_mo_to,0.222656,No stopping,train,1,v88
+10_background/v88-132_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v88
+10_background/v88-154_00.jpg,background,cam_xe_mo_to,0.835938,background,0.132812,No waiting,train,1,v88
+10_background/v88-155_00.jpg,background,background,0.988281,cam_re_trai,0.003906,No waiting,train,1,v88
+10_background/v88-156_00.jpg,background,background,0.988281,cam_re_trai,0.007812,No waiting,test,0,v88
+10_background/v88-165_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v88
+10_background/v88-166_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v88
+10_background/v88-167_00.jpg,background,background,0.980469,cam_xe_mo_to,0.019531,No waiting,train,1,v88
+10_background/v88-168_00.jpg,background,background,0.988281,cam_xe_mo_to,0.011719,No waiting,train,1,v88
+10_background/v88-169_00.jpg,background,background,0.980469,cam_xe_mo_to,0.019531,No waiting,train,1,v88
+10_background/v88-170_00.jpg,background,cam_re_trai,0.769531,cam_xe_mo_to,0.195312,No waiting,train,1,v88
+10_background/v88-181_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v88
+10_background/v89-003_00.jpg,background,background,0.894531,cam_re_trai,0.089844,No waiting,train,1,v89
+10_background/v89-004_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v89
+10_background/v89-005_00.jpg,background,background,0.949219,cam_xe_mo_to,0.027344,No waiting,train,1,v89
+10_background/v89-006_00.jpg,background,cam_re_trai,0.875000,cam_di_nguoc_chieu,0.085938,No waiting,valid,0,v89
+10_background/v89-014_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v89
+10_background/v89-015_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v89
+10_background/v89-016_00.jpg,background,background,0.960938,cam_di_nguoc_chieu,0.019531,No waiting,test,0,v89
+10_background/v89-017_00.jpg,background,background,0.898438,cam_re_trai,0.046875,No waiting,train,1,v89
+10_background/v89-018_00.jpg,background,cam_re_trai,0.972656,background,0.023438,No waiting,train,1,v89
+10_background/v89-019_00.jpg,background,cam_di_nguoc_chieu,0.582031,background,0.269531,No waiting,valid,0,v89
+10_background/v89-028_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v89
+10_background/v89-029_00.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No waiting,test,0,v89
+10_background/v89-030_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v89
+10_background/v89-031_00.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No waiting,train,1,v89
+10_background/v89-037_00.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No waiting,valid,0,v89
+10_background/v89-038_00.jpg,background,background,0.964844,cam_re_trai,0.031250,No waiting,valid,0,v89
+10_background/v89-039_00.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No waiting,train,1,v89
+10_background/v89-042_00.jpg,background,background,0.976562,cam_xe_mo_to,0.019531,No waiting,train,1,v89
+10_background/v89-043_00.jpg,background,background,0.949219,cam_xe_mo_to,0.050781,No waiting,train,1,v89
+10_background/v89-044_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v89
+10_background/v90-139_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v90
+10_background/v90-140_00.jpg,background,background,0.960938,cam_di_nguoc_chieu,0.031250,No waiting,valid,0,v90
+10_background/v91-005_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v91
+10_background/v91-006_00.jpg,background,background,0.957031,cam_re_trai,0.023438,No waiting,train,1,v91
+10_background/v91-007_00.jpg,background,background,0.996094,cam_di_nguoc_chieu,0.003906,No waiting,train,1,v91
+10_background/v91-054_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v91
+10_background/v91-054_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v91
+10_background/v91-055_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v91
+10_background/v91-055_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v91
+10_background/v91-056_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v91
+10_background/v91-056_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v91
+10_background/v91-057_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v91
+10_background/v91-057_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v91
+10_background/v91-058_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v91
+10_background/v91-058_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v91
+10_background/v91-059_00.jpg,background,background,0.992188,di_cham,0.007812,No stopping,train,1,v91
+10_background/v91-059_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v91
+10_background/v91-115_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v91
+10_background/v91-116_00.jpg,background,background,0.996094,di_cham,0.003906,No waiting,train,1,v91
+10_background/v91-157_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v91
+10_background/v91-157_01.jpg,background,background,0.714844,cam_xe_mo_to,0.285156,No stopping,train,1,v91
+10_background/v91-158_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v91
+10_background/v91-158_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v91
+00_cam_di_nguoc_chieu/v91-164_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v91
+00_cam_di_nguoc_chieu/v91-165_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v91
+00_cam_di_nguoc_chieu/v91-166_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v91
+10_background/v93-034_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v93
+10_background/v93-035_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v93
+10_background/v93-043_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v93
+10_background/v93-043_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v93
+10_background/v93-044_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v93
+10_background/v93-044_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v93
+10_background/v93-045_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v93
+10_background/v93-045_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v93
+10_background/v93-065_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v93
+10_background/v93-065_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v93
+10_background/v93-066_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v93
+10_background/v93-066_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v93
+10_background/v93-067_00.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No stopping,train,1,v93
+10_background/v93-067_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v93
+10_background/v93-068_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v93
+10_background/v93-068_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v93
+10_background/v93-069_00.jpg,background,background,0.988281,cam_xe_mo_to,0.011719,No stopping,train,1,v93
+10_background/v93-069_01.jpg,background,background,0.996094,cam_di_nguoc_chieu,0.003906,No waiting,train,1,v93
+10_background/v93-100_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v93
+10_background/v93-100_01.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No stopping,train,1,v93
+10_background/v93-101_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v93
+10_background/v93-101_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v93
+10_background/v93-114_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v93
+10_background/v93-120_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v93
+10_background/v93-121_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v93
+10_background/v93-122_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v93
+10_background/v93-124_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v93
+10_background/v93-125_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v93
+10_background/v93-127_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v93
+10_background/v93-128_00.jpg,background,background,0.996094,cam_re_trai,0.003906,No waiting,train,1,v93
+10_background/v93-154_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v93
+10_background/v93-155_00.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No waiting,train,1,v93
+10_background/v94-028_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v94
+10_background/v94-029_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v94
+10_background/v94-095_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v94
+10_background/v94-097_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v94
+10_background/v94-097_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v94
+10_background/v94-098_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v94
+10_background/v94-098_01.jpg,background,background,0.996094,cam_di_nguoc_chieu,0.003906,No waiting,train,1,v94
+10_background/v94-099_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v94
+10_background/v94-117_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v94
+10_background/v94-118_00.jpg,background,background,0.964844,cam_re_trai,0.023438,No waiting,valid,0,v94
+10_background/v94-119_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v94
+10_background/v94-120_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v94
+10_background/v94-121_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v94
+10_background/v96-016_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v96
+10_background/v96-028_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v96
+10_background/v96-028_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v96
+10_background/v96-033_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v96
+10_background/v96-033_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v96
+10_background/v96-034_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v96
+10_background/v96-034_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v96
+10_background/v96-047_00.jpg,background,background,0.988281,cam_xe_mo_to,0.007812,No stopping,train,1,v96
+10_background/v96-058_00.jpg,background,background,0.992188,toc_do_40,0.007812,No waiting,valid,0,v96
+10_background/v96-058_01.jpg,background,background,0.968750,toc_do_40,0.019531,No stopping,valid,0,v96
+10_background/v96-059_00.jpg,background,background,0.996094,toc_do_40,0.003906,No stopping,train,1,v96
+10_background/v96-059_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v96
+10_background/v96-060_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v96
+10_background/v96-060_01.jpg,background,background,0.878906,cam_xe_mo_to,0.121094,No stopping,train,1,v96
+10_background/v96-091_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v96
+10_background/v96-091_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v96
+10_background/v96-092_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v96
+10_background/v96-092_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v96
+10_background/v96-093_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v96
+10_background/v96-093_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v96
+10_background/v96-096_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v96
+10_background/v96-096_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v96
+10_background/v96-097_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v96
+10_background/v96-097_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v96
+10_background/v96-098_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v96
+10_background/v96-098_01.jpg,background,background,0.980469,cam_xe_mo_to,0.019531,No stopping,train,1,v96
+10_background/v96-153_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v96
+10_background/v96-174_00.jpg,background,background,0.996094,toc_do_40,0.003906,No waiting,train,1,v96
+10_background/v97-025_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v97
+10_background/v97-029_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v97
+10_background/v97-032_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v97
+10_background/v97-034_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v97
+10_background/v97-036_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v97
+10_background/v97-036_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v97
+10_background/v97-038_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,test,0,v97
+10_background/v97-038_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v97
+10_background/v97-057_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v97
+10_background/v97-058_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v97
+10_background/v97-068_00.jpg,background,background,0.917969,di_cham,0.078125,No waiting,train,1,v97
+10_background/v97-069_00.jpg,background,background,0.699219,cam_di_nguoc_chieu,0.277344,No waiting,test,0,v97
+10_background/v97-070_00.jpg,background,background,0.570312,di_cham,0.308594,No waiting,train,1,v97
+10_background/v97-087_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v97
+10_background/v97-088_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v97
+10_background/v97-089_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v97
+00_cam_di_nguoc_chieu/v98-127_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v98
+00_cam_di_nguoc_chieu/v98-129_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v98
+00_cam_di_nguoc_chieu/v98-130_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,valid,0,v98
+10_background/v98-130_01.jpg,background,background,0.429688,toc_do_50,0.316406,No stopping,valid,0,v98
+10_background/v98-130_02.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v98
+00_cam_di_nguoc_chieu/v98-132_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.980469,background,0.019531,No going opposite,train,1,v98
+10_background/v98-132_01.jpg,background,background,0.742188,toc_do_40,0.187500,No stopping,train,1,v98
+10_background/v98-132_02.jpg,background,background,0.996094,toc_do_40,0.003906,No waiting,train,1,v98
+10_background/v98-133_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v98
+10_background/v98-133_01.jpg,background,background,0.652344,toc_do_40,0.164062,No stopping,train,1,v98
+00_cam_di_nguoc_chieu/v98-133_02.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v98
+00_cam_di_nguoc_chieu/v98-135_00.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v98
+10_background/v98-135_01.jpg,background,background,0.996094,toc_do_40,0.003906,No waiting,train,1,v98
+10_background/v98-135_02.jpg,background,background,0.988281,toc_do_40,0.011719,No stopping,train,1,v98
+10_background/v98-136_00.jpg,background,background,0.988281,toc_do_40,0.007812,No stopping,train,1,v98
+10_background/v98-136_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v98
+00_cam_di_nguoc_chieu/v98-136_02.jpg,cam_di_nguoc_chieu,cam_di_nguoc_chieu,0.996094,di_cham,0.000000,No going opposite,train,1,v98
+10_background/v98-138_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v98
+10_background/v98-138_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v98
+10_background/v98-139_00.jpg,background,background,0.996094,di_cham,0.000000,No stopping,train,1,v98
+10_background/v98-139_01.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v98
+10_background/v98-140_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v98
+10_background/v98-140_01.jpg,background,background,0.996094,di_cham,0.000000,No stopping,valid,0,v98
+10_background/v99-007_00.jpg,background,background,0.996094,cam_xe_mo_to,0.003906,No waiting,train,1,v99
+10_background/v99-038_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v99
+10_background/v99-039_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,test,0,v99
+10_background/v99-040_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v99
+10_background/v99-041_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v99
+10_background/v99-087_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v99
+10_background/v99-088_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v99
+10_background/v99-115_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v99
+10_background/v99-116_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,valid,0,v99
+10_background/v99-117_00.jpg,background,background,0.996094,di_cham,0.000000,No waiting,train,1,v99

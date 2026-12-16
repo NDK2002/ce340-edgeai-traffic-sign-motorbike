@@ -1,0 +1,22 @@
+{
+  "packages": [
+    {
+      "bytes": 6459844,
+      "sha256": "7e67ff06c31e650242ba98a5e3054bb90aa4bd3ac0c5b868927c9408d82b63f9",
+      "files": 166,
+      "filename": "ROI_MobileNetV2_11classes_v2.zip",
+      "drive_url": "https://drive.google.com/file/d/1AaCLrRjHFA2icAIv4efHr1bvHMJUrJ3h/view",
+      "calibration_train_images": 150
+    },
+    {
+      "bytes": 66733604,
+      "sha256": "4bb350b1a6281ece7b26705c1377cd0cd7c591f01a822c5993c43a08c43a9377",
+      "files": 168,
+      "filename": "YOLOv8n_VRTSD_10classes_v3.zip",
+      "drive_url": "https://drive.google.com/file/d/1aRcI1h-QOicHsBFApbDbEzNKIZxiM28E/view",
+      "calibration_train_images": 150
+    }
+  ],
+  "int8_verified": false,
+  "esp32_verified": false
+}

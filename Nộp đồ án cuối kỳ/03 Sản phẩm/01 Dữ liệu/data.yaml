@@ -1,0 +1,17 @@
+# Sinh tự động bởi 01_dataset/remap_and_split.py - KHÔNG sửa tay, chạy lại script.
+path: /content/ce340_v3
+train: images/train
+val: images/val
+test: images/test
+nc: 10
+names:
+  0: cam_di_nguoc_chieu
+  1: cam_re_trai
+  2: cam_re_phai
+  3: cam_quay_dau
+  4: cam_xe_mo_to
+  5: vong_xuyen
+  6: toc_do_40
+  7: toc_do_50
+  8: toc_do_60
+  9: di_cham

@@ -1,0 +1,17 @@
+# Cấu hình YOLO chạy thử dùng chung dùng chung với bộ 5 ảnh mẫu
+train: images
+val: images
+test: images
+
+nc: 10
+names:
+  0: cam_di_nguoc_chieu
+  1: cam_re_trai
+  2: cam_re_phai
+  3: cam_quay_dau
+  4: cam_xe_mo_to
+  5: vong_xuyen
+  6: toc_do_40
+  7: toc_do_50
+  8: toc_do_60
+  9: di_cham

@@ -1,0 +1,16 @@
+{
+  "manifest_rows": 6004,
+  "readable_images": 6004,
+  "corrupt_images": [],
+  "metadata_mismatches": [],
+  "cross_split_source_images": 0,
+  "cross_split_exact_image_hashes": 0,
+  "empty_classes": [
+    "huong_di_thang"
+  ],
+  "definitions": {
+    "border_blue": "HSV blue fraction in outer 10% border; this is a colour statistic, not proof of mislabeling.",
+    "laplacian_variance": "Blur proxy only, not a calibrated quality threshold."
+  },
+  "label_review": "No automatic relabeling performed. Visual review sheets are evidence for human review, not independent annotations."
+}

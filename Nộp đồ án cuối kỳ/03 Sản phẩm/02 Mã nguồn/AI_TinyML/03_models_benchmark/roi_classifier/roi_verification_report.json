@@ -1,0 +1,24 @@
+{
+  "bundle": "runs/week7_roi_context_handoff_20261206/week7_roi_optimized_handoff.zip",
+  "checksum_files_passed": 177,
+  "zip_crc_ok": true,
+  "calibration_train_only": 150,
+  "evaluation_split_sha256": "c2b44a7d09c7afa76f34e469fbbf7636ce5f208cfe8d9019ff0fae94103c71f1",
+  "keras_input": [
+    1,
+    128,
+    128,
+    3
+  ],
+  "keras_output": [
+    1,
+    13
+  ],
+  "export_comparison_samples": 11,
+  "max_abs_error": 8.568167686462402e-07,
+  "context_augmentation_unit_tests": "3 passed",
+  "dataset_builder_tests": "3 passed in preceding localization task; source unchanged",
+  "original_roi_dataset_audit": "6004 readable, no metadata conflicts or cross-split source/exact-byte duplicates",
+  "real_board_run": false,
+  "int8_conversion": false
+}

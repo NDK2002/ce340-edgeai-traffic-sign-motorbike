@@ -1,0 +1,42 @@
+{
+  "source": "01_dataset/processed/roi_context_aug_v2",
+  "output": "01_dataset/processed/roi_speed_synthetic_v1",
+  "seed": 43,
+  "original_rows": 6004,
+  "augmented_rows": 3764,
+  "generated_per_class": {
+    "0": 300,
+    "1": 300,
+    "2": 300,
+    "3": 216,
+    "4": 300,
+    "6": 112,
+    "7": 300,
+    "8": 300,
+    "9": 300,
+    "10": 36,
+    "11": 300
+  },
+  "mask_methods": {
+    "colour_hull": 1575,
+    "annotated_rectangle": 1189
+  },
+  "unchanged_val_test_images": 1838,
+  "note": "Train-only rendered speed symbols, plus prior train-only composites. Out-of-scope speeds 30/70/80/100 are background class 12. No new real-world/camera observations.",
+  "new_rendered_rows": 1000,
+  "rendered_per_class": {
+    "7": 200,
+    "8": 200,
+    "9": 200,
+    "12": 400
+  },
+  "font_names": [
+    "arialbd.ttf",
+    "bahnschrift.ttf",
+    "tahomabd.ttf",
+    "calibrib.ttf",
+    "segoeuib.ttf",
+    "impact.ttf",
+    "timesbd.ttf"
+  ]
+}

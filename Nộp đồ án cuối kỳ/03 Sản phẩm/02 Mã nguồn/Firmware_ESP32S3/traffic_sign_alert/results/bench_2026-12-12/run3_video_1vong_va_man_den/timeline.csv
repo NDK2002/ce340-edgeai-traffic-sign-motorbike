@@ -1,0 +1,13 @@
+order,sample_id,case,class_id,class_name,image,t_on,t_off
+1,E01,de,0,cam_di_nguoc_chieu,01_E01_cam_di_nguoc_chieu.jpg,1797092158.820,1797092164.833
+2,E02,de,2,cam_re_phai,04_E02_cam_re_phai.jpg,1797092167.920,1797092173.949
+3,E03,de,3,cam_quay_dau,07_E03_cam_quay_dau.jpg,1797092177.046,1797092183.055
+4,E04,de,4,cam_xe_mo_to,10_E04_cam_xe_mo_to.jpg,1797092186.158,1797092192.172
+5,E05,de,5,vong_xuyen,13_E05_vong_xuyen.jpg,1797092195.249,1797092201.259
+6,E06,de,6,toc_do_40,16_E06_toc_do_40.jpg,1797092204.365,1797092210.396
+7,K06,kho,7,toc_do_50,44_K06_toc_do_50.jpg,1797092213.487,1797092219.491
+8,E08,de,8,toc_do_60,24_E08_toc_do_60.jpg,1797092222.582,1797092228.603
+9,E09,de,9,di_cham,27_E09_di_cham.jpg,1797092231.709,1797092237.727
+10,N01,nen,10,background,52_N01_background.jpg,1797092240.833,1797092246.849
+11,N07,nen,10,background,58_N07_background.jpg,1797092249.944,1797092255.948
+12,BLACK,che,10,camera_bi_che,__BLACK__,1797092259.027,1797092265.031
