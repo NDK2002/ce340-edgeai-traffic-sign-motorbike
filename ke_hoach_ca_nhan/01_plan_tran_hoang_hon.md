@@ -1,13 +1,14 @@
 # Kế hoạch công việc còn lại — Trần Hoàng Hôn (`26410046`)
 
 - **Vai trò:** Trưởng nhóm, điều phối tích hợp, driver ngoại vi (`OLED SH1106`, `Buzzer`, `LED`, `nút Mute`) và tổng hợp Báo cáo / Slide.
-- **Cập nhật phần việc còn lại — 15/12/2026 (ưu tiên hơn các mốc đã qua bên dưới):**
-  - **16/12:** kiểm kê cùng nhóm các phiên bản Word/PDF, 15 slide, speaker notes, bảng truy vết, firmware/model, log và video; hỏi rõ chủ sở hữu/hạn cho mọi mục còn mở.
-  - **17–18/12:** nhận log sau PR #32 hoặc xác nhận bằng văn bản rằng chưa có đo lại; chỉ cập nhật số liệu có nguồn. Nếu không có log mới, giữ số đo ngày 12/12 và ghi rõ đó là trước PR #32; đánh dấu mA/trạng thái sau PR #32 chưa đo hoặc chưa xác minh.
-  - **19–20/12:** ghép ứng viên hồ sơ; rà chéo mọi con số, nguồn hình/bảng, phạm vi 10 lớp, giới hạn tự định vị và placeholder; xuất PDF, kiểm tra mở file và sao lưu bộ nộp/artefact.
-  - **21–22/12:** điều hành ít nhất hai lượt diễn tập; kiểm tra thời lượng, phân vai, chuyển slide, demo và fallback; đóng băng tài liệu/mã/model tối 22/12.
-  - **23/12:** điều phối nộp và bảo vệ; ghi nhận câu hỏi/góp ý sau buổi.
-  - **Bàn giao cần nhận:** Khang (dữ liệu/giới hạn) và Trung (metric) trước 19/12; Sơn (metadata/TinyML) trước 19/12; Duy (log sau PR #32 hoặc xác nhận chưa đo, trạng thái demo/video) trước 18–20/12. Mục thiếu minh chứng không được điền bằng ước lượng.
+- **Cập nhật phần việc còn lại — 17/12/2026 (ưu tiên hơn các mốc đã qua bên dưới):**
+  - **Đã xong đến 17/12:** hợp nhất PR #33–#36, hoàn tất Báo cáo Đồ án Word/PDF và bộ **16 slide** (gồm Slide 16 Q&A `jbfbz` + Speaker Notes, đã xóa hết placeholder), đóng gói `Nộp đồ án cuối kỳ/` tại commit `d81ea38` / `b2ca05b`, đồng bộ [bang_truy_vet_so_lieu.md](../06_reports_slides/bang_truy_vet_so_lieu.md) và kịch bản thuyết trình 10 phút ([`.md`](../06_reports_slides/kich_ban_thuyet_trinh_10_phut.md) + `.docx`) lên mốc `17/12` (`16 slide`).
+  - **18/12:** nhận log đo sau PR #32 / dòng `mA` hoặc xác nhận bằng văn bản từ Duy để giữ nguyên số đo `8c72027` ngày 12/12; đôn đốc Duy kiểm tra nhánh che tay `CAMERA BI CHE` và quay video demo thực tế.
+  - **19/12:** nhận kết quả review chéo từ Khang (dữ liệu/giới hạn), Trung (metric) và Sơn (TinyML/checksum); cập nhật các góp ý review có nguồn (nếu có).
+  - **20/12:** bổ sung video vào các thư mục đang trống (`03 Sản phẩm/03 Video demo/` và `02 Trình bày/Video trình bày/` nếu cần), đồng bộ hai bản `Nộp đồ án cuối kỳ` (thư mục gốc và `Đồ án/`), chạy kiểm tra mở file Word/PDF/Slide trên máy khác và sao lưu bộ nộp.
+  - **21–22/12:** điều hành ít nhất **2 lượt diễn tập** (bấm giờ chặt 10 phút cho Slide 1–14, chuyển người/chuyển slide, demo trực tiếp & chuyển fallback video, ôn Q&A); chạy lại kiểm thử `pytest` + `d8_roi_preflight.py` và **đóng băng** tài liệu/mã/model tối **22/12**.
+  - **23/12:** điều phối nộp và bảo vệ theo lịch đã đăng ký; ghi nhận câu hỏi/góp ý sau buổi.
+  - **Bàn giao cần nhận:** Duy (xác nhận PR #32 / `mA` trước `18/12`, video demo trước `20/12`); Khang, Trung, Sơn (review chéo Word/Slide trước `19/12`). Mục thiếu minh chứng giữ nguyên ghi chú `Chưa đo`/`Chưa xác minh`.
 - **Lưu ý:** Bảng công việc và lịch ngày ở các phần sau là kế hoạch nền lập trước 15/12; các đầu việc có hạn đã qua không còn là việc phải làm lại nếu đã có artefact, còn đầu việc chưa có bằng chứng được chuyển sang các hạn mới ở trên.
 - **Thời gian thực hiện:** `08/12/2026` → `23/12/2026` (đã đăng ký bảo vệ ngày `23/12/2026`).
 - **Trạng thái hiện tại (cập nhật 11/12):**
@@ -61,7 +62,8 @@ git status
 
 - [x] Nộp Báo cáo Tuần 7 PDF trước `23h59 08/12`.
 - [x] Ghi chú yêu cầu trình bày báo cáo/slide từ buổi `09/12`; bảo vệ đã đăng ký ngày `23/12/2026`; cổng kỹ thuật `12/12` đã ghi nhận.
-- [x] `bang_truy_vet_so_lieu.md` đã đồng bộ đến PR #20–#24, #27, **PR #29**, **PR #30** & commit `1817477` (còn chờ PR #26 và số đo bo `[D8]`).
-- [x] Đã thay 5 vị trí placeholder `[CẬP NHẬT]` trong Báo cáo bằng kết quả bo ngày 12/12 và trạng thái còn chờ mA/PR #32/ảnh-video; cần xuất PDF cuối sau khi Duy bổ sung minh chứng.
-- [ ] `Slide Báo cáo Đồ án CE340 Nhóm 007.pptx` đã đổi lịch bảo vệ sang `23/12/2026`; còn khớp số liệu cuối `[D8]`, mA và ảnh/video trước khi đóng băng.
-- [ ] Video demo 1–2 phút + ảnh thực tế đã lưu dự phòng *(đã lập kịch bản `06_reports_slides/kich_ban_demo_va_thuyet_trinh.md`)*. Python tests đã đạt `137 passed`; build Wokwi đã `SUCCESS`.
+- [x] `bang_truy_vet_so_lieu.md` và kịch bản thuyết trình 10 phút (`.md` + `.docx`) đã đồng bộ đến mốc `17/12/2026` (gồm PR #26, #29–#30, #33–#36 và bộ `16 slide`).
+- [x] Đã thay 5 vị trí placeholder `[CẬP NHẬT]` trong Báo cáo bằng kết quả bo ngày 12/12 và xuất PDF vào gói `Nộp đồ án cuối kỳ/` (`b2ca05b`).
+- [x] `Slide Báo cáo Đồ án CE340 Nhóm 007.pptx` đã đổi lịch bảo vệ sang `23/12/2026`, cập nhật số đo bo 12/12, thêm Slide 16 Q&A `jbfbz`, xuất PDF và đóng gói `Nộp đồ án cuối kỳ/` (`b2ca05b`).
+- [ ] Bổ sung **video demo thực tế** (và video trình bày nếu cần) vào `03 Sản phẩm/03 Video demo/` & `02 Trình bày/Video trình bày/` và đồng bộ cả 2 thư mục `Nộp đồ án cuối kỳ`.
+- [ ] Hoàn tất review chéo cả nhóm (`19/12`), chạy lại `pytest` + `d8_roi_preflight.py`, diễn tập ≥ 2 lượt (`21–22/12`) và đóng băng tối `22/12`.

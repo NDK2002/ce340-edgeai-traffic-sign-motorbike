@@ -1,11 +1,12 @@
 # Kế hoạch công việc còn lại — Nguyễn Duy Khang (`26410055`)
 
 - **Vai trò:** Dữ liệu (`01_dataset/`) và tăng cường ảnh thời tiết (`02_augmentation/`).
-- **Cập nhật phần việc còn lại — 15/12/2026 (ưu tiên hơn các mốc đã qua bên dưới):**
-  - **Đến 18/12:** đối chiếu bảng phân bố Dataset v3/ROI v2 và tập sạch với nguồn trong repo; kiểm tra báo cáo/slide diễn giải nhất quán về 10 lớp, lớp nền, P.104/P.111, R.301a/W.209, rò rỉ cảnh và số lớp/mẫu của tập sạch.
-  - **Đến 19/12:** xác nhận ảnh minh họa và bộ mẫu demo bàn (63 crop theo hồ sơ PR #26) có nguồn/nhãn phù hợp; nếu artefact hiện có không truy xuất được thì báo Hôn, không tự bổ sung ảnh không rõ nguồn và không sửa split đã khóa.
-  - **21–22/12:** chuẩn bị ghi chú vấn đáp ngắn về quy tắc chia theo cảnh, giới hạn tính đại diện, lớp thiếu và cách đọc kết quả tập sạch; review chéo báo cáo/slide và tham gia diễn tập.
-  - **Bàn giao cho Hôn:** ghi chú các chỉnh sửa dữ liệu/giới hạn và nguồn tương ứng trước 19/12; xác nhận phần dữ liệu cuối trước khi đóng băng tối 22/12.
+- **Cập nhật phần việc còn lại — 17/12/2026 (ưu tiên hơn các mốc đã qua bên dưới):**
+  - **Đã xong đến 17/12:** hoàn tất PR #35 (khảo sát nguồn Dataset v4 & chấm tập ngoài `jbfbz`, đã đưa vào Slide 16) và PR #36 (`06_reports_slides/ghi_chu_van_dap_du_lieu.md` — 184 dòng ghi chú Q&A dữ liệu).
+  - **Đến 19/12:** review chéo lần cuối bảng phân bố Dataset v3/ROI v2, tập sạch, `jbfbz` và diễn giải giới hạn trong Báo cáo Word, Slide 9 & Slide 16 (bảo đảm ảnh minh họa lấy từ `roboflow_vn` theo lưu ý giấy phép `vn_dashcam` tại `ghi_chu_van_dap_du_lieu.md`); chốt phản hồi review cho `ghi_chu_van_dap_du_lieu.md`.
+  - **18–20/12:** phối hợp Duy xác nhận nguồn/nhãn bộ 63 mẫu demo bàn (PR #26) khi quay video thực tế.
+  - **21–22/12:** tham gia tối thiểu 2 lượt diễn tập thuyết trình (Slide 9 đúng 65 giây) và Q&A phần dữ liệu, rò rỉ cảnh, lớp 4 `P.104`/`P.111` và tập ngoài `jbfbz`; xác nhận phần dữ liệu trước khi đóng băng tối `22/12`.
+  - **Bàn giao cho Hôn:** xác nhận review chéo phần dữ liệu/giới hạn trong Word & Slide trước `19/12`.
 - **Không làm lại:** thu thập thêm dữ liệu, đổi nhãn test hoặc trộn ảnh mới vào train/val/test sát ngày bảo vệ. Chỉ sửa nội dung/artefact khi phát hiện sai lệch có thể kiểm chứng.
 - **Lưu ý:** Bảng công việc và lịch ngày ở các phần sau là kế hoạch nền lập trước 15/12; các đầu việc có hạn đã qua không còn là việc phải làm lại nếu đã có artefact, còn đầu việc chưa có bằng chứng được chuyển sang các hạn mới ở trên.
 - **Thời gian thực hiện:** `08/12/2026` → `23/12/2026` (Bảo vệ ngày 23/12/2026).
@@ -61,4 +62,5 @@ python 01_dataset/build_roi_classifier_dataset.py --zip 01_dataset/ce340_roi_cls
 - [x] Bảng phân bố `Dataset v3` & `ce340_roi_cls_v2` đã cập nhật cho Hôn (`dataset_summary.md`, `bang_truy_vet_so_lieu.md`, Hình 4.1).
 - [ ] Tập kiểm tra `OV3660` độc lập (nếu chốt làm) có manifest đầy đủ trước `12/12`.
 - [x] Hoàn thiện PR #26 (`[K5]-3`, kiểm chứng `H1–H5`) và gửi danh sách ca lỗi + mẫu demo bàn test cho Duy trước `13/12`. *(11/12: H1, H3 đúng; H4 đúng một nửa; H2 loại được một nguyên nhân; H5 sai. Trên crop biển test, FP32 đúng 62% crop sạch so với 88% crop trùng cảnh; điểm yếu là `toc_do_50` và `P.104` đứng riêng. Bộ mẫu demo gồm 63 crop sạch, có thêm cột dự đoán FP32/INT8.)*
-- [ ] `pytest 01_dataset/tests 02_augmentation/tests` pass 100%, hoàn thiện phần Dữ liệu trong Báo cáo/Slide trước `15/12`.
+- [x] Chuẩn bị bộ ghi chú vấn đáp dữ liệu (`PR #36`: `06_reports_slides/ghi_chu_van_dap_du_lieu.md`) và tập kiểm tra ngoài `jbfbz` (`PR #35`, đã đưa vào Slide 16).
+- [ ] Review chéo phần Dữ liệu/Giới hạn trong Word/Slide (`19/12`), chạy lại `pytest 01_dataset/tests 02_augmentation/tests`, tham gia diễn tập (`21–22/12`) & bảo vệ (`23/12`).

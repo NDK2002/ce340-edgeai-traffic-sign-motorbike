@@ -1,28 +1,27 @@
 # Kế hoạch công việc còn lại theo từng thành viên (08/12 – 23/12/2026)
 
-- **Cập nhật điều phối: 15/12/2026.** Dùng phần này làm kế hoạch hiện hành; các mốc 08–15/12 và trạng thái “đang chờ” trong phần lịch sử bên dưới không còn là đầu việc tương lai. Tình trạng kỹ thuật mới nhất có bằng chứng trong hồ sơ là đến 13/12; không tự xem các việc sau ngày đó là đã hoàn thành nếu chưa có log/artefact cập nhật.
-- **Mục tiêu chung:** chốt hồ sơ và cấu hình demo trước tối 22/12; bảo vệ ngày 23/12. Phạm vi demo giữ ở phân loại ROI trên bàn test. Không mở rộng sang tự định vị hay thay mô hình sát ngày bảo vệ nếu chưa đủ thời gian kiểm thử hồi quy.
+- **Cập nhật điều phối: 17/12/2026** (sau khi merge **PR #33–#36**, đồng bộ metadata TinyML `[S9]`, kiểm tra tập ngoài `jbfbz`, lập ghi chú Q&A dữ liệu `[K6]` và đóng gói bộ nộp `Nộp đồ án cuối kỳ/` tại commit `d81ea38` / `b2ca05b`). Các mốc 08–17/12 đã hoàn tất ở phần lịch sử bên dưới không còn là đầu việc phải làm lại; các hạng mục chưa có minh chứng (log sau PR #32, dòng `mA`, video demo) tiếp tục xử lý hoặc khóa theo cổng fallback trước khi đóng băng.
+- **Mục tiêu chung:** hoàn tất bổ sung video/log (nếu có), rà soát chéo hồ sơ và đồng bộ bộ nộp trước tối **20/12**; diễn tập tối thiểu 2 lượt ngày **21–22/12** và đóng băng tối **22/12**; bảo vệ ngày **23/12/2026**. Không mở rộng tính năng hoặc thay mô hình sát ngày bảo vệ.
 
-## Việc còn lại theo thành viên — cập nhật 15/12
+## Việc còn lại theo thành viên — cập nhật 17/12
 
-| Thành viên | Việc ưu tiên và bàn giao | Hạn |
-| :--- | :--- | :--- |
-| **Trần Hoàng Hôn** | Điều phối xác nhận trạng thái từng bàn giao; đồng bộ Word/PDF, 15 slide, speaker notes và bảng truy vết theo đúng log cuối; rà placeholder, nguồn số liệu, lịch bảo vệ và phạm vi; xin review chéo; sao lưu bộ phát hành; điều hành diễn tập và chốt bản cuối. | Kiểm kê 16/12; review/ứng viên 19–20/12; đóng băng 22/12 |
-| **Nguyễn Duy Khang** | Rà bảng phân bố và cách trình bày dữ liệu/giới hạn: 10 lớp, nền, P.104/P.111, R.301a/W.209, rò rỉ cảnh và tập sạch thiếu lớp; xác nhận ảnh/mẫu demo có nguồn và thống nhất với báo cáo; chuẩn bị Q&A, không bổ sung dữ liệu vào split đã khóa. | Rà nội dung 17–19/12; diễn tập 21–22/12 |
-| **Phạm Thành Trung** | Đối chiếu metric ROI FP32/INT8, YOLO và weather với đúng split, cỡ mẫu, ngưỡng và nguồn; kiểm tra kết luận không đánh đồng crop với detector/toàn pipeline hay kết quả host với kết quả trên bo; chạy test mô hình liên quan nếu có thay đổi; chuẩn bị Q&A. Không train/tune lại chỉ để cải thiện con số. | Bảng số liệu 18–19/12; diễn tập 21–22/12 |
-| **Hoàng Cao Sơn** | Đối chiếu metadata/checksum/kích thước/toán tử của model INT8 với artefact phát hành; rà bảng TinyML/Pareto theo log thật. Chỉ cập nhật xác minh thiết bị khi có log sau PR #32; thiếu số đo thì ghi rõ N/A/chưa đo, không ước lượng. Chạy test TinyML liên quan nếu có thay đổi và chuẩn bị Q&A. | Bàn giao trạng thái 18–19/12; diễn tập 21–22/12 |
-| **Vũ Văn Duy** | Nếu phần cứng sẵn sàng, build/nạp firmware sau PR #32, chạy smoke test và ghi log gắn với phiên bản model/firmware; kiểm tra pipeline/cảnh báo/ngoại vi và đo thông số có dụng cụ. Nếu không xác minh được, bàn giao rõ trạng thái chưa xác minh và giữ cấu hình đã có bằng chứng. Khóa demo bàn, video/log dự phòng, nguồn/cáp dự phòng; diễn tập hai lượt. | Log hoặc xác nhận chưa xác minh 18/12; khóa demo 20/12; diễn tập 21–22/12 |
+| Thành viên | Đã hoàn tất đến 17/12 (trên `main`) | Việc còn lại ưu tiên (`18–23/12`) | Hạn |
+| :--- | :--- | :--- | :--- |
+| **Trần Hoàng Hôn** | Hoàn thiện Word/PDF, 16 slide kèm Speaker Notes (sạch placeholder), đóng gói `Nộp đồ án cuối kỳ/` (`d81ea38`, `b2ca05b`), đồng bộ `bang_truy_vet_so_lieu.md` & kịch bản thuyết trình 10 phút (`.md` + `.docx`) lên mốc 17/12 (16 slide). | Nhận xác nhận log sau PR #32 / `mA` (`18/12`) và video từ Duy; gom review chéo cả nhóm (`19/12`); ghép video và đồng bộ cả 2 thư mục `Nộp đồ án cuối kỳ` (gốc & `Đồ án/`, `20/12`); chạy kiểm thử cuối; điều hành ≥ 2 lượt diễn tập và bảo vệ. | Kiểm chứng/chốt log `18/12`; review & đồng bộ gói nộp `19–20/12`; diễn tập & đóng băng `21–22/12` |
+| **Nguyễn Duy Khang** | Xong PR #24 (`Issue #19`), PR #26 (`[K5]-3` 63 mẫu), PR #29 (`Issue #25 B`), PR #35 (khảo sát v4 & `jbfbz`), PR #36 (`ghi_chu_van_dap_du_lieu.md`). | Rà chéo lần cuối số liệu dữ liệu/giới hạn trong Word, Slide 9 & Slide 16 (đảm bảo ảnh minh họa dùng `roboflow_vn`, khớp ghi chú giấy phép); hoàn thiện Q&A sau review nhóm; phối hợp Duy bộ mẫu 63 crop khi quay video; tham gia diễn tập & bảo vệ. | Rà chéo `18–19/12`; diễn tập `21–22/12` |
+| **Phạm Thành Trung** | Xong PR #21, #30 (ROI v2, YOLO 640, tập sạch & 4 weather), kiểm tra chéo `jbfbz` (PR #35). | Rà chéo lần cuối Bảng 4.1 Word, Slide 10 & Slide 16 khớp CSV/JSON nguồn (tách bạch crop vs detector, host vs board, `S8` vs `s9b` và `jbfbz`); chạy `03_models_benchmark/tests` nếu có chỉnh sửa; chuẩn bị Q&A mô hình và diễn tập. | Rà chéo `18–19/12`; diễn tập `21–22/12` |
+| **Hoàng Cao Sơn** | Xong PR #20, #22, #23 và PR #34 (`[S9]` đồng bộ `roi_classifier_model_int8.json` theo log 12/12 pre-PR #32), kiểm tra checksum gói nộp `b2ca05b`. | Cập nhật `post_pr32_reverified` / `current_ma` nếu Duy có log mới ngày `18/12` (nếu không thì giữ nguyên `false`/`null`); rà chéo lần cuối Bảng 4.2 Word & Slide 11; chạy `04_tinyml_optimization/tests` + `d8_roi_preflight.py` nếu có thay đổi; chuẩn bị Q&A TinyML và diễn tập. | Cập nhật/rà chéo `18–19/12`; diễn tập `21–22/12` |
+| **Vũ Văn Duy** | Xong đo bo ROI 11 lớp INT8 ngày 12/12 (`301,7 ms` / `3,3 FPS`, soak 30p 0 lỗi), demo 63 mẫu & 3 vòng `27/27` (`8c72027`), A/B `S8` vs `s9b` ngày 13/12 (chốt giữ `S8`). | (1) Chốt chạy/đo lại sau PR #32 + `mA` nếu có USB tester, hoặc xác nhận giữ nguyên bản `8c72027` (`18/12`); (2) Kiểm tra nhánh che tay `CAMERA BI CHE` (`≥ 3 s`); (3) Quay **video demo thực tế** (và video trình bày nếu cần) bổ sung vào 2 thư mục đang trống trong `Nộp đồ án cuối kỳ/`; (4) Khóa đồ dự phòng (`5V/2A`, 2 cáp USB, biển in giấy nhám, `.bin` `8c72027`); (5) Diễn tập 2 lượt demo & fallback. | Chốt log/`mA` `18/12`; video & khóa demo `19–20/12`; diễn tập `21–22/12` |
 
 ### Các mốc và phụ thuộc chung
 
-1. **16/12:** Hôn mở kiểm kê chung; mỗi người xác nhận phiên bản artefact và việc nào còn mở.
-2. **18/12:** Duy gửi log sau PR #32 hoặc xác nhận không có phép đo mới. Sơn chỉ cập nhật trạng thái TinyML từ minh chứng này; Hôn quyết định có cập nhật số liệu vào hồ sơ hay giữ số đã xác minh trước đó.
-3. **19/12:** Khang, Trung, Sơn bàn giao phần dữ liệu, metric và TinyML đã rà; Hôn ghép ứng viên báo cáo/slide để review chéo.
-4. **20/12:** Khóa ứng viên phát hành và sao lưu; mục chưa đo/chưa xác minh phải được ghi rõ trong báo cáo, slide và lời trình bày.
-5. **21–22/12:** Diễn tập ít nhất hai lượt, gồm demo trực tiếp và chuyển sang fallback; sau 22/12 chỉ sửa lỗi có ảnh hưởng đến tính đúng đắn hoặc khả năng trình bày.
-6. **23/12:** Bảo vệ theo lịch đã đăng ký; demo trên bàn/giá đỡ cố định, không thử nghiệm trên đường công cộng.
+1. **18/12:** Duy gửi log đo sau PR #32 / `mA` (nếu có) hoặc xác nhận giữ nguyên cấu hình `8c72027` ngày 12/12; kiểm tra nhánh che tay `CAMERA BI CHE`. Sơn chỉ cập nhật `roi_classifier_model_int8.json` nếu có log gốc mới.
+2. **19/12:** Khang, Trung, Sơn hoàn tất review chéo Word/PDF/Slide; Hôn tổng hợp chỉnh sửa (nếu có) trước khi đồng bộ gói nộp.
+3. **20/12:** Bổ sung file vào `03 Sản phẩm/03 Video demo/` (và `02 Trình bày/Video trình bày/` nếu có), đồng bộ cả 2 thư mục `Nộp đồ án cuối kỳ`, khóa bộ demo bàn/đồ dự phòng và kiểm tra mở file trên máy khác.
+4. **21–22/12:** Diễn tập ít nhất **2 lượt** (bấm giờ chặt 10 phút cho Slide 1–14, luyện demo trực tiếp + chuyển fallback video, ôn Q&A theo `ghi_chu_van_dap_du_lieu.md` & `kich_ban_demo_va_thuyet_trinh.md`); chạy kiểm thử cuối và đóng băng tối **22/12**.
+5. **23/12:** Bảo vệ theo lịch đã đăng ký; demo trên bàn/giá đỡ cố định, không thử nghiệm trên đường công cộng.
 
-- **Cổng fallback:** Nếu đến 18/12 chưa có log bo sau PR #32, không chờ phép đo để hoàn thành hồ sơ: giữ số đo bo đã xác minh ngày 12/12 với chú thích đó là kết quả trước PR #32; ghi rõ mA và trạng thái sau PR #32 chưa đo/chưa xác minh; dùng demo ROI có kiểm soát và video/log đã kiểm chứng.
+- **Cổng fallback:** Nếu đến hết **18/12** chưa có log bo sau PR #32 hoặc chưa có USB tester đo `mA`, giữ nguyên trạng thái đã khóa trong Báo cáo/Slide (`pre-PR #32` `8c72027`, `mA: Chưa đo`, `post_pr32_reverified: false`), tập trung hoàn tất **video demo** và diễn tập bảo vệ.
 
 - **Đề tài:** Hệ thống nhận diện biển báo giao thông đường bộ Việt Nam cho xe máy trong điều kiện thời tiết phức tạp dựa trên Edge AI & TinyML (`CE340.G12.LT.TTNT` — Nhóm 007)
 - **Mốc lập kế hoạch:** Chiều `08/12/2026` (cuối Tuần 7, sau PR #15–#18); **cập nhật tiến độ ngày `11/12/2026`** (sau khi merge PR #20–#24, #27, **PR #29**, **PR #30** & đẩy commit `1817477`):

@@ -1,6 +1,6 @@
 # Kịch bản thuyết trình đồ án CE340 — 10 phút
 
-**Nhóm 007 — ngày đối chiếu số liệu: 13/12/2026.** Thời gian dưới đây dành cho phần thuyết trình từ slide 1 đến slide 14, bao gồm chuyển người và chuyển slide. Không bao gồm hỏi đáp hoặc video/demo riêng. Slide 15 là phụ lục, chỉ mở khi cần trả lời câu hỏi; không đọc trong 10 phút.
+**Nhóm 007 — ngày đối chiếu số liệu: 17/12/2026.** Thời gian dưới đây dành cho phần thuyết trình từ slide 1 đến slide 14, bao gồm chuyển người và chuyển slide. Không bao gồm hỏi đáp hoặc video/demo riêng. **Slide 15** (10 lớp QCVN 41:2019 & phân công nhóm) và **Slide 16** (phụ lục Q&A: kiểm tra ROI INT8 trên dữ liệu ngoài `jbfbz`) là hai slide phụ lục, chỉ mở khi cần trả lời câu hỏi; không đọc trong 10 phút.
 
 Đây là thời lượng phân bổ, không phải kết quả bấm giờ thực tế. Nhóm cần diễn tập, canh nhịp và cắt bớt lời nếu vượt giờ. Không tự cộng thêm video 1–2 phút vào khung 10 phút.
 
@@ -20,7 +20,8 @@
 | 12 | Trần Hoàng Hôn | 70 giây | 9:30 |
 | 13 | Trần Hoàng Hôn | 10 giây | 9:40 |
 | 14 | Trần Hoàng Hôn | 20 giây | 10:00 |
-| 15 | Phụ lục | 0 giây | Khi cần |
+| 15 | Phụ lục 10 lớp & phân công | 0 giây | Khi cần |
+| 16 | Phụ lục Q&A dữ liệu ngoài (`jbfbz`) | 0 giây | Khi cần |
 
 ## Slide 1 — Giới thiệu (0:00–0:20)
 
@@ -104,15 +105,17 @@ Các tài liệu chính gồm nghiên cứu nhận diện biển báo, quy chu�
 
 ## Slide 14 — Kết thúc (9:40–10:00)
 
-Nhóm xin cảm ơn thầy và các bạn đã theo dõi. Phần trình bày đến đây kết thúc; nhóm xin tiếp nhận câu hỏi. Slide sau là phụ lục về danh sách lớp và phân công, sẽ mở khi cần.
+Nhóm xin cảm ơn thầy và các bạn đã theo dõi. Phần trình bày đến đây kết thúc; nhóm xin tiếp nhận câu hỏi. Slide 15–16 là phụ lục về danh sách lớp, phân công và kiểm tra dữ liệu ngoài, sẽ mở khi cần.
 
-## Slide 15 — Phụ lục, không trình bày trong 10 phút
+## Slide 15 & Slide 16 — Phụ lục, không trình bày trong 10 phút
 
-Dùng danh sách lớp và phân công để trả lời câu hỏi. Không mở tự động sau slide hỏi đáp nếu không cần.
+- **Slide 15:** Dùng danh sách 10 lớp QCVN 41:2019 và bảng phân công để trả lời câu hỏi.
+- **Slide 16:** Dùng kết quả kiểm tra ROI INT8 đóng băng trên tập ngoài `jbfbz` (`278` ảnh sạch / `352` crop, 3/10 lớp) để trả lời câu hỏi về khái quát hóa ngoài nguồn và rủi ro `P.124b` / chữ số tốc độ. Không mở tự động sau slide hỏi đáp nếu không cần.
 
 ## Nguồn đối chiếu
 
 - [Báo cáo đồ án](./Báo%20cáo%20Đồ%20án%20CE340%20Nhóm%20007.docx) và [bộ slide](./Slide%20Báo%20cáo%20Đồ%20án%20CE340%20Nhóm%20007.pptx).
 - [Đánh giá ROI trên tập sạch](./issue25_roi_clean_split_check.md): chỉ số phân loại và giới hạn số lớp.
 - [Biên bản đo ROI ngày 12/12](../05_firmware_esp32s3/mock_inference_test/results/d8_2026-12-12_roi11.md) và [bảng chấm điều kiện đo](../05_firmware_esp32s3/mock_inference_test/results/d8_roi11_gate.md): tốc độ, soak và các mục chưa đạt/chưa đo.
+- [Ghi chú vấn đáp dữ liệu](./ghi_chu_van_dap_du_lieu.md) và [kết quả kiểm tra ngoài jbfbz](../03_models_benchmark/comparison/external_jbfbz/README.md): nguồn Q&A cho Slide 9 và Slide 16.
 - [Kịch bản demo và câu hỏi bảo vệ](./kich_ban_demo_va_thuyet_trinh.md): tài liệu hỗ trợ ngoài khung thuyết trình 10 phút.

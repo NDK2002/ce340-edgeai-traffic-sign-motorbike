@@ -1,12 +1,12 @@
 # Kế hoạch công việc còn lại — Phạm Thành Trung (`26410141`)
 
 - **Vai trò:** Huấn luyện và đánh giá mô hình AI (`03_models_benchmark/`).
-- **Cập nhật phần việc còn lại — 15/12/2026 (ưu tiên hơn các mốc đã qua bên dưới):**
-  - **Đến 18/12:** đối chiếu bảng metric ROI FP32/INT8, YOLO 640 và các kịch bản thời tiết với artefact nguồn; ghi rõ split, số mẫu/lớp, metric, ngưỡng và ngày đo. Phân biệt test đầy đủ với test sạch, crop classifier với detector/toàn pipeline, host với kết quả trên ESP32.
-  - **Đến 19/12:** gửi Hôn ghi chú chênh lệch hoặc xác nhận không có sai lệch; rà kết luận không tuyên bố đạt mục tiêu khi số liệu không đạt/không đủ lớp. Không chọn lại ngưỡng từ test, không gọi test dùng lại là holdout mới.
-  - **Nếu Duy cần bản model nhẹ:** chỉ phối hợp Sơn/Duy khi có lý do kỹ thuật cụ thể, kiểm tra hồi quy và ghi riêng cấu hình; không thay model demo đã khóa nếu chưa đủ thời gian kiểm thử.
-  - **21–22/12:** chuẩn bị trả lời về split, ngưỡng, metric sạch và giới hạn khái quát hóa; review slide và diễn tập phần mô hình.
-  - **Kiểm thử:** nếu có sửa mã/script mô hình, chạy các test liên quan trong `03_models_benchmark/tests` và bàn giao kết quả; nếu không có thay đổi thì không cần train/evaluate lại toàn bộ.
+- **Cập nhật phần việc còn lại — 17/12/2026 (ưu tiên hơn các mốc đã qua bên dưới):**
+  - **Đã xong đến 17/12:** hoàn tất toàn bộ benchmark ROI FP32/INT8, `YOLOv8n VR-TSD 640`, tập sạch Issue #25 B, 4 kịch bản thời tiết (PR #21, #30) và đối chiếu tập ngoài `jbfbz` (PR #35).
+  - **Đến 19/12:** review chéo lần cuối Bảng 4.1 trong Báo cáo Word, Slide 10 và Slide 16 để bảo đảm mọi metric khớp nguồn CSV/JSON, ghi rõ split/ngưỡng/số lớp và không đánh đồng kết quả crop (`ROI`), đối chứng GPU (`YOLO 640`), `s9b` (A/B test 13/12) hay `jbfbz` với benchmark 10 lớp hoặc hiệu năng trên ESP32; gửi xác nhận hoặc chỉnh sửa cho Hôn.
+  - **Kiểm thử:** chạy lại `03_models_benchmark/tests` nếu có chỉnh sửa mã/script trước ngày đóng băng `22/12`; không train/tune lại sát ngày bảo vệ.
+  - **21–22/12:** tham gia tối thiểu 2 lượt diễn tập (Slide 10 đúng 65 giây) và chuẩn bị Q&A về ngưỡng `0,531`, lý do tập sạch giảm/tăng theo từng lớp, lỗi chữ số tốc độ `40/50/60` và giới hạn tự định vị.
+  - **23/12:** trình bày phần mô hình và trả lời Q&A bảo vệ.
 - **Lưu ý:** Bảng công việc và lịch ngày ở các phần sau là kế hoạch nền lập trước 15/12; các đầu việc có hạn đã qua không còn là việc phải làm lại nếu đã có artefact, còn đầu việc chưa có bằng chứng được chuyển sang các hạn mới ở trên.
 - **Bổ sung 11/12 — Issue #25 B (PR #30 đã merge & review):** Đã chấm lại ROI FP32/INT8 từ CSV dự đoán đã merge tại `1817477` (đã đối chiếu độc lập khớp tuyệt đối `0,00 pp`), và YOLO epoch 17 từ cache inference đã kiểm chứng SHA256. Giữ nguyên checkpoint, ROI argmax và confidence YOLO `0,531`; không train/tune lại. Test sạch: ROI FP32 Top-1 `71,06%`, Macro-F1 `70,55%`; INT8 `68,09% / 66,32%`; YOLO mAP50 `83,07%` trên 6 lớp có mẫu (không đại diện đủ 10 lớp). Chi tiết và 4 kịch bản thời tiết tại [báo cáo mới](../03_models_benchmark/comparison/issue25_clean_weather/README.md). Chênh lệch nhẹ của CSV INT8 so với PR #23 đã được giải thích ở commit `1817477` / PR #26 (`quantize_tensor/lroundf` khớp firmware); script `evaluate_clean_weather.py` đã vá thêm chuyển đổi `BGR→RGB→BGR`, xuất `summary.csv` và chuẩn hóa đường dẫn POSIX sau review.
 - **Thời gian thực hiện:** `08/12/2026` → `23/12/2026` (Bảo vệ ngày 23/12/2026).
@@ -76,5 +76,5 @@ python -m pytest 03_models_benchmark/tests -q
 - [x] Xuất `roi_classifier_predictions_val/test.csv` (FP32) gửi Khang kiểm chứng `H1–H5` — đã có trên main tại `1817477`; việc hoàn thiện PR #26 thuộc Khang.
 - [x] Chấm lại ROI 11 lớp FP32/INT8 & `YOLOv8n VR-TSD` trên `clean_val.csv` / `clean_test.csv` theo **Issue #25 bước B**; giữ checkpoint/ngưỡng và báo cáo thêm full trên cùng danh sách lớp sạch.
 - [x] Chốt trạng thái `YOLO 640×640`: giữ epoch 17 đối chứng GPU/Edge mạnh; đã chấm lại tập sạch và chạy đủ 4 weather tổng hợp từ test v3, ngưỡng `0,531` giữ nguyên. Không đưa YOLO 640 vào demo ESP32-S3.
-- [ ] Chốt cổng tự định vị `12/12` và hỗ trợ phương án nhẹ hơn nếu firmware cần.
-- [ ] Đẩy PR CSV/báo cáo cuối, `pytest` pass, sẵn sàng bảo vệ `23/12`.
+- [x] Chốt trạng thái giữ `S8` làm bản demo (không thay `s9b` sau đối chiếu A/B ngày 13/12); hoàn tất đối chiếu tập ngoài `jbfbz` (PR #35).
+- [ ] Review chéo Bảng 4.1 Word & Slide 10/16 (`19/12`), chạy lại `pytest 03_models_benchmark/tests` trước đóng băng `22/12`, diễn tập (`21–22/12`) & bảo vệ (`23/12`).

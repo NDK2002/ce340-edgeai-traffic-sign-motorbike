@@ -1,12 +1,15 @@
 # Kế hoạch công việc còn lại — Vũ Văn Duy (`26410031`)
 
 - **Vai trò:** Phần cứng, firmware `ESP32-S3-CAM N16R8` (`05_firmware_esp32s3/`) và thực nghiệm bo thật / demo.
-- **Cập nhật phần việc còn lại — 15/12/2026 (ưu tiên hơn các mốc đã qua bên dưới):**
-  - **Đến 18/12:** nếu bo và dụng cụ sẵn sàng, build sạch/nạp firmware sau PR #32, chạy smoke test; lưu log gốc kèm ngày, firmware/model version hoặc checksum, cấu hình, điều kiện đo và kết quả. Ghi rõ build không đồng nghĩa với xác minh chạy trên bo. Đo dòng điện chỉ khi có thiết bị đo phù hợp.
-  - **Nếu không đo lại được:** báo Hôn và Sơn trước 18/12; giữ số liệu đã xác minh ngày 12/12 với chú thích “trước PR #32”, đánh dấu trạng thái sau PR #32 và mA là chưa đo/chưa xác minh. Không để việc này chặn đóng hồ sơ.
-  - **Đến 20/12:** khóa demo bàn test ROI; kiểm tra camera, nguồn/cáp, OLED/LED/buzzer/Mute, thao tác khởi động và mẫu vào; bảo đảm có video/log dự phòng đã xác minh. Demo không tuyên bố tự định vị và không thử trên đường công cộng.
-  - **21–22/12:** tổ chức/ghi nhận ít nhất hai lượt diễn tập phần cứng; chuẩn bị nguồn/cáp/model/firmware dự phòng và hướng dẫn phục hồi; chỉ sửa lỗi cần thiết rồi xác nhận lại.
-  - **Bàn giao:** Hôn/Sơn nhận log hoặc xác nhận chưa đo trước 18/12; cả nhóm nhận checklist demo/fallback trước 20/12.
+- **Cập nhật phần việc còn lại — 17/12/2026 (ưu tiên hơn các mốc đã qua bên dưới):**
+  - **Đã xong đến 17/12 (PR #33):** hoàn tất đo bo thật `[D8]-2` ngày 12/12 (`301,7 ms` / `3,3 FPS`, Arena `396,6 KB` PSRAM, soak 30 phút 0 lỗi `178/180` mốc, chưa đo `mA`), demo 63 mẫu & playlist 3 vòng đạt `27/27` (`8c72027`), đối chiếu A/B `S8` vs `s9b` ngày 13/12 (`bench_2026-12-13_ab_s8_s9b/README.md` — chốt giữ `S8`).
+  - **Hạn 18/12:** chốt có build/nạp đo lại sau PR #32 và đo `mA` bằng USB tester hay giữ nguyên cấu hình `8c72027` trước PR #32. Nếu đo lại được, gửi log gốc kèm hash firmware/ngày/điều kiện cho Hôn & Sơn; nếu không, xác nhận bằng văn bản giữ nguyên bản `8c72027` (`post_pr32_reverified: false`, `mA: Chưa đo`).
+  - **18–20/12 (Ưu tiên cao — hiện 2 thư mục video đang trống):**
+    1. Kiểm tra trực tiếp trên bo nhánh che tay ống kính `≥ 3 s` để xác nhận `CSV,blocked,…,1` + OLED `CAMERA BI CHE` (vì màn đen laptop không kích hoạt được ngưỡng `dark_below=25`; nếu không đạt thì cắt khỏi video).
+    2. Quay **video demo thực tế** (thấy đồng thời màn phát mẫu, bo ESP32-S3, camera, OLED, LED/buzzer, nút Mute và tiếng buzzer) để nộp vào `Nộp đồ án cuối kỳ/03 Sản phẩm/03 Video demo/` và làm video fallback khi bảo vệ (gửi Hôn đồng bộ cả 2 thư mục `Nộp đồ án cuối kỳ`).
+    3. Khóa đồ dự phòng trước `20/12`: nguồn `5V/2A`, 2 cáp USB truyền dữ liệu tốt, dây jumper, bộ biển mẫu in giấy nhám chống lóa, chạy kiểm tra lại `demo_playlist_1vong.csv` (9/9 đúng) và sao lưu `.bin` `8c72027`.
+  - **21–22/12:** diễn tập phần cứng tối thiểu **2 lượt** (Slide 6, 7, 8 và phần cuối Slide 11 + vận hành demo trực tiếp + chuyển nhanh sang video fallback); chuẩn bị Q&A phần cứng/firmware.
+  - **23/12:** trực tiếp vận hành demo bàn cố định tại buổi bảo vệ (không thử ngoài đường công cộng).
 - **Lưu ý:** Bảng công việc và lịch ngày ở các phần sau là kế hoạch nền lập trước 15/12; các đầu việc có hạn đã qua không còn là việc phải làm lại nếu đã có artefact, còn đầu việc chưa có bằng chứng được chuyển sang các hạn mới ở trên.
 - **Thời gian thực hiện:** `08/12/2026` → `23/12/2026` (Bảo vệ ngày 23/12/2026).
 - **Trạng thái hiện tại (cập nhật 11/12):**
@@ -73,8 +76,7 @@ g++ -std=c++17 -I05_firmware_esp32s3/traffic_sign_alert/src 05_firmware_esp32s3/
 g++ -std=c++17 -O2 -I05_firmware_esp32s3/traffic_sign_alert/src 05_firmware_esp32s3/traffic_sign_alert/host_tests/test_model_output.cpp -o test_model_output && ./test_model_output
 ```
 
-- [ ] Có USB tester và đo đủ dòng `mA` (đóng cột thiếu của `[D6]` và `[D8]`).
-- [ ] Nạp và đo đủ `mock_inference_test` (Arena, Latency, FPS, RAM, `mA`) cho ROI Classifier 11 lớp INT8.
-- [ ] Chạy soak 30 phút ổn định (`0` lỗi/reset) và xuất bảng/biểu đồ bằng `bench_report.py`.
-- [ ] Firmware `traffic_sign_alert` chạy ổn định với OLED `0x3C`, LED, Buzzer, Mute, chống che camera & log `CSV,alert`.
-- [ ] Hoàn thiện giá đỡ/hộp bảo vệ bàn, bộ ảnh thực tế và **video demo 1–2 phút** trước `14/12`.
+- [x] Nạp và đo đủ `mock_inference_test` (Arena `396,6 KB` PSRAM, `301,7 ms`, `3,3 FPS`) và soak 30 phút (`0` lỗi, `178/180` mốc) cho ROI Classifier 11 lớp INT8 ngày 12/12 (pre-PR #32, PR #33).
+- [x] Kiểm tra `traffic_sign_alert` (`8c72027`) với OLED `0x3C`, LED, Buzzer, Mute, chạy 63 mẫu K5.3, playlist 3 vòng `27/27` và đối chiếu A/B `S8` vs `s9b` ngày 13/12 (chốt giữ `S8`).
+- [ ] Chốt xác nhận sau PR #32 + đo `mA` qua USB tester (hoặc xác nhận giữ bản `8c72027` chưa đo `mA`/sau PR #32) trước `18/12`.
+- [ ] Thử nghiệm che tay `CAMERA BI CHE` (`≥ 3 s`), quay **video demo thực tế** nộp vào `03 Sản phẩm/03 Video demo/`, khóa bộ nguồn/cáp/biển in/binary dự phòng trước `20/12` và diễn tập 2 lượt (`21–22/12`).

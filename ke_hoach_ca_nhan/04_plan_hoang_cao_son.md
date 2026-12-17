@@ -1,11 +1,12 @@
 # Kế hoạch công việc còn lại — Hoàng Cao Sơn (`25730061`)
 
 - **Vai trò:** Tối ưu hóa TinyML (`04_tinyml_optimization/`: PTQ Full INT8, Structured Pruning 20%–40% và phân tích Pareto).
-- **Cập nhật phần việc còn lại — 15/12/2026 (ưu tiên hơn các mốc đã qua bên dưới):**
-  - **Đến 18/12:** đối chiếu checksum, kích thước, input/output shape, dtype và danh sách toán tử của ROI INT8 với đúng artefact được Duy dùng; xác nhận riêng trạng thái model đã chạy trên bo trước PR #32 và trạng thái sau PR #32.
-  - **Đến 19/12:** rà báo cáo lượng tử hóa/Pareto và bàn giao cho Hôn. Chỉ cập nhật `tflm_device_verified` hoặc các số device/Pareto mới nếu có log bo gốc tương ứng; nếu chưa có, giữ nguyên trạng thái đã được chứng minh và ghi rõ mA/chạy sau PR #32 chưa đo/chưa xác minh.
-  - **21–22/12:** chuẩn bị giải thích đánh đổi kích thước–độ chính xác–tốc độ, khác biệt host/device và giới hạn; review chéo slide, tham gia diễn tập.
-  - **Kiểm thử:** chạy `04_tinyml_optimization/tests` nếu có sửa mã/metadata; xác nhận checksum model trong firmware khớp bản phát hành trước khi đóng băng.
+- **Cập nhật phần việc còn lại — 17/12/2026 (ưu tiên hơn các mốc đã qua bên dưới):**
+  - **Đã xong đến 17/12:** hợp nhất **PR #34 (`[S9]`)** đồng bộ `04_tinyml_optimization/roi_classifier_model_int8.json` (`tflm_device_verified: true` theo log 12/12 trước PR #32, `post_pr32_reverified: false`, `current_ma: null`), cập nhật `quantization_tradeoff_report.md`, `roi_int8_validation_report.md` và đối chiếu checksum SHA-256 trong gói nộp `b2ca05b` (`8400f48a...` / `6a44f2c9...`).
+  - **18–19/12:** theo dõi bàn giao của Duy ngày `18/12`; chỉ cập nhật `post_pr32_reverified` hoặc `current_ma` trong JSON/báo cáo nếu có log đo thật mới (nếu không có, giữ nguyên `false`/`null`). Review chéo lần cuối Bảng 4.2 Word & Slide 11 trước `19/12`.
+  - **Kiểm thử trước đóng băng (`20–22/12`):** chạy `pytest 04_tinyml_optimization/tests` và `python 05_firmware_esp32s3/tools/d8_roi_preflight.py` nếu có thay đổi metadata/header trước khi đóng băng tối `22/12`.
+  - **21–22/12:** tham gia tối thiểu 2 lượt diễn tập (Slide 4, Slide 5 và phần đầu Slide 11); chuẩn bị Q&A về PTQ Full INT8, `scale/zero_point`, vì sao one-shot L1 masking làm tụt mAP, khác biệt host (`0,52 ms`) vs bo thật (`283,6 ms` Invoke / `301,7 ms` pipeline) và giới hạn chưa đo `mA`.
+  - **23/12:** trình bày phần TinyML và trả lời Q&A bảo vệ.
 - **Lưu ý:** Bảng công việc và lịch ngày ở các phần sau là kế hoạch nền lập trước 15/12; các đầu việc có hạn đã qua không còn là việc phải làm lại nếu đã có artefact, còn đầu việc chưa có bằng chứng được chuyển sang các hạn mới ở trên.
 - **Thời gian thực hiện:** `08/12/2026` → `23/12/2026` (Bảo vệ ngày 23/12/2026).
 - **Trạng thái hiện tại (cập nhật 11/12):**
@@ -77,5 +78,5 @@ python -m pytest 04_tinyml_optimization/tests -v
 - [x] Hoàn thành Structured Pruning 20%–40% & bảng khung Pareto trên SSD (`09/12`, PR #22).
 - [x] Hoàn thành Full INT8 ROI Classifier 11 lớp + đối chứng FP32/INT8 trên val/test + xuất `.h` giao Duy (`09/12`, PR #23).
 - [x] Xuất CSV dự đoán từng crop bản INT8 gửi Khang cho `[K5]-3` (PR #26) *(commit `1817477`, `11/12`)*; số tập sạch ROI INT8 đã chốt khớp tuyệt đối giữa **PR #30** và `06_reports_slides/issue25_roi_clean_split_check.md`.
-- [ ] Bổ sung số đo bo thật ROI 11 lớp INT8 + `mA` vào `roi_classifier_model_int8.json` (`tflm_device_verified: true`), `pareto_tradeoff.png` & `quantization_tradeoff_report.md` khi Duy xong `[D8]-2` (`13–14/12`).
-- [ ] `pytest 04_tinyml_optimization/tests` pass 100%, đồng bộ SHA256 cuối với firmware (`15/12`).
+- [x] Đồng bộ số đo bo thật 12/12 (pre-PR #32) vào `roi_classifier_model_int8.json` (`tflm_device_verified: true`, `post_pr32_reverified: false`, `current_ma: null`), `quantization_tradeoff_report.md` & `roi_int8_validation_report.md` (**PR #34**).
+- [ ] Cập nhật `post_pr32_reverified` / `current_ma` nếu có log mới ngày `18/12`; review chéo Bảng 4.2 Word & Slide 11 (`19/12`); chạy `pytest 04_tinyml_optimization/tests` & `d8_roi_preflight.py` trước đóng băng `22/12`; diễn tập (`21–22/12`) & bảo vệ (`23/12`).
