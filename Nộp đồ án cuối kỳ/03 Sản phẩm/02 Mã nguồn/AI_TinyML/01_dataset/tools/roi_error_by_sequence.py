@@ -1,7 +1,7 @@
 """Per-sequence accuracy of the ROI classifier (hypotheses H1-H5).
 
 Joins the per-crop prediction files (FP32 and INT8) with ``sign_sequences.csv``
-and the leak-free val/test lists of tập sạch, then writes:
+and the leak-free val/test lists, then writes:
 
 - ``errors_by_sequence.csv``: one row per sign sequence with correct counts,
   error breakdown and whether its crops belong to the clean set;

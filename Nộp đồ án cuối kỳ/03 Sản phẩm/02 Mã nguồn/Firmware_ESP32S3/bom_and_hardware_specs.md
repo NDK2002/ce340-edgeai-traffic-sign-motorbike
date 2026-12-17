@@ -130,7 +130,7 @@ Chia 4 nhóm: **A–B mua ngay** (test trên bàn Tuần 5–6), **C mua khi g�
 | USB nạp code / log | `19, 20` (USB D−/D+), `43, 44` (UART0 TX/RX) |
 | Strapping (ảnh hưởng chế độ boot) | `0` (nút BOOT), `3`, `45`, `46` (tránh dùng) |
 
-### 3.2 Chân ĐỀ XUẤT cho ngoại vi ()
+### 3.2 Chân ĐỀ XUẤT cho ngoại vi
 
 | Ngoại vi | GPIO | Cách đấu |
 |---|:---:|---|
@@ -145,7 +145,7 @@ Chia 4 nhóm: **A–B mua ngay** (test trên bàn Tuần 5–6), **C mua khi g�
 
 **Đọc sơ đồ:** mỗi đường màu là một sợi dây jumper. Ký hiệu ⏚ nghĩa là nối về chân `GND` của bo (trên breadboard: cắm chung vào hàng `−`). Buzzer không cắm thẳng vào GPIO vì chân GPIO chỉ ra 3.3V và chịu dòng nhỏ; transistor S8050 làm "công tắc điện tử": GPIO14 bật nhẹ chân B → dòng 5V chạy qua buzzer.
 
-> **Ghi chú cho Hôn ():** OLED 1.3" dùng chip **SH1106**, không phải SSD1306. Trong thư viện (U8g2 / Adafruit), chọn driver SH1106 128×64 ; nếu dùng nhầm driver SSD1306, hình sẽ bị lệch 2 cột và có viền nhiễu bên phải. Địa chỉ I2C thường là `0x3C`.
+> **Ghi chú kỹ thuật:** OLED 1.3" dùng chip **SH1106**, không phải SSD1306. Trong thư viện (U8g2 / Adafruit), chọn driver SH1106 128×64 ; nếu dùng nhầm driver SSD1306, hình sẽ bị lệch 2 cột và có viền nhiễu bên phải. Địa chỉ I2C thường là `0x3C`.
 >
 > Lưu ý: trên một số bo clone, `GPIO2` (LED onboard) hoặc `GPIO48` (LED RGB) đã dùng sẵn nên không dùng 2 chân này.
 > **Lưu ý bắt buộc kiểm tra lại** bảng 3.1 với sơ đồ in trên bo / trang sản phẩm khi nhận hàng. Cách nhanh nhất: nạp `mock_inference_test` ; nếu camera khởi tạo thành công thì sơ đồ Freenove là đúng.
@@ -173,11 +173,11 @@ flowchart LR
 | PSRAM (Octal) | 8 MB | Frame buffer camera ×2 (~300 KB) | **Tensor Arena có thể vài MB**, nhưng chậm hơn SRAM trong |
 | SRAM trong | 512 KB | Hệ thống + Wi-Fi tắt | Arena đặt trong SRAM nhanh hơn nếu < ~250 KB |
 
-Số liệu thật (arena đã dùng, thời gian `Invoke()`) sẽ lấy từ  → `mock_inference_test/`.
+Số liệu thật (arena đã dùng, thời gian `Invoke()`) sẽ lấy từ `mock_inference_test/`.
 
 ## 5. Lắp tạm và cách demo
 
-**Phạm vi:** không làm bản gắn xe chống nước. Thiết bị chạy chính trên bàn để đo; chỉ gắn tạm lên xe **khi trời khô, cuối Tuần 7**, để quay một clip ngắn minh hoạ. Các tình huống về **nhận diện** (biển ở xa, báo nhầm, ngược sáng…) và cách đo nằm ở [tinh_huong_thuc_te_va_tieu_chi_danh_gia.md](../06_reports_slides/tinh_huong_thuc_te_va_tieu_chi_danh_gia.md).
+**Phạm vi:** không làm bản gắn xe chống nước. Thiết bị chạy chính trên bàn để đo; chỉ gắn tạm lên xe **khi trời khô, cuối Tuần 7**, để quay một clip ngắn minh hoạ. Các tình huống về **nhận diện** (biển ở xa, báo nhầm, ngược sáng…) và cách đo nằm ở `06_reports_slides/tinh_huong_thuc_te_va_tieu_chi_danh_gia.md` (xem trong Báo cáo đồ án / kho GitHub).
 
 ### 5.1 Demo chính: phát lại video đường phố trước camera
 

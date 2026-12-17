@@ -1,4 +1,4 @@
-"""Tìm ảnh val/test có thể trùng cảnh với ảnh train - hỗ trợ tập sạch (phương án B: tập val/test sạch).
+"""Tìm ảnh val/test có thể trùng cảnh với ảnh train - phương án B (lập tập val/test sạch).
 
 `remap_and_split.py` chỉ gộp các ảnh *liền kề* giống nhau (`scene_merge`). Ở `vn_dashcam`, số thứ tự ảnh xen kẽ
 nhiều đoạn video, nên cùng một cảnh có thể nằm rải rác ở train, val và test. Độ giống toàn ảnh (`scene_feature`)

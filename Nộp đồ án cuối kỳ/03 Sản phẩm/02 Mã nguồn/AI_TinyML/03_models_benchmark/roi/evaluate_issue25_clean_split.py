@@ -1,4 +1,4 @@
-"""Đối chiếu hiệu năng ROI Classifier (FP32 & INT8) trên tập val/test sạch của tập sạch (phương án B).
+"""Đối chiếu hiệu năng ROI Classifier (FP32 & INT8) trên tập val/test sạch (phương án B).
 
 Tuân thủ đủ 5 quy tắc báo cáo cho đánh giá tập sạch:
 1. Giữ nguyên dự đoán đã đóng băng trong CSV (không chỉnh checkpoint/ngưỡng theo tập sạch).
@@ -235,13 +235,13 @@ def _pp(value: float) -> str:
 
 
 def render_markdown_report(results: Dict[str, object]) -> str:
-    """Sinh báo cáo Markdown đối chiếu tập đầy đủ và tập sạch cho tập sạch."""
+    """Sinh báo cáo Markdown đối chiếu tập đầy đủ và tập sạch (phương án B)."""
     lines: List[str] = [
-        "# Đối chiếu ROI Classifier 11 lớp (FP32 & INT8) trên tập val/test sạch - tập sạch (Phương án B)",
+        "# Đối chiếu ROI Classifier 11 lớp (FP32 & INT8) trên tập val/test sạch (Phương án B)",
         "",
         f"- **Ngày chạy đối chiếu:** {results['generated_date']}",
-        "- **Trạng thái xác minh:** Đã chạy tự động trên 4 tệp CSV dự đoán từng crop đóng băng kết hợp `clean_val.csv` / `clean_test.csv` từ **tập sạch**  và **đã đối chiếu khớp tuyệt đối (`0,00 pp`) với kết quả tập sạch của Phạm Thành Trung** (`03_models_benchmark/comparison/issue25_clean_weather/README.md`, gồm cả chấm sạch & 4 kịch bản thời tiết cho **YOLOv8n VR-TSD 640**).",
-        "- **Nguyên tắc thực hiện :** giữ nguyên dự đoán `argmax` đã đóng băng (không chọn lại checkpoint/ngưỡng), tách rõ nhãn *tập đầy đủ (có rò rỉ)* và *tập sạch*, tính Macro-F1 trên đúng danh sách lớp có mặt và so song song với tập đầy đủ trên cùng danh sách lớp đó.",
+        "- **Trạng thái xác minh:** Đã chạy tự động trên 4 tệp CSV dự đoán từng crop đóng băng kết hợp `clean_val.csv` / `clean_test.csv` từ tập kiểm định sạch và **đã đối chiếu khớp tuyệt đối (`0,00 pp`) với kết quả tập sạch của Phạm Thành Trung** (`03_models_benchmark/comparison/issue25_clean_weather/README.md`, gồm cả chấm sạch & 4 kịch bản thời tiết cho **YOLOv8n VR-TSD 640**).",
+        "- **Nguyên tắc thực hiện:** giữ nguyên dự đoán `argmax` đã đóng băng (không chọn lại checkpoint/ngưỡng), tách rõ nhãn *tập đầy đủ (có rò rỉ)* và *tập sạch*, tính Macro-F1 trên đúng danh sách lớp có mặt và so song song với tập đầy đủ trên cùng danh sách lớp đó.",
         "- **Lưu ý bộ giải mã ảnh bản INT8:** Tệp `04_tinyml_optimization/roi_classifier_int8_predictions_{val,test}.csv` cho kết quả tập đầy đủ là `86,08%` Top-1 / `83,46%` Macro-F1 (val) và `77,74%` / `72,56%` (test), lệch nhỏ so với báo cáo  đọc ảnh bằng `PIL.Image` (`86,40%` / `84,01%` val và `77,57%` / `71,89%` test). Mọi độ lệch `Δ` của INT8 dưới đây đều tính **cùng một bộ CSV** để bảo đảm công bằng tuyệt đối.",
         "",
         "## 1. Bảng tổng hợp tập đầy đủ (có rò rỉ) vs tập sạch",

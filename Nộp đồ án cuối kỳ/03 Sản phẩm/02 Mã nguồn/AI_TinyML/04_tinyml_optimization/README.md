@@ -1,6 +1,6 @@
 # 04_tinyml_optimization - Tối ưu hóa TinyML (Pruning và Quantization INT8)
 
-- Phụ trách chính: Hoàng Cao Sơn ( - )
+- Phụ trách chính: Hoàng Cao Sơn
 - Môi trường khuyến nghị: Google Colab (Linux) để chạy `tfmot`, `onnx2tf`, `TFLiteConverter` (tránh xung đột thư viện trên Windows).
 
 ## Danh sách file
@@ -10,16 +10,16 @@
 | `tinyml_toolchain_notes.md` | Tách 2 luồng toolchain (TF/Keras và PyTorch/ONNX) và bảng kiểm toán tử tương thích ESP-NN / TFLM trên ESP32-S3 | Hoàn thành |
 | `quantize_int8_mock.py` | Script PTQ Full INT8 trên model mẫu, tạo file `.h` ban đầu cho firmware | Hoàn thành Tuần 4 |
 | `mock_model_int8.h` | Mảng C-array model mẫu (`alignas(16)`) phục vụ thử nghiệm pipeline | Hoàn thành Tuần 4 |
-| `quantize_real_model.py` | Script lượng tử hóa Full INT8 cho mô hình thật: hỗ trợ 2 nhánh TF (`from_concrete_functions` cho SavedModel) và ONNX, xuất `.tflite`, C-array `.h` và metadata `.json` (`--output-json`) | Hoàn thành Tuần 8 () |
-| `traffic_sign_model_int8.json` | Metadata I/O, ops và xác nhận chạy bo  (`tflm_device_verified: true`) cho SSD INT8 | Hoàn thành () |
-| `roi_classifier_model_int8.json` | Metadata I/O, SHA-256 và đối chứng `val` FP32/INT8 cho ROI Classifier 11 lớp INT8 | Hoàn thành () |
-| `roi_int8_validation_report.md` | Báo cáo nén Full INT8 ROI Classifier 11 lớp và đánh giá khả thi YOLOv8n VR-TSD trên ESP32-S3 | Hoàn thành () |
-| `prune_and_tradeoff.py` | Script khảo sát Structured Pruning (20% - 40%) và phân tích Pareto (`Accuracy vs Size vs Latency`) | Hoàn thành Tuần 8 () |
-| `tradeoff_results.csv` | Dữ liệu thực nghiệm FP32 / INT8 / L1 masking 20%–40% trên `MobileNetV2-SSD α=0,35` kèm kết quả  | Hoàn thành () |
-| `pareto_summary.json` | Tóm tắt biên Pareto (kèm `latency_label`, `esp32_latency_ms`, `esp32_fps`, `timing_source`) | Hoàn thành () |
-| `pareto_tradeoff.png` | Biểu đồ Pareto Trade-off sinh từ `tradeoff_results.csv` | Hoàn thành () |
-| `quantization_tradeoff_report.md` | Báo cáo phân tích INT8, so sánh Structured và Unstructured Pruning trên ESP32-S3 và bảng đối chiếu số liệu  | Hoàn thành () |
-| `tests/test_prune_and_tradeoff.py` | Bộ unit test kiểm tra logic Pareto, đọc CSV và filter masking | Hoàn thành () |
+| `quantize_real_model.py` | Script lượng tử hóa Full INT8 cho mô hình thật: hỗ trợ 2 nhánh TF (`from_concrete_functions` cho SavedModel) và ONNX, xuất `.tflite`, C-array `.h` và metadata `.json` (`--output-json`) | Hoàn thành Tuần 8 |
+| `traffic_sign_model_int8.json` | Metadata I/O, ops và xác nhận chạy bo (`tflm_device_verified: true`) cho SSD INT8 | Hoàn thành |
+| `roi_classifier_model_int8.json` | Metadata I/O, SHA-256 và đối chứng `val` FP32/INT8 cho ROI Classifier 11 lớp INT8 | Hoàn thành |
+| `roi_int8_validation_report.md` | Báo cáo nén Full INT8 ROI Classifier 11 lớp và đánh giá khả thi YOLOv8n VR-TSD trên ESP32-S3 | Hoàn thành |
+| `prune_and_tradeoff.py` | Script khảo sát Structured Pruning (20% - 40%) và phân tích Pareto (`Accuracy vs Size vs Latency`) | Hoàn thành Tuần 8 |
+| `tradeoff_results.csv` | Dữ liệu thực nghiệm FP32 / INT8 / L1 masking 20%–40% trên `MobileNetV2-SSD α=0,35` kèm kết quả đo bo thật | Hoàn thành |
+| `pareto_summary.json` | Tóm tắt biên Pareto (kèm `latency_label`, `esp32_latency_ms`, `esp32_fps`, `timing_source`) | Hoàn thành |
+| `pareto_tradeoff.png` | Biểu đồ Pareto Trade-off sinh từ `tradeoff_results.csv` | Hoàn thành |
+| `quantization_tradeoff_report.md` | Báo cáo phân tích INT8, so sánh Structured và Unstructured Pruning trên ESP32-S3 và bảng đối chiếu số liệu | Hoàn thành |
+| `tests/test_prune_and_tradeoff.py` | Bộ unit test kiểm tra logic Pareto, đọc CSV và filter masking | Hoàn thành |
 | `tests/test_quantize_real_model.py` | Bộ unit test kiểm tra mặc định và cờ `--output-json` của `quantize_real_model.py` | Hoàn thành |
 
 ## Hướng dẫn lượng tử hóa mô hình thật (`quantize_real_model.py`)

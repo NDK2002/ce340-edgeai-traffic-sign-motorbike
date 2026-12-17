@@ -1,9 +1,9 @@
-# Báo cáo lượng tử hóa Full INT8 cho ROI Classifier 11 lớp & Đánh giá khả thi YOLOv8n VR-TSD ()
+# Báo cáo lượng tử hóa Full INT8 cho ROI Classifier 11 lớp & Đánh giá khả thi YOLOv8n VR-TSD
 
 - **Dự án:** Nhận diện biển báo giao thông Việt Nam cho xe máy trên Edge AI (`CE340.G12.LT.TTNT` - Nhóm 007)
 - **Phụ trách:** Hoàng Cao Sơn (`25730061`)
-- **Ngày thực hiện:** `09/12/2026` *(cập nhật đối chiếu bo thật  và tập sạch ngày `14/12/2026`)*
-- **Đầu vào đã xác minh ( / tập sạch):**
+- **Ngày thực hiện:** `09/12/2026` *(cập nhật đối chiếu bo thật và tập sạch ngày `14/12/2026`)*
+- **Đầu vào đã xác minh (FP32 ROI v2):**
   - Gói ROI 11 lớp từ Phạm Thành Trung: xác minh toàn vẹn **`165/165` SHA-256** (`0` lỗi).
   - Kiến trúc: `MobileNetV2 (α=0,50)`, input cố định `batch=1`, shape `[1, 128, 128, 3]`, chuẩn hóa `[-1, 1]`, đầu ra xác suất `[1, 11]` (10 lớp biển + `10_background`).
   - Hiệu chuẩn (calibration): `150` ảnh trong thư mục `calibration/` lấy đều từ tập `train` (không dùng `val`/`test`).
@@ -45,11 +45,11 @@ Cả hai mô hình (`SavedModel FP32` và `traffic_sign_model_int8.tflite`) đư
 ### Nhận xét đối chiếu
 1. **Trên tập `val` đầy đủ (1.221 ảnh):** Cả Top-1 (`-1,40 pp`) và Macro-F1 (`-2,84 pp`) đều nằm trong ngưỡng cho phép `<= 3,0%`; đồng thời tỷ lệ báo nhầm nền giảm `-2,95 pp` (`13,02%` → `10,07%`).
 2. **Trên tập `test` đầy đủ (602 ảnh):** Suy giảm cao hơn (`-4,32 pp` Top-1, `-5,11 pp` Macro-F1), chủ yếu do các mẫu biển ranh giới (độ tự tin thấp) bị dịch nhẹ sang lớp `background` (`Sign FN` tăng `+6,48 pp` trong khi `BG FP` giảm `-1,99 pp`). Cần ghi nhận trung thực giới hạn này trong báo cáo; hướng mở rộng để cải thiện độ chính xác INT8 là QAT (Quantization-Aware Training).
-3. **Đối chiếu trên tập sạch):** Trên cùng bộ CSV đóng băng `roi_classifier_int8_predictions_{val,test}.csv` (bản đóng băng, khớp quy trình `quantize_tensor/lroundf` của firmware):
+3. **Đối chiếu trên tập sạch:** Trên cùng bộ CSV đóng băng `roi_classifier_int8_predictions_{val,test}.csv` (bản đóng băng, khớp quy trình `quantize_tensor/lroundf` của firmware):
    - **`test` sạch (`235` crop, `7` lớp có mặt):** INT8 đạt **`68,09%` Top-1 / `66,32%` Macro-F1** (so với FP32 `71,06%` / `70,55%`, tức `Δ = -2,98 pp` Top-1 và `-4,24 pp` Macro-F1; tỷ lệ khớp `argmax` `91,91%`).
    - **`val` sạch (`332` crop, `9` lớp có mặt):** INT8 đạt **`80,12%` Top-1 / `74,48%` Macro-F1** (so với FP32 `80,72%` / `75,55%`, tức `Δ = -0,60 pp` Top-1 và `-1,07 pp` Macro-F1; tỷ lệ khớp `argmax` `93,67%`).
    - *Lưu ý:* Tập sạch chỉ bao phủ một phần lớp và cỡ mẫu nhỏ (`1–4` nhóm cảnh/lớp), dùng để ước lượng mức lạc quan do rò rỉ cảnh, không thay thế tập đầy đủ 10 lớp.
-4. **Kết quả nạp & xác minh trên bo ESP32-S3 (ngày `12/12/2026`, [`d8_2026-12-12_roi11.md`](../05_firmware_esp32s3/mock_inference_test/results/d8_2026-12-12_roi11.md)):** File `traffic_sign_model_int8.h` (`alignas(16)`, output `[1, 11]` `int8`) đã nạp chạy thật thành công với `6/6` ops ESP-NN, `Invoke()` = `283,6 ms`, Pipeline B = `301,7 ms` (`3,3 FPS`), Arena `359,7 KB` (benchmark) / `396,6 KB` (pipeline) trên **PSRAM** (do sau khi bật camera khối SRAM liên tiếp lớn nhất chỉ còn `216 KB`), soak 30 phút `0` lỗi/không reset (`178/180` mốc Serial), dòng điện `mA` chưa đo (`N/A` - chưa có USB tester). Kết quả này đo **trước cập nhật firmware** và chưa đạt mục tiêu tốc độ `< 150 ms` / `>= 5 FPS`.
+4. **Kết quả nạp & xác minh trên bo ESP32-S3 (ngày `12/12/2026`, [`d8_2026-12-12_roi11.md`](../../Firmware_ESP32S3/mock_inference_test/results/d8_2026-12-12_roi11.md)):** File `traffic_sign_model_int8.h` (`alignas(16)`, output `[1, 11]` `int8`) đã nạp chạy thật thành công với `6/6` ops ESP-NN, `Invoke()` = `283,6 ms`, Pipeline B = `301,7 ms` (`3,3 FPS`), Arena `359,7 KB` (benchmark) / `396,6 KB` (pipeline) trên **PSRAM** (do sau khi bật camera khối SRAM liên tiếp lớn nhất chỉ còn `216 KB`), soak 30 phút `0` lỗi/không reset (`178/180` mốc Serial), dòng điện `mA` chưa đo (`N/A` - chưa có USB tester). Kết quả này đo **trước cập nhật firmware** và chưa đạt mục tiêu tốc độ `< 150 ms` / `>= 5 FPS`.
 
 ---
 
@@ -57,7 +57,7 @@ Cả hai mô hình (`SavedModel FP32` và `traffic_sign_model_int8.tflite`) đư
 
 Phản hồi đề xuất của Phạm Thành Trung về việc so sánh khả năng nén INT8 và chạy trên `ESP32-S3-CAM N16R8` giữa **`YOLOv8n VR-TSD`** (đã xác minh `167/167` SHA-256, `best.onnx` = `12.245.888 B` / `11,68 MB`, `best.pt` = `30,52 MB`) và **`ROI Classifier 11 lớp INT8`**:
 
-| Tiêu chí kỹ thuật | `ROI Classifier 11 lớp INT8` (`128×128`) | `MobileNetV2-SSD α=0,35 INT8` (`160×160`, ) | `YOLOv8n VR-TSD` (`640×640`, tập sạch) |
+| Tiêu chí kỹ thuật | `ROI Classifier 11 lớp INT8` (`128×128`) | `MobileNetV2-SSD α=0,35 INT8` (`160×160`) | `YOLOv8n VR-TSD` (`640×640`) |
 | :--- | :---: | :---: | :---: |
 | **Kích thước INT8 (`.tflite`)** | **`0,99 MB`** *(đã nén, `1.014,4 KB`)* | `1,85 MB` *(đã nén)* | Ước tính `~3,1–3,4 MB` *(từ ONNX `11,68 MB`)* |
 | **Tensor đầu vào (INT8)** | `128×128×3` = **`48 KB`** | `160×160×3` = `75 KB` | `640×640×3` = **`1.200 KB` (`1,17 MB`)** |
@@ -66,16 +66,16 @@ Phản hồi đề xuất của Phạm Thành Trung về việc so sánh khả n
 | **Tensor Arena trên ESP32-S3** | **`359,7 KB`** (bench) / **`396,6 KB`** (pipe) - **PSRAM** *(đo  12/12; SRAM trống sau camera còn `216 KB`)* | `657,3 KB` *(chạy PSRAM)* | Ước tính **`~2,5–4,0 MB` (bắt buộc PSRAM)** |
 | **Độ trễ trên ESP32-S3** | **`283,6 ms`** (`Invoke`) / **`301,7 ms`** (`3,3 FPS`, Pipe B, trước cập nhật firmware - chưa đạt `< 150 ms`) | `767,1 ms` (`1,3 FPS`, không đạt) | Dự kiến **nhiều giây / khung** *(không thể real-time)* |
 | **Dòng điện trên ESP32-S3 (mA)** | `N/A` *(chưa đo - chưa có USB tester)* | `N/A` *(chưa đo)* | `N/A` *(chưa triển khai bo)* |
-| **Tương thích firmware hiện tại** | **Đã chạy thật (12/12)** (`model_output.h` hỗ trợ `[1, 11]`) | Đã chạy () | **Chưa hỗ trợ** (cần viết mới decoder `[1,14,8400]` + NMS C++) |
+| **Tương thích firmware hiện tại** | **Đã chạy thật (12/12)** (`model_output.h` hỗ trợ `[1, 11]`) | Đã chạy | **Chưa hỗ trợ** (cần viết mới decoder `[1,14,8400]` + NMS C++) |
 
 ### Khuyến nghị chốt phương án cho Nhóm 007
-1. **Nhánh demo trực tiếp trên ESP32-S3 ( / ):** Khóa triển khai **`ROI Classifier 11 lớp INT8`** trong môi trường bàn test có kiểm soát; báo cáo trung thực tốc độ đo ngày `12/12/2026` (`301,7 ms / 3,3 FPS`, Arena `396,6 KB` ở PSRAM, `mA` chưa đo) và phân biệt rõ bản đo trước cập nhật firmware với trạng thái chưa có log bo mới sau cập nhật firmware.
+1. **Nhánh demo trực tiếp trên ESP32-S3:** Khóa triển khai **`ROI Classifier 11 lớp INT8`** trong môi trường bàn test có kiểm soát; báo cáo trung thực tốc độ đo ngày `12/12/2026` (`301,7 ms / 3,3 FPS`, Arena `396,6 KB` ở PSRAM, `mA` chưa đo) và phân biệt rõ bản đo trước cập nhật firmware với trạng thái chưa có log bo mới sau cập nhật firmware.
 2. **Nhánh mô hình phát hiện toàn ảnh GPU/Edge mạnh (Báo cáo Chương 4):** Giữ **`YOLOv8n VR-TSD` (`640×640`, Test mAP@0.5 `73,69%`)** làm mốc đối chứng định lượng cho kiến trúc phát hiện toàn khung trên phần cứng mạnh hơn (ví dụ Raspberry Pi / Jetson Nano), và nêu rõ giới hạn bộ nhớ/tính toán (`4,35 G MACs`, input `1,17 MB`) khiến `640×640` không khả thi cho thời gian thực trên vi điều khiển `ESP32-S3`.
 3. **Về `ESPDet-Pico + ROI`:** Do `ESPDet-Pico` mới đạt `18,71%` test mAP@0.5 và chưa qua cổng kỹ thuật `12/12`, chỉ nên thử nghiệm tích hợp sau khi Duy đã đo xong và khóa xong bản demo ổn định của `ROI Classifier 11 lớp INT8`.
 
 ---
 
-## 4. Lệnh tái lập ()
+## 4. Lệnh tái lập
 
 ```bash
 python 04_tinyml_optimization/quantize_real_model.py \

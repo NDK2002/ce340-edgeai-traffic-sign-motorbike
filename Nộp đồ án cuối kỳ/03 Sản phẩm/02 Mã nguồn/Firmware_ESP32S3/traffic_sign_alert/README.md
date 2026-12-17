@@ -12,7 +12,7 @@ Camera (VGA) → kiểm tra camera bị che → cắt ô 160×160 góc trên-ph�
 | Thành phần | Lấy từ đâu |
 |---|---|
 | Bảng chân, danh sách model | `mock_inference_test/src/board_pins.h`, `models.h` (dùng chung, không copy) |
-| Driver OLED SH1106, buzzer, LED, nút, icon 10 biển | `peripherals_test/src/` của Hôn () |
+| Driver OLED SH1106, buzzer, LED, nút, icon 10 biển | `peripherals_test/src/` |
 | Giải mã đầu ra model (classifier / SSD, tự nhận) | `src/model_output.h` |
 | Quy tắc chống báo nhầm | `src/alert_policy.h` |
 | Phát hiện camera bị che / quá tối / quá mờ | `src/frame_quality.h` |
@@ -48,7 +48,7 @@ Nếu model là YOLO (nhánh ONNX, ảnh `[0, 1]`) thì thêm `-DCE340_REAL_MODE
 ## Hoạt động thế nào
 
 - **Hai việc chạy song song trên 2 nhân CPU:** nhân 1 lo nhận diện, nhân 0 lo OLED/LED/buzzer - tiếng bíp không làm chậm nhận diện.
-- **Chống báo nhầm** (T9 trong [file tình huống](../../06_reports_slides/tinh_huong_thuc_te_va_tieu_chi_danh_gia.md)):
+- **Chống báo nhầm** (T9 trong `06_reports_slides/tinh_huong_thuc_te_va_tieu_chi_danh_gia.md` (xem trong Báo cáo đồ án / kho GitHub)):
   - Cùng một biển phải xuất hiện **3 khung liên tiếp** với điểm ≥ 0,6 mới báo.
   - Biển còn trong khung hình thì **không báo lại**; cùng biển đó không báo lại trong **10 giây**.
   - Lớp có số thứ tự ≥ 10 (lớp nền "không phải biển") → bỏ qua.

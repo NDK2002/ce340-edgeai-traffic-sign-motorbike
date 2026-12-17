@@ -1,8 +1,8 @@
-# PHÂN TÍCH CA KHÓ TRÊN 4 TẬP KIỂM THỬ THỜI TIẾT - CE340 ()
+# PHÂN TÍCH CA KHÓ TRÊN 4 TẬP KIỂM THỬ THỜI TIẾT - CE340
 
 - Phụ trách: Nguyễn Duy Khang (`26410055`) - cập nhật 06/12/2026
 - Nguồn số liệu: gói bàn giao `Week6_T5_T6` của Phạm Thành Trung (`ce340_week6_real_handoff.zip` → `week6_real_outputs/test-baselines/`, `comparison/`; `ce340_week6_test_weather.zip`) và kết quả bổ sung tập sạch trong `03_models_benchmark/week6_detection/test_weather_yolov5u_nano_320ft.csv`.
-- Mô hình phân tích ban đầu: `YOLOv8n` và `YOLOv5u nano` (160×160, 50 epoch); tập sạch đã bổ sung đủ 4 weather set cho `YOLOv5u-nano 320ft` (mAP@0.5 test clean 34,90%). `MobileNetV2-SSD` chỉ đạt 1,2% – 2,6% mAP@0.5 trên các tập, nên chênh lệch giữa các kịch bản nằm trong mức nhiễu và không được dùng để rút ra kết luận.
+- Mô hình phân tích ban đầu: `YOLOv8n` và `YOLOv5u nano` (160×160, 50 epoch); đợt đánh giá bổ sung đã chạy đủ 4 weather set cho `YOLOv5u-nano 320ft` (mAP@0.5 test clean 34,90%). `MobileNetV2-SSD` chỉ đạt 1,2% – 2,6% mAP@0.5 trên các tập, nên chênh lệch giữa các kịch bản nằm trong mức nhiễu và không được dùng để rút ra kết luận.
 
 ## 1. Tập kiểm thử thời tiết
 
@@ -29,7 +29,7 @@ Mỗi kịch bản gồm **329 ảnh / 423 biển**, sinh từ đúng split `tes
 
 ## 2.1. Kết quả bổ sung: YOLOv5u-nano 320ft
 
-tập sạch đã chạy checkpoint 320×320 trên cùng các test set, mỗi weather set gồm 329 ảnh; confidence `0,319` được chọn từ validation và giữ cố định. Các weather set là ảnh mô phỏng từ clean test.
+Đợt đánh giá bổ sung đã chạy checkpoint 320×320 trên cùng các test set, mỗi weather set gồm 329 ảnh; confidence `0,319` được chọn từ validation và giữ cố định. Các weather set là ảnh mô phỏng từ clean test.
 
 | Kịch bản    | Precision | Recall |     F1 | mAP@0.5 | mAP@0.5:0.95 |
 | :---------- | --------: | -----: | -----: | ------: | -----------: |
@@ -134,5 +134,5 @@ Số biển trên 423 biển của tập test, đếm từ confusion matrix:
 
 - ** YOLO 640×640:** khi trộn 30% – 50% ảnh thời tiết vào tập train, nên ưu tiên tỉ trọng `night` và `rain` (2 kịch bản giảm mạnh nhất), dùng chính `augment_weather.py` **chỉ trên split train**. Báo cáo thêm **recall** của từng kịch bản bên cạnh mAP.
 - ** ROI Classifier:** nhầm lẫn ban đêm giữa `cam_re_trai`, `cam_re_phai` và `cam_quay_dau` là rủi ro trực tiếp cho kiến trúc P1, vì classifier chỉ nhìn vùng crop. Nên tăng cường độ sáng, tương phản và nhiễu khi train, và đánh giá riêng ma trận nhầm lẫn của 3 lớp này.
-- **Báo nhầm `toc_do_60`:** lớp `12_background` của bộ ROI () đã có biển 80 km/h và các biển tròn viền đỏ ngoài 12 lớp làm mẫu âm, giúp classifier học cách không báo nhầm các biển này.
-- ** hoàn tất:** kết quả 320ft đã được bổ sung vào bảng benchmark; các bước tiếp theo là YOLO 640 () và ROI Classifier ().
+- **Báo nhầm `toc_do_60`:** lớp `12_background` của bộ ROI đã có biển 80 km/h và các biển tròn viền đỏ ngoài 12 lớp làm mẫu âm, giúp classifier học cách không báo nhầm các biển này.
+- **Đánh giá 320ft hoàn tất:** kết quả 320ft đã được bổ sung vào bảng benchmark; các bước tiếp theo là YOLO 640 và ROI Classifier.

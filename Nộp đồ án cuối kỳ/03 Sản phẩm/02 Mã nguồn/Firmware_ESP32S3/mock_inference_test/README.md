@@ -11,7 +11,7 @@ Firmware (ESP-IDF qua PlatformIO) cho bo **ESP32-S3-CAM N16R8**. Chạy một l�
 | `pipeline` | Chụp → crop ROI góc trên-phải + resize → `Invoke` → argmax, đo từng khâu, theo phương án A/B/C | Latency toàn hệ thống, FPS thực tế |
 | `soak` | Chỉ chạy khi nạp env `soak`: chạy pipeline liên tục 30 phút, mỗi 10 giây in FPS, nhiệt độ, PSRAM trống, số lỗi | Đo dòng (mA) trên USB tester, độ ổn định |
 
-Phương án A/B/C lấy từ Mục 4 của [`tinh_huong_thuc_te_va_tieu_chi_danh_gia.md`](../../06_reports_slides/tinh_huong_thuc_te_va_tieu_chi_danh_gia.md):
+Phương án A/B/C lấy từ Mục 4 của `06_reports_slides/tinh_huong_thuc_te_va_tieu_chi_danh_gia.md` (xem trong Báo cáo đồ án / kho GitHub):
 
 | Tên | Frame | Vùng đưa vào model |
 |---|---|---|

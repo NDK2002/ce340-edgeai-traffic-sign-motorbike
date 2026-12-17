@@ -1,4 +1,4 @@
-"""tập sạch: frozen-checkpoint rescoring and synthetic weather evaluation.
+"""Clean-split Option B: frozen-checkpoint rescoring and synthetic weather evaluation.
 
 Reuse recorded predictions; never tune weights/confidence on clean subsets.
 Fresh in-memory weather images use verified official v3 test sources and boxes.

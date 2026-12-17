@@ -87,7 +87,7 @@ sources:
   # Ảnh 0001..3216 là frame video liên tiếp: 93% cặp ảnh kề có độ giống >= 0.6 (cặp ngẫu nhiên: trung vị 0.16)
   # -> group: stem + scene_merge để mỗi đoạn đường nằm trọn 1 split. Bỏ split_dataset/ có sẵn (chia theo ảnh, rò rỉ).
   # Ánh xạ đã kiểm tra trực quan bằng ảnh cắt bbox (19/11/2026). Không có R.301a, W.209.
-  #   - P.111 "Cấm xe hai và ba bánh" (hình xe máy + xe ba bánh bị gạch) gộp vào lớp 4 cam_xe_mo_to theo
+  #   - P.111 "Cấm xe hai và ba bánh" (hình xe máy + xe ba bánh bị gạch) gộp vào lớp 4 cam_xe_mo_to theo quy ước gộp lớp xe máy.
   #     Ý NGHĨA (người đi xe máy bị cấm) - nhóm đã chốt 06/12/2026. Bỏ P.111 sẽ biến 465 biển có hình xe máy
   #     thành mẫu âm, làm mô hình khó nhận P.104. Hệ quả: 465/549 biển lớp 4 có hình P.111, chỉ 84 biển P.104
   #     -> khi train cân bằng mẫu P.104, khi đánh giá báo cáo riêng độ chính xác trên ảnh P.104.

@@ -3,7 +3,7 @@
 
 firmware mock_inference_test và traffic_sign_alert tự lấy 04_tinyml_optimization/traffic_sign_model_int8.h
 (không commit). Cùng một tên file đã từng chứa SSD035, bản ROI tự nén để đo trước, và bản
-ROI 11 lớp chính thức (tập sạch). Script đọc mảng C trong header, tính SHA-256 của
+ROI 11 lớp chính thức (Full INT8). Script đọc mảng C trong header, tính SHA-256 của
 .tflite bên trong và so với metadata đã commit, để số đo trên bo ghi đúng model.
 
 Dùng (từ gốc repo):

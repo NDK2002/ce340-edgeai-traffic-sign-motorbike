@@ -19,7 +19,7 @@ Lưu ý phần cứng: tất cả chân ngoại vi được chọn tránh các c
 
 ## 2. Chính sách cảnh báo và mô phỏng 10 biển báo
 
-Chương trình lần lượt hiển thị 10 lớp biển báo trong [`01_dataset/classes.yaml`](../../01_dataset/classes.yaml):
+Chương trình lần lượt hiển thị 10 lớp biển báo trong [`01_dataset/classes.yaml`](../../AI_TinyML/01_dataset/classes.yaml):
 
 | Class ID | Mã QCVN | Tên biển báo | Nhóm | Mức độ | LED | Buzzer (LEDC PWM) |
 | :---: | :--- | :--- | :---: | :---: | :--- | :--- |

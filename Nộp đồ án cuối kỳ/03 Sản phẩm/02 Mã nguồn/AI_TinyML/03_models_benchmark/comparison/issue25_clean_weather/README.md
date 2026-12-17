@@ -41,8 +41,8 @@ Clean có **208 ảnh val / 149 ảnh test**, tương ứng **188 / 152 bbox**. 
 - `roi_clean_metrics.json`, `yolo_clean_metrics.json`, `yolo_weather_metrics.json`, `summary.csv`: đầy đủ số mẫu, lớp thiếu, recall từng lớp và số nhóm cảnh. File JSON từng detector kèm `confusion_matrix.csv` (đường dẫn tương đối POSIX).
 - Mỗi lớp sạch chỉ 1–4 nhóm cảnh; val sạch vốn đã tham gia chọn checkpoint. Chưa kiểm chứng trùng nguồn pretrain VR-TSD. Không gọi đây là holdout độc lập hoặc khẳng định số giảm chỉ do rò rỉ: phân bố lớp/cảnh cũng thay đổi.
 - ROI test sạch giảm FP32→INT8: Top-1 **71,06%→68,09%**, F1 **70,55%→66,32%**. Báo cáo trung thực; chưa tự ý QAT/train model mới trước hạn khóa demo.
-- Theo tập sạch: demo chính **ROI 11 lớp INT8**; YOLO là đối chứng GPU/Edge mạnh, ESPDet tạm gác. **Không có số đo bo ROI mới** nên chưa đánh dấu verified, không tự tuyên bố FPS/RAM/soak đạt.
-- Phần Trung hoàn tất chấm lại; nguyên nhân chênh CSV INT8 với báo cáo S8 đã được làm rõ ở bản đóng băng / tập sạch (Sơn chỉ cần ghi nhận khi chốt bảng tổng hợp); còn chờ Duy gửi đo bo để Hôn/Khang/Sơn đóng slide và báo cáo cuối.
+- Theo phạm vi đã chốt: demo chính **ROI 11 lớp INT8**; YOLO là đối chứng GPU/Edge mạnh, ESPDet tạm gác. **Không có số đo bo ROI mới** nên chưa đánh dấu verified, không tự tuyên bố FPS/RAM/soak đạt.
+- Phần Trung hoàn tất chấm lại; nguyên nhân chênh CSV INT8 với báo cáo S8 đã được làm rõ ở bộ CSV dự đoán đóng băng (Sơn chỉ cần ghi nhận khi chốt bảng tổng hợp); còn chờ Duy gửi đo bo để Hôn/Khang/Sơn đóng slide và báo cáo cuối.
 
 ## Chạy lại
 

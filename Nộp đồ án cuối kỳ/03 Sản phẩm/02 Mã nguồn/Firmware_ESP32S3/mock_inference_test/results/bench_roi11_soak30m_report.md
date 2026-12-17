@@ -48,9 +48,9 @@ Nhanh nhất: **B_qvga_roi160** - 3.3 FPS (302.2 ms/khung).
 
 *Dòng tiêu thụ (mA) đọc trên USB tester trong lúc soak - ghi tay vào báo cáo.*
 
-![model_latency](05_firmware_esp32s3/mock_inference_test/results/charts_roi11/model_latency.png)
+![model_latency](./charts_roi11/model_latency.png)
 
-![pipeline_breakdown](05_firmware_esp32s3/mock_inference_test/results/charts_roi11/pipeline_breakdown.png)
+![pipeline_breakdown](./charts_roi11/pipeline_breakdown.png)
 
-![soak](05_firmware_esp32s3/mock_inference_test/results/charts_roi11/soak.png)
+![soak](./charts_roi11/soak.png)
 

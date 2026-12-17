@@ -1,4 +1,4 @@
-"""Lập tập val/test sạch (không trùng cảnh với train) từ kết luận kiểm tra bằng mắt - tập sạch, phương án B.
+"""Lập tập val/test sạch (không trùng cảnh với train) từ kết luận kiểm tra bằng mắt - phương án B (tập val/test sạch).
 
 Đầu vào:
   * `review.csv`: một dòng cho MỖI nhóm cảnh val/test (`split, scene_group, verdict, train_group, note`).
@@ -145,7 +145,7 @@ def _pct(part: int, whole: int) -> str:
 def summary_markdown(stats: dict[str, Any], review_path: str) -> str:
     names = stats["class_names"]
     lines = [
-        "# Tập val/test sạch - tập sạch (phương án B)", "",
+        "# Tập val/test sạch - Kiểm định rò rỉ cảnh (phương án B)", "",
         "> Sinh tự động bởi `01_dataset/tools/build_clean_split.py` từ kết luận kiểm tra bằng mắt trong "
         f"`{review_path}`. Tập sạch = các nhóm cảnh val/test có `verdict = clean`; nhóm `leak` và `unsure` bị loại cả nhóm.",
         "",

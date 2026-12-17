@@ -1,4 +1,4 @@
-# Tập val/test sạch - tập sạch (phương án B)
+# Tập val/test sạch (loại nhóm trùng cảnh)
 
 > Sinh tự động bởi `01_dataset/tools/build_clean_split.py` từ kết luận kiểm tra bằng mắt trong `01_dataset/audit/issue25/review.csv`. Tập sạch = các nhóm cảnh val/test có `verdict = clean`; nhóm `leak` và `unsure` bị loại cả nhóm.
 

@@ -15,7 +15,20 @@ Danh sách các gói dữ liệu (.zip):
 
 3. ce340_week6_test_weather.zip (221,84 MB)
    Bộ kiểm thử 4 kịch bản thời tiết tổng hợp (rain, motion_blur, occlusion, night)
-   SHA256: 55ca3c0a23858b2e91b1eddabafdb27621b1bf5c86740a7a9269bc7d0e8f
+   SHA256: 55ca3c0a23858b2e91b631b1eddabafdb27621b1bf5c86740a7a9269bc7d0e8f
+
+Danh sách các gói trọng số mô hình (.zip, lưu cùng thư mục Google Drive):
+4. ROI_MobileNetV2_11classes_v2.zip (6,16 MB)
+   Trọng số FP32 ROI Classifier 11 lớp (MobileNetV2 alpha=0.50, 128x128)
+   SHA256: 7e67ff06c31e650242ba98a5e3054bb90aa4bd3ac0c5b868927c9408d82b63f9
+
+5. ce340_week8_s8_roi11_int8_handoff.zip (1,92 MB)
+   Gói mô hình ROI Classifier 11 lớp Full INT8 (.tflite/.h/JSON; bản .tflite và .h đã đính kèm sẵn trong 02 Mã nguồn)
+   SHA256: 41df87e6c22612d6955e4be72968baed92ca8f259ce893f77aa4bde7e7ffcdf7
+
+6. YOLOv8n_VRTSD_10classes_v3.zip (63,64 MB)
+   Trọng số đối chứng YOLOv8n VR-TSD 640x640 (10 lớp, best.pt & best.onnx)
+   SHA256: 4bb350b1a6281ece7b26705c1377cd0cd7c591f01a822c5993c43a08c43a9377
 
 Kho mã nguồn GitHub:
 https://github.com/mrkiss-it/ce340-edgeai-traffic-sign-motorbike

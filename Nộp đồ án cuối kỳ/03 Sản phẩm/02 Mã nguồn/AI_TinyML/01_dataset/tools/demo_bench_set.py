@@ -3,7 +3,7 @@
 The hand-curated ``selection.csv`` names, for each demo sample, either a sign
 sequence (``sequence_id`` + optional frame range + number of frames) or one
 background crop (``file``). This script expands it to concrete ROI crops,
-checks every crop belongs to the clean val/test set of tập sạch, and writes:
+checks every crop belongs to the leak-free clean val/test set, and writes:
 
 - ``demo_samples.csv``: one row per crop, in playback order;
 - ``contact_sheet.jpg``: thumbnails of every crop, for review;

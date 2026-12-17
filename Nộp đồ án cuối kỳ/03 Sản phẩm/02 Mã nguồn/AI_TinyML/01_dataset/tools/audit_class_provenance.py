@@ -1,4 +1,4 @@
-"""Truy vết nhãn gốc của một lớp đích trong Dataset đã xuất (processed/) và ROI Crop - hỗ trợ tập sạch.
+"""Truy vết nhãn gốc của một lớp đích trong Dataset đã xuất (processed/) và ROI Crop - phục vụ rà soát phân tách nhãn gốc P.104 / P.111.
 
 Dataset `processed/` chỉ lưu class_id 0..9, nên không biết một biển lớp 4 (`cam_xe_mo_to`) vốn là
 P.104 hay P.111. Công cụ này chạy lại đúng hàm `collect()` của `remap_and_split.py` (cùng sources.yaml,

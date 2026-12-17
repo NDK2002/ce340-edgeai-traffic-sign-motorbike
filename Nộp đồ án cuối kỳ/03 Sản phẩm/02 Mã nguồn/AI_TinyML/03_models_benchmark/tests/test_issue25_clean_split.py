@@ -1,4 +1,4 @@
-"""Unit tests for tập sạch clean-split evaluation of ROI Classifier FP32 & INT8."""
+"""Unit tests for Option B clean-split evaluation of ROI Classifier FP32 & INT8."""
 
 from __future__ import annotations
 
