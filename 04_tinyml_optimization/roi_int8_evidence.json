@@ -1,0 +1,109 @@
+{
+  "size_breakdown": {
+    "file": "Nộp đồ án cuối kỳ\\03 Sản phẩm\\02 Mã nguồn\\AI_TinyML\\04_tinyml_optimization\\traffic_sign_model_int8.tflite",
+    "sha256": "8400f48a34ba4e07510359de775f36e4246b88b9a706599ee981534f333af1ad",
+    "file_bytes": 1038768,
+    "int8_weights": {
+      "count": 683216,
+      "bytes": 683216
+    },
+    "int32_bias": {
+      "count": 9285,
+      "bytes": 37140
+    },
+    "per_channel_quant_params": {
+      "channels": 18632,
+      "bytes": 223584
+    },
+    "graph_and_metadata_bytes": 94828,
+    "total_params": 692501,
+    "fp32_equivalent_weight_bytes": 2770004,
+    "weights_only_ratio_fp32_over_int8": 3.85,
+    "fp32_tflite_bytes": 2880452,
+    "reduction_vs_fp32_tflite_pct": 63.94
+  },
+  "val": {
+    "fp32": {
+      "n": 1221,
+      "top1_pct": 88.04,
+      "macro_f1_pct": 87.17,
+      "classes_present": 11,
+      "per_class_f1_pct": {
+        "cam_di_nguoc_chieu": 99.2,
+        "cam_re_trai": 56.8,
+        "cam_re_phai": 83.0,
+        "cam_quay_dau": 95.7,
+        "cam_xe_mo_to": 92.4,
+        "vong_xuyen": 100.0,
+        "toc_do_40": 83.9,
+        "toc_do_50": 82.8,
+        "toc_do_60": 85.2,
+        "di_cham": 91.8,
+        "background": 87.9
+      }
+    },
+    "int8": {
+      "n": 1221,
+      "top1_pct": 86.08,
+      "macro_f1_pct": 83.46,
+      "classes_present": 11,
+      "per_class_f1_pct": {
+        "cam_di_nguoc_chieu": 98.0,
+        "cam_re_trai": 40.0,
+        "cam_re_phai": 88.2,
+        "cam_quay_dau": 88.6,
+        "cam_xe_mo_to": 91.9,
+        "vong_xuyen": 85.7,
+        "toc_do_40": 82.6,
+        "toc_do_50": 84.1,
+        "toc_do_60": 81.3,
+        "di_cham": 91.3,
+        "background": 86.3
+      }
+    },
+    "delta_top1_pp": -1.96,
+    "delta_macro_f1_pp": -3.71
+  },
+  "test": {
+    "fp32": {
+      "n": 602,
+      "top1_pct": 81.89,
+      "macro_f1_pct": 77.37,
+      "classes_present": 11,
+      "per_class_f1_pct": {
+        "cam_di_nguoc_chieu": 99.0,
+        "cam_re_trai": 92.9,
+        "cam_re_phai": 73.5,
+        "cam_quay_dau": 66.7,
+        "cam_xe_mo_to": 94.1,
+        "vong_xuyen": 96.3,
+        "toc_do_40": 32.6,
+        "toc_do_50": 37.7,
+        "toc_do_60": 86.0,
+        "di_cham": 83.0,
+        "background": 89.2
+      }
+    },
+    "int8": {
+      "n": 602,
+      "top1_pct": 77.74,
+      "macro_f1_pct": 72.56,
+      "classes_present": 11,
+      "per_class_f1_pct": {
+        "cam_di_nguoc_chieu": 97.0,
+        "cam_re_trai": 94.5,
+        "cam_re_phai": 80.0,
+        "cam_quay_dau": 58.1,
+        "cam_xe_mo_to": 92.3,
+        "vong_xuyen": 88.9,
+        "toc_do_40": 40.4,
+        "toc_do_50": 16.7,
+        "toc_do_60": 86.4,
+        "di_cham": 59.8,
+        "background": 84.1
+      }
+    },
+    "delta_top1_pp": -4.15,
+    "delta_macro_f1_pp": -4.81
+  }
+}
