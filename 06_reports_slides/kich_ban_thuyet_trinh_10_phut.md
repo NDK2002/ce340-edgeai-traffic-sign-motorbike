@@ -1,6 +1,6 @@
 # Kịch bản thuyết trình đồ án CE340 — 10 phút
 
-**Nhóm 007 — ngày đối chiếu số liệu: 17/12/2026.** Thời gian dưới đây dành cho phần thuyết trình từ slide 1 đến slide 14, bao gồm chuyển người và chuyển slide. Không bao gồm hỏi đáp hoặc video/demo riêng. **Slide 15** (10 lớp QCVN 41:2019 & phân công nhóm) và **Slide 16** (phụ lục Q&A: kiểm tra ROI INT8 trên dữ liệu ngoài `jbfbz`) là hai slide phụ lục, chỉ mở khi cần trả lời câu hỏi; không đọc trong 10 phút.
+**Nhóm 007 — ngày đối chiếu số liệu: 18/12/2026.** Thời gian dưới đây dành cho phần thuyết trình từ slide 1 đến slide 14, bao gồm chuyển người và chuyển slide. Không bao gồm hỏi đáp hoặc video/demo riêng. **Slide 15–18** (10 lớp QCVN 41:2019 & phân công nhóm, kiểm tra ngoài `jbfbz`, confusion matrix FP32/INT8 và phân rã kích thước file INT8 `0,99 MB`) là các slide phụ lục Q&A, chỉ mở khi cần trả lời câu hỏi; không đọc trong 10 phút.
 
 Đây là thời lượng phân bổ, không phải kết quả bấm giờ thực tế. Nhóm cần diễn tập, canh nhịp và cắt bớt lời nếu vượt giờ. Không tự cộng thêm video 1–2 phút vào khung 10 phút.
 
@@ -22,6 +22,8 @@
 | 14 | Trần Hoàng Hôn | 20 giây | 10:00 |
 | 15 | Phụ lục 10 lớp & phân công | 0 giây | Khi cần |
 | 16 | Phụ lục Q&A dữ liệu ngoài (`jbfbz`) | 0 giây | Khi cần |
+| 17 | Phụ lục Q&A confusion matrix FP32 vs INT8 | 0 giây | Khi cần |
+| 18 | Phụ lục Q&A phân rã kích thước INT8 (`0,99 MB`) | 0 giây | Khi cần |
 
 ## Slide 1 — Giới thiệu (0:00–0:20)
 
@@ -97,16 +99,18 @@ Nhóm không xem nguyên mẫu này là thiết bị hỗ trợ lái đã sẵn 
 
 ## Slide 13 — Tài liệu tham khảo (9:30–9:40)
 
-Các tài liệu chính gồm nghiên cứu nhận diện biển báo, quy chuẩn biển báo và tài liệu về TensorFlow Lite Micro cùng ESP-NN.
+Tài liệu tham khảo theo chuẩn IEEE, đánh số theo thứ tự trích dẫn trong quyển: bốn nghiên cứu nhận diện biển báo, YOLO và MobileNetV2, thư viện ESP-NN và datasheet ESP32-S3, TensorFlow Lite Micro, và quy chuẩn biển báo QCVN 41:2019.
 
 ## Slide 14 — Kết thúc (9:40–10:00)
 
-Nhóm xin cảm ơn thầy và các bạn đã theo dõi. Phần trình bày đến đây kết thúc; nhóm xin tiếp nhận câu hỏi. Slide 15–16 là phụ lục về danh sách lớp, phân công và kiểm tra dữ liệu ngoài, sẽ mở khi cần.
+Nhóm xin cảm ơn thầy và các bạn đã theo dõi. Phần trình bày đến đây kết thúc; nhóm xin tiếp nhận câu hỏi. Slide 15–18 là các phụ lục về danh sách lớp, phân công, dữ liệu ngoài và phân tích chi tiết INT8, sẽ mở khi cần.
 
-## Slide 15 & Slide 16 — Phụ lục, không trình bày trong 10 phút
+## Slide 15–18 — Phụ lục Q&A, không trình bày trong 10 phút
 
 - **Slide 15:** Dùng danh sách 10 lớp QCVN 41:2019 và bảng phân công để trả lời câu hỏi.
 - **Slide 16:** Dùng kết quả kiểm tra ROI INT8 đóng băng trên tập ngoài `jbfbz` (`278` ảnh sạch / `352` crop, 3/10 lớp) để trả lời câu hỏi về khái quát hóa ngoài nguồn và rủi ro `P.124b` / chữ số tốc độ. Không mở tự động sau slide hỏi đáp nếu không cần.
+- **Slide 17:** Confusion matrix FP32 vs Full INT8 trên `602` crop test (`roi_int8_evidence.py`) để giải thích phần suy giảm tập trung ở `W.245` (`44/51 → 26/51`) và lỗi `50 → 40` có sẵn từ FP32.
+- **Slide 18:** Phân rã kích thước file INT8 `1.038.768 B` (`0,99 MB`): trọng số int8 + bias int32 nhỏ `3,85×` so với FP32, phần tăng thêm chủ yếu là tham số lượng tử per-channel (`218 KB`).
 
 ## Nguồn đối chiếu
 

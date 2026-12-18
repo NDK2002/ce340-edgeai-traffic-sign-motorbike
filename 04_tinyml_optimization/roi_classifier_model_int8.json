@@ -81,11 +81,44 @@
   "int8_header_bytes": 6493105,
   "reduction_vs_keras_pct": 70.07,
   "reduction_vs_fp32_tflite_pct": 63.94,
+  "primary_size_reduction_metric": "reduction_vs_fp32_tflite_pct",
   "header_sha256": "6a44f2c9958374b68b5ae2ee78d5df6699d035f74ced4cacad908ddf91d4919d",
   "source_keras_sha256": "cd93e2b5562fe5933f604f556c4088acfd7fc9bcca56e992143be66b3135855d",
   "source_saved_model_pb_sha256": "c0dbe2ecd9ac61108ce788e2f488a84fe5e90e6559fae27a6b167859dcf48625",
+  "frozen_csv_comparison": {
+    "source": "04_tinyml_optimization/roi_int8_evidence.py",
+    "note": "Canonical metrics used in final report and slides (same frozen prediction CSVs and firmware-aligned quantization).",
+    "val": {
+      "num_images": 1221,
+      "fp32_top1_pct": 88.04,
+      "int8_top1_pct": 86.08,
+      "delta_top1_pp": -1.96,
+      "fp32_macro_f1_pct": 87.17,
+      "int8_macro_f1_pct": 83.46,
+      "delta_macro_f1_pp": -3.71
+    },
+    "test": {
+      "num_images": 602,
+      "fp32_top1_pct": 81.89,
+      "int8_top1_pct": 77.74,
+      "delta_top1_pp": -4.15,
+      "fp32_macro_f1_pct": 77.37,
+      "int8_macro_f1_pct": 72.56,
+      "delta_macro_f1_pp": -4.81
+    },
+    "test_clean_7_classes": {
+      "num_images": 235,
+      "fp32_top1_pct": 71.06,
+      "int8_top1_pct": 68.09,
+      "delta_top1_pp": -2.97,
+      "fp32_macro_f1_pct": 70.55,
+      "int8_macro_f1_pct": 66.32,
+      "delta_macro_f1_pp": -4.23
+    }
+  },
   "val_comparison": {
     "split": "ce340_roi_cls_v2/val",
+    "evaluation_method": "PIL_initial_check_reference_only",
     "num_images": 1221,
     "fp32_top1_pct": 87.8,
     "int8_top1_pct": 86.4,

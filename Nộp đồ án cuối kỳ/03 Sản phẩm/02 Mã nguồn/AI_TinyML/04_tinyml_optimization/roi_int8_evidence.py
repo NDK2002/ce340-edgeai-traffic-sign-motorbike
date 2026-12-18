@@ -12,8 +12,7 @@ Script làm 3 việc, đều từ file có sẵn trong repo (không train, khôn
 Cách chạy (từ thư mục gốc repo):
 
     pip install tflite matplotlib numpy
-    python 04_tinyml_optimization/roi_int8_evidence.py \
-        --tflite "Nộp đồ án cuối kỳ/03 Sản phẩm/02 Mã nguồn/AI_TinyML/04_tinyml_optimization/traffic_sign_model_int8.tflite"
+    python 04_tinyml_optimization/roi_int8_evidence.py
 
 Đầu ra:
     04_tinyml_optimization/roi_int8_evidence.json
@@ -60,6 +59,7 @@ def tflite_breakdown(path: Path) -> dict:
     elements: dict[str, int] = {}
     q_channels = 0
     q_bytes = 0
+    seen_buffers: set[int] = set()
     for i in range(graph.TensorsLength()):
         t = graph.Tensors(i)
         q = t.Quantization()
@@ -67,9 +67,13 @@ def tflite_breakdown(path: Path) -> dict:
             q_channels += q.ScaleLength()
             # TFLite lưu scale là float32 (4 B) và zero_point là int64 (8 B)
             q_bytes += q.ScaleLength() * 4 + q.ZeroPointLength() * 8
-        b = model.Buffers(t.Buffer())
+        buf_idx = t.Buffer()
+        if buf_idx in seen_buffers:
+            continue
+        b = model.Buffers(buf_idx)
         if b is None or b.DataLength() == 0:
             continue
+        seen_buffers.add(buf_idx)
         k = names.get(t.Type(), str(t.Type()))
         data_bytes[k] = data_bytes.get(k, 0) + b.DataLength()
         elements[k] = elements.get(k, 0) + b.DataLength() // (1 if k == "int8" else 4)

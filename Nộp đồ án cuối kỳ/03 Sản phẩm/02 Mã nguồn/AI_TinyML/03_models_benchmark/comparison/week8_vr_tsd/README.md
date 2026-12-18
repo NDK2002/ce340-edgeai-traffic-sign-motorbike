@@ -1,6 +1,6 @@
-# T9 — ROI 11 lớp và YOLOv8n VR-TSD fine-tune
+# ROI 11 lớp và YOLOv8n VR-TSD fine-tune
 
-> **Issue #25 B, cập nhật 11/12:** các số tập đầy đủ bên dưới có rò rỉ cảnh với train. Đã chấm lại giữ checkpoint/ngưỡng và bổ sung 4 weather v3 tại [báo cáo tập sạch](../issue25_clean_weather/README.md). YOLO clean test mAP50 **83,07%** chỉ trên 6 lớp có mẫu; full trên cùng 6 lớp là **90,13%**. Không dùng 83,07% để kết luận đạt mục tiêu đủ 10 lớp.
+> **Đánh giá tập sạch, cập nhật 11/12:** các số tập đầy đủ bên dưới có rò rỉ cảnh với train. Đã chấm lại giữ checkpoint/ngưỡng và bổ sung 4 weather v3 tại [báo cáo tập sạch](../issue25_clean_weather/README.md). YOLO clean test mAP50 **83,07%** chỉ trên 6 lớp có mẫu; full trên cùng 6 lớp là **90,13%**. Không dùng 83,07% để kết luận đạt mục tiêu đủ 10 lớp.
 
 Nhóm đã bỏ R.301a/W.209 và chốt 10 loại biển. ROI v2 có 11 đầu ra (thêm nền), thay bản 13 đầu ra trước đây. YOLO nhận toàn ảnh, tìm bbox và phân loại trực tiếp; ROI chỉ phân loại vùng đã cắt.
 
@@ -37,7 +37,7 @@ YOLO: RGB NCHW **[1,3,640,640]**, letterbox và chia 255; ONNX đầu ra **[1,14
 
 **Cả hai gói đều chưa INT8 và chưa đo trên ESP32-S3.** Firmware ROI hiện tại không nhận trực tiếp layout YOLO. Nhờ Sơn kiểm tra runtime/lượng tử hóa, Duy tích hợp và đo RAM/FPS/độ trễ/soak thật trước khi chốt. Calibration ROI và YOLO khác nhau, không dùng thay thế.
 
-Chưa xác minh trùng dữ liệu pretrain VR-TSD với nguồn nhóm; test đã được quan sát trong các thử nghiệm trước. Không gọi đây là đánh giá độc lập. Bốn kịch bản thời tiết và tập sạch đã được bổ sung ở [báo cáo đối chiếu](../issue25_clean_weather/README.md). Không báo cáo riêng P.104 do mẫu độc lập quá ít (Issue #19 đã đóng). Số đo CPU host không phải FPS trên bo.
+Chưa xác minh trùng dữ liệu pretrain VR-TSD với nguồn nhóm; test đã được quan sát trong các thử nghiệm trước. Không gọi đây là đánh giá độc lập. Bốn kịch bản thời tiết và tập sạch đã được bổ sung ở [báo cáo đối chiếu](../issue25_clean_weather/README.md). Không báo cáo riêng P.104 do mẫu độc lập quá ít. Số đo CPU host không phải FPS trên bo.
 
 ## Chạy lại
 

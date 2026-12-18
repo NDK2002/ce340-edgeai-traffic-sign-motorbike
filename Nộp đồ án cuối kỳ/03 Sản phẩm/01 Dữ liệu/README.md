@@ -17,7 +17,7 @@
 | Gói trọng số | Dung lượng | Nội dung | SHA256 |
 | :--- | ---: | :--- | :--- |
 | `ROI_MobileNetV2_11classes_v2.zip` | 6,16 MB | Trọng số FP32 ROI Classifier 11 lớp (`MobileNetV2 α=0,50`, `128×128`). | `7e67ff06c31e650242ba98a5e3054bb90aa4bd3ac0c5b868927c9408d82b63f9` |
-| `ce340_week8_s8_roi11_int8_handoff.zip` | 1,92 MB | Gói nén Full INT8 ROI 11 lớp (`.tflite`/`.h` đã có sẵn trong `02 Mã nguồn/AI_TinyML/04_tinyml_optimization/`). | `41df87e6c22612d6955e4be72968baed92ca8f259ce893f77aa4bde7e7ffcdf7` |
+| `ce340_week8_s8_roi11_int8_handoff.zip` | 1,92 MB | Gói nén Full INT8 ROI 11 lớp (`.tflite`/`.h` đã có sẵn trong `02 Mã nguồn/AI_TinyML/04_tinyml_optimization/`; trên Drive có bản cập nhật `ce340_week8_s8_roi11_int8_handoff_v2.zip` kèm FP32 `.tflite`). | `41df87e6c22612d6955e4be72968baed92ca8f259ce893f77aa4bde7e7ffcdf7` |
 | `YOLOv8n_VRTSD_10classes_v3.zip` | 63,64 MB | Trọng số đối chứng `YOLOv8n VR-TSD 640×640` (10 lớp, `best.pt` & `best.onnx`). | `4bb350b1a6281ece7b26705c1377cd0cd7c591f01a822c5993c43a08c43a9377` |
 
 ## 2. Cấu trúc thư mục

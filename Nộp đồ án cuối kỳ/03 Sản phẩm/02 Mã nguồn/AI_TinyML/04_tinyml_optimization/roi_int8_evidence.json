@@ -1,6 +1,6 @@
 {
   "size_breakdown": {
-    "file": "Nộp đồ án cuối kỳ\\03 Sản phẩm\\02 Mã nguồn\\AI_TinyML\\04_tinyml_optimization\\traffic_sign_model_int8.tflite",
+    "file": "04_tinyml_optimization/traffic_sign_model_int8.tflite",
     "sha256": "8400f48a34ba4e07510359de775f36e4246b88b9a706599ee981534f333af1ad",
     "file_bytes": 1038768,
     "int8_weights": {
