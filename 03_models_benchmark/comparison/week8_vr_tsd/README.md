@@ -37,7 +37,7 @@ YOLO: RGB NCHW **[1,3,640,640]**, letterbox và chia 255; ONNX đầu ra **[1,14
 
 **Cả hai gói đều chưa INT8 và chưa đo trên ESP32-S3.** Firmware ROI hiện tại không nhận trực tiếp layout YOLO. Nhờ Sơn kiểm tra runtime/lượng tử hóa, Duy tích hợp và đo RAM/FPS/độ trễ/soak thật trước khi chốt. Calibration ROI và YOLO khác nhau, không dùng thay thế.
 
-Chưa xác minh trùng dữ liệu pretrain VR-TSD với nguồn nhóm; test đã được quan sát trong các thử nghiệm trước. Không gọi đây là đánh giá độc lập. Chưa benchmark 4 tập thời tiết cho checkpoint YOLO mới và chưa tách điểm riêng P.104; phần P.104 chờ danh sách Khang tại Issue #19. Số đo CPU host không phải FPS trên bo.
+Chưa xác minh trùng dữ liệu pretrain VR-TSD với nguồn nhóm; test đã được quan sát trong các thử nghiệm trước. Không gọi đây là đánh giá độc lập. Bốn kịch bản thời tiết và tập sạch đã được bổ sung ở [báo cáo đối chiếu](../issue25_clean_weather/README.md). Không báo cáo riêng P.104 do mẫu độc lập quá ít (Issue #19 đã đóng). Số đo CPU host không phải FPS trên bo.
 
 ## Chạy lại
 
@@ -61,3 +61,8 @@ python -m pytest 03_models_benchmark/tests -q
 Pipeline benchmark bản gốc trước train, chuyển đúng 9 class rows từ head VR-TSD 40 lớp sang head 10 lớp, thêm lớp cấm xe mô tô, rồi fine-tune. Kiểm tra runtime tại `on_train_start` bảo đảm trainer đã giữ trọng số chuyển lớp. Lưu mỗi epoch và chọn theo validation mAP50, tie-break mAP50–95 rồi epoch sớm hơn. `best_map50.pt` là bản bàn giao; `best.pt` mặc định của Ultralytics vẫn theo mAP50–95.
 
 Các CSV/confusion matrix và [comparison_report.md](comparison_report.md) là bằng chứng cho số liệu trên. Nhánh ROI vẫn dùng được để bàn giao TinyML trong khi đánh giá khả năng triển khai YOLO trên bo.
+
+## Bổ sung kiểm chứng trước bảo vệ 18/12
+
+- [Profile ONNX](onnx_compute_profile.json): 4.046.208.000 MACs phần Conv (64 Conv), input cố định `[1,3,640,640]`, SHA256 đi kèm. Không bao gồm decoder/NMS và không phải FPS/latency đo trên ESP32. Số 4,35 G MACs trước đây không có nguồn được thay thế. Chạy lại bằng `python 03_models_benchmark/detection/profile_handoff_onnx.py --onnx PATH/best.onnx --output runs/onnx_profile.json`.
+- Chưa xác minh giao nhau giữa nguồn pretrain VR-TSD bên ngoài với dữ liệu nhóm. Test đã được xem qua các thử nghiệm; không gọi đây là holdout mới. Test cao hơn val không tự chứng minh hay bác bỏ rò rỉ; chênh lệch thành phần và độ khó cũng có thể ảnh hưởng.

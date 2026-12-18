@@ -1,0 +1,97 @@
+{
+  "variants": [
+    {
+      "label": "v1_drive_optimized",
+      "source_folder": "runs/week7_roi_optimized_handoff_20261206",
+      "metrics_sha256": "f0d5c80bed751788dc357756f1a497a3316f479fe2b450eeb0c5def6f8d87762",
+      "model_sha256": "bd2bb1c38c93bc8e9e7cfca369fac1200a1db6ea022f5f7461c1d40d67d1443b",
+      "selected_run": "runs/roi_classifier_a050_128_deep",
+      "output_shape": [
+        1,
+        13
+      ],
+      "metrics": {
+        "val": {
+          "samples": 1238,
+          "top1_accuracy": 0.8529886914378029,
+          "macro_f1_supported_classes": 0.7984813621002149,
+          "supported_class_count": 11,
+          "background_false_alarm_rate": 0.0774818401937046,
+          "signs_missed_as_background_rate": 0.06303030303030303
+        },
+        "test": {
+          "samples": 600,
+          "top1_accuracy": 0.7583333333333333,
+          "macro_f1_supported_classes": 0.675097230561543,
+          "supported_class_count": 11,
+          "background_false_alarm_rate": 0.15,
+          "signs_missed_as_background_rate": 0.1
+        }
+      }
+    },
+    {
+      "label": "v1_context_reference",
+      "source_folder": "runs/week7_roi_context_handoff_20261206",
+      "metrics_sha256": "d64706f336caa9920abeffbe7e2ba7ff25c2d96ccd0584ff1e2d194c71203e4f",
+      "model_sha256": "a175ab9c0aafba8bcf78ad059326982cd039de4b3d2dde0f584df864bdd80fae",
+      "selected_run": "runs/roi_classifier_context_balanced",
+      "output_shape": [
+        1,
+        13
+      ],
+      "metrics": {
+        "val": {
+          "samples": 1238,
+          "top1_accuracy": 0.8675282714054927,
+          "macro_f1_supported_classes": 0.833505864323001,
+          "supported_class_count": 11,
+          "background_false_alarm_rate": 0.09200968523002422,
+          "signs_missed_as_background_rate": 0.06060606060606061
+        },
+        "test": {
+          "samples": 600,
+          "top1_accuracy": 0.8,
+          "macro_f1_supported_classes": 0.7775918944651662,
+          "supported_class_count": 11,
+          "background_false_alarm_rate": 0.18,
+          "signs_missed_as_background_rate": 0.08
+        }
+      }
+    },
+    {
+      "label": "v1_speed_candidate",
+      "source_folder": "runs/week7_roi_speed_candidate_20261206",
+      "metrics_sha256": "cd66dfe210e9fd082ee392a10a80ff2eb5127ab6410deec769da92891c61115c",
+      "model_sha256": "933115c4f546dbef5941d5f79e357497cb545767fe5108e31b247f9be4f833c8",
+      "selected_run": "runs/roi_classifier_speed_curriculum",
+      "output_shape": [
+        1,
+        13
+      ],
+      "metrics": {
+        "val": {
+          "samples": 1238,
+          "top1_accuracy": 0.8651050080775444,
+          "macro_f1_supported_classes": 0.8351215566733522,
+          "supported_class_count": 11,
+          "background_false_alarm_rate": 0.09200968523002422,
+          "signs_missed_as_background_rate": 0.09333333333333334
+        },
+        "test": {
+          "samples": 600,
+          "top1_accuracy": 0.8033333333333333,
+          "macro_f1_supported_classes": 0.7938778508956225,
+          "supported_class_count": 11,
+          "background_false_alarm_rate": 0.17,
+          "signs_missed_as_background_rate": 0.095
+        }
+      }
+    }
+  ],
+  "drive_v1": {
+    "file_id": "15Q5YhzkGXLaepuouTi6HdJXjv-FugO35",
+    "downloaded_zip_sha256": "c575ebdbba67f024a35083ee3afdf0a15a05cd7420a3ea586eccf140fc7fa4c5",
+    "metrics_match_local": true
+  },
+  "note": "13 outputs, 11 supported val/test classes. v1 variants are historical; do not compare directly to v2 splits."
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "id": "1WQGifF5AHKHzNTTPiLrHlmcyvpZEEf0f",
+    "parent_id": "1k-8P05v1hL_P8UKHAhiTPTjO7y77EDRU",
+    "name": "AI_Models_Handoff",
+    "mime": "application/vnd.google-apps.folder"
+  },
+  {
+    "id": "1nQQhg9VT0FNTeuPSH83b8atYwunDZSpA",
+    "parent_id": "1WQGifF5AHKHzNTTPiLrHlmcyvpZEEf0f",
+    "name": "ce340_espdet_pico_localizer_handoff.zip",
+    "mime": "application/x-zip-compressed"
+  },
+  {
+    "id": "1A60bGugdiQ51Kopm0oV2TXJFv8573CiE",
+    "parent_id": "1WQGifF5AHKHzNTTPiLrHlmcyvpZEEf0f",
+    "name": "ce340_week8_s8_roi11_int8_handoff_v2.zip",
+    "mime": "application/x-zip-compressed"
+  },
+  {
+    "id": "1AaCLrRjHFA2icAIv4efHr1bvHMJUrJ3h",
+    "parent_id": "1WQGifF5AHKHzNTTPiLrHlmcyvpZEEf0f",
+    "name": "ROI_MobileNetV2_11classes_v2.zip",
+    "mime": "application/x-zip-compressed"
+  },
+  {
+    "id": "1aRcI1h-QOicHsBFApbDbEzNKIZxiM28E",
+    "parent_id": "1WQGifF5AHKHzNTTPiLrHlmcyvpZEEf0f",
+    "name": "YOLOv8n_VRTSD_10classes_v3.zip",
+    "mime": "application/x-zip-compressed"
+  },
+  {
+    "id": "1m2MIf68qhML-2GBz6iUKXTUAyH4mT8eh",
+    "parent_id": "1k-8P05v1hL_P8UKHAhiTPTjO7y77EDRU",
+    "name": "datasets",
+    "mime": "application/vnd.google-apps.folder"
+  },
+  {
+    "id": "1dFx7KHAWZwwrj0TRMZE1dq_OlntVFem0",
+    "parent_id": "1m2MIf68qhML-2GBz6iUKXTUAyH4mT8eh",
+    "name": "ce340_dataset_v1.zip",
+    "mime": "application/x-zip-compressed"
+  },
+  {
+    "id": "1tvR9xvK3dOS7icwuyvaq2ULUvb1j_WIz",
+    "parent_id": "1m2MIf68qhML-2GBz6iUKXTUAyH4mT8eh",
+    "name": "ce340_dataset_v2.zip",
+    "mime": "application/x-zip-compressed"
+  },
+  {
+    "id": "1Yubaql5jj8KVCv9UZUNxGvJw0WAgmtqY",
+    "parent_id": "1m2MIf68qhML-2GBz6iUKXTUAyH4mT8eh",
+    "name": "ce340_dataset_v3.zip",
+    "mime": "application/x-zip-compressed"
+  },
+  {
+    "id": "1jHzJJb5h8MmgdAZwBCDISG0rSCVC5eZk",
+    "parent_id": "1m2MIf68qhML-2GBz6iUKXTUAyH4mT8eh",
+    "name": "ce340_roi_cls_v1.zip",
+    "mime": "application/x-zip-compressed"
+  },
+  {
+    "id": "1t8cgqWS_rhh2HbnCgmBKse-fGyc-YCf3",
+    "parent_id": "1m2MIf68qhML-2GBz6iUKXTUAyH4mT8eh",
+    "name": "ce340_roi_cls_v2.zip",
+    "mime": "application/x-zip-compressed"
+  },
+  {
+    "id": "1kUYQ2T-1vaDc9LNOEBvTEjOjhZbHbizw",
+    "parent_id": "1k-8P05v1hL_P8UKHAhiTPTjO7y77EDRU",
+    "name": "Week6_T5_T6",
+    "mime": "application/vnd.google-apps.folder"
+  },
+  {
+    "id": "1ihjeYf-laspt-HmsKoPBOcw1vo4MDmcY",
+    "parent_id": "1kUYQ2T-1vaDc9LNOEBvTEjOjhZbHbizw",
+    "name": "ce340_week6_real_handoff.zip",
+    "mime": "application/x-zip-compressed"
+  },
+  {
+    "id": "1cbJGYCTe_nuB-PVerzhM7a-zrT1dSVlH",
+    "parent_id": "1kUYQ2T-1vaDc9LNOEBvTEjOjhZbHbizw",
+    "name": "ce340_week6_test_weather.zip",
+    "mime": "application/x-zip-compressed"
+  },
+  {
+    "id": "1iAGc1_e1Cde5kjE0ytTX626Smi7RSwTu",
+    "parent_id": "1k-8P05v1hL_P8UKHAhiTPTjO7y77EDRU",
+    "name": "ce340_k5_3_demo_bench.zip",
+    "mime": "application/x-zip-compressed"
+  },
+  {
+    "id": "1pCSZIRnV4Xp6-yK2gTPuMdADO7zonU-p",
+    "parent_id": "1k-8P05v1hL_P8UKHAhiTPTjO7y77EDRU",
+    "name": "mock_outputs.zip",
+    "mime": "application/x-zip-compressed"
+  },
+  {
+    "id": "15Q5YhzkGXLaepuouTi6HdJXjv-FugO35",
+    "parent_id": "1k-8P05v1hL_P8UKHAhiTPTjO7y77EDRU",
+    "name": "week7_roi_optimized_handoff.zip",
+    "mime": "application/x-zip-compressed"
+  }
+]
