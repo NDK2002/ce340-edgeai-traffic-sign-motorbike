@@ -8,7 +8,7 @@
 - ROI mới: 10 loại biển + nền, test crop Top-1 **81,89%**, Macro-F1 **77,37%**.
 - YOLOv8n VR-TSD fine-tune đủ 20 epoch trên Dataset v3, chọn epoch 17 theo validation mAP50; benchmark test mAP50 **73,69%**, macro Precision **85,23%**, Recall **59,60%**.
 - Các checkpoint YOLO cũ đã được đánh giá lại cùng Dataset v3 và ảnh 640×640; xem [CSV so sánh](comparison/week8_vr_tsd/before_after_benchmark.csv).
-- **Cập nhật TinyML (`[S8]`, PR #23):** ROI Classifier 11 lớp đã được nén Full INT8 (`0,99 MB`, `6/6` ops ESP-NN, val Top-1 **`86,40%`**, test **`77,57%`** — xem [`roi_int8_validation_report.md`](../04_tinyml_optimization/roi_int8_validation_report.md)), hiện chờ đo thực tế trên bo ESP32-S3 (`[D8]-2`). `YOLOv8n VR-TSD` (`640×640`, `~4,35 G MACs`) được giữ làm mốc đối chứng trên phần cứng GPU/Edge mạnh (không khả thi real-time trên ESP32-S3). Không so Top-1 crop với mAP detector. Các gói weights/calibration lưu Drive, Git chỉ chứa code và báo cáo nhẹ.
+- **Cập nhật TinyML (`[S8]`, PR #23):** ROI Classifier 11 lớp đã được nén Full INT8 (`0,99 MB`, `6/6` ops ESP-NN, val Top-1 **`86,08%`** (FP32 `88,04%`, `−1,96 pp`), test **`77,74%`** (FP32 `81,89%`, `−4,15 pp`), số chuẩn từ CSV dự đoán đóng băng — xem [`roi_int8_validation_report.md`](../04_tinyml_optimization/roi_int8_validation_report.md)); đã chạy trên bo ESP32-S3 ngày 12/12 (`[D8]-2`): Invoke `283,6 ms`, pipeline B `301,7 ms` / `3,3 FPS`, arena `396,6 KB` (PSRAM). `YOLOv8n VR-TSD` (`640×640`, `~4,35 G MACs`) được giữ làm mốc đối chứng trên phần cứng GPU/Edge mạnh (không khả thi real-time trên ESP32-S3). Không so Top-1 crop với mAP detector. Các gói weights/calibration lưu Drive, Git chỉ chứa code và báo cáo nhẹ.
 
 ## Cấu trúc và quy trình hiện có
 
