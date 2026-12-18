@@ -1,0 +1,11 @@
+# Keep downloaded submission hashes identical across Windows/Linux checkouts.
+* text=auto eol=lf
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.pdf -text
+*.docx -text
+*.pptx -text
+*.tflite -text
+*.zip -text
+*.woff2 -text

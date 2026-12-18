@@ -1,0 +1,146 @@
+{
+  "created_utc": "2026-12-06T05:58:11+00:00",
+  "tensorflow_version": "2.17.1",
+  "architecture": "MobileNetV2",
+  "alpha": 0.5,
+  "image_size": 128,
+  "batch_size": 32,
+  "seed": 42,
+  "warm_start": "runs\\roi_classifier_a050_128\\best.keras",
+  "fine_tune_layers": 90,
+  "fine_tune_lr": 3e-05,
+  "camera_augmentation": true,
+  "input_dtype": "float32",
+  "input_range": [
+    -1.0,
+    1.0
+  ],
+  "saved_model_batch_size": 1,
+  "output_shape": [
+    1,
+    13
+  ],
+  "class_names": [
+    "cam_di_nguoc_chieu",
+    "cam_re_trai",
+    "cam_re_phai",
+    "cam_quay_dau",
+    "cam_xe_mo_to",
+    "huong_di_thang",
+    "vong_xuyen",
+    "toc_do_40",
+    "toc_do_50",
+    "toc_do_60",
+    "giao_nhau_den_tin_hieu",
+    "di_cham",
+    "background"
+  ],
+  "class_weights": [
+    1.0805625915527344,
+    1.5450325012207031,
+    1.5038241147994995,
+    1.9946283102035522,
+    1.0591914653778076,
+    0.0,
+    2.770000457763672,
+    1.3352583646774292,
+    1.2235814332962036,
+    0.8548406958580017,
+    4.885821342468262,
+    1.095550298690796,
+    0.5561894178390503
+  ],
+  "dataset_counts": {
+    "train": {
+      "cam_di_nguoc_chieu": 368,
+      "cam_re_trai": 180,
+      "cam_re_phai": 190,
+      "cam_quay_dau": 108,
+      "cam_xe_mo_to": 383,
+      "huong_di_thang": 0,
+      "vong_xuyen": 56,
+      "toc_do_40": 241,
+      "toc_do_50": 287,
+      "toc_do_60": 588,
+      "giao_nhau_den_tin_hieu": 18,
+      "di_cham": 358,
+      "background": 1389
+    },
+    "val": {
+      "cam_di_nguoc_chieu": 130,
+      "cam_re_trai": 52,
+      "cam_re_phai": 49,
+      "cam_quay_dau": 45,
+      "cam_xe_mo_to": 111,
+      "huong_di_thang": 0,
+      "vong_xuyen": 18,
+      "toc_do_40": 67,
+      "toc_do_50": 85,
+      "toc_do_60": 171,
+      "giao_nhau_den_tin_hieu": 0,
+      "di_cham": 97,
+      "background": 413
+    },
+    "test": {
+      "cam_di_nguoc_chieu": 49,
+      "cam_re_trai": 26,
+      "cam_re_phai": 27,
+      "cam_quay_dau": 22,
+      "cam_xe_mo_to": 52,
+      "huong_di_thang": 0,
+      "vong_xuyen": 13,
+      "toc_do_40": 34,
+      "toc_do_50": 43,
+      "toc_do_60": 83,
+      "giao_nhau_den_tin_hieu": 0,
+      "di_cham": 51,
+      "background": 200
+    }
+  },
+  "selection_metric": "maximum validation Macro-F1 across classes with validation samples",
+  "metrics": {
+    "val": {
+      "samples": 1238,
+      "top1_accuracy": 0.8529886914378029,
+      "macro_f1_supported_classes": 0.7984813621002149,
+      "supported_class_count": 11,
+      "background_false_alarm_rate": 0.0774818401937046,
+      "signs_missed_as_background_rate": 0.06303030303030303
+    },
+    "test": {
+      "samples": 600,
+      "top1_accuracy": 0.7583333333333333,
+      "macro_f1_supported_classes": 0.675097230561543,
+      "supported_class_count": 11,
+      "background_false_alarm_rate": 0.15,
+      "signs_missed_as_background_rate": 0.1
+    }
+  },
+  "note": "Checkpoint selected by validation Macro-F1; test is a previously observed benchmark, not a fresh holdout.",
+  "candidate_comparison": [
+    {
+      "label": "roi_classifier_a050_128",
+      "alpha": 0.5,
+      "image_size": 128,
+      "top1_accuracy": 0.8166397415185783,
+      "macro_f1": 0.7533290796065928
+    },
+    {
+      "label": "roi_classifier_a050_128_deep",
+      "alpha": 0.5,
+      "image_size": 128,
+      "top1_accuracy": 0.8529886914378029,
+      "macro_f1": 0.7984813621002149
+    },
+    {
+      "label": "roi_classifier_a050_128_generalize",
+      "alpha": 0.5,
+      "image_size": 128,
+      "top1_accuracy": 0.8529886914378029,
+      "macro_f1": 0.7984813621002149
+    }
+  ],
+  "selected_run": "runs/roi_classifier_a050_128_deep",
+  "test_protocol_note": "Test đã được quan sát ở các lần thử trước; đây là benchmark tái sử dụng, không phải holdout mới. Cần tập camera/độc lập mới để xác nhận.",
+  "optimization_notes": "Bản deep fine-tune 90 layer cuối với learning rate 3e-5, giữ BatchNormalization ở inference; thêm biến đổi ánh sáng, độ bão hòa, mờ và lệch crop. Bản generalize thử mở 150 layer với 35% ảnh xám nhưng không vượt validation của bản deep; checkpoint generalize đã giữ nguyên điểm xuất phát deep, nên hai dòng kết quả bằng nhau. Không diễn giải đó là hai lần train độc lập đạt cùng điểm."
+}

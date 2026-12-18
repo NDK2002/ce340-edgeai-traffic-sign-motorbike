@@ -1,18 +1,18 @@
 # 03_models_benchmark - Huấn luyện đa mô hình và Benchmark
 
-## Cập nhật Tuần 8 - ROI 11 lớp và YOLOv8n VR-TSD
+## Cập nhật Tuần 8 — ROI 11 lớp và YOLOv8n VR-TSD
 
-- **Chấm lại tập sạch (11/12):** [Kết quả tập sạch và 4 kịch bản thời tiết](comparison/issue25_clean_weather/README.md). Giữ nguyên checkpoint/ngưỡng: ROI FP32 test sạch Top-1 **71,06%**, INT8 **68,09%** (235 crop); YOLO test sạch mAP50 **83,07%** (149 ảnh, chỉ 6 lớp có mẫu, không tương đương mục tiêu đủ 10 lớp). Số tập đầy đủ bên dưới có rò rỉ cảnh đã được Khang xác minh, cần đọc cùng giới hạn trong báo cáo mới.
+- **Chấm lại Issue #25 B (11/12):** [Kết quả tập sạch và 4 kịch bản thời tiết](comparison/issue25_clean_weather/README.md). Giữ nguyên checkpoint/ngưỡng: ROI FP32 test sạch Top-1 **71,06%**, INT8 **68,09%** (235 crop); YOLO test sạch mAP50 **83,07%** (149 ảnh, chỉ 6 lớp có mẫu, không tương đương mục tiêu đủ 10 lớp). Số tập đầy đủ bên dưới có rò rỉ cảnh đã được Khang xác minh, cần đọc cùng giới hạn trong báo cáo mới.
 
 - [Kết quả, cách chạy lại và link bàn giao Drive](comparison/week8_vr_tsd/README.md).
 - ROI mới: 10 loại biển + nền, test crop Top-1 **81,89%**, Macro-F1 **77,37%**.
 - YOLOv8n VR-TSD fine-tune đủ 20 epoch trên Dataset v3, chọn epoch 17 theo validation mAP50; benchmark test mAP50 **73,69%**, macro Precision **85,23%**, Recall **59,60%**.
 - Các checkpoint YOLO cũ đã được đánh giá lại cùng Dataset v3 và ảnh 640×640; xem [CSV so sánh](comparison/week8_vr_tsd/before_after_benchmark.csv).
-- **Cập nhật TinyML (ROI 11 lớp INT8):** ROI Classifier 11 lớp đã được nén Full INT8 (`0,99 MB`, `6/6` ops ESP-NN, val Top-1 **`86,40%`**, test **`77,57%`** - xem [`roi_int8_validation_report.md`](../04_tinyml_optimization/roi_int8_validation_report.md)), hiện chờ đo thực tế trên bo ESP32-S3 (). `YOLOv8n VR-TSD` (`640×640`, `~4,35 G MACs`) được giữ làm mốc đối chứng trên phần cứng GPU/Edge mạnh (không khả thi real-time trên ESP32-S3). Không so Top-1 crop với mAP detector. Các gói weights/calibration lưu Drive, Git chỉ chứa code và báo cáo nhẹ.
+- **Cập nhật TinyML (`[S8]`, PR #23):** ROI Classifier 11 lớp đã được nén Full INT8 (`0,99 MB`, `6/6` ops ESP-NN, val Top-1 **`86,08%`** (FP32 `88,04%`, `−1,96 pp`), test **`77,74%`** (FP32 `81,89%`, `−4,15 pp`), số chuẩn từ CSV dự đoán đóng băng — xem [`roi_int8_validation_report.md`](../04_tinyml_optimization/roi_int8_validation_report.md)); đã chạy trên bo ESP32-S3 ngày 12/12 (`[D8]-2`): Invoke `283,6 ms`, pipeline B `301,7 ms` / `3,3 FPS`, arena `396,6 KB` (PSRAM). `YOLOv8n VR-TSD` (`640×640`, [4,046 G MACs phần Conv](comparison/week8_vr_tsd/onnx_compute_profile.json)) được giữ làm mốc đối chứng trên phần cứng GPU/Edge mạnh (không khả thi real-time trên ESP32-S3). Không so Top-1 crop với mAP detector. Các gói weights/calibration lưu Drive, Git chỉ chứa code và báo cáo nhẹ.
 
 ## Cấu trúc và quy trình hiện có
 
-- Phụ trách chính: Phạm Thành Trung
+- Phụ trách chính: Phạm Thành Trung (`[T1]`, `[T2]`)
 - Thư mục mã nguồn & kiểm thử:
   - `detection/`: 12 script pipeline Detection Tuần 4–6 (`train_baseline.py`, `evaluate_benchmark.py`, `mobilenetv2_ssd.py`, `run_real_training.py`, `compare_fp32_int8.py`, `package_week6_delivery.py`, ...).
   - `roi/`: 11 script pipeline ROI Classifier Tuần 7–8 (`train_roi_classifier.py`, `augment_roi_backgrounds.py`, `package_roi_handoff.py`, `evaluate_roi_proposals.py`, ...).
@@ -90,7 +90,7 @@ Kết quả benchmark gồm `benchmark_metrics.json`, `benchmark_summary.csv` v�
 
 ## Export và handoff TinyML
 
-`--export onnx` xuất ONNX để nhánh PyTorch tiếp tục xử lý. Model MobileNetV2-SSD được lưu thành `.keras` và SavedModel để Sơn dùng cho nhánh TensorFlow/`tfmot`. `--export saved_model` của YOLO chỉ là artifact chuyển định dạng từ model PyTorch.
+`--export onnx` xuất ONNX để nhánh PyTorch của Sơn tiếp tục xử lý. Model MobileNetV2-SSD được lưu thành `.keras` và SavedModel để Sơn dùng cho nhánh TensorFlow/`tfmot`. `--export saved_model` của YOLO chỉ là artifact chuyển định dạng từ model PyTorch.
 
 API train, validation và export dựa trên [tài liệu Python của Ultralytics](https://docs.ultralytics.com/usage/python/) và [tài liệu YOLOv5 của Ultralytics](https://docs.ultralytics.com/models/yolov5/).
 
@@ -98,7 +98,7 @@ API train, validation và export dựa trên [tài liệu Python của Ultralyti
 
 Dùng `data.yaml` nằm **trong dataset đã giải nén**, ví dụ `01_dataset/processed/data.yaml`; file ở gốc `01_dataset/data.yaml` trỏ tới `/content/ce340_v2` trên Colab. Dataset v2 có 2.307/659/329 ảnh train/val/test; lớp 5 chưa có mẫu và lớp 10 chưa có val/test. Điểm mAP hiện chỉ đại diện các lớp có ground truth; số lớp thiếu được lưu trong JSON. Giữ nguyên ánh xạ dataset v2 đã merge, ghi rõ P.111 đang chờ nhóm quyết định; không tự đổi nhãn giữa các lượt so sánh.
 
-Chạy trọn  (audit ảnh/nhãn, phát hiện ảnh trùng pixel giữa split, train, validation và ZIP batch 1):
+Chạy trọn `[T5]` (audit ảnh/nhãn, phát hiện ảnh trùng pixel giữa split, train, validation và ZIP batch 1):
 
 ```powershell
 python 03_models_benchmark/detection/run_real_training.py `
@@ -127,7 +127,7 @@ Gửi ZIP và số liệu validation cho Sơn trước; `manifest.json` ghi rõ 
 
 `detection/prepare_calibration.py --data <data.yaml> --output <thư-mục-mới> --samples 150` chọn ảnh **chỉ từ train**, ưu tiên phủ các lớp có mẫu rồi lấy ngẫu nhiên với seed 42; kèm manifest SHA-256 để Sơn tái tạo đúng tập hiệu chuẩn. Notebook [`week6_detection/week6_real_training.ipynb`](week6_detection/week6_real_training.ipynb) nhận `week6_training_code.zip` và dataset từ Drive để chạy cùng bộ mã trên Colab; chưa tự đăng nhập hoặc khởi chạy Colab từ máy này.
 
-Chạy  sau khi có SSD INT8 và tập thời tiết độc lập từ Khang:
+Chạy `[T6]` sau khi có SSD INT8 và tập thời tiết độc lập từ Khang:
 
 Có thể tái tạo tập thời tiết bằng chính `02_augmentation/augment_weather.py` qua wrapper dưới đây. Wrapper chỉ đọc split test đã audit, tạo 329 ảnh cho mỗi kịch bản, kèm SHA-256 ảnh nguồn/ảnh sinh/nhãn và preview để kiểm tra:
 
@@ -163,7 +163,7 @@ Kiểm tra phần xử lý dữ liệu, metrics và I/O bằng `python -m pytest
 
 > **Cập nhật 06/12 (chốt 10 lớp biển):** các số liệu và gói bàn giao dưới đây là model **13 lớp** train trên `ce340_roi_cls_v1`. Firmware hiện chỉ nhận classifier `[1, 11]` (10 lớp biển + nền), nên cần train lại trên `ce340_roi_cls_v2`. Các script ROI trong `roi/` (`train_roi_classifier.py`, `calibrate_roi_confidence.py`, `calibrate_roi_temperature.py`, `mine_roi_hard_negatives.py`, `augment_roi_backgrounds.py`, `build_roi_speed_curriculum.py`, `package_roi_handoff.py`) tự đọc số lớp và ID nền từ `classes.txt`, nên chạy được với cả hai bộ; mặc định `--dataset` là `ce340_roi_cls_v2`. Checkpoint 13 lớp không dùng được để `--warm-start` cho bản 11 lớp (script báo lỗi vì khác số đầu ra).
 
-Kết quả và giới hạn: [roi_classifier_report.md](roi_classifier/roi_classifier_report.md), [kiểm tra gói bàn giao](roi_classifier/roi_verification_report.json). Bản tối ưu `MobileNetV2 alpha=0.50, 128×128` đạt val **86,75% Top-1 / 83,35% Macro-F1**, test **80,00% / 77,76%**; chưa đạt đầy đủ mục tiêu 85%. Chỉ đánh giá trên crop, 11 lớp có mẫu val/test (gồm nền). Model chưa INT8/chưa đo trên bo. So với bản fine-tune trước, raw background→sign tăng từ 15% lên 18%; cần đo lại sau ngưỡng và lọc theo thời gian trên thiết bị.
+Kết quả và giới hạn: [roi_classifier_report.md](roi_classifier/roi_classifier_report.md), [kiểm tra gói bàn giao](roi_classifier/roi_verification_report.json). **Lịch sử v1 (13 đầu ra, không phải S8 đang demo):** bản ghép nền `roi_classifier_context_balanced` đạt val **86,75% Top-1 / 83,35% Macro-F1**, test **80,00% / 77,76%**; chưa đạt đầy đủ mục tiêu 85%. Chỉ đánh giá trên crop, 11 lớp có mẫu val/test (gồm nền). Đây không phải gói Drive `week7_roi_optimized_handoff.zip` (gói đó đạt val 85,30% / test 75,83%). Nguồn phân biệt checkpoint: [đối chiếu v1](comparison/final_trung_review_20261218/roi_v1_provenance.json). Bản lịch sử này chưa INT8/chưa đo trên bo. So với bản fine-tune trước, raw background→sign tăng từ 15% lên 18%; cần đo lại sau ngưỡng và lọc theo thời gian trên thiết bị.
 
 Để lặp lại lần fine-tune tối ưu từ checkpoint baseline đã train (chọn thư mục output mới):
 
@@ -180,17 +180,17 @@ python 03_models_benchmark/roi/augment_roi_backgrounds.py --output 01_dataset/pr
 python 03_models_benchmark/roi/train_roi_classifier.py --dataset 01_dataset/processed/roi_context_repeat --alpha 0.5 --imgsz 128 --warm-start runs/roi_classifier_a050_128_deep/best.keras --head-epochs 0 --fine-tune-epochs 14 --fine-tune-layers 90 --fine-tune-lr 0.00002 --class-weight-power 0.25 --output runs/roi_context_repeat --threads 4
 ```
 
-Gói mới tại `runs/week7_roi_context_handoff_20261206/week7_roi_optimized_handoff.zip`: Keras và SavedModel batch 1, input `[-1,1]`, 13 xác suất, 150 crop calibration **chỉ từ train**, mapping lớp, CSV, báo cáo, source và SHA256. Đã bỏ optimizer khỏi artifact inference; việc giảm dung lượng này **không phải INT8**. Dùng SavedModel khi chuyển qua script quantization legacy Keras. Dataset và weights không đưa vào Git.
+Gói mới tại `runs/week7_roi_context_handoff_20261206/week7_roi_optimized_handoff.zip`: Keras và SavedModel batch 1, input `[-1,1]`, 13 xác suất, 150 crop calibration **chỉ từ train**, mapping lớp, CSV, báo cáo, source và SHA256. Đã bỏ optimizer khỏi artifact inference; việc giảm dung lượng này **không phải INT8**. Dùng SavedModel khi chuyển qua script quantization legacy Keras của Sơn. Dataset và weights không đưa vào Git.
 
 Thử nghiệm tiếp về tốc độ/confidence: [roi_speed_optimization_report.md](roi_experiments/speed_curriculum/roi_speed_optimization_report.md). Ứng viên thêm chữ số tổng hợp đạt raw test **80,33% Top-1 / 79,39% Macro-F1**, nhưng tại ngưỡng 0,6 đạt **78,83% / 76,80%**, thấp hơn tham chiếu sau cùng ngưỡng (**80,50% / 77,66%**). Ngưỡng mới giảm nhầm nền nhưng tăng bỏ sót; chưa áp dụng vào firmware và chưa thay các báo cáo tham chiếu. Gói thử nghiệm riêng: `runs/week7_roi_speed_candidate_20261206/week7_roi_speed_candidate.zip`. Đây vẫn là MobileNetV2 cùng kiến trúc; chưa đạt target 85%, chưa INT8/chưa có ảnh OV3660 để xác nhận.
 
 Lượt bổ sung nền khó: [roi_hard_background_report.md](roi_experiments/hard_background/roi_hard_background_report.md). Đã rà 400 crop lỗi từ ảnh train, giữ 382 crop; hai cách train chưa vượt Macro-F1 validation **82,71% sau ngưỡng 0,6** nên weights tham chiếu được giữ nguyên. Hiệu chỉnh temperature giảm nhầm nền nhưng tăng bỏ sót trên test; không áp dụng. Bộ crop bổ sung và mã review ở `runs/roi_hard_background_experiment_20261206/roi_hard_background_review.zip`, không kèm model thay thế. Dùng `--selection-confidence 0.6` nếu chọn checkpoint theo pipeline này; không so trực tiếp cột `val_macro_f1` của run đó với run chọn bằng raw argmax.
 
-Tự tìm vùng biển là việc riêng với phân loại crop. Xem [phương án định vị, phép đo và chế độ firmware thử nghiệm](../../Firmware_ESP32S3/traffic_sign_alert/roi_localization_plan.md). Cách tìm bằng màu mới đạt 11,50% crop phù hợp trên validation nên **không chọn làm giải pháp nhận diện ngoài đường**. Đã chuẩn bị dataset một lớp để thử detector nhỏ; chưa train detector đó.
+Tự tìm vùng biển là việc riêng với phân loại crop. Xem [phương án định vị, phép đo và chế độ firmware thử nghiệm](../05_firmware_esp32s3/traffic_sign_alert/roi_localization_plan.md). Cách tìm bằng màu mới đạt 11,50% crop phù hợp trên validation nên **không chọn làm giải pháp nhận diện ngoài đường**. Đã chuẩn bị dataset một lớp để thử detector nhỏ; chưa train detector đó.
 
 ## Báo cáo và đóng gói kết quả Tuần 6
 
-Kết quả chạy thật, các điểm yếu của dataset, đối chứng INT8 và giới hạn chưa kiểm tra trên bo được ghi ở `06_reports_slides/week6_ai_real_report.md` (xem trong kho mã nguồn GitHub / Báo cáo đồ án). Bản minh chứng gọn được theo dõi bằng Git: [`week6_detection/benchmark_real_summary.csv`](week6_detection/benchmark_real_summary.csv), [`comparison/benchmark_comparison_report.csv`](comparison/benchmark_comparison_report.csv), [`week6_detection/test_weather_yolov5u_nano_320ft.csv`](week6_detection/test_weather_yolov5u_nano_320ft.csv), confusion matrices trong `comparison/` và `confusion_matrices/week6/yolov5u_nano_320ft/`, cùng metadata [`traffic_sign_model_int8.json`](../04_tinyml_optimization/traffic_sign_model_int8.json). Weights, dataset, `.tflite` và file header `.h` vẫn được bàn giao qua Drive, không qua Git.
+Kết quả chạy thật, các điểm yếu của dataset, đối chứng INT8 và giới hạn chưa kiểm tra trên bo được ghi ở [`06_reports_slides/week6_ai_real_report.md`](../06_reports_slides/week6_ai_real_report.md). Bản minh chứng gọn được theo dõi bằng Git: [`week6_detection/benchmark_real_summary.csv`](week6_detection/benchmark_real_summary.csv), [`comparison/benchmark_comparison_report.csv`](comparison/benchmark_comparison_report.csv), [`week6_detection/test_weather_yolov5u_nano_320ft.csv`](week6_detection/test_weather_yolov5u_nano_320ft.csv), confusion matrices trong `comparison/` và `confusion_matrices/week6/yolov5u_nano_320ft/`, cùng metadata [`traffic_sign_model_int8.json`](../04_tinyml_optimization/traffic_sign_model_int8.json). Weights, dataset, `.tflite` và file header `.h` vẫn được bàn giao qua Drive, không qua Git.
 
 Sau khi có đủ đầu ra trong `runs/week6/`, đóng gói mã nguồn/notebook, checkpoints batch 1, metrics, confusion matrices và model INT8 bằng:
 

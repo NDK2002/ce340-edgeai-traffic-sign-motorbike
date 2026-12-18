@@ -77,11 +77,7 @@ Do đó, điểm trên tập đầy đủ có thể lạc quan, còn tập sạc
 
 ## Slide 10 — Kết quả mô hình AI (6:05–7:10)
 
-Với bài toán phát hiện, YOLO kích thước đầu vào 640 đạt mAP tại ngưỡng 0,5 là 73,69% trên tập test đầy đủ 10 lớp. Đây là phép đo trên nhánh đối chứng, không phải tốc độ hay độ chính xác của ESP32.
-
-Với bài toán phân loại crop ROI, bản FP32 đạt Top-1 là 81,89% trên test đầy đủ. Trên test sạch chỉ có bảy lớp xuất hiện, FP32 đạt 71,06%, còn bản INT8 đạt 68,09%. Hai tập khác thành phần nên cần đọc cùng phạm vi lớp, không coi chúng là cùng một phép đo.
-
-Kết quả thời tiết mô phỏng cũng cho thấy hiệu năng thay đổi đáng kể, đặc biệt khi ảnh bị mờ. Bước tiếp theo là xem chi phí triển khai thực tế.
+Bản demo dùng MobileNetV2 phân loại vùng ảnh cho trước, không tự tìm biển toàn cảnh. Trên test crop đầy đủ, FP32 đạt Top-1 81,89%, Macro-F1 77,37%; sau INT8 là 77,74% và 72,56%. Trên test sạch 235 crop, chỉ có bảy lớp, Top-1 FP32 còn 71,06%, INT8 là 68,09%. Nhóm chủ động phát hiện cảnh gần trùng giữa các split và báo cáo lại, nhưng tập sạch thiếu lớp nên chưa đại diện toàn bộ bài toán. YOLO VR-TSD là đối chứng toàn ảnh trên máy tính: mAP@0.5 test 73,69%, chưa chạy trên bo. Nguồn pretrain ngoài chưa kiểm tra giao nhau với dữ liệu nhóm. Không so mAP detector với Top-1 classifier. Tiếp theo là phần nén và đo trên thiết bị.
 
 ## Slide 11 — TinyML và đo bo (7:10–8:20)
 

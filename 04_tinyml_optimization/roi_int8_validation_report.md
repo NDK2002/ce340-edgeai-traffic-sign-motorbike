@@ -103,7 +103,7 @@ Phản hồi đề xuất của Phạm Thành Trung (PR #21) về việc so sán
 | **Kích thước INT8 (`.tflite`)** | **`0,99 MB`** *(đã nén, `1.014,4 KB`)* | `1,85 MB` *(đã nén)* | Ước tính `~3,1–3,4 MB` *(từ ONNX `11,68 MB`)* |
 | **Tensor đầu vào (INT8)** | `128×128×3` = **`48 KB`** | `160×160×3` = `75 KB` | `640×640×3` = **`1.200 KB` (`1,17 MB`)** |
 | **Tensor đầu ra** | `[1, 11]` (`11 B`) | `[1, 3752, 4] + [1, 3752, 13]` | `[1, 14, 8400]` (`117.600` phần tử) |
-| **Khối lượng tính toán (MACs)** | **`31,9 M` MACs** | `~70–100 M` MACs | **`~4.350 M` MACs** *(gấp `~136×` ROI!)* |
+| **Khối lượng tính toán (MACs)** | **`31,9 M` MACs** | `~70–100 M` MACs | **`4.046,208 M` MACs phần Conv** *(ONNX cố định batch 1; không quy đổi thành FPS)* |
 | **Tensor Arena trên ESP32-S3** | **`359,7 KB`** (bench) / **`396,6 KB`** (pipe) — **PSRAM** *(đo `[D8]-2` 12/12; SRAM trống sau camera còn `216 KB`)* | `657,3 KB` *(chạy PSRAM)* | Ước tính **`~2,5–4,0 MB` (bắt buộc PSRAM)** |
 | **Độ trễ trên ESP32-S3** | **`283,6 ms`** (`Invoke`) / **`301,7 ms`** (`3,3 FPS`, Pipe B, trước PR #32 — chưa đạt `< 150 ms`) | `767,1 ms` (`1,3 FPS`, không đạt) | Dự kiến **nhiều giây / khung** *(không thể real-time)* |
 | **Dòng điện trên ESP32-S3 (mA)** | `N/A` *(chưa đo — chưa có USB tester)* | `N/A` *(chưa đo)* | `N/A` *(chưa triển khai bo)* |
@@ -111,7 +111,7 @@ Phản hồi đề xuất của Phạm Thành Trung (PR #21) về việc so sán
 
 ### Khuyến nghị chốt phương án cho Nhóm 007
 1. **Nhánh demo trực tiếp trên ESP32-S3 (`[D8]` / `[D9]`):** Khóa triển khai **`ROI Classifier 11 lớp INT8`** trong môi trường bàn test có kiểm soát; báo cáo trung thực tốc độ đo ngày `12/12/2026` (`301,7 ms / 3,3 FPS`, Arena `396,6 KB` ở PSRAM, `mA` chưa đo) và phân biệt rõ bản đo trước PR #32 với trạng thái chưa có log bo mới sau PR #32.
-2. **Nhánh mô hình phát hiện toàn ảnh GPU/Edge mạnh (Báo cáo Chương 4):** Giữ **`YOLOv8n VR-TSD` (`640×640`, Test mAP@0.5 `73,69%`)** làm mốc đối chứng định lượng cho kiến trúc phát hiện toàn khung trên phần cứng mạnh hơn (ví dụ Raspberry Pi / Jetson Nano), và nêu rõ giới hạn bộ nhớ/tính toán (`4,35 G MACs`, input `1,17 MB`) khiến `640×640` không khả thi cho thời gian thực trên vi điều khiển `ESP32-S3`.
+2. **Nhánh mô hình phát hiện toàn ảnh GPU/Edge mạnh (Báo cáo Chương 4):** Giữ **`YOLOv8n VR-TSD` (`640×640`, Test mAP@0.5 `73,69%`)** làm mốc đối chứng định lượng cho kiến trúc phát hiện toàn khung trên phần cứng mạnh hơn (ví dụ Raspberry Pi / Jetson Nano), và nêu rõ giới hạn bộ nhớ/tính toán (`4,046 G MACs phần Conv`, input `1,17 MB`) khiến `640×640` không khả thi cho thời gian thực trên vi điều khiển `ESP32-S3`.
 3. **Về `ESPDet-Pico + ROI`:** Do `ESPDet-Pico` mới đạt `18,71%` test mAP@0.5 và chưa qua cổng kỹ thuật `12/12`, chỉ nên thử nghiệm tích hợp sau khi Duy đã đo xong và khóa xong bản demo ổn định của `ROI Classifier 11 lớp INT8`.
 
 ---
@@ -131,3 +131,5 @@ python 04_tinyml_optimization/quantize_real_model.py \
 ```
 
 > Lưu ý: Truyền `--output-json` riêng để không ghi đè file `traffic_sign_model_int8.json` của nhánh SSD; khối `val_comparison` trong `roi_classifier_model_int8.json` được ghi bổ sung từ bước đối chứng trên tập `val`/`test`.
+
+> Kiểm chứng compute ngày 18/12: chỉ đếm Conv từ đúng ONNX bàn giao bằng [script](../03_models_benchmark/detection/profile_handoff_onnx.py) và [JSON](../03_models_benchmark/comparison/week8_vr_tsd/onnx_compute_profile.json). Không suy ra latency thực tế từ MACs. Chưa xác minh trùng nguồn pretrain VR-TSD ngoài nhóm.

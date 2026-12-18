@@ -1,0 +1,10 @@
+{
+  "base": "PR37 064d964",
+  "citation_field_instructions_preserved": true,
+  "citation_instruction_count": 98,
+  "slide_count": 18,
+  "report_pdf_pages": 33,
+  "appendix_pdf_scale": 1.0,
+  "slide_10_source_sha256": "2b004372e80615b1c9825b9933d91600b8c83409b0ae668ebe3a4040343c544e",
+  "roi_figure_sha256": "4cad59c187397e7dd69de5b213d258a662895dfd218a5a33a372705c5a534913"
+}

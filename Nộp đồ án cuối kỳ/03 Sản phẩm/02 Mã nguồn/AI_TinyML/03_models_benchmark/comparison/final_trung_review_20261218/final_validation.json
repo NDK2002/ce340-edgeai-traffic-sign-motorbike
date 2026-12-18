@@ -1,0 +1,14 @@
+{
+  "base": "PR37 064d964",
+  "word_fields_preserved": 98,
+  "word_unchanged_parts_except_document_xml": true,
+  "son_slides_11_17_18_unchanged": true,
+  "slide_count": 18,
+  "report_pdf_pages": 33,
+  "mirrored_office_files_identical": true,
+  "onnx_convolution_macs": 4046208000,
+  "source_metrics": "frozen CSV; no training/tuning",
+  "drive_write_performed": false,
+  "benchmark_tests": "50 passed in 16.12s",
+  "slide16_cross_checked": "75/75, 12/26, 6/12; 93/113 signs; 207/210 and 7/29 backgrounds; limited to 3/10 sign classes"
+}
