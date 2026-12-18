@@ -41,13 +41,13 @@ Khi di chuyển bằng xe máy, người lái có thể bỏ sót biển báo do
 
 Các nghiên cứu liên quan cho thấy mô hình nhận diện biển báo có thể đạt kết quả tốt trên những nền tảng như GPU, Jetson hoặc FPGA. Tuy nhiên, các kết quả đó không thể chuyển trực tiếp thành hiệu năng trên một vi điều khiển có bộ nhớ hạn chế.
 
-Vì vậy, nhóm chọn khảo sát riêng sự đánh đổi giữa chất lượng nhận diện, kích thước mô hình và tốc độ xử lý trên ESP32-S3.
+Dòng cuối là kết quả của nhóm: mô hình 0,99 MB chạy trên ESP32-S3 giá khoảng 450 nghìn, đạt 3,3 khung mỗi giây, Top-1 77,74% trên crop test. Bài toán của nhóm là phân loại vùng đã cắt sẵn, còn các bài kia phát hiện trên toàn ảnh, nên con số không so trực tiếp được; bảng này để thấy khoảng cách về phần cứng và chi phí.
 
 ## Slide 5 — TinyML và tối ưu mô hình (2:00–2:45)
 
-TinyML đưa mô hình học máy xuống thiết bị tài nguyên nhỏ. Với lượng tử hóa sau huấn luyện, nhóm chuyển mô hình sang số nguyên tám bit, dùng dữ liệu đại diện để hiệu chuẩn; mục đích là giảm kích thước và hỗ trợ các phép toán phù hợp thiết bị.
+Lượng tử hóa sau huấn luyện đổi số thực 32 bit thành số nguyên 8 bit theo công thức r = S nhân (q trừ Z). Trọng số dùng scale riêng cho từng kênh; kích hoạt dùng một scale cho mỗi tensor, đo bằng 150 ảnh hiệu chuẩn lấy từ tập train. Kỳ vọng là trọng số nhỏ khoảng 4 lần và chạy nhanh hơn vì ESP-NN chỉ tăng tốc phép tính int8; đổi lại có sai số làm tròn nên phải đo lại độ chính xác.
 
-Nhóm cũng thử cắt tỉa theo kênh và khảo sát đánh đổi. Đây là hai phép thử khác nhau: mô hình nhỏ hơn không tự động bảo đảm độ chính xác hoặc tốc độ tốt hơn. Kết quả cụ thể sẽ được trình bày ở phần thực nghiệm. Xin chuyển sang Duy.
+Về cắt tỉa: cắt từng trọng số không giúp gì trên ESP-NN vì không có kernel cho ma trận thưa; cắt nguyên kênh mới có lợi, nhưng phải thu hẹp kênh thật và huấn luyện lại. Kết quả nhóm thử ở phần 4.3. Xin chuyển sang Duy.
 
 ## Slide 6 — Kiến trúc tổng thể (2:45–3:30)
 
@@ -85,7 +85,7 @@ Kết quả thời tiết mô phỏng cũng cho thấy hiệu năng thay đổi 
 
 ## Slide 11 — TinyML và đo bo (7:10–8:20)
 
-**Sơn:** Lượng tử hóa đưa mô hình ROI xuống khoảng 0,99 MB. Thử cắt tỉa một lần trên SSD mà chưa huấn luyện tinh chỉnh làm chất lượng giảm mạnh; vì vậy nhóm không khẳng định cắt tỉa đã thành công trên thiết bị.
+**Sơn:** Bảng bên trái so sánh cùng một mô hình trước và sau lượng tử. File giảm từ 2,75 xuống 0,99 MB; riêng phần trọng số nhỏ 3,85 lần, phần còn lại là tham số lượng tử theo từng kênh. Top-1 giảm 1,96 điểm trên val, đạt chỉ tiêu 3 điểm, nhưng giảm 4,15 điểm trên test, chưa đạt; phần mất chủ yếu là biển đi chậm bị đoán thành nền, hướng sửa là QAT. Về cắt tỉa: che 20 đến 40% kênh trên SSD mà không huấn luyện lại thì mô hình sụp, nên cắt tỉa chưa thành công và không dùng trong bản cuối.
 
 **Duy:** Với phép đo ngày 12 tháng 12, bản ROI INT8 chạy trên ESP32-S3 đạt khoảng 301,7 mili giây, tương đương 3,3 khung mỗi giây trong cấu hình benchmark B. Số này chưa đạt mục tiêu dưới 150 mili giây và ít nhất 5 khung mỗi giây. Bộ đo ghi thời gian lấy khung gần bằng không; vì vậy không dùng con số này để khẳng định độ trễ từ lúc phơi sáng đến cảnh báo.
 

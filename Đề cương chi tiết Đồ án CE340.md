@@ -36,7 +36,7 @@ Trên ô tô, các hệ thống hỗ trợ lái xe (ADAS) và camera hành trìn
 
 Hai bài báo quốc tế:
 
-1. Abderrahmane Smaali, Said Ben Alla, Abdellah Touhafi (2025). _"TSRACE-AI: Traffic Sign Recognition Accelerated with Co-Designed Edge AI Based on Hybrid FPGA Architecture for ADAS"_. _Information_ (MDPI), Vol. 16, No. 8, Art. 703, DOI: `10.3390/info16080703`. Nghiên cứu áp dụng lượng tử hóa số nguyên 8-bit cho mạng CNN gọn nhẹ trên phần cứng biên (PYNQ-Z2), cho thấy lượng tử hóa 8-bit giảm đáng kể độ phức tạp tính toán và bộ nhớ nhưng vẫn giữ độ chính xác kiểm thử 96,4% trên tập GTSRB với tốc độ 40 FPS.
+1. Abderrahmane Smaali, Said Ben Alla, Abdellah Touhafi (2025). _"TSRACE-AI: Traffic Sign Recognition Accelerated with Co-Designed Edge AI Based on Hybrid FPGA Architecture for ADAS"_. _Information_ (MDPI), Vol. 16, No. 8, Art. 703, DOI: `10.3390/info16080703`. Nghiên cứu áp dụng lượng tử hóa số nguyên 8-bit cho mạng CNN gọn nhẹ trên phần cứng biên (PYNQ-Z2), cho thấy lượng tử hóa 8-bit giảm đáng kể độ phức tạp tính toán và bộ nhớ nhưng vẫn đạt độ chính xác 96,4% trên tập validation của GTSRB với độ trễ khoảng 1,17 ms mỗi ảnh.
 2. Weizhen Song, Shahrel Azmin Suandi (2023). _"TSR-YOLO: A Chinese Traffic Sign Recognition Algorithm for Intelligent Vehicles in Complex Scenes"_. _Sensors_ (MDPI), Vol. 23, No. 2, Art. 749, DOI: `10.3390/s23020749`. Nhóm tác giả cải tiến mạng nhẹ YOLOv4-tiny bằng mô-đun chú ý BECA và khối SPP dày nhằm nâng khả năng nhận diện biển báo trong điều kiện ánh sáng thay đổi, thời tiết xấu và khoảng cách xa, đạt mAP 92,77% trên tập CCTSDB2021.
 
 Hai nghiên cứu trong nước (nhóm tác giả Việt Nam):
