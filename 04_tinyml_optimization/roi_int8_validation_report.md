@@ -18,18 +18,59 @@
 | Kích thước FP32 (`.tflite` từ `saved_model`) | `2.880.452 B` (`2.812,9 KB` / `2,75 MB`) | `saved_model.pb` SHA-256: `c0dbe2ec...` |
 | **Kích thước Full INT8 (`.tflite`)** | **`1.038.768 B` (`1.014,4 KB` / `0,99 MB`)** | SHA-256: `8400f48a34ba4e07510359de775f36e4246b88b9a706599ee981534f333af1ad` |
 | **Kích thước C-array header (`.h`, `alignas(16)`)** | `6.493.105 B` | SHA-256: `6a44f2c9958374b68b5ae2ee78d5df6699d035f74ced4cacad908ddf91d4919d` |
-| **Tỷ lệ nén dung lượng** | **`70,07%`** vs `.keras` (`63,94%` vs FP32 `.tflite`) | Đạt ngưỡng `>= 70%` so với bản `.keras`; vừa gọn phân vùng App Flash `6 MB` |
+| **Tỷ lệ nén dung lượng** | **`63,94%`** so với FP32 `.tflite` (`2,75 MB → 0,99 MB`, nhỏ `2,77×`) | **Mốc so sánh chính là FP32 `.tflite`** (cùng định dạng, cùng đồ thị). Chưa đạt KPI `≥ 70%` tính trên cả file; riêng phần trọng số nhỏ `3,85×` (xem mục 1b). Con số `70,07%` cũ là so với file `.keras`, file này chứa thêm cấu hình huấn luyện nên **không dùng làm mốc** |
 | **Input tensor (`#0`)** | `serving_default_images:0`, `[1, 128, 128, 3]`, **`int8`** | `scale = 0.0078431`, `zero_point = -1` |
 | **Output tensor (`#0`)** | `StatefulPartitionedCall:0`, `[1, 11]`, **`int8`** | `scale = 0.0039062` (`1/256`), `zero_point = -128` |
 | **Toán tử TFLite (6 ops)** | `ADD`, `CONV_2D`, `DEPTHWISE_CONV_2D`, `FULLY_CONNECTED`, `MEAN`, `SOFTMAX` | **100% thuộc tập hỗ trợ TFLM / `ESP-NN`**, `0` unsupported ops |
 | **Ước tính tính toán** | `63,854 M` ops (`31,927 M` MACs) | Nhẹ hơn nhiều so với SSD `160×160` |
 | **Trạng thái xác minh bo ESP32-S3** | `tflm_device_verified: true` *(đo `[D8]-2` ngày `12/12/2026`, trước PR #32)* | Khớp SHA-256 `8400f48a...` / `6a44f2c9...`; Pipeline B `301,7 ms` (`3,3 FPS`), Arena `396,6 KB` ở PSRAM, soak 30 phút `0` lỗi (`178/180` mốc Serial), dòng `mA`: chưa đo (`N/A`). Chưa có log đo lại sau PR #32 |
 
+### 1b. Vì sao file INT8 không nhỏ đúng 4 lần so với FP32
+
+Phân rã trực tiếp file `traffic_sign_model_int8.tflite` (SHA-256 `8400f48a…`) bằng [`roi_int8_evidence.py`](./roi_int8_evidence.py), kết quả lưu ở [`roi_int8_evidence.json`](./roi_int8_evidence.json):
+
+| Thành phần trong file INT8 | Số phần tử | Byte | Tỉ lệ file |
+| :--- | ---: | ---: | ---: |
+| Trọng số `int8` (Conv, Depthwise, FC) | `683.216` | `683.216` | `65,8%` |
+| Bias `int32` | `9.285` | `37.140` | `3,6%` |
+| Tham số lượng tử **per-channel** (mỗi kênh: scale `float32` 4 B + zero-point `int64` 8 B) | `18.632` kênh | `223.584` | `21,5%` |
+| Đồ thị FlatBuffer, tên tensor, metadata | — | `94.828` | `9,1%` |
+| **Tổng** | `692.501` tham số | **`1.038.768`** | `100%` |
+
+- Cùng `692.501` tham số, bản FP32 cần `692.501 × 4 ≈ 2,77 MB` cho trọng số. Bản INT8 cần `0,72 MB` (`int8` + bias `int32`), tức **riêng phần trọng số nhỏ đi `3,85×`**, gần đúng 4 lần như lý thuyết.
+- Phần làm file không nhỏ đúng 4 lần là **tham số lượng tử per-channel (`218 KB`)**. Nhóm giữ per-channel vì MobileNetV2 dùng nhiều Depthwise Conv có dải giá trị khác nhau giữa các kênh; một scale chung cho cả tensor (per-tensor) sẽ làm mất độ chính xác nhiều hơn.
+
 > **Ghi chú kỹ thuật:** Trên TensorFlow `2.22`, hàm `_convert_tf_branch` trong [`quantize_real_model.py`](./quantize_real_model.py) đã được cập nhật dùng `from_concrete_functions([loaded.signatures["serving_default"]], loaded)` kèm `experimental_enable_resource_variables = False` để tránh lỗi `READ_VARIABLE` khi chuyển `SavedModel` sang Full INT8.
 
 ---
 
 ## 2. Đối chiếu độ chính xác FP32 vs Full INT8 trên `ce340_roi_cls_v2`
+
+### 2a. Số chuẩn dùng trên slide và quyển báo cáo
+
+Tất cả số dưới đây tính bằng **một lệnh** `python 04_tinyml_optimization/roi_int8_evidence.py` từ 2 bộ CSV dự đoán từng crop đã đóng băng: FP32 từ `03_models_benchmark/roi_classifier/roi_classifier_predictions_{val,test}.csv` (PR #21) và INT8 từ `roi_classifier_int8_predictions_{val,test}.csv` (commit `1817477`, cùng cách giải mã ảnh và lượng tử đầu vào `quantize_tensor/lroundf` như firmware). Đây cũng là nguồn của số tập sạch Issue #25, nên mọi `Δ` đều so trên cùng một cách đo.
+
+- **Top-1** = số crop có `argmax` đúng / tổng số crop.
+- **Macro-F1** = trung bình cộng (không trọng số) F1 của các lớp có mặt trong tập, với F1 = 2·P·R/(P+R) của từng lớp.
+
+| Tập | FP32 Top-1 | INT8 Top-1 | Δ Top-1 | FP32 Macro-F1 | INT8 Macro-F1 | Δ Macro-F1 | KPI `Δ ≤ 3 pp` |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `val` (1.221 crop) | `88,04%` | `86,08%` | `−1,96 pp` | `87,17%` | `83,46%` | `−3,71 pp` | Top-1 đạt, Macro-F1 **chưa đạt** |
+| `test` (602 crop) | `81,89%` | `77,74%` | `−4,15 pp` | `77,37%` | `72,56%` | `−4,81 pp` | **Chưa đạt** |
+| `test` sạch (235 crop, 7 lớp) | `71,06%` | `68,09%` | `−2,97 pp` | `70,55%` | `66,32%` | `−4,23 pp` | Top-1 đạt, Macro-F1 **chưa đạt** |
+
+![Confusion matrix FP32 và INT8 trên test](./figures/roi_confusion_test_fp32_vs_int8.png)
+
+**INT8 mất độ chính xác ở đâu (đọc từ confusion matrix test):**
+1. **`W.245` (đi chậm):** FP32 đúng `44/51`, INT8 chỉ đúng `26/51`, có `25` crop bị đẩy sang `nền`. F1 lớp này giảm từ `83,0%` xuống `59,8%`. Đây là nguyên nhân lớn nhất của mức giảm trên test.
+2. **`50 km/h`:** FP32 đã đọc nhầm `31/43` crop thành `40` (lỗi của mô hình, không phải do lượng tử); INT8 làm nặng thêm (`37/43`).
+3. Các lớp hình dạng rõ (`P.102`, `P.123a`, `P.104*`) gần như giữ nguyên.
+
+Hướng khắc phục: **QAT** (huấn luyện có mô phỏng lượng tử) để mô hình học được ranh giới lớp khi đã có sai số làm tròn, và bổ sung dữ liệu `W.245`, biển tốc độ.
+
+### 2b. Đánh giá ban đầu `[S8]` bằng bộ đọc ảnh `PIL` (chỉ để tham khảo)
+
+Bảng dưới là lần đánh giá đầu tiên, đọc ảnh bằng `PIL.Image` nên lệch nhỏ (`≤ 0,4 pp`) so với CSV ở mục 2a. **Không dùng các số này trên slide** để tránh trộn hai cách đo.
 
 Cả hai mô hình (`SavedModel FP32` và `traffic_sign_model_int8.tflite`) được đánh giá trên cùng bộ ảnh crop `128×128` (chuẩn hóa `[-1, 1]`, cùng quy trình `PIL.Image`, lấy `argmax` trực tiếp chưa áp ngưỡng cảnh báo 3 khung):
 
@@ -43,8 +84,8 @@ Cả hai mô hình (`SavedModel FP32` và `traffic_sign_model_int8.tflite`) đư
 | *Chênh lệch (`Δ = INT8 − FP32`)* | *test* | — | `-4,32 pp` | `-5,11 pp` | `-1,99 pp` | `+6,48 pp` | — | — | *Nhanh hơn `11,4×`* |
 
 ### Nhận xét đối chiếu
-1. **Trên tập `val` đầy đủ (1.221 ảnh):** Cả Top-1 (`-1,40 pp`) và Macro-F1 (`-2,84 pp`) đều nằm trong ngưỡng cho phép `<= 3,0%`; đồng thời tỷ lệ báo nhầm nền giảm `-2,95 pp` (`13,02%` → `10,07%`).
-2. **Trên tập `test` đầy đủ (602 ảnh):** Suy giảm cao hơn (`-4,32 pp` Top-1, `-5,11 pp` Macro-F1), chủ yếu do các mẫu biển ranh giới (độ tự tin thấp) bị dịch nhẹ sang lớp `background` (`Sign FN` tăng `+6,48 pp` trong khi `BG FP` giảm `-1,99 pp`). Cần ghi nhận trung thực giới hạn này trong báo cáo; hướng mở rộng để cải thiện độ chính xác INT8 là QAT (Quantization-Aware Training).
+1. **Trên tập `val` đầy đủ (1.221 ảnh):** theo số chuẩn ở mục 2a, Top-1 giảm `−1,96 pp` (đạt `≤ 3 pp`) nhưng Macro-F1 giảm `−3,71 pp` (chưa đạt). Lần đo `PIL` ban đầu cho `−1,40 / −2,84 pp`; độ lệch giữa hai cách đo nhỏ hơn `0,6 pp`.
+2. **Trên tập `test` đầy đủ (602 ảnh):** Suy giảm cao hơn (số chuẩn `−4,15 pp` Top-1, `−4,81 pp` Macro-F1; lần đo `PIL` là `−4,32 / −5,11 pp`), **không đạt KPI `≤ 3 pp`**, chủ yếu do các mẫu biển ranh giới (độ tự tin thấp) bị dịch nhẹ sang lớp `background` (`Sign FN` tăng `+6,48 pp` trong khi `BG FP` giảm `-1,99 pp`). Cần ghi nhận trung thực giới hạn này trong báo cáo; hướng mở rộng để cải thiện độ chính xác INT8 là QAT (Quantization-Aware Training).
 3. **Đối chiếu trên tập sạch Issue #25 (PR #29, PR #30 & [`issue25_roi_clean_split_check.md`](../06_reports_slides/issue25_roi_clean_split_check.md)):** Trên cùng bộ CSV đóng băng `roi_classifier_int8_predictions_{val,test}.csv` (commit `1817477`, khớp quy trình `quantize_tensor/lroundf` của firmware):
    - **`test` sạch (`235` crop, `7` lớp có mặt):** INT8 đạt **`68,09%` Top-1 / `66,32%` Macro-F1** (so với FP32 `71,06%` / `70,55%`, tức `Δ = -2,98 pp` Top-1 và `-4,24 pp` Macro-F1; tỷ lệ khớp `argmax` `91,91%`).
    - **`val` sạch (`332` crop, `9` lớp có mặt):** INT8 đạt **`80,12%` Top-1 / `74,48%` Macro-F1** (so với FP32 `80,72%` / `75,55%`, tức `Δ = -0,60 pp` Top-1 và `-1,07 pp` Macro-F1; tỷ lệ khớp `argmax` `93,67%`).

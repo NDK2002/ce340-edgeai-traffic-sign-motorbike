@@ -37,7 +37,7 @@ Nhiều đồ án và nghiên cứu trong nước sử dụng các tập dữ li
 Hai bài báo quốc tế:
 
 1. Abderrahmane Smaali, Said Ben Alla, Abdellah Touhafi (2025). *"TSRACE-AI: Traffic Sign Recognition Accelerated with Co-Designed Edge AI Based on Hybrid FPGA Architecture for ADAS"*. *Information* (MDPI), Vol. 16, No. 8, Art. 703, DOI: `10.3390/info16080703`.
-   Tham khảo kỹ thuật lượng tử hóa số nguyên 8-bit cho mạng CNN gọn nhẹ trên phần cứng biên (PYNQ-Z2), đạt độ chính xác kiểm thử 96,4% trên GTSRB ở tốc độ 40 FPS.
+   Tham khảo kỹ thuật lượng tử hóa số nguyên 8-bit cho mạng CNN gọn nhẹ trên phần cứng biên (PYNQ-Z2), đạt độ chính xác 96,4% trên tập validation của GTSRB với độ trễ khoảng 1,17 ms mỗi ảnh.
 2. Weizhen Song, Shahrel Azmin Suandi (2023). *"TSR-YOLO: A Chinese Traffic Sign Recognition Algorithm for Intelligent Vehicles in Complex Scenes"*. *Sensors* (MDPI), Vol. 23, No. 2, Art. 749, DOI: `10.3390/s23020749`.
    Tham khảo cách cải tiến mô hình nhẹ (YOLOv4-tiny kết hợp BECA và SPP) cho bài toán biển báo trong điều kiện ánh sáng thay đổi, thời tiết xấu và khoảng cách xa (mAP 92,77% trên CCTSDB2021).
 
