@@ -17,13 +17,12 @@
 
 ## Lưu ý
 
-- Trước lượt này, thư mục gương `~/ce340-build` giữ `sdkconfig.esp32s3_qvga` từ lần build có viewer (460800 baud, `-Og`). File này đè lên `sdkconfig.defaults`, nên PR #32 build ra vẫn là `-Og` và log ở 115200 thành ký tự rác (`serial_baud_mismatch.log`). Đã đổi tên file cũ thành `sdkconfig.esp32s3_qvga.stale-460800-Og` để build sinh lại từ `sdkconfig.defaults`. `sdkconfig_Og.txt` / `sdkconfig_O2.txt` là bản chụp cấu hình của từng lượt.
+- Trước lượt này, thư mục gương `~/ce340-build` giữ `sdkconfig.esp32s3_qvga` từ lần build có viewer (460800 baud, `-Og`). File này đè lên `sdkconfig.defaults`, nên PR #32 build ra vẫn là `-Og` và log ở 115200 thành ký tự rác. Đã đổi tên file cũ thành `sdkconfig.esp32s3_qvga.stale-460800-Og` để build sinh lại từ `sdkconfig.defaults`. `sdkconfig_Og.txt` / `sdkconfig_O2.txt` là bản chụp cấu hình của từng lượt.
 - Ai build trên máy khác: xoá `sdkconfig.<env>` một lần sau khi `sdkconfig.defaults` đổi, rồi kiểm tra `grep CONFIG_COMPILER_OPTIMIZATION_PERF sdkconfig.<env>`.
 
 ## Tệp
 
 - `run_Og.log`, `run_O2.log`: log Serial gốc.
-- `serial_baud_mismatch.log`: lượt đầu đọc sai baud, giữ lại làm bằng chứng.
 
 ## Nút bấm và chế độ ngắm (`run_buttons2.log`, bản `-O2`)
 

@@ -455,9 +455,10 @@ def main() -> int:
     if reader:
         reader.stop.set()
         reader.join(timeout=1)
-    with lock:
-        res = score_events(gt, st.alerts, args.pre, args.post) if gt else None
-        write_summary(out, args, st, gt, res)
+    if not summary_done:
+        with lock:
+            res = score_events(gt, st.alerts, args.pre, args.post) if gt else None
+            write_summary(out, args, st, gt, res)
     raw_log.close()
     ev_file.close()
     cap.release()

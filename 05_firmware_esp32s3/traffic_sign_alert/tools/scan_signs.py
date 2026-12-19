@@ -15,6 +15,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
     ap.add_argument("--weights", default=os.path.expanduser("~/ce340-precheck/trung_0912/yolo/weights/best.pt"))
+    ap.add_argument("--device", default=None, help="Thiết bị YOLO: cpu, mps, 0... (mặc định tự chọn)")
     ap.add_argument("--fps", type=float, default=5.0)
     ap.add_argument("--imgsz", type=int, default=1280)
     ap.add_argument("--conf", type=float, default=0.25)
@@ -33,7 +34,7 @@ def main():
             break
         if idx % step == 0:
             _, frame = cap.retrieve()
-            r = model.predict(frame, imgsz=a.imgsz, conf=a.conf, verbose=False, device="mps")[0]
+            r = model.predict(frame, imgsz=a.imgsz, conf=a.conf, verbose=False, device=a.device)[0]
             for b, c, s in zip(r.boxes.xyxy.cpu().numpy(), r.boxes.cls.cpu().numpy(), r.boxes.conf.cpu().numpy()):
                 x0, y0, x1, y1 = map(int, b)
                 dets.append({"t": idx / vfps, "cls": int(c), "score": float(s), "x0": x0, "y0": y0, "x1": x1, "y1": y1,

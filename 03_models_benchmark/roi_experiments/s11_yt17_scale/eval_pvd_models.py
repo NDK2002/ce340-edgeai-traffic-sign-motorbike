@@ -7,7 +7,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-TOOLS = Path("/Users/duyvu/Downloads/CE340.G12.LT.TTNT - Trí tuệ nhân tạo cho hệ thống nhúng/ce340-edgeai-traffic-sign-motorbike/05_firmware_esp32s3/traffic_sign_alert")
+TOOLS = Path(__file__).resolve().parents[3] / "05_firmware_esp32s3" / "traffic_sign_alert"
 sys.path.insert(0, str(TOOLS / "tools"))
 from dumpin_compare import LABELS, Int8Model, parse_log, quantize  # noqa: E402
 
@@ -34,8 +34,8 @@ def pvd_crops():
             img = np.zeros((side, side, 3), np.uint8)
             sx0, sy0, sx1, sy1 = max(0, x0), max(0, y0), min(w, x0 + side), min(h, y0 + side)
             img[sy0 - y0:sy1 - y0, sx0 - x0:sx1 - x0] = f[sy0:sy1, sx0:sx1]
-            rgb = cv2.cvtColor(cv2.resize(img, (128, 128), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB)
-            out.append((cls, fill, quantize(rgb, 0.0078431, -1)))
+            out.append((cls, fill, cv2.cvtColor(img, cv2.COLOR_BGR2RGB)))
+        cap.release()
     return out
 
 
@@ -46,7 +46,7 @@ def board_inputs():
         k = int(log.name[2:4])
         dumps = parse_log(log)
         if dumps:
-            out.append((gt[k], dumps[0][1]))
+            out.append((gt[k], dumps[0][1:4]))
     return out
 
 
@@ -56,11 +56,26 @@ def main():
     print(f"PVD crop: {len(crops) // len(FILLS)} biển x {len(FILLS)} mức | tensor trên bo: {len(board)}")
     for name, m in models.items():
         by_fill = {f: 0 for f in FILLS}
-        for cls, fill, q in crops:
+        _, height, width, _ = m.inp["shape"]
+        scale, zp = m.inp["quantization"]
+        if scale <= 0:
+            raise ValueError(f"{name}: expected quantized input")
+
+        def encode(rgb):
+            return quantize(cv2.resize(rgb, (width, height), interpolation=cv2.INTER_AREA), scale, zp)
+
+        for cls, fill, rgb in crops:
+            q = encode(rgb)
             by_fill[fill] += int(np.argmax(m(q)) == cls)
         n = len(crops) // len(FILLS)
-        ok_board = [int(np.argmax(m(q)) == cls) for cls, q in board]
-        preds = [LABELS[int(np.argmax(m(q)))] for _, q in board]
+        predictions = []
+        for cls, (q, src_scale, src_zp) in board:
+            if q.shape[:2] != (height, width) or src_zp != zp or abs(src_scale - scale) > 1e-7:
+                rgb = np.clip(np.rint(((q.astype(np.float32) - src_zp) * src_scale + 1) * 127.5), 0, 255)
+                q = encode(rgb.astype(np.uint8))
+            predictions.append((cls, int(np.argmax(m(q)))))
+        ok_board = [pred == cls for cls, pred in predictions]
+        preds = [LABELS[pred] for _, pred in predictions]
         print(f"{name:6s} PVD crop " + " ".join(f"{int(f * 100)}%:{by_fill[f]}/{n}" for f in FILLS)
               + f" | tong {sum(by_fill.values())}/{len(crops)} | tensor bo {sum(ok_board)}/{len(board)} {preds}")
 

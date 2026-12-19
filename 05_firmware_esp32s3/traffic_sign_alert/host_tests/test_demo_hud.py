@@ -41,3 +41,24 @@ def test_crop_zoom_1_ignores_center():
     frame = np.full((40, 80, 3), 200, np.uint8)
     out = crop_zoom(frame, 1.0, 0.70, 0.35)
     assert out.shape == frame.shape and int(out.min()) == 200
+
+
+def test_summary_saved_once_at_eof_then_quit(monkeypatch, tmp_path):
+    from unittest.mock import MagicMock, Mock
+    import pytest
+    import demo_hud
+
+    cv2 = pytest.importorskip("cv2")
+    cap = MagicMock()
+    cap.get.return_value = 30
+    cap.read.return_value = (False, None)
+    monkeypatch.setattr(cv2, "VideoCapture", lambda _: cap)
+    for attr in ("namedWindow", "resizeWindow", "imshow", "destroyAllWindows"):
+        monkeypatch.setattr(cv2, attr, Mock())
+    monkeypatch.setattr(cv2, "waitKey", Mock(side_effect=[-1, ord("q")]))
+    monkeypatch.setattr(demo_hud, "draw_hud", Mock())
+    write = Mock(wraps=demo_hud.write_summary)
+    monkeypatch.setattr(demo_hud, "write_summary", write)
+    monkeypatch.setattr(sys, "argv", ["hud", "--video", "empty.mp4", "--out", str(tmp_path)])
+    assert demo_hud.main() == 0
+    write.assert_called_once()

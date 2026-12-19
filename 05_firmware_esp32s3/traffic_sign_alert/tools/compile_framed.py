@@ -11,6 +11,7 @@ Hệ số căn (aim_z7f, camera đã nâng cao): khung 1299 của demo_right, zo
   Phát thực, biển chỉ nằm trong ROI < 1 s nên bo 3.2 FPS + xác nhận 2 khung không kịp; bản dừng hình dùng để quay demo,
   bản không dừng là kết quả thời gian thực.
 """
+import argparse
 import csv
 import subprocess
 import sys
@@ -74,7 +75,11 @@ def remap_gt(gt_rows, segs, freeze_segs):
 
 
 def main():
-    freeze = "--freeze" in sys.argv
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--freeze", action="store_true")
+    ap.add_argument("--codec", default="h264_videotoolbox" if sys.platform == "darwin" else "libx264")
+    args = ap.parse_args()
+    freeze = args.freeze
     out_dir = Path("demo_framed_freeze" if freeze else "demo_framed")
     out_dir.mkdir(exist_ok=True)
     name = "demo_pvd_framed_freeze.mp4" if freeze else "demo_pvd_framed.mp4"
@@ -116,7 +121,7 @@ def main():
                     vw.write(img)
             vw.write(img)
     vw.release()
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(out_dir / "raw.mp4"), "-c:v", "h264_videotoolbox",
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(out_dir / "raw.mp4"), "-c:v", args.codec,
                     "-b:v", "10M", "-pix_fmt", "yuv420p", str(out_dir / name)], check=True)
     with open(out_dir / "framing.csv", "w", newline="") as f:
         w = csv.writer(f)

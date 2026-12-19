@@ -1,6 +1,6 @@
 """So kết quả của bo với máy tính trên CÙNG tensor đầu vào (dòng DUMPIN của env esp32s3_qvga_dumpin).
 
-Mỗi DUMPIN: kết quả bo (dòng CSV,pred kế tiếp), INT8 TFLite trên máy tính, Keras FP32, và INT8 sau khi tăng
+Mỗi DUMPIN: kết quả bo (dòng CSV,pred cùng t_ms), INT8 TFLite trên máy tính, Keras FP32, và INT8 sau khi tăng
 độ bão hoà màu (thử giả thuyết set_saturation(-2) của OV3660 làm nhạt viền đỏ).
 
   python tools/dumpin_compare.py --logs results/dumpin_2026-12-17 \\
@@ -32,19 +32,24 @@ def parse_log(path: Path):
         if not line.startswith("DUMPIN,"):
             continue
         p = line.split(",", 7)
-        h, w, c, scale, zp = int(p[2]), int(p[3]), int(p[4]), float(p[5]), int(p[6])
+        if len(p) != 8 or not p[1].isdigit():
+            continue
         try:
-            raw = base64.b64decode(p[7].strip())
+            h, w, c, scale, zp = int(p[2]), int(p[3]), int(p[4]), float(p[5]), int(p[6])
+            raw = base64.b64decode(p[7].strip(), validate=True)
         except ValueError:
             continue
-        if len(raw) != h * w * c:
+        if min(h, w, c) <= 0 or len(raw) != h * w * c:
             continue
         q = np.frombuffer(raw, np.int8).reshape(h, w, c)
-        pred = next((x for x in lines[i + 1:] if x.startswith("CSV,pred,")), None)
+        pred = next((x for x in lines[i + 1:] if x.startswith(f"CSV,pred,{p[1]},")), None)
         board = None
         if pred:
             f = pred.split(",")
-            board = (int(f[3]), float(f[4]), int(f[5]), float(f[6]))
+            try:
+                board = (int(f[3]), float(f[4]), int(f[5]), float(f[6]))
+            except (ValueError, IndexError):
+                pass  # Không thay bằng dự đoán của khung khác.
         out.append((int(p[1]), q, scale, zp, board))
     return out
 
@@ -117,6 +122,8 @@ def main():
             d.text((4, 222), f"sat {row['int8_bao_hoa_x1.8']}", fill=(0, 255, 255))
             tiles.append(canvas)
 
+    if not rows:
+        raise SystemExit("Không có DUMPIN hợp lệ trong gt*.log")
     with open(a.logs / "compare.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()

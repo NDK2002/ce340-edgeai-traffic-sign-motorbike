@@ -4,7 +4,7 @@
 Mỗi dòng `DUMP,t_ms,w,h,roi_x,roi_y,roi_w,roi_h,<base64 RGB565>` thành 2 file PNG:
   frame_<t>.png  khung hình (thu nhỏ 1/2) có viền đỏ = vùng ROI model nhìn
   roi_<t>.png    riêng vùng ROI, phóng to để dễ nhìn
-Dòng `CSV,probs,t_ms,...` cùng t_ms được in kèm top-3 lớp. Chỉ dùng thư viện chuẩn.
+Ghép CSV,pred theo t_ms (top-2 và điểm nền), hỗ trợ CSV,probs cũ. Chỉ dùng thư viện chuẩn.
 
 Dùng: python3 05_firmware_esp32s3/tools/roi_dump_view.py <log> -o <thư mục ảnh>
 """
@@ -55,6 +55,7 @@ def main() -> int:
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
 
+    predictions = {}
     probs: dict[str, list[float]] = {}
     dumps = []
     for line in args.log.read_text(encoding="utf-8", errors="replace").splitlines():
@@ -62,9 +63,20 @@ def main() -> int:
         i = line.find("DUMP,")
         if i >= 0:
             dumps.append(line[i:])
-        elif line.startswith("CSV,probs,"):
-            f = line.split(",")
-            probs[f[2]] = [float(v) for v in f[3:]]
+        elif "CSV,pred," in line:
+            f = line[line.index("CSV,pred,"):].split(",")
+            try:
+                pairs = [(int(f[3]), float(f[4])), (int(f[5]), float(f[6]))]
+                top = ", ".join(f"{CLASSES[i]}={v:.2f}" for i, v in pairs if 0 <= i < len(CLASSES))
+                predictions[f[2]] = f"top2: {top}, bg={float(f[7]):.2f}"
+            except (IndexError, ValueError):
+                continue
+        elif "CSV,probs," in line:
+            f = line[line.index("CSV,probs,"):].split(",")
+            try:
+                probs[f[2]] = [float(v) for v in f[3:]]
+            except ValueError:
+                continue
 
     for d in dumps:
         f = d.split(",", 8)
@@ -94,7 +106,8 @@ def main() -> int:
         if p:
             top = ", ".join(f"{CLASSES[i] if i < len(CLASSES) else i}={p[i]:.2f}"
                             for i in sorted(range(len(p)), key=lambda i: -p[i])[:3])
-        print(f"t={t} ms -> frame_{t}.png, roi_{t}.png  top3: {top or '(không có CSV,probs)'}")
+        summary = predictions.get(t, f"top3: {top}" if top else "(không có dự đoán)")
+        print(f"t={t} ms -> frame_{t}.png, roi_{t}.png  {summary}")
     if not dumps:
         print("Không thấy dòng DUMP - firmware có phải env esp32s3_qvga_dump không?")
         return 1

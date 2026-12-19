@@ -528,19 +528,29 @@ bool preprocess(const camera_fb_t *fb, const InputSpec &s, const PixelLut &lut, 
   return preprocess_rect(fb, s, lut, in, roi_rect(fb->width, fb->height, kRoiSide));
 }
 
-#if CE340_DUMP_FRAME
-// Dòng: DUMP,<t_ms>,<w>,<h>,<roi x,y,w,h theo ảnh gốc>,<base64 RGB565 big-endian của ảnh 1/2>
-void dump_frame(const camera_fb_t *fb, uint32_t t_ms, const Rect &r) {
-  const int w = fb->width / 2, h = fb->height / 2;
-  const size_t raw_len = static_cast<size_t>(w) * h * 2;
-  uint8_t *raw = static_cast<uint8_t *>(heap_caps_malloc(raw_len, MALLOC_CAP_SPIRAM));
-  const size_t b64_cap = (raw_len + 2) / 3 * 4 + 1;
-  unsigned char *b64 = static_cast<unsigned char *>(heap_caps_malloc(b64_cap, MALLOC_CAP_SPIRAM));
-  if (!raw || !b64) {
-    heap_caps_free(raw);
-    heap_caps_free(b64);
-    return;
+#if CE340_DUMP_FRAME || CE340_DUMP_INPUT
+void print_base64(const unsigned char *b64, size_t len) {
+  for (size_t off = 0; off < len; off += 1024) {
+    std::fwrite(b64 + off, 1, std::min<size_t>(1024, len - off), stdout);
+    std::fflush(stdout);
+    vTaskDelay(1);
   }
+  std::printf("\n");
+}
+#endif
+
+#if CE340_DUMP_FRAME
+// Chỉ sao chép khi còn giữ framebuffer. Mã hoá và gửi sau khi trả camera.
+struct FrameDump {
+  int w, h;
+  Rect roi;
+  uint8_t *raw;
+};
+
+FrameDump copy_frame(const camera_fb_t *fb) {
+  const int w = fb->width / 2, h = fb->height / 2;
+  auto *raw = static_cast<uint8_t *>(heap_caps_malloc(size_t(w) * h * 2, MALLOC_CAP_SPIRAM));
+  if (!raw) return {};
   for (int y = 0; y < h; ++y) {
     const uint8_t *row = fb->buf + static_cast<size_t>(y * 2) * fb->width * 2;
     for (int x = 0; x < w; ++x) {
@@ -548,13 +558,20 @@ void dump_frame(const camera_fb_t *fb, uint32_t t_ms, const Rect &r) {
       raw[(y * w + x) * 2 + 1] = row[x * 4 + 1];
     }
   }
+  return {w, h, roi_rect(fb->width, fb->height, kRoiSide), raw};
+}
+
+void dump_frame(const FrameDump &frame, uint32_t t_ms) {
+  const size_t len = size_t(frame.w) * frame.h * 2;
+  const size_t cap = (len + 2) / 3 * 4 + 1;
+  auto *b64 = static_cast<unsigned char *>(heap_caps_malloc(cap, MALLOC_CAP_SPIRAM));
   size_t olen = 0;
-  if (mbedtls_base64_encode(b64, b64_cap, &olen, raw, raw_len) == 0) {
-    std::printf("DUMP,%" PRIu32 ",%d,%d,%d,%d,%d,%d,", t_ms, w, h, r.x, r.y, r.w, r.h);
-    std::fwrite(b64, 1, olen, stdout);
-    std::printf("\n");
+  if (b64 && mbedtls_base64_encode(b64, cap, &olen, frame.raw, len) == 0) {
+    const Rect &r = frame.roi;
+    std::printf("DUMP,%" PRIu32 ",%d,%d,%d,%d,%d,%d,", t_ms, frame.w, frame.h, r.x, r.y, r.w, r.h);
+    print_base64(b64, olen);
   }
-  heap_caps_free(raw);
+  heap_caps_free(frame.raw);
   heap_caps_free(b64);
 }
 #endif
@@ -570,13 +587,7 @@ void dump_input(const TfLiteTensor *in, uint32_t t_ms) {
   if (mbedtls_base64_encode(b64, cap, &olen, in->data.uint8, n) == 0) {
     std::printf("DUMPIN,%" PRIu32 ",%d,%d,%d,%.7f,%d,", t_ms, in->dims->data[1], in->dims->data[2],
                 in->dims->data[3], static_cast<double>(in->params.scale), static_cast<int>(in->params.zero_point));
-    // In từng đoạn 1 KB và nhường CPU: in liền 64 KB ở 115200 baud mất ~6 s, task watchdog sẽ chen log vào giữa dòng
-    for (size_t off = 0; off < olen; off += 1024) {
-      std::fwrite(b64 + off, 1, std::min<size_t>(1024, olen - off), stdout);
-      std::fflush(stdout);
-      vTaskDelay(1);
-    }
-    std::printf("\n");
+    print_base64(b64, olen);
   }
   heap_caps_free(b64);
 }
@@ -843,21 +854,23 @@ void inference_task(void *arg) {
 #if CE340_DUMP_INPUT
       static uint32_t last_in_dump_ms = 0;
       if (ok && t_ms - last_in_dump_ms >= 8000) {
-        dump_input(interp->input(0), t_ms);
         last_in_dump_ms = t_ms;
         dumped_in = true;
       }
 #endif
     }
+    // Đo tiền xử lý và suy luận riêng với thời gian ngắm, dump và trả framebuffer.
+    const int64_t preprocess_us = now_us() - inference_start_us;
 #if CE340_DUMP_FRAME
+    FrameDump frame_dump{};
     static uint32_t last_dump_ms = 0;
     if (t_ms - last_dump_ms >= 6000 && fb->format == PIXFORMAT_RGB565) {
-      dump_frame(fb, t_ms, roi_rect(fb->width, fb->height, kRoiSide));
+      frame_dump = copy_frame(fb);
       last_dump_ms = t_ms;
     }
 #endif
     bool aim_pending = false;
-    if (g_aim_on && g_aim && xSemaphoreTake(g_aim_mtx, 0) == pdTRUE) {
+    if (fb->format == PIXFORMAT_RGB565 && g_aim_on && g_aim && xSemaphoreTake(g_aim_mtx, 0) == pdTRUE) {
       const Rect ar = (g_roi_proposer && ok) ? selected_roi : roi_rect(fb->width, fb->height, kRoiSide);
       ce340::aim_make_thumbs(fb->buf, fb->width, fb->height, ar.x, ar.y, ar.w, ar.h, *g_aim);
       xSemaphoreGive(g_aim_mtx);
@@ -867,6 +880,12 @@ void inference_task(void *arg) {
     esp_camera_fb_return(fb);  // trả frame sớm để camera chụp tiếp trong lúc Invoke
 #endif
 
+#if CE340_DUMP_FRAME
+    if (frame_dump.raw) dump_frame(frame_dump, t_ms);
+#endif
+#if CE340_DUMP_INPUT
+    if (dumped_in) dump_input(interp->input(0), t_ms);
+#endif
     if (blocked != was_blocked) {
       policy.reset();
       AlertMsg msg{blocked ? MsgKind::kBlocked : MsgKind::kUnblocked, -1, 0};
@@ -876,21 +895,12 @@ void inference_task(void *arg) {
 
     last_top = -1;
     last_score = 0;
+    const int64_t decode_start_us = now_us();
     bool invocation_ok = ok && g_roi_proposer;
     if (ok && !g_roi_proposer) {
       ++inference_invoke_count;
       invocation_ok = interp->Invoke() == kTfLiteOk;
     }
-#if CE340_DUMP_INPUT
-    if (dumped_in && invocation_ok) {
-      // Đầu ra thô (int8) của chính khung vừa in DUMPIN, để so từng giá trị với máy tính
-      const TfLiteTensor *out = interp->output(0);
-      std::printf("DUMPOUT,%" PRIu32 ",%.7f,%d", t_ms, static_cast<double>(out->params.scale),
-                  static_cast<int>(out->params.zero_point));
-      for (size_t i = 0; i < out->bytes; ++i) std::printf(",%d", static_cast<int>(out->data.int8[i]));
-      std::printf("\n");
-    }
-#endif
     ce340::TopK pred;
     bool have_pred = false;
     if (blurry) {
@@ -932,7 +942,17 @@ void inference_task(void *arg) {
       policy.update(-1, 0, t_ms);  // a missing/failed frame breaks consecutive confirmation
       previous_roi = Rect{0, 0, 0, 0};
     }
-    const uint32_t inference_elapsed_us = static_cast<uint32_t>(now_us() - inference_start_us);
+    const uint32_t inference_elapsed_us = static_cast<uint32_t>(preprocess_us + now_us() - decode_start_us);
+#if CE340_DUMP_INPUT
+    if (dumped_in && invocation_ok) {
+      // Đầu ra thô (int8) của chính khung vừa in DUMPIN, để so từng giá trị với máy tính
+      const TfLiteTensor *out = interp->output(0);
+      std::printf("DUMPOUT,%" PRIu32 ",%.7f,%d", t_ms, static_cast<double>(out->params.scale),
+                  static_cast<int>(out->params.zero_point));
+      for (size_t i = 0; i < out->bytes; ++i) std::printf(",%d", static_cast<int>(out->data.int8[i]));
+      std::printf("\n");
+    }
+#endif
 #if CE340_LOG_PRED
     if (have_pred) {
       std::printf("CSV,pred,%" PRIu32 ",%d,%.3f,%d,%.3f,%.3f,%.1f\n", t_ms, pred.c1, pred.s1, pred.c2, pred.s2,
@@ -1045,6 +1065,11 @@ extern "C" void app_main(void) {
   g_aim_view = static_cast<ce340::AimFrame *>(heap_caps_calloc(1, sizeof(ce340::AimFrame), MALLOC_CAP_SPIRAM));
   if (!g_aim || !g_aim_view || !g_aim_mtx) {
     ESP_LOGW(TAG, "Không đủ PSRAM cho chế độ ngắm, tắt tính năng này");
+    heap_caps_free(g_aim);
+    heap_caps_free(g_aim_view);
+    if (g_aim_mtx) vSemaphoreDelete(g_aim_mtx);
+    g_aim_view = nullptr;
+    g_aim_mtx = nullptr;
     g_aim = nullptr;
   }
   g_alert_q = xQueueCreate(4, sizeof(AlertMsg));

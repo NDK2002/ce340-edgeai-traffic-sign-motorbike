@@ -6,11 +6,13 @@ import argparse
 import csv
 import os
 import subprocess
+import sys
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("picks")
+    ap.add_argument("--codec", default="h264_videotoolbox" if sys.platform == "darwin" else "libx264")
     ap.add_argument("--pre", type=float, default=6.0, help="giây trước lúc biển to nhất")
     ap.add_argument("--post", type=float, default=2.0, help="giây sau lúc biển to nhất")
     ap.add_argument("--out", default="demo")
@@ -52,7 +54,7 @@ def main():
         dur = s["b"] - s["a"]
         part = os.path.join(a.out, f"seg_{i:02d}.mp4")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{s['a']:.3f}", "-i", s["src"], "-t", f"{dur + a.hold:.3f}",
-                        "-an", "-r", "30", "-vf", f"tpad=start_mode=clone:start_duration={a.hold}", "-c:v", "h264_videotoolbox", "-b:v", "12M", "-pix_fmt", "yuv420p", part], check=True)
+                        "-an", "-r", "30", "-vf", f"tpad=start_mode=clone:start_duration={a.hold}", "-c:v", a.codec, "-b:v", "12M", "-pix_fmt", "yuv420p", part], check=True)
         parts.append(part)
         for t, c, note in s["marks"]:
             if c >= 0:
