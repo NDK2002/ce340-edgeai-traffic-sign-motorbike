@@ -1,0 +1,2 @@
+b92086df565cb05426c2008b40aa4d15c31183e69a3634401318f1b428e469dc  qqvga_mnv2_a035_kd_int8_64_espnn160/firmware.bin
+607a07deaa638a97de27dc27d3b77a518afc9265aa84184ccd8a8f3eedf22a3d  mnv2_a035_kd_int8_64.tflite

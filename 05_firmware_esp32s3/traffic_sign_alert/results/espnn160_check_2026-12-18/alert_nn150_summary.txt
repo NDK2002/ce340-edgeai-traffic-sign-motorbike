@@ -1,0 +1,4 @@
+status 116 dòng | FPS TB 3.21 min 3.2 max 3.3
+ms/khung (CSV,pred) TB 295.4 max 297.5 (485 khung)
+rst: 0 | Guru/abort: 0 | task_wdt: 0 | stack overflow: 0
+[]
