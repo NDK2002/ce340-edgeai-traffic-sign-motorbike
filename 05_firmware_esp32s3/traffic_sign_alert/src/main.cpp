@@ -11,6 +11,9 @@
 //   CSV,status,...   mỗi giây: FPS, lớp đoán, điểm, độ sáng/độ nét ảnh, trạng thái camera
 //   CSV,alert,...    mỗi lần cảnh báo → dùng để đếm báo đúng / báo nhầm khi phát lại video demo
 //   CSV,blocked,...  khi camera bị che / hết bị che
+//   CSV,pred,...     mỗi khung có Invoke: top-2 lớp, điểm nền, thời gian xử lý khung
+//   CSV,mark,...     nhấn nút 2 lần: mốc đồng bộ log với video
+//   CSV,aim,...      nhấn nút 4 lần: bật/tắt chế độ ngắm camera trên OLED
 
 #include <algorithm>
 #include <cinttypes>
@@ -25,6 +28,7 @@
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
+#include "freertos/semphr.h"
 #include "freertos/task.h"
 
 #include "tensorflow/lite/micro/micro_interpreter.h"
@@ -44,6 +48,8 @@
 #include "i2c_scan.h"
 #include "sim_scenario.h"
 #include "roi_proposals.h"
+#include "aim_preview.h"
+#include "button_gesture.h"
 
 // CE340_SIM=1 (env "wokwi" trong platformio.ini): không dùng camera, thay bằng ảnh giả + kịch bản
 // trong sim_scenario.h. Mọi phần còn lại (model, chống báo nhầm, OLED/LED/buzzer) chạy như thật.
@@ -58,6 +64,11 @@
 #ifndef CE340_FRAME_QVGA
 #define CE340_FRAME_QVGA 0
 #endif
+// 1 = chụp QQVGA 160×120, ROI 80 góc trên-phải (cùng góc nhìn với QVGA + ROI 160). Cho model input nhỏ (64),
+// camera chụp ít byte hơn nên không còn là nút cổ chai FPS. Env esp32s3_qqvga.
+#ifndef CE340_FRAME_QQVGA
+#define CE340_FRAME_QQVGA 0
+#endif
 // AUTO_ROI: số vùng ứng viên tối đa được Invoke mỗi khung. Mỗi vùng thêm = thêm nguyên 1 lần Invoke.
 #ifndef CE340_ROI_MAX_INVOKES
 #define CE340_ROI_MAX_INVOKES 2
@@ -71,6 +82,23 @@
 #ifndef CE340_MANUAL_AEC
 #define CE340_MANUAL_AEC 0
 #endif
+// Debug: mỗi ~6 s in 1 khung (thu nhỏ 1/2, RGB565 base64) ra Serial để xem camera thực sự thấy gì
+// (tools/roi_dump_view.py dựng lại ảnh kèm khung ROI). Làm chậm FPS, KHÔNG dùng để đo. Env esp32s3_qvga_dump.
+#ifndef CE340_DUMP_FRAME
+#define CE340_DUMP_FRAME 0
+#endif
+// Debug: mỗi ~8 s in nguyên tensor đầu vào model (sau crop ROI + resize + lượng tử hoá) ra Serial, ngay trước
+// dòng CSV,pred của chính khung đó. Dùng để so bo với máy tính trên cùng một đầu vào. Env esp32s3_qvga_dumpin.
+#ifndef CE340_DUMP_INPUT
+#define CE340_DUMP_INPUT 0
+#endif
+#if CE340_DUMP_FRAME || CE340_DUMP_INPUT
+#include "mbedtls/base64.h"
+#endif
+// 1 = in CSV,pred cho mỗi khung có Invoke (~3 dòng/giây với S8, không đáng kể ở 115200 baud).
+#ifndef CE340_LOG_PRED
+#define CE340_LOG_PRED 1
+#endif
 
 namespace {
 
@@ -78,8 +106,9 @@ const char *TAG = "alert";
 
 // Cấu hình
 constexpr size_t kAppModel = 0;               // chỉ số trong kModels (models.h)
-constexpr framesize_t kFrame = CE340_FRAME_QVGA ? FRAMESIZE_QVGA : FRAMESIZE_VGA;  // B hoặc C
-constexpr int kRoiSide = 160;                 // 0 = dùng cả khung hình rồi thu nhỏ (phương án A)
+constexpr framesize_t kFrame = CE340_FRAME_QQVGA ? FRAMESIZE_QQVGA
+                                : CE340_FRAME_QVGA ? FRAMESIZE_QVGA : FRAMESIZE_VGA;  // B hoặc C
+constexpr int kRoiSide = CE340_FRAME_QQVGA ? 80 : 160;  // 0 = dùng cả khung hình rồi thu nhỏ (phương án A)
 constexpr uint32_t kAlertShowMs = 3000;       // giữ màn hình cảnh báo bao lâu
 constexpr int64_t kStatusPeriodUs = 1000000;  // in CSV,status và cập nhật FPS mỗi giây
 constexpr size_t kProbeArenaSize = 2 * 1024 * 1024;
@@ -100,6 +129,9 @@ struct AlertMsg {
 struct StatusMsg {
   float fps = 0;
   int speed_cls = -1;
+  int top = -1;          // lớp đoán ở khung gần nhất (kể cả nền)
+  float score = 0;
+  float frame_ms = 0;    // thời gian xử lý trung bình 1 khung trong giây vừa qua
 };
 
 QueueHandle_t g_alert_q = nullptr;
@@ -112,6 +144,12 @@ ce340::LedAlert g_led(static_cast<gpio_num_t>(PIN_ALERT_LED));
 ce340::MuteButton g_btn(static_cast<gpio_num_t>(PIN_BUTTON));
 bool g_oled_ok = false;
 
+// Chế độ ngắm: task nhận diện ghi ảnh thu nhỏ vào g_aim, task cảnh báo chép ra g_aim_view rồi vẽ OLED.
+ce340::AimFrame *g_aim = nullptr;       // PSRAM, bảo vệ bằng g_aim_mtx
+ce340::AimFrame *g_aim_view = nullptr;  // PSRAM, chỉ task cảnh báo dùng
+SemaphoreHandle_t g_aim_mtx = nullptr;
+volatile bool g_aim_on = false;
+
 int64_t now_us() { return esp_timer_get_time(); }
 uint32_t now_ms() { return static_cast<uint32_t>(esp_timer_get_time() / 1000); }
 
@@ -121,24 +159,35 @@ bool is_high(int cls) { return std::strcmp(kSigns[cls].alert_level, "high") == 0
 
 void draw_status_bar(const StatusMsg &st) {
   char line[32];
-  std::snprintf(line, sizeof(line), "FPS %.1f | COI %s", st.fps, g_buzzer.is_muted() ? "TAT" : "BAT");
+  std::snprintf(line, sizeof(line), "FPS%.1f %3dms COI:%s", st.fps, static_cast<int>(st.frame_ms + 0.5f),
+                g_buzzer.is_muted() ? "TAT" : "BAT");
   g_oled.draw_line_h(0, 52, 128);
-  g_oled.draw_string(2, 54, line);
+  g_oled.draw_string(1, 55, line);
 }
 
+const char *short_name(int cls);
+
+// Màn chờ: biển tốc độ đang nhớ (trái) + dự đoán realtime của model (phải), không tiêu đề.
 void render_idle(const StatusMsg &st) {
   g_oled.clear();
-  g_oled.draw_string(2, 2, "CE340 - DANG QUAN SAT");
-  g_oled.draw_line_h(0, 12, 128);
+  char line[24];
   if (st.speed_cls >= 0) {
-    const SignInfo &s = kSigns[st.speed_cls];
-    g_oled.draw_bitmap_32x32(4, 16, s.bitmap);
-    g_oled.draw_rect(2, 14, 36, 36, false);
-    g_oled.draw_string(42, 18, "GIOI HAN");
-    g_oled.draw_string(42, 30, "TOC DO HIEN TAI");
+    g_oled.draw_bitmap_32x32(4, 6, kSigns[st.speed_cls].bitmap);
+    g_oled.draw_rect(2, 4, 36, 36, false);
+    g_oled.draw_string(2, 42, "TOC DO");
   } else {
-    g_oled.draw_string(4, 24, "Chua gap bien toc do");
+    g_oled.draw_rect(2, 4, 36, 36, false);
+    g_oled.draw_string(14, 18, "--");
+    g_oled.draw_string(2, 42, "TOC DO");
   }
+  g_oled.draw_line_v(44, 0, 50);
+  g_oled.draw_string(50, 4, "MODEL THAY");
+  g_oled.draw_string(50, 18, short_name(st.top));
+  std::snprintf(line, sizeof(line), "%3d%%", std::min(100, static_cast<int>(st.score * 100 + 0.5f)));
+  g_oled.draw_string(50, 32, line);
+  const int bar = std::clamp(static_cast<int>(st.score * 52), 0, 52);
+  g_oled.draw_rect(74, 32, 54, 8, false);
+  if (bar > 0) g_oled.draw_rect(75, 33, bar, 6, true);
   draw_status_bar(st);
   g_oled.update();
 }
@@ -177,36 +226,89 @@ void render_message(const char *l1, const char *l2) {
   g_oled.update();
 }
 
+const char *short_name(int cls) {
+  if (cls >= 0 && cls < kNumSignClasses) return kSigns[cls].qcvn;
+  return cls == kNumSignClasses ? "NEN" : "--";
+}
+
+void oled_set(int x, int y, bool on) { g_oled.set_pixel(x, y, on); }
+
+// view 0: cả khung (khung ROI) + ô ROI nhỏ. view 1: ô ROI 64x64 kèm dấu góc cỡ biển lúc train (~70% ô).
+void render_aim(const ce340::AimFrame &f, int view) {
+  using ce340::AimFrame;
+  g_oled.clear();
+  char line[24];
+  if (view == 0) {
+    ce340::aim_dither(&f.full[0][0], AimFrame::kFullW, AimFrame::kFullH, 0, 0, AimFrame::kFullW, AimFrame::kFullH,
+                      oled_set);
+    g_oled.draw_rect(f.roi_x, f.roi_y, f.roi_w, f.roi_h, false, true);
+    if (f.roi_w > 2 && f.roi_h > 2) g_oled.draw_rect(f.roi_x + 1, f.roi_y + 1, f.roi_w - 2, f.roi_h - 2, false, false);
+    ce340::aim_dither(&f.roi[0][0], AimFrame::kRoiSide, AimFrame::kRoiSide, 88, 0, 40, 40, oled_set);
+    g_oled.draw_string(88, 44, short_name(f.top));
+    std::snprintf(line, sizeof(line), "%02d %.1f", std::min(99, static_cast<int>(f.score * 100 + 0.5f)), f.fps);
+    g_oled.draw_string(88, 55, line);
+  } else {
+    ce340::aim_dither(&f.roi[0][0], AimFrame::kRoiSide, AimFrame::kRoiSide, 0, 0, 64, 64, oled_set);
+    constexpr int a = 10, b = 53, k = 6;
+    for (int c = 0; c < 4; ++c) {
+      const int x = (c & 1) ? b : a, y = (c & 2) ? b : a;
+      const int dx = (c & 1) ? -1 : 1, dy = (c & 2) ? -1 : 1;
+      for (int i = 0; i < k; ++i) {
+        oled_set(x + dx * i, y, true);
+        oled_set(x, y + dy * i, true);
+        oled_set(x + dx * i, y + dy, false);
+        oled_set(x + dx, y + dy * i, false);
+      }
+    }
+    g_oled.draw_string(67, 2, "ROI MODEL");
+    g_oled.draw_string(67, 14, short_name(f.top));
+    std::snprintf(line, sizeof(line), "S %.2f", f.score);
+    g_oled.draw_string(67, 26, line);
+    std::snprintf(line, sizeof(line), "FPS %.1f", f.fps);
+    g_oled.draw_string(67, 38, line);
+    std::snprintf(line, sizeof(line), "N%.0f B%.0f", f.sharpness, f.brightness);
+    g_oled.draw_string(67, 50, line);
+  }
+  g_oled.update();
+}
+
 // Task cảnh báo (core 0)
 
 void alert_task(void *) {
   StatusMsg st;
   bool blocked = false;
   int showing = -1;
-  int64_t show_until = 0, next_redraw = 0, btn_lock_until = 0;
-  bool btn_prev = false;
+  int64_t show_until = 0, next_redraw = 0;
+  ce340::ButtonGesture gesture;
+  bool aim = false;
+  int aim_view = 0, marks = 0;
+  uint32_t aim_seq = 0;
 
   for (;;) {
     AlertMsg m;
-    if (xQueueReceive(g_alert_q, &m, pdMS_TO_TICKS(50)) == pdTRUE) {
+    if (xQueueReceive(g_alert_q, &m, pdMS_TO_TICKS(aim ? 20 : 50)) == pdTRUE) {
       xQueuePeek(g_status_q, &st, 0);
       if (m.kind == MsgKind::kSign) {
-        showing = m.cls;
-        show_until = now_us() + kAlertShowMs * 1000LL;
-        if (g_oled_ok) render_sign(m.cls, st);
-        if (is_high(m.cls)) {
-          g_led.alert_high();
-          g_buzzer.alert_high();
-        } else {
-          g_led.alert_medium();
-          g_buzzer.alert_medium();
+        if (!aim) {  // đang ngắm: chỉ ghi log (đã in ở task nhận diện), không chiếm OLED/còi
+          showing = m.cls;
+          show_until = now_us() + kAlertShowMs * 1000LL;
+          if (g_oled_ok) render_sign(m.cls, st);
+          if (is_high(m.cls)) {
+            g_led.alert_high();
+            g_buzzer.alert_high();
+          } else {
+            g_led.alert_medium();
+            g_buzzer.alert_medium();
+          }
         }
       } else if (m.kind == MsgKind::kBlocked) {
         blocked = true;
         showing = -1;
-        g_led.on();  // LED sáng liên tục khi camera bị che
-        if (g_oled_ok) render_blocked(st);
-        g_buzzer.alert_medium();
+        if (!aim) {
+          g_led.on();  // LED sáng liên tục khi camera bị che
+          if (g_oled_ok) render_blocked(st);
+          g_buzzer.alert_medium();
+        }
       } else {
         blocked = false;
         g_led.off();
@@ -216,16 +318,54 @@ void alert_task(void *) {
 
     xQueuePeek(g_status_q, &st, 0);
 
-    const bool pressed = g_btn.is_pressed();
-    if (pressed && !btn_prev && now_us() >= btn_lock_until) {
-      g_buzzer.set_mute(!g_buzzer.is_muted());
-      ESP_LOGW(TAG, "Nút: %s buzzer", g_buzzer.is_muted() ? "TẮT" : "BẬT");
-      btn_lock_until = now_us() + 300000;  // chống dội phím
-      next_redraw = 0;
+    const int presses = gesture.update(g_btn.is_pressed(), now_ms());
+    if (presses == 1) {
+      if (aim) {
+        aim_view ^= 1;
+        aim_seq = 0;
+      } else {
+        g_buzzer.set_mute(!g_buzzer.is_muted());
+        ESP_LOGW(TAG, "Nút: %s buzzer", g_buzzer.is_muted() ? "TẮT" : "BẬT");
+        next_redraw = 0;
+      }
+    } else if (presses == 2) {
+      ++marks;
+      std::printf("CSV,mark,%" PRIu32 ",%d\n", now_ms(), marks);
+      if (!aim) {
+        char l2[24];
+        std::snprintf(l2, sizeof(l2), "Moc so %d", marks);
+        render_message("DA GHI MOC LOG", l2);
+        next_redraw = now_us() + 1000000;
+      }
+    } else if (presses >= 4 && g_aim) {
+      aim = !aim;
+      g_aim_on = aim;
+      aim_seq = 0;
+      showing = -1;
+      std::printf("CSV,aim,%" PRIu32 ",%d\n", now_ms(), aim ? 1 : 0);
+      if (aim) {
+        g_led.off();
+        render_message("CHE DO NGAM", "Nhan 1: doi kieu xem");
+      } else {
+        if (blocked) g_led.on();
+        next_redraw = 0;
+      }
     }
-    btn_prev = pressed;
 
     const int64_t t = now_us();
+    if (aim) {
+      if (g_oled_ok && t >= next_redraw && xSemaphoreTake(g_aim_mtx, 0) == pdTRUE) {
+        const bool fresh = g_aim->seq != aim_seq;
+        if (fresh) {
+          std::memcpy(g_aim_view, g_aim, sizeof(ce340::AimFrame));
+          aim_seq = g_aim->seq;
+        }
+        xSemaphoreGive(g_aim_mtx);
+        if (fresh) render_aim(*g_aim_view, aim_view);
+        next_redraw = t + 100000;
+      }
+      continue;
+    }
     if (showing >= 0 && t >= show_until) {
       showing = -1;
       next_redraw = 0;
@@ -387,6 +527,60 @@ bool preprocess_rect(const camera_fb_t *fb, const InputSpec &s, const PixelLut &
 bool preprocess(const camera_fb_t *fb, const InputSpec &s, const PixelLut &lut, TfLiteTensor *in) {
   return preprocess_rect(fb, s, lut, in, roi_rect(fb->width, fb->height, kRoiSide));
 }
+
+#if CE340_DUMP_FRAME
+// Dòng: DUMP,<t_ms>,<w>,<h>,<roi x,y,w,h theo ảnh gốc>,<base64 RGB565 big-endian của ảnh 1/2>
+void dump_frame(const camera_fb_t *fb, uint32_t t_ms, const Rect &r) {
+  const int w = fb->width / 2, h = fb->height / 2;
+  const size_t raw_len = static_cast<size_t>(w) * h * 2;
+  uint8_t *raw = static_cast<uint8_t *>(heap_caps_malloc(raw_len, MALLOC_CAP_SPIRAM));
+  const size_t b64_cap = (raw_len + 2) / 3 * 4 + 1;
+  unsigned char *b64 = static_cast<unsigned char *>(heap_caps_malloc(b64_cap, MALLOC_CAP_SPIRAM));
+  if (!raw || !b64) {
+    heap_caps_free(raw);
+    heap_caps_free(b64);
+    return;
+  }
+  for (int y = 0; y < h; ++y) {
+    const uint8_t *row = fb->buf + static_cast<size_t>(y * 2) * fb->width * 2;
+    for (int x = 0; x < w; ++x) {
+      raw[(y * w + x) * 2] = row[x * 4];
+      raw[(y * w + x) * 2 + 1] = row[x * 4 + 1];
+    }
+  }
+  size_t olen = 0;
+  if (mbedtls_base64_encode(b64, b64_cap, &olen, raw, raw_len) == 0) {
+    std::printf("DUMP,%" PRIu32 ",%d,%d,%d,%d,%d,%d,", t_ms, w, h, r.x, r.y, r.w, r.h);
+    std::fwrite(b64, 1, olen, stdout);
+    std::printf("\n");
+  }
+  heap_caps_free(raw);
+  heap_caps_free(b64);
+}
+#endif
+
+#if CE340_DUMP_INPUT
+// Dòng: DUMPIN,<t_ms>,<h>,<w>,<c>,<scale>,<zero_point>,<base64 tensor đầu vào>
+void dump_input(const TfLiteTensor *in, uint32_t t_ms) {
+  const size_t n = in->bytes;
+  const size_t cap = (n + 2) / 3 * 4 + 1;
+  unsigned char *b64 = static_cast<unsigned char *>(heap_caps_malloc(cap, MALLOC_CAP_SPIRAM));
+  if (!b64) return;
+  size_t olen = 0;
+  if (mbedtls_base64_encode(b64, cap, &olen, in->data.uint8, n) == 0) {
+    std::printf("DUMPIN,%" PRIu32 ",%d,%d,%d,%.7f,%d,", t_ms, in->dims->data[1], in->dims->data[2],
+                in->dims->data[3], static_cast<double>(in->params.scale), static_cast<int>(in->params.zero_point));
+    // In từng đoạn 1 KB và nhường CPU: in liền 64 KB ở 115200 baud mất ~6 s, task watchdog sẽ chen log vào giữa dòng
+    for (size_t off = 0; off < olen; off += 1024) {
+      std::fwrite(b64 + off, 1, std::min<size_t>(1024, olen - off), stdout);
+      std::fflush(stdout);
+      vTaskDelay(1);
+    }
+    std::printf("\n");
+  }
+  heap_caps_free(b64);
+}
+#endif
 
 // Giải mã đầu ra (model_output.h)
 
@@ -559,7 +753,7 @@ void inference_task(void *arg) {
   uint32_t inference_max_us = 0, roi_max_us = 0;
   uint32_t inference_samples = 0, roi_samples = 0;
   int frames = 0, skipped = 0, last_top = -1;
-  float last_score = 0;
+  float last_score = 0, last_fps = 0;
   ce340::FrameStats last_stats;
   int64_t window_start = now_us();
 
@@ -618,6 +812,9 @@ void inference_task(void *arg) {
     Rect selected_roi{0, 0, 0, 0};
     uint32_t roi_elapsed_us = 0;
     int roi_proposal_count = 0, roi_invoke_count = 0, inference_invoke_count = 0;
+#if CE340_DUMP_INPUT
+    bool dumped_in = false;
+#endif
     if (blurry) {
       // bỏ qua khung này
     } else if (!blocked && g_roi_proposer && fb->format == PIXFORMAT_RGB565) {
@@ -643,6 +840,28 @@ void inference_task(void *arg) {
       // Existing fixed-crop path, including simulation and SSD hardware fallback.
       const Rect roi = roi_rect(fb->width, fb->height, kRoiSide);
       ok = preprocess_rect(fb, spec, lut, interp->input(0), roi);
+#if CE340_DUMP_INPUT
+      static uint32_t last_in_dump_ms = 0;
+      if (ok && t_ms - last_in_dump_ms >= 8000) {
+        dump_input(interp->input(0), t_ms);
+        last_in_dump_ms = t_ms;
+        dumped_in = true;
+      }
+#endif
+    }
+#if CE340_DUMP_FRAME
+    static uint32_t last_dump_ms = 0;
+    if (t_ms - last_dump_ms >= 6000 && fb->format == PIXFORMAT_RGB565) {
+      dump_frame(fb, t_ms, roi_rect(fb->width, fb->height, kRoiSide));
+      last_dump_ms = t_ms;
+    }
+#endif
+    bool aim_pending = false;
+    if (g_aim_on && g_aim && xSemaphoreTake(g_aim_mtx, 0) == pdTRUE) {
+      const Rect ar = (g_roi_proposer && ok) ? selected_roi : roi_rect(fb->width, fb->height, kRoiSide);
+      ce340::aim_make_thumbs(fb->buf, fb->width, fb->height, ar.x, ar.y, ar.w, ar.h, *g_aim);
+      xSemaphoreGive(g_aim_mtx);
+      aim_pending = true;
     }
 #if !CE340_SIM
     esp_camera_fb_return(fb);  // trả frame sớm để camera chụp tiếp trong lúc Invoke
@@ -662,12 +881,31 @@ void inference_task(void *arg) {
       ++inference_invoke_count;
       invocation_ok = interp->Invoke() == kTfLiteOk;
     }
+#if CE340_DUMP_INPUT
+    if (dumped_in && invocation_ok) {
+      // Đầu ra thô (int8) của chính khung vừa in DUMPIN, để so từng giá trị với máy tính
+      const TfLiteTensor *out = interp->output(0);
+      std::printf("DUMPOUT,%" PRIu32 ",%.7f,%d", t_ms, static_cast<double>(out->params.scale),
+                  static_cast<int>(out->params.zero_point));
+      for (size_t i = 0; i < out->bytes; ++i) std::printf(",%d", static_cast<int>(out->data.int8[i]));
+      std::printf("\n");
+    }
+#endif
+    ce340::TopK pred;
+    bool have_pred = false;
     if (blurry) {
       ++skipped;  // không cập nhật policy / previous_roi: khung này coi như không có thông tin
     } else if (invocation_ok) {
       const ce340::Detection det = g_roi_proposer ? frame_detection : decode(interp);
       last_top = det.cls;
       last_score = det.score;
+      if (!g_roi_proposer && g_layout.kind == ce340::OutputKind::kClassifier) {
+        pred = ce340::classify_top2(view_of(interp->output(0)), kNumSignClasses);
+      } else {
+        pred.c1 = det.cls;
+        pred.s1 = det.score;
+      }
+      have_pred = true;
       if (g_roi_proposer) {
         // Class-only confirmation must not join unrelated locations into a streak.
         const int iw = std::max(0, std::min(previous_roi.x+previous_roi.w, selected_roi.x+selected_roi.w)-
@@ -695,6 +933,21 @@ void inference_task(void *arg) {
       previous_roi = Rect{0, 0, 0, 0};
     }
     const uint32_t inference_elapsed_us = static_cast<uint32_t>(now_us() - inference_start_us);
+#if CE340_LOG_PRED
+    if (have_pred) {
+      std::printf("CSV,pred,%" PRIu32 ",%d,%.3f,%d,%.3f,%.3f,%.1f\n", t_ms, pred.c1, pred.s1, pred.c2, pred.s2,
+                  pred.bg, inference_elapsed_us / 1000.0f);
+    }
+#endif
+    if (aim_pending && xSemaphoreTake(g_aim_mtx, pdMS_TO_TICKS(5)) == pdTRUE) {
+      g_aim->top = blurry ? -1 : last_top;
+      g_aim->score = last_score;
+      g_aim->fps = last_fps;
+      g_aim->sharpness = last_stats.sharpness;
+      g_aim->brightness = last_stats.brightness;
+      ++g_aim->seq;
+      xSemaphoreGive(g_aim_mtx);
+    }
     if (!blocked && !blurry) {
       if (inference_invoke_count > 0) ++inference_frames_total;
       inference_total_us += inference_elapsed_us;
@@ -714,10 +967,14 @@ void inference_task(void *arg) {
     if (t - window_start >= kStatusPeriodUs) {
       StatusMsg st;
       st.fps = frames * 1e6f / (t - window_start);
+      last_fps = st.fps;
       st.speed_cls = policy.speed_class();
-      xQueueOverwrite(g_status_q, &st);
       const float inference_avg_ms =
           inference_samples ? inference_total_us / (1000.0f * inference_samples) : 0.0f;
+      st.top = last_top;
+      st.score = last_score;
+      st.frame_ms = inference_avg_ms;
+      xQueueOverwrite(g_status_q, &st);
       const float roi_avg_ms = roi_samples ? roi_total_us / (1000.0f * roi_samples) : 0.0f;
       // Đếm khung có Invoke thật; nhiều ROI trên cùng một khung vẫn cho một mẫu xác nhận.
       const float infer_fps = inference_frames_total * 1e6f / (t - window_start);
@@ -767,7 +1024,8 @@ extern "C" void app_main(void) {
     return;
   }
   std::printf("CSV,#cfg,frame,roi_side,auto_roi\n");
-  std::printf("CSV,cfg,%s,%d,%d\n", CE340_FRAME_QVGA ? "QVGA" : "VGA", kRoiSide, CE340_AUTO_ROI);
+  std::printf("CSV,cfg,%s,%d,%d\n", CE340_FRAME_QQVGA ? "QQVGA" : CE340_FRAME_QVGA ? "QVGA" : "VGA", kRoiSide,
+              CE340_AUTO_ROI);
   // Nạp model TRƯỚC camera: driver camera chiếm và làm phân mảnh SRAM trong, khi đó Tensor Arena
   // dễ bị đẩy xuống PSRAM (chậm hơn). load_model() vẫn chừa kSramReserveBytes cho camera.
   std::printf("CSV,#model,name,kind,input,anchors,size_bytes\n");
@@ -782,6 +1040,13 @@ extern "C" void app_main(void) {
     return;
   }
 
+  g_aim_mtx = xSemaphoreCreateMutex();
+  g_aim = static_cast<ce340::AimFrame *>(heap_caps_calloc(1, sizeof(ce340::AimFrame), MALLOC_CAP_SPIRAM));
+  g_aim_view = static_cast<ce340::AimFrame *>(heap_caps_calloc(1, sizeof(ce340::AimFrame), MALLOC_CAP_SPIRAM));
+  if (!g_aim || !g_aim_view || !g_aim_mtx) {
+    ESP_LOGW(TAG, "Không đủ PSRAM cho chế độ ngắm, tắt tính năng này");
+    g_aim = nullptr;
+  }
   g_alert_q = xQueueCreate(4, sizeof(AlertMsg));
   g_status_q = xQueueCreate(1, sizeof(StatusMsg));
   StatusMsg st0;
@@ -792,6 +1057,9 @@ extern "C" void app_main(void) {
               "blur_skipped,confirm_frames\n");
   std::printf("CSV,#alert,t_ms,class,qcvn,score\n");
   std::printf("CSV,#blocked,t_ms,state\n");
+  std::printf("CSV,#pred,t_ms,top,score,top2,score2,bg,frame_ms\n");
+  std::printf("CSV,#mark,t_ms,n\n");
+  std::printf("CSV,#aim,t_ms,on\n");
 
   xTaskCreatePinnedToCore(alert_task, "alert", 6144, nullptr, 5, nullptr, 0);
   xTaskCreatePinnedToCore(inference_task, "infer", 16384, interp, 4, nullptr, 1);

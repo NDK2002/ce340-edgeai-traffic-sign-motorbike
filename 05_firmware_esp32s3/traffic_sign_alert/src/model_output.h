@@ -75,6 +75,45 @@ inline Detection classify(const TensorView &out) {
   return d;
 }
 
+// Classifier: 2 lớp điểm cao nhất và điểm lớp nền (chỉ số bg_index, -1 nếu không có) cho log CSV,pred.
+struct TopK {
+  int c1 = -1, c2 = -1;
+  float s1 = 0, s2 = 0, bg = 0;
+};
+
+inline TopK classify_top2(const TensorView &out, int bg_index) {
+  TopK k;
+  const int n = std::min(out.count(), 64);
+  if (n <= 0) return k;
+  float v[64];
+  float sum = 0, mn = 0, mx = 0;
+  for (int i = 0; i < n; ++i) {
+    v[i] = out.at(i);
+    sum += v[i];
+    mn = i == 0 ? v[i] : std::min(mn, v[i]);
+    mx = i == 0 ? v[i] : std::max(mx, v[i]);
+  }
+  const bool is_prob = mn >= -0.01f && mx <= 1.01f && sum > 0.9f && sum < 1.1f;
+  if (!is_prob) {
+    float total = 0;
+    for (int i = 0; i < n; ++i) total += (v[i] = std::exp(v[i] - mx));
+    for (int i = 0; i < n; ++i) v[i] /= total;
+  }
+  for (int i = 0; i < n; ++i) {
+    if (k.c1 < 0 || v[i] > k.s1) {
+      k.c2 = k.c1;
+      k.s2 = k.s1;
+      k.c1 = i;
+      k.s1 = v[i];
+    } else if (k.c2 < 0 || v[i] > k.s2) {
+      k.c2 = i;
+      k.s2 = v[i];
+    }
+  }
+  k.bg = (bg_index >= 0 && bg_index < n) ? v[bg_index] : 0.0f;
+  return k;
+}
+
 // MobileNetV2-SSD
 
 constexpr int kSsdLevels = 6;
