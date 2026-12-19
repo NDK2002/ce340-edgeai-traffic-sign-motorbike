@@ -1,4 +1,4 @@
-#  Chấm số đo `traffic_sign_int8` / `B_qvga_roi160`
+# Chấm số đo `traffic_sign_int8` / `B_qvga_roi160`
 
 Nguồn: `bench_roi11_soak30m.csv`
 

@@ -1,4 +1,4 @@
-// Quét bus I2C: liệt kê địa chỉ thiết bị trả lời (kiểm tra nhanh dây OLED khi lắp mạch ).
+// Quét bus I2C: liệt kê địa chỉ thiết bị trả lời (kiểm tra nhanh dây OLED khi lắp mạch).
 // OLED SH1106 đúng dây sẽ hiện 0x3C (một số module là 0x3D).
 // Gọi SAU khi driver I2C đã được cài (ví dụ sau SH1106Oled::init()).
 #pragma once

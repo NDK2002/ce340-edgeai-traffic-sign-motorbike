@@ -50,7 +50,7 @@ warnings.filterwarnings("ignore", message="Got processor for bboxes, but no tran
 
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 SCENARIOS = ("rain", "motion_blur", "occlusion", "night")
-MIN_VISIBILITY = 0.4  # theo yêu cầu : A.BboxParams(..., min_visibility=0.4)
+MIN_VISIBILITY = 0.4  # theo yêu cầu: A.BboxParams(..., min_visibility=0.4)
 MAX_OCCLUSION = 0.4  # che khuất mỗi biển phải < 40% diện tích bbox
 # Sai số cho phép khi so bbox trước/sau, tính theo pixel: Albumentations 2.x làm tròn bbox về lưới
 # pixel trong CoarseDropout (lệch ~1px). Nhãn ghi ra luôn là nhãn gốc nên không bị ảnh hưởng.

@@ -353,6 +353,11 @@ def run_evaluation(repo_root: Path, out_md: Path | None, out_json: Path | None) 
 
 def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
     default_root = Path(__file__).resolve().parents[2]
+    default_out_dir = (
+        default_root / "06_reports_slides"
+        if (default_root / "06_reports_slides").is_dir()
+        else default_root / "03_models_benchmark/comparison/issue25_clean_weather"
+    )
     parser = argparse.ArgumentParser(
         description="Tính đối chiếu tập sạch cho ROI Classifier FP32 & INT8."
     )
@@ -360,12 +365,12 @@ def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--out-md",
         type=Path,
-        default=default_root / "06_reports_slides/issue25_roi_clean_split_check.md",
+        default=default_out_dir / "issue25_roi_clean_split_check.md",
     )
     parser.add_argument(
         "--out-json",
         type=Path,
-        default=default_root / "06_reports_slides/issue25_roi_clean_split_check.json",
+        default=default_out_dir / "issue25_roi_clean_split_check.json",
     )
     return parser.parse_args(list(argv) if argv is not None else None)
 

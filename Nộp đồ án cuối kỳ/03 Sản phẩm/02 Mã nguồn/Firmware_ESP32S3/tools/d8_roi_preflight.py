@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-""" Kiểm tra trước khi nạp: header model đang đặt ở 04_tinyml_optimization là bản nào.
+"""Kiểm tra trước khi nạp: header model đang đặt ở 04_tinyml_optimization là bản nào.
 
 firmware mock_inference_test và traffic_sign_alert tự lấy 04_tinyml_optimization/traffic_sign_model_int8.h
 (không commit). Cùng một tên file đã từng chứa SSD035, bản ROI tự nén để đo trước, và bản
@@ -10,7 +10,7 @@ Dùng (từ gốc repo):
     python3 05_firmware_esp32s3/tools/d8_roi_preflight.py
     python3 05_firmware_esp32s3/tools/d8_roi_preflight.py --header path/to/traffic_sign_model_int8.h
 
-Mã thoát: 0 = bản  chính thức; 1 = bản khác (vẫn in ra là bản nào); 2 = không đọc được header.
+Mã thoát: 0 = bản chính thức; 1 = bản khác (vẫn in ra là bản nào); 2 = không đọc được header.
 Chỉ dùng thư viện chuẩn của Python.
 """
 
@@ -40,14 +40,14 @@ def known_models():
     out = {}
     for name, label in (
         ("roi_classifier_model_int8.json", "ROI 11 lớp INT8 chính thức"),
-        ("traffic_sign_model_int8.json", "SSD035 INT8 cũ  - KHÔNG phải ROI"),
+        ("traffic_sign_model_int8.json", "SSD035 INT8 cũ - KHÔNG phải ROI"),
     ):
         path = TINYML / name
         if path.exists():
             meta = json.loads(path.read_text(encoding="utf-8"))
             if meta.get("quantized_sha256"):
                 out[meta["quantized_sha256"]] = (label, name, meta)
-    out.setdefault(PRECHECK_TFLITE_SHA256, ("ROI 11 lớp tự nén để đo trước (chưa phải )", None, {}))
+    out.setdefault(PRECHECK_TFLITE_SHA256, ("ROI 11 lớp tự nén để đo trước (chưa phải bản chính thức)", None, {}))
     return out
 
 
@@ -73,7 +73,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     if not args.header.exists():
-        print(f"LỖI: không có {args.header}. Lấy header  từ Sơn/Drive và đặt đúng chỗ này.")
+        print(f"LỖI: không có {args.header}. Lấy header chính thức từ Drive và đặt đúng chỗ này.")
         return 2
     raw = args.header.read_bytes()
     try:

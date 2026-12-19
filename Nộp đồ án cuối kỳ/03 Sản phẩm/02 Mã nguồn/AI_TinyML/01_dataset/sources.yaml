@@ -1,4 +1,4 @@
-# CE340  - KHAI BÁO NGUỒN DỮ LIỆU & ÁNH XẠ VỀ 10 LỚP (xem classes.yaml)
+# CE340 - KHAI BÁO NGUỒN DỮ LIỆU & ÁNH XẠ VỀ 10 LỚP (xem classes.yaml)
 #
 # Cách dùng:
 #   1. Tải dataset về 01_dataset/raw/<tên nguồn>/ (đã bị .gitignore chặn) hoặc lên Drive.

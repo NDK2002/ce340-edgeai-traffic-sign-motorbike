@@ -156,8 +156,9 @@ def main():
                  'build_roi_speed_curriculum.py','calibrate_roi_confidence.py'):
         dest=out/'source'/name;dest.parent.mkdir(exist_ok=True);shutil.copy2(Path(__file__).parent/name,dest)
     repo = Path(__file__).resolve().parents[2]
+    firmware_dir = repo.parent/'Firmware_ESP32S3' if (repo.parent/'Firmware_ESP32S3').is_dir() else repo/'05_firmware_esp32s3'
     evidence = [
-        repo/'05_firmware_esp32s3/traffic_sign_alert/roi_localization_plan.md',
+        firmware_dir/'traffic_sign_alert/roi_localization_plan.md',
         repo/'runs/roi_proposals_val/proposal_metrics.json',
         repo/'01_dataset/processed/sign_localizer/preparation_summary.json',
         repo/'03_models_benchmark/roi_data_audit/audit_summary.json',

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-""" Chấm số đo ROI Classifier trên bo theo mục tiêu đồ án (đạt / không đạt / chưa đo).
+"""Chấm số đo ROI Classifier trên bo theo mục tiêu đồ án (đạt / không đạt / chưa đo).
 
 Đầu vào giống bench_report.py: log Serial (pio device monitor | tee) hoặc /sdcard/bench.csv.
 Chỉ đọc dòng "CSV,". Mặc định lấy lần chạy cuối trong file (--run N để chọn lần khác).
@@ -111,7 +111,7 @@ def evaluate(run, model: str, cfg: str, boots: int, ma_idle=None, ma_run=None, e
 
 
 def render(rows, model, cfg, source):
-    out = [f"#  Chấm số đo `{model}` / `{cfg}`", "", f"Nguồn: `{source}`", "",
+    out = [f"# Chấm số đo `{model}` / `{cfg}`", "", f"Nguồn: `{source}`", "",
            "| Mục | Giá trị | Kết quả |", "| :--- | :--- | :--- |"]
     for item, value, verdict, required in rows:
         out.append(f"| {item}{'' if required else ' *(tham khảo)*'} | {value} | **{verdict}** |")

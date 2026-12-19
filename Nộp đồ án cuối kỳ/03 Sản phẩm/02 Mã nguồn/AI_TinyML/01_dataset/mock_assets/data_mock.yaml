@@ -1,4 +1,4 @@
-# Cấu hình YOLO chạy thử dùng chung dùng chung với bộ 5 ảnh mẫu
+# Cấu hình YOLO chạy thử dùng chung với bộ 5 ảnh mẫu
 train: images
 val: images
 test: images

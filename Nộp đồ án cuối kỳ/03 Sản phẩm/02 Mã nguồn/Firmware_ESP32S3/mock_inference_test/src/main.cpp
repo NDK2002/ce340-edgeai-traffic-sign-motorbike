@@ -76,7 +76,7 @@ constexpr PipelineCfg kPipelineCfgs[] = {
     {"C_vga_roi160", FRAMESIZE_VGA, 160},
     {"C2_vga_roi320", FRAMESIZE_VGA, 320},
 };
-// Phương án dùng khi soak: B_qvga_roi160 (chốt ở  04/12: chụp QVGA 28 ms so với VGA 119 ms,
+// Phương án dùng khi soak: B_qvga_roi160 (chốt ngày 04/12: chụp QVGA 28 ms so với VGA 119 ms,
 // và với SSD thì inference ở VGA chậm thêm ~48 ms do camera tranh băng thông PSRAM).
 #ifndef CE340_SOAK_CFG
 #define CE340_SOAK_CFG 1
@@ -638,7 +638,7 @@ void benchmark_pipeline_and_soak() {
 }  // namespace
 
 extern "C" void app_main(void) {
-  ESP_LOGI(TAG, "===== CE340  bench - %u model =====", (unsigned)kNumModels);
+  ESP_LOGI(TAG, "===== CE340 bench - %u model =====", (unsigned)kNumModels);
   init_temp_sensor();
   init_sd();
   emit_headers();

@@ -121,18 +121,18 @@ Số biển trên 423 biển của tập test, đếm từ confusion matrix:
 |  11 | `di_cham`            |           51 |                4,2 px |          76% |                        0% / 0% |
 
 - `cam_quay_dau`, `vong_xuyen`, `toc_do_50` và `di_cham` có recall gần 0 ngay trên tập clean. Với các lớp này, con số trên tập thời tiết không phản ánh tác động của thời tiết.
-- **Kích thước biển không giải thích hết thất bại:** `cam_quay_dau` (11,9 px) và `vong_xuyen` (8,7 px) là 2 lớp có biển lớn nhất nhưng vẫn đạt 0% – 14%. Trong khi đó `cam_xe_mo_to` chỉ 4,2 px lại đạt 46% – 57%. Rà soát bộ ROI crop () cho thấy nhãn `cam_quay_dau` đúng, nhưng 45 biển ở val chỉ đến từ khoảng 2 cảnh và 22 biển ở test từ khoảng 4 cảnh, trong đó khoảng 9 biển bị ngược sáng. Nguyên nhân chính nhiều khả năng là **quá ít cảnh độc lập**, khiến test khác hẳn train, cộng với biển nhỏ ở các lớp 0, 1, 4 và 11.
+- **Kích thước biển không giải thích hết thất bại:** `cam_quay_dau` (11,9 px) và `vong_xuyen` (8,7 px) là 2 lớp có biển lớn nhất nhưng vẫn đạt 0% – 14%. Trong khi đó `cam_xe_mo_to` chỉ 4,2 px lại đạt 46% – 57%. Rà soát bộ ROI crop cho thấy nhãn `cam_quay_dau` đúng, nhưng 45 biển ở val chỉ đến từ khoảng 2 cảnh và 22 biển ở test từ khoảng 4 cảnh, trong đó khoảng 9 biển bị ngược sáng. Nguyên nhân chính nhiều khả năng là **quá ít cảnh độc lập**, khiến test khác hẳn train, cộng với biển nhỏ ở các lớp 0, 1, 4 và 11.
 
 ## 6. Hạn chế của đánh giá
 
 1. **Thời tiết là ảnh mô phỏng**, sinh từ ảnh chụp ban ngày. Đặc biệt `night` chỉ giảm sáng toàn ảnh: trời vẫn sáng và không có đèn pha, lóa đèn hay ánh phản quang. Ngoài thực tế, biển phản quang dưới đèn pha thường **sáng hơn** nền, nên kết quả `night` có thể bi quan hơn thực tế ở một số trường hợp và lạc quan hơn ở trường hợp lóa đèn.
 2. **Số biển mỗi lớp ít** (13 – 83 biển), nên chỉ cần thêm hoặc bớt 1 biển phát hiện được là recall một lớp đã thay đổi 1% – 8%. Nhận xét theo lớp chỉ nên xem như xu hướng.
-3. Đã có kết quả cho `yolov5u-nano-320ft` ở 320×320; vẫn cần chạy các mô hình 640×640 của  để kiểm tra xu hướng khi biển lớn hơn. Các weather set hiện tại đều là biến đổi tổng hợp từ clean test.
+3. Đã có kết quả cho `yolov5u-nano-320ft` ở 320×320; vẫn cần chạy các mô hình 640×640 để kiểm tra xu hướng khi biển lớn hơn. Các weather set hiện tại đều là biến đổi tổng hợp từ clean test.
 4. Lớp 5 và lớp 10 không có biển ở split test nên không có trong phân tích.
 
 ## 7. Đề xuất cho Tuần 7
 
-- ** YOLO 640×640:** khi trộn 30% – 50% ảnh thời tiết vào tập train, nên ưu tiên tỉ trọng `night` và `rain` (2 kịch bản giảm mạnh nhất), dùng chính `augment_weather.py` **chỉ trên split train**. Báo cáo thêm **recall** của từng kịch bản bên cạnh mAP.
-- ** ROI Classifier:** nhầm lẫn ban đêm giữa `cam_re_trai`, `cam_re_phai` và `cam_quay_dau` là rủi ro trực tiếp cho kiến trúc P1, vì classifier chỉ nhìn vùng crop. Nên tăng cường độ sáng, tương phản và nhiễu khi train, và đánh giá riêng ma trận nhầm lẫn của 3 lớp này.
+- **YOLO 640×640:** khi trộn 30% – 50% ảnh thời tiết vào tập train, nên ưu tiên tỉ trọng `night` và `rain` (2 kịch bản giảm mạnh nhất), dùng chính `augment_weather.py` **chỉ trên split train**. Báo cáo thêm **recall** của từng kịch bản bên cạnh mAP.
+- **ROI Classifier:** nhầm lẫn ban đêm giữa `cam_re_trai`, `cam_re_phai` và `cam_quay_dau` là rủi ro trực tiếp cho kiến trúc P1, vì classifier chỉ nhìn vùng crop. Nên tăng cường độ sáng, tương phản và nhiễu khi train, và đánh giá riêng ma trận nhầm lẫn của 3 lớp này.
 - **Báo nhầm `toc_do_60`:** lớp `12_background` của bộ ROI đã có biển 80 km/h và các biển tròn viền đỏ ngoài 12 lớp làm mẫu âm, giúp classifier học cách không báo nhầm các biển này.
 - **Đánh giá 320ft hoàn tất:** kết quả 320ft đã được bổ sung vào bảng benchmark; các bước tiếp theo là YOLO 640 và ROI Classifier.

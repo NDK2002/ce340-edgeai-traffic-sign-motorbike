@@ -31,7 +31,7 @@ Khi khảo sát cắt tỉa mô hình, cần phân biệt rõ hai cách làm:
 
 ## 3. Bảng đối chiếu thực nghiệm: FP32, INT8 và Structured Pruning (`MobileNetV2-SSD α=0,35, 160×160`)
 
-- **Nguồn dữ liệu đo:** [`tradeoff_results.csv`](./tradeoff_results.csv) (đo ngày `09/12/2026` trên `Dataset v2` `val` 659 ảnh và `test` 329 ảnh, cố định `conf=0,144` bằng `03_models_benchmark/detection/evaluate_benchmark.py`); đối chiếu bo thật từ [`d6_2026-12-04_ssd.md`](../05_firmware_esp32s3/mock_inference_test/results/d6_2026-12-04_ssd.md) (`04/12/2026`).
+- **Nguồn dữ liệu đo:** [`tradeoff_results.csv`](./tradeoff_results.csv) (đo ngày `09/12/2026` trên `Dataset v2` `val` 659 ảnh và `test` 329 ảnh, cố định `conf=0,144` bằng `03_models_benchmark/detection/evaluate_benchmark.py`); đối chiếu bo thật từ [`d6_2026-12-04_ssd.md`](../../Firmware_ESP32S3/mock_inference_test/results/d6_2026-12-04_ssd.md) (`04/12/2026`).
 - **Lưu ý minh bạch phương pháp đo:** Các bản `Pruned 20/30/40%` ở bảng dưới là **one-shot L1-norm filter masking (chưa thu hẹp kênh vật lý và chưa fine-tune)** nên giữ nguyên kích thước tệp `.keras` (`7.425,0 KB`) và chỉ chạy đo độ nhạy trên Host CPU (`N/A` ở cột ESP32-S3). Bản `SSD INT8` được nén từ `.keras` (`7.603.202 B` = `7.425,0 KB`) xuống `.tflite` (`1.935.136 B` = `1.889,8 KB`, giảm **74,5%** so với tệp `.keras` và **72,78%** so với kích thước trọng số FP32 tham chiếu `7.109.396 B`).
 
 | Cấu hình mô hình | Định dạng | Tỉ lệ cắt tỉa (kênh Conv2D) | Kích thước (KB) | Nén vs FP32 `.keras` | Val mAP@0.5 (%) | Δ Val mAP | Test mAP@0.5 (%) | Δ Test mAP | Latency Host (ms) | Latency ESP32-S3 (ms) | FPS ESP32-S3 | Tensor Arena (KB) | Dòng (mA) | 100% Ops TFLM/ESP-NN |

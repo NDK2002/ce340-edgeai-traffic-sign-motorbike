@@ -1,4 +1,4 @@
-"""Gom crop biển của ROI Crop (`manifest.csv`) thành chuỗi frame liên tiếp của cùng một biển - hỗ trợ .
+"""Gom crop biển của ROI Crop (`manifest.csv`) thành chuỗi frame liên tiếp của cùng một biển.
 
 Mỗi lớp ở val/test chỉ có vài biển thật, mỗi biển được cắt ở nhiều frame liên tiếp của cùng một video. Vì vậy
 một lỗi của model thường lặp lại trên cả chuỗi, và recall theo lớp phản ánh vài biển chứ không phải hàng chục mẫu

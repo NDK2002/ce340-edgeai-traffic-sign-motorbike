@@ -100,7 +100,7 @@ void render_sign_ui(const SignInfo &sign, bool is_muted, int index) {
 
 extern "C" void app_main(void) {
   ESP_LOGI(TAG, "=================================================");
-  ESP_LOGI(TAG, "  CE340  TEST NGOAI VI GHI-DONG (OLED/BUZZER/LED)");
+  ESP_LOGI(TAG, "  CE340 TEST NGOAI VI GHI-DONG (OLED/BUZZER/LED)");
   ESP_LOGI(TAG, "  Tran Hoang Hon (MSSV: 26410046)");
   ESP_LOGI(TAG, "=================================================");
 
