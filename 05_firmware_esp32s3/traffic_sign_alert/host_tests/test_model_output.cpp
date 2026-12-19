@@ -149,6 +149,17 @@ void test_layout() {
   check(L.kind == OutputKind::kUnknown, "nhận dạng: số anchor không khớp cỡ ảnh → báo lỗi");
 }
 
+void test_classify_top2() {
+  const float probs[11] = {0.01f, 0.02f, 0.03f, 0.04f, 0.05f, 0.05f, 0.10f, 0.55f, 0.05f, 0.05f, 0.05f};
+  const TopK k = classify_top2(view(probs, ElemType::kFloat32, 0, 0, {1, 11}), 10);
+  check(k.c1 == 7 && std::fabs(k.s1 - 0.55f) < 1e-4f, "classify_top2: top1");
+  check(k.c2 == 6 && std::fabs(k.s2 - 0.10f) < 1e-4f, "classify_top2: top2");
+  check(std::fabs(k.bg - 0.05f) < 1e-4f, "classify_top2: diem nen");
+  const int8_t q[3] = {-128, 127, 0};
+  const TopK k8 = classify_top2(view(q, ElemType::kInt8, 1.0f / 256, -128, {1, 3}), -1);
+  check(k8.c1 == 1 && k8.c2 == 2 && k8.bg == 0.0f, "classify_top2: int8, khong co lop nen");
+}
+
 }  // namespace
 
 int main() {
@@ -158,6 +169,7 @@ int main() {
   test_ssd_float_matches_int8();
   test_classifier();
   test_layout();
+  test_classify_top2();
   std::printf("\n%s (%d lỗi)\n", g_fail == 0 ? "TẤT CẢ ĐẠT" : "CÓ LỖI", g_fail);
   return g_fail == 0 ? 0 : 1;
 }

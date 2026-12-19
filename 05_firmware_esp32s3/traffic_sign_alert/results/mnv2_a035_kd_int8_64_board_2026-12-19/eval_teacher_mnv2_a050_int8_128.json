@@ -1,0 +1,13 @@
+{
+ "tflite_bytes": 995992,
+ "bench63": 38,
+ "clean_test": "165/235",
+ "pvd_crops_by_fill": {
+  "0.45": 8,
+  "0.6": 8,
+  "0.75": 7,
+  "0.85": 6
+ },
+ "pvd_crops_total": "29/44",
+ "board_tensors": "8/13"
+}

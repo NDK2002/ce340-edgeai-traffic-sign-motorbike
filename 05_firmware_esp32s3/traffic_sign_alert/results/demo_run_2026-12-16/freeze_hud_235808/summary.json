@@ -1,0 +1,62 @@
+{
+  "thoi_diem": "2026-12-17T00:01:28",
+  "video": "/Users/duyvu/ce340-data/pvd/demo_framed_freeze/demo_pvd_framed_freeze.mp4",
+  "zoom": 1.0,
+  "toc_do_phat": 1.0,
+  "model": "",
+  "cfg": "",
+  "arena": "",
+  "fps_tb": 3.49,
+  "xu_ly_khung_tb_ms": 287.7,
+  "so_giay_status": 153,
+  "canh_bao": [
+    {
+      "video_s": 7.1,
+      "lop": 9,
+      "diem": 1.0,
+      "ket_qua": "DUNG"
+    },
+    {
+      "video_s": 17.63,
+      "lop": 7,
+      "diem": 1.0,
+      "ket_qua": "SAI LOP"
+    },
+    {
+      "video_s": 83.8,
+      "lop": 6,
+      "diem": 0.63,
+      "ket_qua": "BAO NHAM"
+    },
+    {
+      "video_s": 87.0,
+      "lop": 0,
+      "diem": 0.76,
+      "ket_qua": "BAO NHAM"
+    },
+    {
+      "video_s": 125.47,
+      "lop": 0,
+      "diem": 1.0,
+      "ket_qua": "DUNG"
+    },
+    {
+      "video_s": 136.93,
+      "lop": 7,
+      "diem": 0.71,
+      "ket_qua": "DUNG"
+    }
+  ],
+  "gt": "/Users/duyvu/ce340-data/pvd/demo_framed_freeze/gt.csv",
+  "cua_so_gt_s": [
+    2.0,
+    3.0
+  ],
+  "ket_qua": {
+    "dung": 3,
+    "sai_lop": 1,
+    "sot": 9,
+    "bao_nham": 2,
+    "cho": 0
+  }
+}

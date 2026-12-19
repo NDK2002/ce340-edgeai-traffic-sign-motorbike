@@ -1,0 +1,121 @@
+{
+  "created_utc": "2026-12-16T18:02:22+00:00",
+  "tensorflow_version": "2.17.1",
+  "architecture": "MobileNetV2",
+  "alpha": 0.5,
+  "image_size": 128,
+  "batch_size": 32,
+  "head_epochs_requested": 0,
+  "head_lr": 0.001,
+  "seed": 42,
+  "warm_start": "/Users/duyvu/ce340-data/s8_dynamic_batch.keras",
+  "fine_tune_layers": 90,
+  "fine_tune_lr": 2e-05,
+  "camera_augmentation": true,
+  "grayscale_probability": 0.0,
+  "occlusion_probability": 0.3,
+  "backlight_probability": 0.2,
+  "zoom_out_probability": 0.0,
+  "lowres_probability": 0.0,
+  "input_dtype": "float32",
+  "input_range": [
+    -1.0,
+    1.0
+  ],
+  "saved_model_batch_size": 1,
+  "output_shape": [
+    1,
+    11
+  ],
+  "class_names": [
+    "cam_di_nguoc_chieu",
+    "cam_re_trai",
+    "cam_re_phai",
+    "cam_quay_dau",
+    "cam_xe_mo_to",
+    "vong_xuyen",
+    "toc_do_40",
+    "toc_do_50",
+    "toc_do_60",
+    "di_cham",
+    "background"
+  ],
+  "class_weights": [
+    0.9542396664619446,
+    1.1273273229599,
+    1.122678518295288,
+    1.2437242269515991,
+    1.03142511844635,
+    1.4656593799591064,
+    1.094110131263733,
+    0.9562917947769165,
+    0.9390453696250916,
+    1.041056752204895,
+    0.8457795977592468
+  ],
+  "class_weight_power": 0.25,
+  "class_weight_multipliers": {},
+  "dataset": "/Users/duyvu/ce340-data/roi_ctx_v3",
+  "dataset_counts": {
+    "train": {
+      "cam_di_nguoc_chieu": 935,
+      "cam_re_trai": 480,
+      "cam_re_phai": 488,
+      "cam_quay_dau": 324,
+      "cam_xe_mo_to": 685,
+      "vong_xuyen": 168,
+      "toc_do_40": 541,
+      "toc_do_50": 927,
+      "toc_do_60": 997,
+      "di_cham": 660,
+      "background": 1515
+    },
+    "val": {
+      "cam_di_nguoc_chieu": 124,
+      "cam_re_trai": 52,
+      "cam_re_phai": 51,
+      "cam_quay_dau": 45,
+      "cam_xe_mo_to": 109,
+      "vong_xuyen": 18,
+      "toc_do_40": 67,
+      "toc_do_50": 86,
+      "toc_do_60": 167,
+      "di_cham": 95,
+      "background": 407
+    },
+    "test": {
+      "cam_di_nguoc_chieu": 50,
+      "cam_re_trai": 26,
+      "cam_re_phai": 27,
+      "cam_quay_dau": 22,
+      "cam_xe_mo_to": 52,
+      "vong_xuyen": 13,
+      "toc_do_40": 34,
+      "toc_do_50": 43,
+      "toc_do_60": 83,
+      "di_cham": 51,
+      "background": 201
+    }
+  },
+  "selection_metric": "maximum validation Macro-F1 across supported classes after confidence 0",
+  "selection_confidence": 0.0,
+  "metrics": {
+    "val": {
+      "samples": 1221,
+      "top1_accuracy": 0.8992628992628993,
+      "macro_f1_supported_classes": 0.8998758785546105,
+      "supported_class_count": 11,
+      "background_false_alarm_rate": 0.09828009828009827,
+      "signs_missed_as_background_rate": 0.04176904176904177
+    },
+    "test": {
+      "samples": 602,
+      "top1_accuracy": 0.8654485049833887,
+      "macro_f1_supported_classes": 0.8353176063217993,
+      "supported_class_count": 11,
+      "background_false_alarm_rate": 0.08955223880597014,
+      "signs_missed_as_background_rate": 0.0399002493765586
+    }
+  },
+  "note": "Checkpoint selected by validation Macro-F1; test is a previously observed benchmark, not a fresh holdout."
+}

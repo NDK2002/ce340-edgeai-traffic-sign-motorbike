@@ -1,0 +1,14 @@
+seg,src,src_from_s,src_to_s,demo_from_s,marks
+0,rec_pvd_1x.mov,23.80,31.80,0.00,9:W.245 di cham
+1,rec_pvd_1x.mov,98.21,106.21,11.00,8:
+2,rec_pvd_1x.mov,196.83,206.63,22.00,8:;4:P.111 + bien phu
+3,rec_pvd_1x_part2.mp4,60.20,68.20,34.80,7:50 (YOLO doc 60)
+4,rec_pvd_1x_part2.mp4,79.40,94.20,45.80,7:50 (YOLO doc 40);0:
+5,rec_pvd_1x_part2.mp4,116.60,124.60,63.60,7:50 (YOLO doc 40)
+6,rec_pvd_1x_part2.mp4,163.41,171.41,74.60,7:50 (YOLO doc 40)
+7,rec_pvd_1x_part2.mp4,522.00,530.00,85.60,-1:doan nen
+8,rec_pvd_1x_part2.mp4,706.00,714.00,96.60,-1:doan nen
+9,rec_pvd_1x_part2.mp4,873.03,881.03,107.60,5:R.303 vong xuyen
+10,rec_pvd_1x_part2.mp4,300.61,308.61,118.60,0:
+11,rec_pvd_1x_part2.mp4,141.20,149.20,129.60,7:50 (YOLO doc 40)
+12,rec_pvd_1x_part2.mp4,155.20,163.20,140.60,7:

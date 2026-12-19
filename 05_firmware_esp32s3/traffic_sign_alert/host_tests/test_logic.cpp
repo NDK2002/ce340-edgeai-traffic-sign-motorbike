@@ -6,6 +6,8 @@
 
 #include "alert_policy.h"
 #include "frame_quality.h"
+#include "button_gesture.h"
+#include "aim_preview.h"
 
 using namespace ce340;
 
@@ -173,6 +175,58 @@ static void test_blur_gate_caps_consecutive_and_adapts() {
   CHECK(skipped == 0);
 }
 
+static int press_seq(ButtonGesture &g, int n, uint32_t &t) {
+  int result = 0;
+  for (int i = 0; i < n; ++i) {
+    for (int k = 0; k < 5; ++k, t += 20) result += g.update(true, t);   // giữ 100 ms
+    for (int k = 0; k < 5; ++k, t += 20) result += g.update(false, t);  // thả 100 ms
+  }
+  for (int k = 0; k < 40; ++k, t += 20) {
+    const int r = g.update(false, t);
+    if (r) result = r;
+  }
+  return result;
+}
+
+static void test_gesture_counts_presses() {
+  ButtonGesture g;
+  uint32_t t = 0;
+  CHECK(press_seq(g, 1, t) == 1);
+  CHECK(press_seq(g, 2, t) == 2);
+  CHECK(press_seq(g, 4, t) == 4);
+  CHECK(g.pending() == 0);
+}
+
+static void test_gesture_ignores_bounce() {
+  ButtonGesture g;
+  uint32_t t = 0;
+  int r = 0;
+  for (int i = 0; i < 6; ++i, t += 5) r += g.update(i % 2 == 0, t);  // dội phím < 40 ms
+  for (int k = 0; k < 10; ++k, t += 20) r += g.update(true, t);
+  for (int k = 0; k < 50; ++k, t += 20) {
+    const int x = g.update(false, t);
+    if (x) r = x;
+  }
+  CHECK(r == 1);
+}
+
+static void test_aim_thumbs_and_roi_box() {
+  const int w = 320, h = 240;
+  std::vector<uint8_t> img(w * h * 2, 0);
+  for (int y = 0; y < 160; ++y)
+    for (int x = 160; x < 320; ++x) img[(y * w + x) * 2] = 0xFF, img[(y * w + x) * 2 + 1] = 0xFF;  // ROI trắng
+  static AimFrame f;
+  aim_make_thumbs(img.data(), w, h, 160, 0, 160, 160, f);
+  CHECK(f.roi_x == 42 && f.roi_y == 0 && f.roi_w == 42 && f.roi_h == 42);
+  CHECK(f.roi[10][10] > 240 && f.full[5][80] > 240 && f.full[60][10] == 0);
+  int on = 0;
+  aim_dither(&f.full[0][0], AimFrame::kFullW, AimFrame::kFullH, 0, 0, 85, 64, [&](int x, int y, bool v) {
+    if (v) ++on;
+    if (x < 0 || x >= 85 || y < 0 || y >= 64) ++g_fail;
+  });
+  CHECK(on > 1500 && on < 2200);  // ~ diện tích vùng trắng 42x42 + mép
+}
+
 int main() {
   struct { const char *name; void (*fn)(); } tests[] = {
       {"confirm_frames_for_fps", test_confirm_frames_for_fps},
@@ -190,6 +244,9 @@ int main() {
       {"speed_limit_memory", test_speed_limit_memory},
       {"frame_stats", test_frame_stats},
       {"blocked_hysteresis", test_blocked_hysteresis},
+      {"gesture_counts_presses", test_gesture_counts_presses},
+      {"gesture_ignores_bounce", test_gesture_ignores_bounce},
+      {"aim_thumbs_and_roi_box", test_aim_thumbs_and_roi_box},
   };
   for (auto &t : tests) {
     std::printf("[ RUN ] %s\n", t.name);
