@@ -68,7 +68,7 @@
     },
     "evidence_log": "05_firmware_esp32s3/mock_inference_test/results/d8_2026-12-12_roi11.md",
     "gate_report": "05_firmware_esp32s3/mock_inference_test/results/d8_roi11_gate.md",
-    "note": "Verified on ESP32-S3-WROOM-1 N16R8 on 2026-12-12 (before PR #32): 6/6 ops supported by TFLM/ESP-NN, SHA256 matched 8400f48a.../6a44f2c9..., Pipeline B 301.7 ms / 3.3 FPS, Arena 396.6 KB in PSRAM (max contiguous SRAM 216 KB after camera init), 30-min soak 0 errors / 0 resets (178/180 serial ticks), current (mA) not measured (no USB tester). Performance target (<150 ms / >=5 FPS) not met; Re-verified after PR #32 on 2026-12-16: traffic_sign_alert 295.4 ms / 3.2 FPS, matching the 2026-12-12 run. FP32 vs INT8 on the same board run (2026-12-18): Invoke 4745.5 -> 283.7 ms, arena 1106.3 -> 359.7 KB."
+    "note": "Verified on ESP32-S3-WROOM-1 N16R8 on 2026-12-12 (before PR #32): 6/6 ops supported by TFLM/ESP-NN, SHA256 matched 8400f48a.../6a44f2c9..., Pipeline B 301.7 ms / 3.3 FPS, Arena 396.6 KB in PSRAM (max contiguous SRAM 216 KB after camera init), 30-min soak 0 errors / 0 resets (178/180 serial ticks), current (mA) not measured (no USB tester). Performance target (<150 ms / >=5 FPS) not met. Re-verified after PR #32 on 2026-12-16: traffic_sign_alert 295.4 ms / 3.2 FPS, matching the 2026-12-12 run. FP32 vs INT8 on the same board run (2026-12-18): Invoke 4745.5 -> 283.7 ms, arena 1106.3 -> 359.7 KB."
   },
   "quantized_sha256": "8400f48a34ba4e07510359de775f36e4246b88b9a706599ee981534f333af1ad",
   "model_name": "mobilenetv2_roi_cls_11_int8",
