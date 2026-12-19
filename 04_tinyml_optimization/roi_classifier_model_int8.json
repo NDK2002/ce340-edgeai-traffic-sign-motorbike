@@ -51,10 +51,24 @@
     "soak_test_errors": 0,
     "soak_test_logged_ticks": "178/180",
     "current_ma": null,
-    "post_pr32_reverified": false,
+    "post_pr32_reverified": true,
+    "post_pr32_evidence_log": "05_firmware_esp32s3/traffic_sign_alert/results/smoke_2026-12-16_pr32/README.md",
+    "post_pr32_pipeline_latency_ms": 295.4,
+    "post_pr32_fps": 3.2,
+    "fp32_vs_int8_board": {
+      "date": "2026-12-18",
+      "evidence_log": "05_firmware_esp32s3/mock_inference_test/results/fp32_vs_int8_2026-12-18/README.md",
+      "libraries": "esp-nn 1.5.0, esp-tflite-micro 1.4.3 (dependencies.lock)",
+      "fp32_invoke_ms": 4745.5,
+      "int8_invoke_ms": 283.7,
+      "speedup": 16.7,
+      "fp32_arena_used_kb": 1106.3,
+      "int8_arena_used_kb": 359.7,
+      "arena_memory": "PSRAM"
+    },
     "evidence_log": "05_firmware_esp32s3/mock_inference_test/results/d8_2026-12-12_roi11.md",
     "gate_report": "05_firmware_esp32s3/mock_inference_test/results/d8_roi11_gate.md",
-    "note": "Verified on ESP32-S3-WROOM-1 N16R8 on 2026-12-12 (before PR #32): 6/6 ops supported by TFLM/ESP-NN, SHA256 matched 8400f48a.../6a44f2c9..., Pipeline B 301.7 ms / 3.3 FPS, Arena 396.6 KB in PSRAM (max contiguous SRAM 216 KB after camera init), 30-min soak 0 errors / 0 resets (178/180 serial ticks), current (mA) not measured (no USB tester). Performance target (<150 ms / >=5 FPS) not met; post-PR #32 board log pending."
+    "note": "Verified on ESP32-S3-WROOM-1 N16R8 on 2026-12-12 (before PR #32): 6/6 ops supported by TFLM/ESP-NN, SHA256 matched 8400f48a.../6a44f2c9..., Pipeline B 301.7 ms / 3.3 FPS, Arena 396.6 KB in PSRAM (max contiguous SRAM 216 KB after camera init), 30-min soak 0 errors / 0 resets (178/180 serial ticks), current (mA) not measured (no USB tester). Performance target (<150 ms / >=5 FPS) not met; Re-verified after PR #32 on 2026-12-16: traffic_sign_alert 295.4 ms / 3.2 FPS, matching the 2026-12-12 run. FP32 vs INT8 on the same board run (2026-12-18): Invoke 4745.5 -> 283.7 ms, arena 1106.3 -> 359.7 KB."
   },
   "quantized_sha256": "8400f48a34ba4e07510359de775f36e4246b88b9a706599ee981534f333af1ad",
   "model_name": "mobilenetv2_roi_cls_11_int8",
