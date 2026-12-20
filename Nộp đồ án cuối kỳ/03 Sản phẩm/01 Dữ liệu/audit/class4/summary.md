@@ -4,7 +4,7 @@
 
 ## 1. Theo nguồn và nhãn gốc
 
-Mỗi ô: `bbox / ảnh / nhóm`; cột ROI là số crop có trong `ce340_roi_cls` (biển cạnh < 12 px bị bỏ).
+Mỗi ô: `bbox / ảnh / nhóm`; cột ROI là số crop có trong `ce340_roi_cls` (biển có cạnh dài `max(w, h) < 12 px` trên ảnh gốc bị bỏ theo `build_roi_classifier_dataset.py`, do đó một số biển hẹp ngang như `10,5 × 18,5 px` vẫn được giữ).
 
 | Nguồn | Nhãn gốc | Train | Val | Test | Tổng bbox | Crop ROI (train/val/test) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |

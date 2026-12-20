@@ -1,6 +1,7 @@
 # Tập val/test sạch (loại nhóm trùng cảnh)
 
-> Sinh tự động bởi `01_dataset/tools/build_clean_split.py` từ kết luận kiểm tra bằng mắt trong `01_dataset/audit/issue25/review.csv`. Tập sạch = các nhóm cảnh val/test có `verdict = clean`; nhóm `leak` và `unsure` bị loại cả nhóm.
+> Sinh tự động bởi `01_dataset/tools/build_clean_split.py` từ kết luận kiểm tra bằng mắt toàn bộ 107 nhóm trong `01_dataset/audit/issue25/review.csv`. Tập sạch = các nhóm cảnh val/test có `verdict = clean`; nhóm `leak` và `unsure` bị loại cả nhóm.
+> **Lưu ý về cột `best_inliers` trong `groups.csv`/`review.csv`:** Số điểm SIFT khớp chỉ dùng để xếp hạng ứng viên cần kiểm tra trực quan, **không dùng làm ngưỡng tự động**; một số nhóm `clean` vẫn có `best_inliers` cao (26–68 điểm) do khớp các chi tiết cố định/lặp lại ngoài biển báo, đã xác minh bằng mắt là cảnh khác.
 
 ## 1. Kết luận theo nhóm cảnh
 
