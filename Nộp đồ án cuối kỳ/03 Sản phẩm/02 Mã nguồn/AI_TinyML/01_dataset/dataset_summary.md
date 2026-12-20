@@ -51,4 +51,6 @@
 
 ## 4. Cảnh báo
 
-* Không có.
+* **Rò rỉ cảnh giữa `train` và `val`/`test` (kiểm định hậu kỳ — Issue #25):** Bộ lọc `scene_merge: 0.6` ban đầu để lọt rò rỉ cảnh, chủ yếu ở nguồn `vn_dashcam` (30/37 nhóm val và 18/20 nhóm test trùng cảnh với `train`). Khi đánh giá công bằng cần lọc theo [`audit/issue25/clean_val.csv`](./audit/issue25/clean_val.csv) và [`audit/issue25/clean_test.csv`](./audit/issue25/clean_test.csv) (chi tiết tại [`audit/issue25/summary.md`](./audit/issue25/summary.md)).
+* **Mất cân bằng nguồn nội bộ lớp 4 (`cam_xe_mo_to`):** 465/549 biển là `P.111` (100% mẫu `P.111` ở val/test rơi vào nhóm trùng cảnh), chỉ 84 biển là `P.104` (tập sạch chỉ còn `P.104`). Chi tiết tại [`audit/class4/summary.md`](./audit/class4/summary.md).
+* **Giới hạn kích thước biển ở độ phân giải nhỏ (`imgsz = 160`):** Trung vị bề rộng 8/10 lớp chỉ còn 2–8 px, không khả thi cho detector một giai đoạn full-frame; do đó triển khai chính trên ESP32-S3 chuyển sang kiến trúc ROI Classifier `128×128` (xem [`classes.yaml`](./classes.yaml)).
