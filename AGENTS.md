@@ -4,7 +4,7 @@
 
 ## 1. Bối cảnh
 
-- Môn *Trí tuệ nhân tạo cho Hệ thống nhúng* (`CE340.G12.LT.TTNT`), Khoa Kỹ thuật Máy tính, UIT-ĐHQG-HCM, GVHD ThS. Phan Đình Duy (`duypd@uit.edu.vn`). Nhóm 007, 5 thành viên. Ngày bảo vệ đã đăng ký: `23/12/2026`.
+- Môn *Trí tuệ nhân tạo cho Hệ thống nhúng* (`CE340.G12.LT.TTNT`), Khoa Khoa học Máy tính, UIT-ĐHQG-HCM, GVHD ThS. Phan Đình Duy (`duypd@uit.edu.vn`). Nhóm 007, 5 thành viên. Ngày bảo vệ đã đăng ký: `23/12/2026`.
 - Đề tài: Hệ thống nhận diện biển báo giao thông đường bộ Việt Nam cho xe máy trong điều kiện thời tiết phức tạp dựa trên Edge AI & TinyML — gồm Dataset v3 (`10` lớp QCVN 41:2019), tăng cường 4 kịch bản thời tiết bằng Albumentations, đối chứng mô hình (YOLOv8n, YOLOv5u-nano, MobileNetV2-SSD, ROI Classifier 11 lớp), tối ưu TinyML (Pruning/Pareto, PTQ Full INT8 TFLite) và firmware cảnh báo (`traffic_sign_alert`) trên ESP32-S3-CAM kết hợp OLED SH1106, LED, Buzzer, nút Mute.
 - Tổng quan, vai trò, kiến trúc: [README.md](./README.md). Không chép lại số liệu từ README sang nơi khác.
 
