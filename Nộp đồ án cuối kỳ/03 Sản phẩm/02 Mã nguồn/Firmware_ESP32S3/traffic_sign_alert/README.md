@@ -12,7 +12,7 @@ Camera (VGA) → kiểm tra camera bị che → cắt ô 160×160 góc trên-ph�
 | Thành phần | Lấy từ đâu |
 |---|---|
 | Bảng chân, danh sách model | `mock_inference_test/src/board_pins.h`, `models.h` (dùng chung, không copy) |
-| Driver OLED SH1106, buzzer, LED, nút, icon 10 biển | `peripherals_test/src/` |
+| Driver OLED SH1106, buzzer, LED, nút, icon 10 biển | `peripherals_test/src/` của Hôn (`[H2]`) |
 | Giải mã đầu ra model (classifier / SSD, tự nhận) | `src/model_output.h` |
 | Quy tắc chống báo nhầm | `src/alert_policy.h` |
 | Phát hiện camera bị che / quá tối / quá mờ | `src/frame_quality.h` |
@@ -26,7 +26,7 @@ Firmware tự nhận loại model theo shape đầu ra lúc khởi động và i
 | Classifier (đề xuất P1) | 1 tensor `[1, 10]`, hoặc `[1, 11]` nếu có lớp nền "không phải biển" (ROI Classifier dùng `[1, 11]`) | Lớp điểm cao nhất (tự softmax nếu là logits) |
 | MobileNetV2-SSD (`03_models_benchmark/detection/mobilenetv2_ssd.py`) | 2 tensor `[1, A, 11]` logits + `[1, A, 4]` offset, lớp 10 là nền | Sinh anchor giống `build_anchors()`, softmax bằng bảng tra, lấy phát hiện điểm cao nhất + khung |
 
-Model thật: chỉ cần đặt `04_tinyml_optimization/traffic_sign_model_int8.h` (định dạng của `quantize_real_model.py`). `models.h` tự đưa model đó lên đầu danh sách, cả firmware này lẫn `mock_inference_test` dùng nó, không cần sửa code. **Lần đầu thêm (hoặc xoá) file model phải build sạch một lần**, vì PlatformIO không tự thấy header mới xuất hiện qua `__has_include`:
+Model thật của Sơn: chỉ cần đặt `04_tinyml_optimization/traffic_sign_model_int8.h` (định dạng của `quantize_real_model.py`). `models.h` tự đưa model đó lên đầu danh sách, cả firmware này lẫn `mock_inference_test` dùng nó, không cần sửa code. **Lần đầu thêm (hoặc xoá) file model phải build sạch một lần**, vì PlatformIO không tự thấy header mới xuất hiện qua `__has_include`:
 
 ```bash
 ./05_firmware_esp32s3/pio.sh traffic_sign_alert run -t clean
@@ -48,7 +48,7 @@ Nếu model là YOLO (nhánh ONNX, ảnh `[0, 1]`) thì thêm `-DCE340_REAL_MODE
 ## Hoạt động thế nào
 
 - **Hai việc chạy song song trên 2 nhân CPU:** nhân 1 lo nhận diện, nhân 0 lo OLED/LED/buzzer - tiếng bíp không làm chậm nhận diện.
-- **Chống báo nhầm** (T9 trong `06_reports_slides/tinh_huong_thuc_te_va_tieu_chi_danh_gia.md` (xem trong Báo cáo đồ án / kho GitHub)):
+- **Chống báo nhầm** (T9 trong [file tình huống](../../06_reports_slides/tinh_huong_thuc_te_va_tieu_chi_danh_gia.md)):
   - Cùng một biển phải xuất hiện **3 khung liên tiếp** với điểm ≥ 0,6 mới báo.
   - Biển còn trong khung hình thì **không báo lại**; cùng biển đó không báo lại trong **10 giây**.
   - Lớp có số thứ tự ≥ 10 (lớp nền "không phải biển") → bỏ qua.
@@ -116,12 +116,70 @@ Bản build/đo trên bo với model giả ngày 28/11 là kết quả lịch s�
 | `CSV,status,...` | mỗi giây | `t_ms, fps, top, score, brightness, sharpness, blocked, speed_class, inference_avg_ms, inference_max_ms, roi_avg_ms, roi_max_ms, roi_proposals, roi_invokes, blur_skipped, confirm_frames` |
 | `CSV,alert,...` | mỗi lần cảnh báo | `t_ms, class, qcvn, score` |
 | `CSV,blocked,...` | khi camera bị che / hết che | `t_ms, state` |
+| `CSV,pred,...` | mỗi khung có Invoke | `t_ms, top, score, top2, score2, bg, frame_ms` - tắt bằng `-DCE340_LOG_PRED=0` |
+| `CSV,mark,...` | nhấn nút 2 lần | `t_ms, n` - mốc đồng bộ log với video |
+| `CSV,aim,...` | nhấn nút 4 lần | `t_ms, on` - bật/tắt chế độ ngắm |
 
 `inference_avg_ms` / `inference_max_ms` đo phần xử lý frame trong task nhận diện (tìm ROI, tiền xử lý, invoke, giải mã và logic lọc); không tính lấy frame camera. `roi_avg_ms` / `roi_max_ms` đo riêng bước tìm ROI, còn số proposal/invoke giúp đánh giá nhánh auto-ROI. `fps` tính cả thời gian lấy frame camera; nếu FPS thấp nhưng inference time thấp, nút thắt nằm ngoài phần suy luận. Chi tiết `CSV,roi` theo từng frame đã được thay bằng bộ đếm/timing tổng hợp mỗi giây để giảm log và tránh nghẽn Serial. Firmware không truyền ảnh xem trước ở chế độ này.
 
 Để so sánh FPS có ý nghĩa, giữ nguyên model, cỡ ảnh, ánh sáng và cảnh thử; ghi mỗi cấu hình vào một file riêng rồi so sánh `fps`, `inference_avg_ms`, `inference_max_ms` và nếu dùng auto-ROI thì cả `roi_avg_ms` / `roi_proposals`.
 
 Khi phát lại video đường phố trước camera (Mục 7.1 file tình huống), đối chiếu thời điểm các dòng `CSV,alert` với các biển có trong video để đếm **báo đúng / bỏ sót / báo nhầm**. Kịch bản kiểm thử bàn, cách đếm tự động bằng `tools/alert_report.py` và cách nạp firmware dự phòng: [`demo_runbook.md`](./demo_runbook.md).
+
+## Demo trước màn laptop: nút, chế độ ngắm, HUD (15/12)
+
+**Nguyên tắc**
+
+- Camera nhìn vào vùng video bên trái cửa sổ HUD. Cột số liệu bên phải nằm ngoài khung camera, dùng để quay màn hình làm bằng chứng.
+- Số báo cáo lấy từ lượt chạy cả clip đã chấm bằng GT. Đoạn highlight cắt riêng thì ghi rõ là trích đoạn.
+- Có dùng `--zoom` hoặc `--speed` khác 1 thì phải ghi rõ khi trình bày. HUD và `summary.md` có in sẵn hai giá trị này.
+
+**Nút Mute (GPIO 47)**
+
+| Nhấn | Bình thường | Đang ngắm |
+| :---: | :--- | :--- |
+| 1 lần | Tắt/bật còi (trễ ~0,6 s vì chờ xem có nhấn tiếp không) | Đổi kiểu xem |
+| 2 lần | Ghi `CSV,mark` + OLED báo số mốc | Ghi `CSV,mark` |
+| 4 lần | Vào chế độ ngắm | Thoát chế độ ngắm |
+
+**Chế độ ngắm trên OLED**
+
+- Kiểu 1: cả khung camera (85x64) có khung ROI model cắt, góc phải là ảnh trong ROI, lớp đoán, điểm (%) và FPS.
+- Kiểu 2: ảnh trong ROI phóng 64x64. 4 dấu góc là cỡ biển lúc train (~70% ô). Chỉnh khoảng cách để biển gần chạm 4 dấu này. Cột phải có lớp đoán, điểm, FPS, độ nét `N`, độ sáng `B`.
+- Đang ngắm thì vẫn nhận diện và in log, nhưng OLED, LED và còi không báo động.
+
+**Màn chờ OLED:** bỏ tiêu đề. Trái là biển tốc độ đang nhớ, phải là lớp model đang thấy kèm thanh điểm. Dòng dưới cùng là `FPS`, thời gian xử lý khung (ms) và trạng thái còi.
+
+**Chạy HUD**
+
+```bash
+uv venv --python 3.11 ~/ce340-viewer-venv
+uv pip install --python ~/ce340-viewer-venv/bin/python -r 05_firmware_esp32s3/traffic_sign_alert/requirements-hud.txt
+# lượt 1: tạo GT, không cần bo. Bấm phím 0-9 khi biển lớp đó đi qua góc trên-phải, x để xoá mốc vừa bấm.
+~/ce340-viewer-venv/bin/python 05_firmware_esp32s3/traffic_sign_alert/tools/demo_hud.py --video rec.mov
+# lượt chấm: có bo + GT
+~/ce340-viewer-venv/bin/python 05_firmware_esp32s3/traffic_sign_alert/tools/demo_hud.py --video rec.mov \
+  --port /dev/cu.usbmodem<…> --gt logs/hud_<…>/gt_marks.csv
+```
+
+- Mỗi lượt ghi vào `logs/hud_<thời gian>/`: `serial.log` (log gốc, đọc được bằng các tool cũ), `events.csv` (mỗi dòng `CSV` gắn `video_s`), `gt_marks.csv`, `summary.md` / `summary.json` (FPS và ms trung bình, cảnh báo, đúng / sai lớp / sót / báo nhầm).
+- Phím: `Space` dừng, `,` `.` tua ±5 s, `q` thoát. Cửa sổ GT mặc định `[-2, +3]` s quanh mốc (`--pre`, `--post`).
+- `--zoom 3 --center 0.70,0.35`: cắt phóng vùng video quanh điểm đó, mô phỏng ống kính góc hẹp. Biển trong clip POV thường chỉ rộng 2–5% khung, nên với ROI 160 cố định thì biển chỉ chiếm vài % ảnh vào model. Lúc train biển chiếm ~70% crop.
+
+- `--zoom` chỉ có tác dụng khi > 1. Ở zoom 1 HUD giữ nguyên khung video (trước 17/12 zoom 1 vẫn bị cắt quanh `--center` mặc định, khung bị dời).
+- HUD tự ghi `summary.md/json` khi hết video, không cần bấm `q`. Trước mỗi lượt phải tắt hết HUD cũ: nhiều HUD cùng đọc một cổng Serial sẽ chia nhau dòng log và chồng cửa sổ.
+
+## Env chẩn đoán và thử nghiệm (16–19/12)
+
+| Env | Làm gì | Công cụ đọc log |
+| :--- | :--- | :--- |
+| `esp32s3_qvga_dump` | Mỗi ~6 s in cả khung camera (thu 1/2, RGB565 base64) kèm khung ROI, để căn camera trước màn hình | `../tools/roi_dump_view.py` |
+| `esp32s3_qvga_dumpin` | Mỗi ~8 s in nguyên tensor đầu vào model (`DUMPIN`) và đầu ra int8 thô của chính khung đó (`DUMPOUT`), để so bo với máy tính | `tools/dumpin_compare.py`, `tools/dumpout_exact.py` |
+| `esp32s3_qqvga` | Camera 160×120, ROI 80 góc trên-phải (cùng góc nhìn với QVGA + ROI 160). Dùng cho model input 64: camera QVGA (~90 ms/khung) thành nút cổ chai khi model chỉ còn 40 ms | — |
+
+Các env này chỉ để đo, không dùng cho demo (dump làm chậm FPS). Kết quả: `results/demo_run_2026-12-16/`, `results/dumpin_2026-12-17/`, `results/espnn160_check_2026-12-18/`, `results/mnv2_a035_kd_int8_64_board_2026-12-19/`.
+
+Công cụ dựng clip PVD (`tools/scan_signs.py`, `review_sheet.py`, `compile_demo.py`, `compile_framed.py`): dò biển bằng YOLOv8n trên video quay màn hình, kiểm GT bằng mắt qua contact sheet, cắt phóng từng đoạn để biển rơi vào ROI theo hệ số căn đo trên bo. `--freeze` dừng hình 3 s ở khung biển to nhất còn nguyên.
 
 ## Mô phỏng khi chưa có bo
 
@@ -153,7 +211,7 @@ Build bản Wokwi đã kiểm chứng: **SUCCESS**. **Chưa chạy thử trên W
 c++ -std=c++17 -I05_firmware_esp32s3/traffic_sign_alert/src 05_firmware_esp32s3/traffic_sign_alert/host_tests/test_logic.cpp -o /tmp/test_logic && /tmp/test_logic
 ```
 
-15 bài kiểm thử cho quy tắc chống báo nhầm (cần 3 khung, chỉ báo 1 lần, khoảng chờ 10 giây, nhớ biển tốc độ, số khung xác nhận theo FPS…), phát hiện camera bị che và bộ lọc khung nhòe - hiện **đạt cả 15**.
+18 bài kiểm thử cho quy tắc chống báo nhầm (cần 3 khung, chỉ báo 1 lần, khoảng chờ 10 giây, nhớ biển tốc độ, số khung xác nhận theo FPS…), phát hiện camera bị che, bộ lọc khung nhòe, đếm số lần nhấn nút và ảnh ngắm OLED - hiện **đạt cả 18**.
 
 ```bash
 c++ -std=c++17 -O2 -I05_firmware_esp32s3/traffic_sign_alert/src 05_firmware_esp32s3/traffic_sign_alert/host_tests/test_model_output.cpp -o /tmp/test_model_output && /tmp/test_model_output
@@ -172,11 +230,11 @@ Hiện **đạt cả 17**. Sinh lại dữ liệu đối chiếu (cần `tensorf
 ## Khi có bo
 
 1. Nạp, kiểm tra OLED hiện "DANG QUAN SAT", buzzer kêu chào lúc khởi động. Trong log tìm:
-   - `CSV,i2c,0,0x3C` → OLED đúng dây (tiêu chí nghiệm thu ). Không thấy `0x3C` → kiểm tra thứ tự chân VCC/GND/SCL/SDA in trên module.
+   - `CSV,i2c,0,0x3C` → OLED đúng dây (tiêu chí nghiệm thu `[D3]`). Không thấy `0x3C` → kiểm tra thứ tự chân VCC/GND/SCL/SDA in trên module.
    - `CSV,sensor,OV3660,...` (hoặc OV2640) → loại camera thật. Đưa một biển báo vào **góc trên-phải** khung hình và xem cột `top` trong `CSV,status` có đổi không; nếu ảnh vẫn ngược, chỉnh `set_vflip` / `set_hmirror` trong `mock_inference_test/src/camera_sensor.h`.
 2. **Hiệu chỉnh ngưỡng camera bị che:** xem cột `brightness`, `sharpness` trong `CSV,status` lúc camera nhìn bình thường và lúc lấy tay che → sửa `dark_below`, `flat_below` trong `src/frame_quality.h`.
-3. **Ngưỡng điểm `min_score`:** model mock chỉ đoán ngẫu nhiên, nên số lần báo lúc này không có ý nghĩa. Khi có model thật, chạy video demo và chỉnh `min_score` / `confirm_frames` cho cân bằng giữa bỏ sót và báo nhầm.
-4. **Đổi model:** model thật tự được dùng khi có `04_tinyml_optimization/traffic_sign_model_int8.h` (mục "Model nào chạy được"). Model khác: khai báo trong `mock_inference_test/src/models.h`, sửa `kAppModel` ở đầu `src/main.cpp` nếu model không đứng đầu danh sách. Kiểm tra dòng `CSV,model` trong log có đúng loại (`classifier` / `ssd`) và đúng số anchor.
+3. **Ngưỡng điểm `min_score`:** model mock chỉ đoán ngẫu nhiên, nên số lần báo lúc này không có ý nghĩa. Khi có model thật của Sơn, chạy video demo và chỉnh `min_score` / `confirm_frames` cho cân bằng giữa bỏ sót và báo nhầm.
+4. **Đổi model:** model thật của Sơn tự được dùng khi có `04_tinyml_optimization/traffic_sign_model_int8.h` (mục "Model nào chạy được"). Model khác: khai báo trong `mock_inference_test/src/models.h`, sửa `kAppModel` ở đầu `src/main.cpp` nếu model không đứng đầu danh sách. Kiểm tra dòng `CSV,model` trong log có đúng loại (`classifier` / `ssd`) và đúng số anchor.
 
 ## Tăng FPS và giảm ảnh mờ (12/12)
 
