@@ -1,5 +1,5 @@
-# Sinh tự động bởi 01_dataset/remap_and_split.py - KHÔNG sửa tay, chạy lại script.
-path: /content/ce340_v3
+# Sinh tự động bởi 01_dataset/remap_and_split.py (đường dẫn mặc định cục bộ; trên Google Colab đổi path thành /content/ce340_v3).
+path: .
 train: images/train
 val: images/val
 test: images/test

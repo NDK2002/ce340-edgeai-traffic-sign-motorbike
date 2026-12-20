@@ -13,8 +13,15 @@
 #   - Hai biển này thuộc lớp nền (mẫu âm) của ROI Classifier.
 
 nc: 10
-imgsz_edge_mcu: 160       # Đề xuất cho ESP32-S3 (hoặc 192) để đạt mục tiêu <150ms / >=10-15 FPS
-imgsz_benchmark: 320      # Độ phân giải đối chứng benchmark trên GPU / Raspberry Pi
+nc_roi: 11                # 10 lớp biển (0..9) + lớp 10 background (đầu ra ROI Classifier [1, 11])
+imgsz_roi_mcu: 128        # Độ phân giải triển khai chính trên ESP32-S3 cho ROI Classifier (MobileNetV2 α=0.50 INT8)
+imgsz_benchmark: 640      # Độ phân giải đối chứng chính YOLOv8n VR-TSD 10 lớp (thử nghiệm lịch sử Đợt 1 dùng 160/320)
+imgsz_edge_mcu: 160       # Tham số thử nghiệm detector full-frame Đợt 1 (không dùng cho triển khai chính ESP32-S3)
+
+background_class:
+  id: 10
+  name: background        # Tên lớp trong classes.txt và CSV audit
+  dir: 10_background      # Tên thư mục crop trong ce340_roi_cls_v2.zip
 
 names:
   0: cam_di_nguoc_chieu   # P.102  - Cấm đi ngược chiều

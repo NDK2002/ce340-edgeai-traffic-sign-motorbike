@@ -7,14 +7,15 @@ https://drive.google.com/drive/folders/1m2MIf68qhML-2GBz6iUKXTUAyH4mT8eh?usp=dri
 Danh sách các gói dữ liệu (.zip):
 1. ce340_dataset_v3.zip (582,47 MB)
    Dataset v3 - 10 lớp biển báo QCVN 41:2019/BGTVT (3.275 ảnh / 4.177 biển, định dạng YOLO)
+   Lưu ý: khi đánh giá chống rò rỉ cảnh, lọc theo audit/issue25/clean_val.csv và clean_test.csv
    SHA256: 25e8789f32f6da9a4f68c9064da0def17f7c931568de325674762500b6cac368
 
 2. ce340_roi_cls_v2.zip (30,86 MB)
-   Bộ dữ liệu ROI Crop v2 - 11 lớp (10 lớp biển + 10_background, 5.977 crop 128x128)
+   Bộ dữ liệu ROI Crop v2 - 11 lớp (10 lớp biển + lớp 10 background / thư mục 10_background, 5.977 crop 128x128)
    SHA256: 214a837786ab6a3aab3e4198e911c6eeb9fdcc8075154d7c457002264eb8b274
 
 3. ce340_week6_test_weather.zip (221,84 MB)
-   Bộ kiểm thử 4 kịch bản thời tiết tổng hợp (rain, motion_blur, occlusion, night)
+   Bộ kiểm thử 4 kịch bản thời tiết tổng hợp (rain, motion_blur, occlusion, night; sinh từ 329 ảnh test Dataset v2)
    SHA256: 55ca3c0a23858b2e91b631b1eddabafdb27621b1bf5c86740a7a9269bc7d0e8f
 
 Danh sách các gói trọng số mô hình (.zip, lưu cùng thư mục Google Drive):
@@ -22,13 +23,20 @@ Danh sách các gói trọng số mô hình (.zip, lưu cùng thư mục Google 
    Trọng số FP32 ROI Classifier 11 lớp (MobileNetV2 alpha=0.50, 128x128)
    SHA256: 7e67ff06c31e650242ba98a5e3054bb90aa4bd3ac0c5b868927c9408d82b63f9
 
-5. ce340_week8_s8_roi11_int8_handoff.zip (1,92 MB)
-   Gói mô hình ROI Classifier 11 lớp Full INT8 (.tflite/.h/JSON; bản .tflite và .h đã đính kèm sẵn trong 02 Mã nguồn; trên Drive có bản cập nhật ce340_week8_s8_roi11_int8_handoff_v2.zip kèm FP32 .tflite)
-   SHA256: 41df87e6c22612d6955e4be72968baed92ca8f259ce893f77aa4bde7e7ffcdf7
+5a. ce340_week8_s8_roi11_int8_handoff.zip (1,92 MB)
+    Gói mô hình ROI Classifier 11 lớp Full INT8 bản v1 (.tflite/.h/JSON; bản .tflite INT8 và .h đã đính kèm sẵn trong 02 Mã nguồn)
+    SHA256 (bản v1): 41df87e6c22612d6955e4be72968baed92ca8f259ce893f77aa4bde7e7ffcdf7
+
+5b. ce340_week8_s8_roi11_int8_handoff_v2.zip (thư mục AI_Models_Handoff trên Google Drive)
+    Bản cập nhật v2 bổ sung FP32 .tflite bên cạnh Full INT8 S8 (kiểm tra toàn vẹn theo SHA256SUMS.txt bên trong gói zip)
 
 6. YOLOv8n_VRTSD_10classes_v3.zip (63,64 MB)
    Trọng số đối chứng YOLOv8n VR-TSD 640x640 (10 lớp, best.pt & best.onnx)
    SHA256: 4bb350b1a6281ece7b26705c1377cd0cd7c591f01a822c5993c43a08c43a9377
+
+Tập kiểm tra độc lập bên ngoài (External ROI Test - jbfbz):
+https://universe.roboflow.com/vietnamese-traffic-signs-detection-jbfbz/vietnamese-traffic-signs-detection/dataset/7
+(Xem hướng dẫn ánh xạ và lọc 352 crop sạch augmented==0 trong external_roi/jbfbz/README.md)
 
 Kho mã nguồn GitHub:
 https://github.com/mrkiss-it/ce340-edgeai-traffic-sign-motorbike
