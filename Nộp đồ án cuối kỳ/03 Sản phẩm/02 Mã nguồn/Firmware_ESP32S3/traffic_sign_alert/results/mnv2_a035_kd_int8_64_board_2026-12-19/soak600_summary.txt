@@ -1,0 +1,4 @@
+status 574 dòng | FPS TB 19.88 min 18.8 max 20.0
+ms/khung (CSV,pred) TB 40.2 max 41.7 (11894 khung)
+rst: 1 | Guru/abort: 0 | task_wdt: 0 | stack overflow: 0
+['\x1b[0;32mI (1118) alert: Arena cần 182 KB; SRAM trống 320 KB (khối lớn nhất 256 KB), chừa lại 80 KB\x1b[0m', 'CSV,arena,traffic_sign_int8,186523,SRAM', 'CSV,model,traffic_sign_int8,classifier,64x64,0,637376']

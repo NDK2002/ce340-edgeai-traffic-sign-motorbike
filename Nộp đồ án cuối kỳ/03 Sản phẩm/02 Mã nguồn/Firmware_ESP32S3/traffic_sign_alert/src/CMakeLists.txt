@@ -9,5 +9,5 @@ idf_component_register(
                  "../../peripherals_test/src"
                  "../../../AI_TinyML/04_tinyml_optimization"
                  "../../../AI_TinyML/01_dataset/mock_assets"
-    REQUIRES espressif__esp-tflite-micro espressif__esp32-camera esp_timer esp_psram driver
+    REQUIRES espressif__esp-tflite-micro espressif__esp32-camera esp_timer esp_psram driver mbedtls
 )

@@ -52,6 +52,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--backlight-probability", type=float, default=0.0,
                         help="Train only: chance to darken the crop and add a bright glare gradient "
                              "(backlit signs were classified as background on the board, 12/12)")
+    parser.add_argument("--zoom-out-probability", type=float, default=0.0,
+                        help="Train only: chance to shrink the crop to 55-95%% and reflect-pad back, so the sign "
+                             "fills less of the ROI (on the board the sign filled 40-60%% of the ROI, 17/12)")
+    parser.add_argument("--lowres-probability", type=float, default=0.0,
+                        help="Train only: chance to downscale to 24-64 px and upscale back (camera/screen blur, 17/12)")
     parser.add_argument("--class-weight-power", type=float, default=0.5,
                         help="0 = uniform loss; 0.5 = square-root inverse-frequency")
     parser.add_argument("--class-weight-multipliers", default="",
@@ -156,6 +161,24 @@ def backlight(image: tf.Tensor, image_size: int) -> tf.Tensor:
     return image * k + glare[..., None]
 
 
+def zoom_out(image: tf.Tensor, image_size: int) -> tf.Tensor:
+    """Shrink to 55-95% and reflect-pad back to full size at a random offset; keeps label."""
+    side = tf.cast(tf.cast(image_size, tf.float32) * tf.random.uniform([], 0.55, 0.95), tf.int32)
+    small = tf.image.resize(image, tf.stack([side, side]), antialias=True)
+    pad = image_size - side
+    top = tf.random.uniform([], 0, pad + 1, dtype=tf.int32)
+    left = tf.random.uniform([], 0, pad + 1, dtype=tf.int32)
+    out = tf.pad(small, [[top, pad - top], [left, pad - left], [0, 0]], mode="REFLECT")
+    return tf.reshape(out, [image_size, image_size, 3])
+
+
+def lowres(image: tf.Tensor, image_size: int) -> tf.Tensor:
+    """Downscale to 24-64 px then upscale back: soft, low-detail digits like the board camera sees."""
+    r = tf.random.uniform([], 24, 65, dtype=tf.int32)
+    small = tf.image.resize(image, tf.stack([r, r]), antialias=True)
+    return tf.image.resize(small, [image_size, image_size], method="bilinear")
+
+
 def build_dataset(
     rows: list[dict[str, Any]],
     dataset_dir: Path,
@@ -168,6 +191,8 @@ def build_dataset(
     grayscale_probability: float = 0.0,
     occlusion_probability: float = 0.0,
     backlight_probability: float = 0.0,
+    zoom_out_probability: float = 0.0,
+    lowres_probability: float = 0.0,
 ) -> tf.data.Dataset:
     selected = [row for row in rows if row["split"] == split]
     if not selected:
@@ -203,6 +228,12 @@ def build_dataset(
                 image = tf.cond(tf.random.uniform([]) < 0.25,
                                 lambda: tf.nn.avg_pool2d(image[None], 3, 1, "SAME")[0],
                                 lambda: image)
+            if zoom_out_probability > 0:
+                image = tf.cond(tf.random.uniform([]) < zoom_out_probability,
+                                lambda: zoom_out(image, image_size), lambda: image)
+            if lowres_probability > 0:
+                image = tf.cond(tf.random.uniform([]) < lowres_probability,
+                                lambda: lowres(image, image_size), lambda: image)
             if grayscale_probability > 0:
                 image = tf.cond(tf.random.uniform([]) < grayscale_probability,
                                 lambda: tf.image.grayscale_to_rgb(tf.image.rgb_to_grayscale(image)),
@@ -321,7 +352,7 @@ class ValidationMacroF1Checkpoint(tf.keras.callbacks.Callback):
         score = metrics["macro_f1_supported_classes"]
         if logs is not None:
             logs["val_macro_f1"] = score
-        print(f" - val_macro_f1: {score:.4f} (best: {max(score, self.best_macro_f1):.4f})")
+        print(f" — val_macro_f1: {score:.4f} (best: {max(score, self.best_macro_f1):.4f})")
         if score > self.best_macro_f1:
             self.best_macro_f1 = score
             self.model.save(self.checkpoint)
@@ -467,7 +498,7 @@ def main() -> None:
     args = parse_args()
     if not 0 <= args.grayscale_probability <= 1:
         raise ValueError("--grayscale-probability must be between 0 and 1")
-    for name in ("occlusion_probability", "backlight_probability"):
+    for name in ("occlusion_probability", "backlight_probability", "zoom_out_probability", "lowres_probability"):
         if not 0 <= getattr(args, name) <= 1:
             raise ValueError(f"--{name.replace('_', '-')} must be between 0 and 1")
     if not 0 <= args.class_weight_power <= 1:
@@ -509,7 +540,8 @@ def main() -> None:
 
     train_data = build_dataset(rows, dataset_dir, "train", args.imgsz, args.batch, class_weights, args.seed,
                                args.camera_augmentation, args.grayscale_probability,
-                               args.occlusion_probability, args.backlight_probability)
+                               args.occlusion_probability, args.backlight_probability,
+                               args.zoom_out_probability, args.lowres_probability)
     val_data = build_dataset(rows, dataset_dir, "val", args.imgsz, args.batch, class_weights, args.seed)
     test_data = build_dataset(rows, dataset_dir, "test", args.imgsz, args.batch, class_weights, args.seed)
 
@@ -649,6 +681,8 @@ def main() -> None:
         "grayscale_probability": args.grayscale_probability,
         "occlusion_probability": args.occlusion_probability,
         "backlight_probability": args.backlight_probability,
+        "zoom_out_probability": args.zoom_out_probability,
+        "lowres_probability": args.lowres_probability,
         "input_dtype": "float32",
         "input_range": [-1.0, 1.0],
         "saved_model_batch_size": 1,
