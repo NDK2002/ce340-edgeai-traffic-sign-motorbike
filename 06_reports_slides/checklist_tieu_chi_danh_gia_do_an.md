@@ -149,12 +149,12 @@ Thầy nhấn mạnh *"nhóm nào càng nhiều số thì càng hỏi nhiều"* 
 
 Đối chiếu gói `Nộp đồ án cuối kỳ/` hiện tại với các tiêu chí bắt buộc trên trước ngày bảo vệ `23/12/2026`:
 
-- [ ] **Xuất lại 2 tệp PDF trong `Nộp đồ án cuối kỳ/`** sau cập nhật PR #40:
-  - `02 Trình bày/Slide/Slide Báo cáo Đồ án CE340 Nhóm 007.pdf` hiện còn **18 trang** trong khi `.pptx` đã là **19 slide** (cần xuất lại đủ 19 trang).
-  - `01 Quyển/PDF/Báo cáo Đồ án CE340 Nhóm 007.pdf` (hiện 34 trang, nằm trong khung 30–70 trang) cần mở Word cập nhật Mục lục/Danh mục hình-bảng và xuất lại bản mới nhất khớp `.docx` sau PR #40.
-- [ ] **Đồng bộ kịch bản thuyết trình 10 phút** (`06_reports_slides/kich_ban_thuyet_trinh_10_phut.md` + `.docx`) cho khớp 19 slide (bổ sung lời thoại Slide 12 mới và đánh lại số thứ tự các slide sau).
-- [ ] **Kiểm tra 2 trang bìa và Mục 1.5 (tỷ lệ đóng góp %)** trong `Báo cáo Đồ án CE340 Nhóm 007.docx`: xác nhận tên Khoa (`Khoa Khoa học Máy tính`), bìa ngoài chỉ ghi tên sinh viên, bìa trong có MSSV + GVHD, Mục 1.5 ghi rõ % đóng góp của 5 bạn.
-- [ ] **Quay và nộp Video demo thực tế (`2–5 phút`)** vào `Nộp đồ án cuối kỳ/03 Sản phẩm/03 Video demo/` (hiện thư mục đang trống — hạng mục bắt buộc tránh mất điểm demo khi live demo gặp sự cố).
-- [ ] **Cập nhật `06_reports_slides/bang_truy_vet_so_lieu.md`** cho các số đo bổ sung ngày 18–19/12 (FP32 vs INT8 trên bo, `esp-nn 1.6.0`, Student KD + `plan_b_bench`).
+- [x] **Xuất lại 2 tệp PDF trong `Nộp đồ án cuối kỳ/`** sau cập nhật PR #40 & điều chỉnh Đợt 1–2 (`20/12/2026`):
+  - `02 Trình bày/Slide/Slide Báo cáo Đồ án CE340 Nhóm 007.pdf` đã xuất lại đủ **19 trang** khớp `.pptx`.
+  - `01 Quyển/PDF/Báo cáo Đồ án CE340 Nhóm 007.pdf` đã cập nhật Mục lục/Danh mục hình-bảng bằng Microsoft Word và xuất lại mới nhất (**39 trang**, nằm trong khung 30–70 trang) khớp `.docx`.
+- [x] **Đồng bộ kịch bản thuyết trình 10 phút** (`06_reports_slides/kich_ban_thuyet_trinh_10_phut.md` + `.docx`) cho khớp 19 slide (đã bổ sung lời thoại Slide 12 mới và đánh lại số thứ tự các slide sau — hoàn tất `20/12/2026`).
+- [x] **Kiểm tra 2 trang bìa và Mục 1.5 (tỷ lệ đóng góp %)** trong `Báo cáo Đồ án CE340 Nhóm 007.docx`: đã chuẩn hóa tên Khoa (`Khoa Khoa học Máy tính`), bìa ngoài chỉ ghi tên sinh viên, bìa trong đủ MSSV + GVHD, Mục 1.5 ghi rõ % đóng góp của 5 thành viên (`20/12/2026`).
+- [ ] **Quay và nộp Video demo thực tế (`2–5 phút`)** vào `Nộp đồ án cuối kỳ/03 Sản phẩm/03 Video demo/` (Vũ Văn Duy phụ trách; hiện thư mục đang trống — hạng mục bắt buộc tránh mất điểm demo khi live demo gặp sự cố).
+- [x] **Cập nhật `06_reports_slides/bang_truy_vet_so_lieu.md`** cho các số đo bổ sung ngày 18–19/12 (FP32 vs INT8 trên bo, `esp-nn 1.6.0`, Student KD + `plan_b_bench`), đối chiếu `Macro-P`/`Macro-R`/`mAP@0.5:0.95` và khớp số Slide 17 phụ lục `jbfbz` (`20/12/2026`).
 - [ ] **Diễn tập đủ 5 thành viên (≥ 2 lượt bấm giờ):** đảm bảo trình bày ≤ 10 phút + demo 2–3 phút, kiểm tra share màn hình và tập hỏi-đáp nhanh theo Mục 6.3.
 - [ ] **Upload toàn bộ gói cuối cùng lên Google Drive của nhóm** trước buổi bảo vệ `23/12/2026`.
