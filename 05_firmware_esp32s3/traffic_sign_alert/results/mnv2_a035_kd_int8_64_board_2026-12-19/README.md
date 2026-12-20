@@ -49,16 +49,29 @@ Kiểm tra kỹ thuật thầy nêu ở buổi 5 (knowledge distillation) có gi
 - Ảnh 320×240 + student chỉ được 11,1 FPS (`alert_mnv2_a035_kd_int8_64_qvga_150s.log`): khi model còn 40 ms, camera RGB565 320×240 (~90 ms/khung) thành nút cổ chai. Ảnh 160×120 lên ~20 FPS.
 - 3 biển còn sai: biển 60 trên bảng xanh (đọc thành 50, lỗi cũ của dữ liệu) và 2 biển phụ (P.104 ở 32,8 s, P.102 ở 61,6 s) không nằm trong ROI của khung đã căn.
 
-## Chưa làm
+## Đo bổ sung trên bo (tối 19/12/2026) — Bench 63 mẫu, Playlist 3 vòng và Clip PVD 1x
 
-- Bench 63 mẫu chiếu trên màn hình và playlist demo 27/27 với student (cần căn lại box màn hình).
+| Phép đo | S8 (đã khóa demo) | `mnv2_a035_kd_int8_64` (QQVGA, `esp-nn 1.6.0`) |
+| :--- | :--- | :--- |
+| Bench 63 mẫu K5.3 (18–20 cm) | TB 2 lượt `39,5/63` đa số, `30,5/51` đúng lớp, nền im `9/12` | **`43/63`** đa số (`23/27` dễ, `11/24` khó, `9/12` nền), `24` + `10` cooldown (`34/51`), sai `4`, sót `13`, nền im `10/12`, ổn định `0,96`, `0` reset |
+| Playlist demo 3 vòng (15 cm) | `27/27`, nền im `6/6` | `25/27` (hụt 2 ở vòng 3: `#28 E06` sót và `#31 E09` bị cooldown chặn do `#30 E08` nhảy sang `di_cham` `3,6 s` trước), nền im `4/6` (báo nhầm `N01` 2/3 vòng) |
+| Playlist demo 3 vòng (18–20 cm) | `27/27`, nền im `6/6` | **`24/27`** (8/9 lớp đúng tuyệt đối `24/24`, trễ `0,3–0,5 s` ở 23/24 mẫu và `2,6 s` ở `#30 E08` vòng 3, sót `3/3` ở `E09` `di_cham`), nền im **`3/6`** (báo nhầm `3/3` ở `N01` biển 80 thành `toc_do_60`), ổn định `0,97`, `0` reset |
+| Clip PVD phát thường 1x (`framed`) | `0/13` (`3,26–5,64 FPS`, `765/765` khung nền) | **`0/13`** (`19,93 FPS`, `40,2 ms/khung`, `1` sai lớp `W.245`, `12` sót, `1` báo nhầm `W.245`, `148 s` trạng thái) |
+
+## Kết luận chốt Phương án A và giới hạn hệ thống
+
+- **Chốt Phương án A (giữ S8 cho demo chính theo PR #40):** Student QQVGA vượt S8 ở tốc độ (`19,9 FPS`, `40,2 ms`, arena `182 KB` SRAM nội), bộ 63 mẫu (`43/63` vs `39,5/63`) và 13 biển PVD tĩnh (`10/13` vs `5/13`), nhưng không đạt điều kiện `27/27` playlist 3 vòng (`24/27` ở 20 cm, sót `3/3` ở `E09`) và báo nhầm mẫu nền `N01` (biển 80 ngoài tập lớp) cả `3/3` vòng. Giữ S8 cho demo trực tiếp và dùng Student QQVGA làm kết quả tối ưu nâng cao trong báo cáo (Mục 4.3.4 / Bảng 4.6) và Slide 12.
+- **Giới hạn thực tế với video xe chạy 1x:** tăng FPS gấp 3,5–6× lên `19,93 FPS` vẫn cho `0/13` trên clip PVD 1x `framed` (trong khi cùng model đạt `10/13` trên ảnh tĩnh PVD). Nguyên nhân chính là motion blur khi zoom 4–10× vào fixed ROI và độ sáng giảm khi OV3660 quay màn hình.
+- **Phạm vi phần cứng:** firmware hiện tại dùng fixed ROI, chưa có Auto Detect toàn khung (proposal lọc màu chỉ đạt Recall@IoU≥0,5 `6,69%` trên tập val Dataset v2 theo `../../roi_localization_plan.md`; biển ngoài đường nhỏ `6–15 px` trên QVGA và nhiều nhiễu màu nền). ESP32-S3 (240 MHz, không NPU) phù hợp cho bài toán TinyML ROI định hướng, còn triển khai xe chạy ngoài đường cần ống kính góc hẹp, detector CNN 1 lớp (`ESPDet-Pico`/`FOMO`) hoặc SoC có NPU kết hợp GPS.
+
+## Còn lại
+
 - So từng bit đầu ra student trên bo với máy tính (đã làm cho S8 + esp-nn 1.6.0, chưa làm cho model có op PAD này).
-- Clip PVD phát thường (tạm hoãn 19/12).
-- Dùng cho bản nộp/demo là đổi model và đổi khung hình camera, cần cả nhóm quyết.
 
 ## Tệp
 
 - `mnv2_a035_kd_int8_64.tflite`, `sha256.txt` (kèm SHA firmware).
 - `eval_*.json`: kết quả offline từng model. `train_*.json`: lịch sử train 2 student.
 - `alert_*.log`, `soak600_summary.txt`: log trên bo. `signs_*.csv`: 13 biển đứng hình, S8 và student.
+- `plan_b_bench/`: kết quả chấm điểm bench 63 mẫu (`plan_b_63mau_20cm_score.md`), playlist 3 vòng 15 cm và 20 cm (`plan_b_demo_3vong_*_score.md`), và clip PVD 1x `framed` (`pvd_framed_1x_summary.*`; cùng firmware `qqvga_mnv2_a035_kd_int8_64_espnn160` trong `sha256.txt`, chưa lưu kèm `serial.log` thô).
 - Script: `kd_train.py`, `quant_eval.py`, `sign_loop.py`, `soak_alert.py`.
