@@ -1,9 +1,20 @@
 # Kế hoạch công việc còn lại — Hoàng Cao Sơn (`25730061`)
 
 - **Vai trò:** Tối ưu hóa TinyML (`04_tinyml_optimization/`: PTQ Full INT8, thử Structured Pruning 20%–40% và phân tích Pareto).
+- **Cập nhật phần việc còn lại — tối 21/12/2026 (chốt trước bảo vệ 23/12/2026 — ưu tiên cao nhất):**
+  - **Đã xong đến tối 21/12:** Hoàn tất nén Full INT8 ROI 11 lớp (`0,99 MB`, giảm `63,94%`, `roi_int8_evidence.py`), khảo sát Pruning (chưa thành công), đo tối ưu bổ sung (`ESP-NN 1.6.0` `5,6 FPS` & `Student KD 64×64` `19,9 FPS` / `182 KB` SRAM); đã lọc sạch mã nội bộ `S8` và các câu changelog khỏi Phụ lục, Bảng 4.2, Slide 5, 11, 12, 18, 19; đã chốt lập luận năng lượng `E = P × t` (INT8 nhanh `16,7×` ⇒ giảm ~15–17× năng lượng/khung) trong [huong_dan_do_dong_va_van_dap_buoc6.md](../05_firmware_esp32s3/huong_dan_do_dong_va_van_dap_buoc6.md).
+  - **12:00 – 17:00 ngày 22/12 (Bước 6 — có điều kiện):**
+    - *Nếu Duy mượn được USB tester trước `12:00`:* phối hợp Hôn điền số đo thật `Idle/Active (mA)` vào `roi_classifier_model_int8.json`, Bảng 4.2 Word và Slide 11 trước `18:00`.
+    - *Nếu không mượn được:* giữ nguyên khai báo trung thực `Chưa đo` và chốt Phương án B (Q&A Datasheet + `E = P × t`).
+  - **Trước 20:00 ngày 22/12 (Mục 1.4.4 & Bước 7):**
+    1. Đọc trước lời thoại **Slide 4 (`35s`), Slide 5 (`45s`), Slide 11a (`35s`), Slide 12 (`40s`)** trong [kich_ban_thuyet_trinh_10_phut.md](../06_reports_slides/kich_ban_thuyet_trinh_10_phut.md) và tự rà thuật ngữ phần mình (Mục 5 của [huong_dan_dien_tap_va_van_dap_buoc7.md](../06_reports_slides/huong_dan_dien_tap_va_van_dap_buoc7.md)).
+    2. Ôn kỹ bộ câu hỏi tủ TinyML (Mục 4.3 tài liệu Bước 7 & Mục 2.2 tài liệu Bước 6): công thức $r = S(q - Z)$, vai trò 150 ảnh calibration, vì sao file giảm `63,9%` chứ không `75%` (`218 KB` per-channel cho `18.632` kênh), vì sao mất điểm ở `W.245`, vì sao Pruning sụp, vì sao chọn giữ ROI chính `27/27` thay vì Student KD `24/27`, và tác động INT8 lên năng lượng/khung.
+    3. Mở sẵn bộ file chứng minh **5 giây** (Mục 3 tài liệu Bước 7): thư mục `Nộp đồ án cuối kỳ/03 Sản phẩm/02 Mã nguồn/AI_TinyML/04_tinyml_optimization/` (`traffic_sign_model_int8.tflite` `1.038.768 B` & `.h` `6,49 MB`), `roi_int8_evidence.json`, `pareto_tradeoff.png`, và mở sẵn Terminal với lệnh chạy kiểm chứng `roi_int8_evidence.py`.
+  - **20:00 – 21:00 ngày 22/12 (Bước 7):** Tham gia đủ 2 lượt diễn tập bấm giờ (lưu ý chuyển lời mượt cùng Duy tại Slide 11a → 11b → 12) & vấn đáp nhanh.
+  - **23/12/2026:** Trình bày **Slide 4, 5, 11a, 12**, giải thích **Slide Phụ lục 18–19** khi thầy hỏi và bảo vệ Q&A phần TinyML.
 
 > **Cập nhật 18/12/2026 (sau góp ý của thầy ở buổi 8):** số chuẩn ROI INT8 lấy từ `04_tinyml_optimization/roi_int8_evidence.py` (CSV đóng băng): Top-1 val 86,08% (−1,96 pp), test 77,74% (−4,15 pp); file 0,99 MB giảm 63,94% so với FP32 `.tflite` (không dùng 70,07% vs `.keras`). Pruning chỉ là masking một lần, chưa fine-tune, mAP SSD sụp → ghi là **chưa thành công**, không phải kết quả đã hoàn thành.
-- **Cập nhật phần việc còn lại — 17/12/2026 (ưu tiên hơn các mốc đã qua bên dưới):**
+- **Lịch sử cập nhật 17/12/2026 (giữ tham chiếu):**
   - **Đã xong đến 17/12:** hợp nhất **PR #34 (`[S9]`)** đồng bộ `04_tinyml_optimization/roi_classifier_model_int8.json` (`tflm_device_verified: true` theo log 12/12 trước PR #32, `post_pr32_reverified: false`, `current_ma: null`), cập nhật `quantization_tradeoff_report.md`, `roi_int8_validation_report.md` và đối chiếu checksum SHA-256 trong gói nộp `b2ca05b` (`8400f48a...` / `6a44f2c9...`).
   - **18–19/12:** theo dõi bàn giao của Duy ngày `18/12`; chỉ cập nhật `post_pr32_reverified` hoặc `current_ma` trong JSON/báo cáo nếu có log đo thật mới (nếu không có, giữ nguyên `false`/`null`). Review chéo lần cuối Bảng 4.2 Word & Slide 11 trước `19/12`.
   - **Kiểm thử trước đóng băng (`20–22/12`):** chạy `pytest 04_tinyml_optimization/tests` và `python 05_firmware_esp32s3/tools/d8_roi_preflight.py` nếu có thay đổi metadata/header trước khi đóng băng tối `22/12`.
@@ -81,4 +92,7 @@ python -m pytest 04_tinyml_optimization/tests -v
 - [x] Hoàn thành Full INT8 ROI Classifier 11 lớp + đối chứng FP32/INT8 trên val/test + xuất `.h` giao Duy (`09/12`, PR #23).
 - [x] Xuất CSV dự đoán từng crop bản INT8 gửi Khang cho `[K5]-3` (PR #26) *(commit `1817477`, `11/12`)*; số tập sạch ROI INT8 đã chốt khớp tuyệt đối giữa **PR #30** và `06_reports_slides/issue25_roi_clean_split_check.md`.
 - [x] Đồng bộ số đo bo thật 12/12 (pre-PR #32) vào `roi_classifier_model_int8.json` (`tflm_device_verified: true`, `post_pr32_reverified: false`, `current_ma: null`), `quantization_tradeoff_report.md` & `roi_int8_validation_report.md` (**PR #34**).
-- [ ] Cập nhật `post_pr32_reverified` / `current_ma` nếu có log mới ngày `18/12`; review chéo Bảng 4.2 Word & Slide 11 (`19/12`); chạy `pytest 04_tinyml_optimization/tests` & `d8_roi_preflight.py` trước đóng băng `22/12`; diễn tập (`21–22/12`) & bảo vệ (`23/12`).
+- [x] Đã hoàn tất lọc sạch `S8`/changelog trên Phụ lục, Bảng 4.2, Slide 5/11/12/18/19, chạy `pytest` + `d8_roi_preflight.py OK`, và chốt lập luận năng lượng `E = P × t` (`21/12/2026`).
+- [ ] **12:00–17:00 ngày 22/12 (nếu Duy đo được `mA`):** Phối hợp Hôn cập nhật số đo thật vào Bảng 4.2/JSON/Slide 11 trước `18:00` (nếu không thì chốt Phương án B).
+- [ ] **Trước 20:00 ngày 22/12:** Tự rà thuật ngữ Slide 4, 5, 11a, 12, 18, 19 (Mục 1.4.4), đọc lời thoại, ôn Q&A TinyML & năng lượng, mở sẵn thư mục `.tflite`/`.h` + lệnh `roi_int8_evidence.py`.
+- [ ] **20:00 ngày 22/12 & 23/12:** Tham gia đủ 2 lượt diễn tập bấm giờ cùng nhóm và bảo vệ phần TinyML.

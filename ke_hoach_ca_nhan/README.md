@@ -1,5 +1,27 @@
 # Kế hoạch công việc còn lại theo từng thành viên (08/12 – 23/12/2026)
 
+- **Cập nhật điều phối cuối: tối 21/12/2026** *(ưu tiên cao nhất — bám sát [Kế hoạch chỉnh sửa đồ án trước bảo vệ CE340.md](../K%E1%BA%BF%20ho%E1%BA%A1ch%20ch%E1%BB%89nh%20s%E1%BB%ADa%20%C4%91%E1%BB%93%20%C3%A1n%20tr%C6%B0%E1%BB%9Bc%20b%E1%BA%A3o%20v%E1%BB%87%20CE340.md)):* Toàn bộ phần xử lý trên máy của **7/7 bước** đã hoàn tất (Báo cáo Word/PDF 38 trang sạch thuật ngữ nội bộ + sơ đồ nối dây `Hình 3.2`, bộ **20 slide** kèm Slide Phụ lục 20 & Speaker Notes đồng bộ, kịch bản 10 phút `.md`/`.docx`, `154 passed` + `d8_roi_preflight.py OK`, đủ 3 tài liệu hướng dẫn Bước 3, 6, 7). **Không** huấn luyện lại mô hình, **không** sửa firmware đang ổn định.
+- **Lịch chốt cuối ngày 22/12 → Bảo vệ 23/12/2026:**
+  - **12:00 (22/12):** **Duy** bàn giao `Demo_CE340_Nhom007.mp4` + 2–3 ảnh mạch/OLED thật (Bước 3) & chốt có/không USB tester đo `mA` (Bước 6).
+  - **15:00 (22/12):** **Hôn** rà thư mục Google Drive nộp lớp CE340 + quyền chia sẻ GVHD; **Khang** kiểm tra ẩn danh link Roboflow (Bước 4).
+  - **18:00 (22/12):** **Hôn** (phối hợp **Sơn** nếu có số `mA`) ghép ảnh thật, `F9` cập nhật Mục lục, xuất PDF bản cuối, chép video vào `03 Sản phẩm/03 Video demo/`, tải đè Drive & `git push` (Bước 5).
+  - **20:00 – 21:00 (22/12):** **Đủ 5/5 thành viên** họp diễn tập 60 phút (test Share Screen/Audio, 2 lượt bấm giờ `9:30–10:00` + `2–3p` demo, chốt rà thuật ngữ Mục 1.4.4, hỏi đáp nhanh 10 câu tủ — Bước 7) và đóng băng hồ sơ.
+  - **23/12/2026:** Bảo vệ đồ án & demo trực tiếp trên bàn cố định (có sẵn video dự phòng).
+
+## Việc còn lại theo thành viên — cập nhật tối 21/12/2026
+
+| Thành viên | Đã hoàn tất đến tối 21/12 | Việc còn lại bắt buộc (`22–23/12`) | Hạn chót |
+| :--- | :--- | :--- | :---: |
+| **Trần Hoàng Hôn** (`26410046`) | Lọc sạch Word/PDF/20 Slide, chèn sơ đồ nối dây, thêm Slide 20, cập nhật Mục lục & `LINK_TAI_DU_LIEU.txt` + Excel tiến độ, test `154 passed`, soạn đủ hướng dẫn Bước 3/6/7 & kịch bản 10p `.md`/`.docx`. | (1) Rà thư mục Drive nộp lớp & quyền GVHD; (2) Ghép ảnh thật + video Duy gửi (và số `mA` nếu có), `F9` xuất PDF bản cuối, tải đè Drive & `git push`; (3) Tự rà thuật ngữ Slide 1–3, 13–16 & gửi tin hẹn họp; (4) Chủ trì diễn tập 2 lượt (`20:00`) & điều khiển slide/fallback sáng `23/12`. | `15:00` / `18:00` / `20:00` ngày **22/12** |
+| **Nguyễn Duy Khang** (`26410055`) | Xong Dataset v3/ROI v2, PR #24 (`P.104/P.111`), PR #26 (63 mẫu bàn), PR #29 (tập sạch SIFT/FLANN), PR #35 (tập ngoài), PR #36 (`ghi_chu_van_dap_du_lieu.md`); đã lọc sạch mã nội bộ trên Word & Slide 9, 17. | (1) Mở thử link Roboflow trên **Chrome ẩn danh** xác nhận công khai bình thường và báo Hôn; (2) Tự rà thuật ngữ Slide 9 & 17 (Mục 1.4.4), đọc lời thoại Slide 9 (`55s`), ôn Q&A & mở sẵn thư mục 5s; (3) Tham gia diễn tập `20:00` & bảo vệ `23/12`. | `15:00` / `20:00` ngày **22/12** |
+| **Phạm Thành Trung** (`26410141`) | Xong toàn bộ benchmark ROI/YOLO/3 baseline/tập sạch/4 thời tiết, đối chiếu 18/12; đã tái tạo Hình 4.3 & 4.4 sạch, đồng nhất Bảng 4.1 & hoàn thiện Slide Phụ lục 20. | (1) Đọc lời thoại Slide 10 (`60s`) & Note Slide 20, tự rà thuật ngữ (Mục 1.4.4); (2) **Ôn thuộc lòng 5 công thức** `Precision`, `Recall`, `F1-Score`, `IoU`, `mAP@0.5`; (3) Mở sẵn thư mục biểu đồ/CSV 5s; (4) Tham gia diễn tập `20:00` & bảo vệ `23/12`. | `20:00` ngày **22/12** |
+| **Hoàng Cao Sơn** (`25730061`) | Xong INT8 (`0,99 MB`, `63,94%`), Pruning, `ESP-NN 1.6.0`, `Student KD 64×64`; đã lọc sạch `S8`/changelog trên Phụ lục, Bảng 4.2, Slide 5/11/12/18/19 và chốt lập luận năng lượng `E = P × t`. | (1) Nếu Duy đo được `mA` trước `12:00`, phối hợp Hôn cập nhật Bảng 4.2/JSON/Slide 11 trước `18:00` (không thì chốt Phương án B); (2) Rà thuật ngữ Slide 4, 5, 11a, 12, 18, 19, đọc lời thoại, ôn Q&A & mở sẵn thư mục `.tflite`/`.h` + lệnh `roi_int8_evidence.py`; (3) Tham gia diễn tập `20:00` & bảo vệ `23/12`. | `17:00` *(nếu có mA)* / `20:00` ngày **22/12** |
+| **Vũ Văn Duy** (`26410031`) *(Đường găng 22/12)* | Xong đo bo thật (`283,6–283,7 ms`/`3,3 FPS`/soak 30p 0 lỗi), `27/27`, `16,7×` FP32 vs INT8, `ESP-NN 1.6.0`, `Student KD`; đã chốt nhiệt độ (`38,8–39,8 °C` SSD & `42,8–45,8 °C` ROI) và có sẵn hướng dẫn Bước 3 & Bước 6. | (1) Quay & gửi **`Demo_CE340_Nhom007.mp4`** (`2–3p`, 1080p, có tiếng Buzzer, đủ ca đúng + `Mute` + 1–2 ca lỗi + Serial) + **2–3 ảnh mạch/OLED thật** dạng HD/File; (2) Chốt có/không USB tester đo `Idle/Active mA`; (3) Khóa đồ dự phòng (`5V/2A`, 2 cáp USB, biển in giấy nhám, `.bin` sạch), rà thuật ngữ Slide 6–8, 11b & mở sẵn Serial + `d8_roi_preflight.py`; (4) Diễn tập `20:00` & demo bảo vệ `23/12`. | **`12:00` trưa** *(video/ảnh/mA)* / `20:00` ngày **22/12** |
+
+---
+
+## Lịch sử điều phối trước đó (17/12/2026 — giữ tham chiếu)
+
 - **Cập nhật điều phối: 17/12/2026** (sau khi merge **PR #33–#36**, đồng bộ metadata TinyML `[S9]`, kiểm tra tập ngoài `jbfbz`, lập ghi chú Q&A dữ liệu `[K6]` và đóng gói bộ nộp `Nộp đồ án cuối kỳ/` tại commit `d81ea38` / `b2ca05b`). Các mốc 08–17/12 đã hoàn tất ở phần lịch sử bên dưới không còn là đầu việc phải làm lại; các hạng mục chưa có minh chứng (log sau PR #32, dòng `mA`, video demo) tiếp tục xử lý hoặc khóa theo cổng fallback trước khi đóng băng.
 - **Mục tiêu chung:** hoàn tất bổ sung video/log (nếu có), rà soát chéo hồ sơ và đồng bộ bộ nộp trước tối **20/12**; diễn tập tối thiểu 2 lượt ngày **21–22/12** và đóng băng tối **22/12**; bảo vệ ngày **23/12/2026**. Không mở rộng tính năng hoặc thay mô hình sát ngày bảo vệ.
 

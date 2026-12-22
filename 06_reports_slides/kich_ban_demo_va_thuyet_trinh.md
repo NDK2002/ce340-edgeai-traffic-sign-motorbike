@@ -1,7 +1,7 @@
 # Kịch bản Demo 1–2 phút, Phân công Thuyết trình & Q&A Bảo vệ (`[H12]`)
 
 - **Phụ trách soạn:** Trần Hoàng Hôn (`26410046` — Trưởng nhóm) phối hợp Vũ Văn Duy (`[D8]-3`) và cả nhóm 007
-- **Ngày lập:** `11/12/2026` (áp dụng cho buổi quay video `[D8]-3` ngày `13–14/12`, diễn tập `14–15/12` và bảo vệ Tuần 9)
+- **Ngày cập nhật:** `21/12/2026` *(đã đồng bộ sang bản chốt 20 slide; chi tiết quay Video Demo Bước 3 xem [`huong_dan_quay_demo_va_chup_anh_buoc3.md`](../05_firmware_esp32s3/huong_dan_quay_demo_va_chup_anh_buoc3.md), đo dòng điện & Q&A Bước 6 xem [`huong_dan_do_dong_va_van_dap_buoc6.md`](../05_firmware_esp32s3/huong_dan_do_dong_va_van_dap_buoc6.md), và giáo án diễn tập bấm giờ & Q&A 5 vai trò Bước 7 xem [`huong_dan_dien_tap_va_van_dap_buoc7.md`](./huong_dan_dien_tap_va_van_dap_buoc7.md))*
 - **Nguyên tắc trình bày trung thực:** Nói rõ phạm vi demo hiện tại là **phân loại biển báo trên vùng quan tâm (ROI) trong môi trường bàn test có kiểm soát** (hoặc mô phỏng phát video trước camera), **không** đánh đồng thành hệ thống tự định vị toàn khung ngoài đường công cộng khi xe đang chạy.
 
 ---
@@ -48,7 +48,7 @@ Thực hiện đủ 7 bước dưới đây trước khi bấm ghi hình hoặc 
 
 ## 3. Phân công thuyết trình trong 10 phút
 
-Sử dụng [kịch bản thuyết trình 10 phút](./kich_ban_thuyet_trinh_10_phut.md) làm bản chính thức: có lời thoại, người trình bày và mốc thời gian cho từng slide. Slide 15 là phụ lục. Thời gian hỏi đáp và video/demo riêng không nằm trong 10 phút; nếu giảng viên yêu cầu demo trong cùng khung giờ, nhóm phải rút ngắn phần trình bày và diễn tập lại.
+Sử dụng [kịch bản thuyết trình 10 phút](./kich_ban_thuyet_trinh_10_phut.md) và [hướng dẫn diễn tập & vấn đáp Bước 7](./huong_dan_dien_tap_va_van_dap_buoc7.md) làm bản chính thức: có lời thoại, người trình bày, tín hiệu chuyển lời và mốc thời gian cho **Slide 1–15** (`9:30–10:00`). **Slide 16–20** là 5 slide phụ lục Q&A (mở nhanh bằng phím số + `Enter`). Thời gian hỏi đáp và video/demo riêng (2–3 phút) không nằm trong 10 phút; nếu giảng viên yêu cầu demo trong cùng khung giờ, nhóm áp dụng kịch bản cắt nhanh ở Mục 2.2 của tài liệu Bước 7.
 
 ---
 
@@ -64,6 +64,7 @@ Sử dụng [kịch bản thuyết trình 10 phút](./kich_ban_thuyet_trinh_10_p
 | **6** | *Hệ thống trên ESP32-S3 hiện tại có tự tìm được biển báo ngoài đường không?* | **Duy / Trung / Hôn** | Chưa — nhóm đo thực nghiệm bộ đề xuất vùng bằng màu `roi_proposals.h` chỉ đạt `recall@IoU0.5 = 6,69%` trên validation (`roi_proposal_metrics_val.json`) nên **không** bật ngoài đường. Demo hiện tại minh họa phân loại trên vùng ROI kiểm soát kèm lọc 3 khung & cảnh báo HMI; bước phát triển tiếp theo là ghép bộ định vị 1 lớp siêu nhẹ hoặc HSV/MSER cải tiến + QAT. |
 | **7** | *Tại sao bản ROI INT8 trên test sạch lại nhận kém lớp `toc_do_50`?* | **Trung / Sơn** | Trên test đầy đủ lẫn test sạch (`2` nhóm cảnh cho `toc_do_50`), phần lớn lỗi nằm ở cặp biển tốc độ `40 / 50 / 60` có hình tròn viền đỏ giống hệt nhau, chỉ khác nét chữ số bên trong sau khi thu về `128×128` và lượng tử hóa PTQ INT8. Dùng **QAT** (Quantization-Aware Training) và tăng độ đa dạng biển tốc độ ở các góc chụp độc lập sẽ khắc phục điểm này. |
 | **8** | *Thiết bị dùng ngoài thực tế gặp rung, mưa hoặc tối thì xử lý thế nào?* | **Duy / Hôn** | Hiện tại đã có: (1) phát hiện ảnh quá tối/bị che/quá mờ ở `frame_quality.h` để cảnh báo `CAMERA BI CHE` thay vì đoán bừa; (2) lọc xác nhận `3` khung liên tiếp + `cooldown` ở `alert_policy.h` để chống báo nhầm do rung; (3) tụ `470 µF` chống sụt áp; (4) các phần hộp chống nước IP65 và nguồn hạ áp ắc-quy được định nghĩa rõ ở Hướng phát triển, phạm vi đồ án dừng ở nguyên mẫu demo bàn. |
+| **9** | *Tại sao chưa đo dòng tiêu thụ (`mA`)? Dòng lúc `idle` và lúc chạy suy luận khác nhau thế nào, và INT8 có giúp tiết kiệm năng lượng không?* | **Duy / Sơn** | Khai báo trung thực *"Chưa đo"* vì chưa có USB tester (nếu có sẽ cắm nối tiếp đo tách 3 mức: `Idle` bo+OLED không camera/AI, `Active` camera+ROI INT8 khi bật `Mute`, và `Peak` khi còi+LED kêu). Theo **ESP32-S3 Datasheet v2.2 (Bảng 5-9)** với Wi-Fi/BLE tắt ở 240 MHz: lõi chip `WAITI` dùng `32,9–47,6 mA`, chạy vector 128-bit ESP-NN dùng `72,4–107,9 mA`; cộng PSRAM, OV3660, OLED và mạch nền qua LDO `5V → 3,3V`, ước tính `Idle ~60–110 mA` (`~0,3–0,55 W`), `Active ~180–280 mA` (`~0,9–1,4 W`), `Peak Buzzer+LED ~210–330 mA` (`~1,05–1,65 W`, khớp mức `~1–2 W`). Nén INT8 giúp `Invoke()` nhanh hơn **16,7 lần** (`4.745,5 → 283,7 ms`), nhờ đó **năng lượng trên mỗi lần suy luận (`E = P × t`) giảm tương ứng ~15–17 lần** ([`huong_dan_do_dong_va_van_dap_buoc6.md`](../05_firmware_esp32s3/huong_dan_do_dong_va_van_dap_buoc6.md)). |
 
 ---
 

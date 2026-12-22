@@ -1,7 +1,15 @@
 # Kế hoạch công việc còn lại — Phạm Thành Trung (`26410141`)
 
 - **Vai trò:** Huấn luyện và đánh giá mô hình AI (`03_models_benchmark/`).
-- **Cập nhật phần việc còn lại — 17/12/2026 (ưu tiên hơn các mốc đã qua bên dưới):**
+- **Cập nhật phần việc còn lại — tối 21/12/2026 (chốt trước bảo vệ 23/12/2026 — ưu tiên cao nhất):**
+  - **Đã xong đến tối 21/12:** Hoàn tất toàn bộ benchmark ROI FP32/INT8, 3 baseline Đợt 1, `YOLOv8n VR-TSD 640`, tập sạch & 4 thời tiết, đối chiếu 18/12; đã tái tạo sạch 2 biểu đồ Hình 4.3 & 4.4 (`generate_week8_figures.py`), đồng nhất định dạng Bảng 4.1 và hoàn thiện **Slide Phụ lục 20** (Hình 4.2 + Hình 4.4 + Speaker Notes).
+  - **Trước 20:00 ngày 22/12 (Mục 1.4.4 & Bước 7):**
+    1. Đọc trước lời thoại **Slide 10 (`60 giây`)** trong [kich_ban_thuyet_trinh_10_phut.md](../06_reports_slides/kich_ban_thuyet_trinh_10_phut.md), Note **Slide Phụ lục 20** và tự rà danh sách thuật ngữ phần mình (Mục 5 của [huong_dan_dien_tap_va_van_dap_buoc7.md](../06_reports_slides/huong_dan_dien_tap_va_van_dap_buoc7.md)).
+    2. **Thuộc lòng 5 công thức cốt lõi** (Mục 4.1 tài liệu Bước 7 — thầy hỏi rất gắt ở Buổi 8): **`Precision`**, **`Recall`**, **`F1-Score`**, **`IoU`**, **`mAP@0.5`** kèm ví dụ minh họa bằng biển báo giao thông; ôn lý do tách 2 nhánh (SSD 160 chỉ `2,25%`, YOLO 640 tốn `4,046 G MACs`), không so trực tiếp `mAP` với `Top-1`, và vì sao **Mờ chuyển động** giảm mạnh nhất (`73,7% → 36,5%`).
+    3. Mở sẵn bộ thư mục/file chứng minh **5 giây** (Mục 3 tài liệu Bước 7): `06_reports_slides/figures/`, `03_models_benchmark/comparison/`, `03_models_benchmark/week6_detection/benchmark_real_summary.csv`, `03_models_benchmark/roi_classifier/roi_classifier_report.md`, `roi_classifier_metrics.json`, `03_models_benchmark/roi_localization/roi_proposal_metrics_val.json`.
+  - **20:00 – 21:00 ngày 22/12 (Bước 7):** Tham gia đủ 2 lượt diễn tập bấm giờ & kiểm tra trả lời nhanh 5 công thức + Q&A Slide 10 & Slide 20.
+  - **23/12/2026:** Trình bày **Slide 10**, giải thích **Slide Phụ lục 20** khi thầy hỏi về 3 baseline / 4 kịch bản thời tiết, và trả lời Q&A phần Mô hình AI.
+- **Lịch sử cập nhật 17/12/2026 (giữ tham chiếu):**
   - **Đã xong đến 17/12:** hoàn tất toàn bộ benchmark ROI FP32/INT8, `YOLOv8n VR-TSD 640`, tập sạch Issue #25 B, 4 kịch bản thời tiết (PR #21, #30) và đối chiếu tập ngoài `jbfbz` (PR #35).
   - **Đến 19/12:** review chéo lần cuối Bảng 4.1 trong Báo cáo Word, Slide 10 và Slide 16 để bảo đảm mọi metric khớp nguồn CSV/JSON, ghi rõ split/ngưỡng/số lớp và không đánh đồng kết quả crop (`ROI`), đối chứng GPU (`YOLO 640`), `s9b` (A/B test 13/12) hay `jbfbz` với benchmark 10 lớp hoặc hiệu năng trên ESP32; gửi xác nhận hoặc chỉnh sửa cho Hôn.
   - **Kiểm thử:** chạy lại `03_models_benchmark/tests` nếu có chỉnh sửa mã/script trước ngày đóng băng `22/12`; không train/tune lại sát ngày bảo vệ.
@@ -78,4 +86,6 @@ python -m pytest 03_models_benchmark/tests -q
 - [x] Chấm lại ROI 11 lớp FP32/INT8 & `YOLOv8n VR-TSD` trên `clean_val.csv` / `clean_test.csv` theo **Issue #25 bước B**; giữ checkpoint/ngưỡng và báo cáo thêm full trên cùng danh sách lớp sạch.
 - [x] Chốt trạng thái `YOLO 640×640`: giữ epoch 17 đối chứng GPU/Edge mạnh; đã chấm lại tập sạch và chạy đủ 4 weather tổng hợp từ test v3, ngưỡng `0,531` giữ nguyên. Không đưa YOLO 640 vào demo ESP32-S3.
 - [x] Chốt trạng thái giữ `S8` làm bản demo (không thay `s9b` sau đối chiếu A/B ngày 13/12); hoàn tất đối chiếu tập ngoài `jbfbz` (PR #35).
-- [ ] Review chéo Bảng 4.1 Word & Slide 10/16 (`19/12`), chạy lại `pytest 03_models_benchmark/tests` trước đóng băng `22/12`, diễn tập (`21–22/12`) & bảo vệ (`23/12`).
+- [x] Đã đối chiếu số liệu 18/12, tái tạo sạch Hình 4.3 & 4.4 (`generate_week8_figures.py`), đồng nhất Bảng 4.1, hoàn thiện Slide Phụ lục 20 và kiểm thử `pytest` sạch (`21/12/2026`).
+- [ ] **Trước 20:00 ngày 22/12:** Tự rà thuật ngữ Slide 10 & 20 (Mục 1.4.4), đọc lời thoại Slide 10 (`60s`), **thuộc lòng 5 công thức** `Precision / Recall / F1 / IoU / mAP@0.5` và mở sẵn bộ thư mục chứng minh 5 giây.
+- [ ] **20:00 ngày 22/12 & 23/12:** Tham gia đủ 2 lượt diễn tập bấm giờ cùng nhóm và bảo vệ phần Mô hình AI.

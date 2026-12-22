@@ -1,4 +1,4 @@
-"""Generate 300 DPI Week 8 figures from verified PR #29/#30 summary CSV.
+"""Generate 300 DPI Week 8 figures from verified summary CSV.
 
 Outputs:
 - 06_reports_slides/figures/fig_week8_roi_clean_vs_full.png
@@ -107,9 +107,9 @@ def plot_roi_clean_vs_full(data: dict[tuple[str, str, str], dict[str, float]], o
     offsets = [-1.5 * width, -0.5 * width, 0.5 * width, 1.5 * width]
     series_cfg = [
         ("FP32 — Tập đầy đủ (có rò rỉ)", BLUE, None),
-        ("FP32 — Tập sạch (PR #29)", BLUE_LIGHT, "//"),
-        ("INT8 — Tập đầy đủ (CSV)", ORANGE, None),
-        ("INT8 — Tập sạch (CSV)", ORANGE_LIGHT, "//"),
+        ("FP32 — Tập sạch độc lập", BLUE_LIGHT, "//"),
+        ("INT8 — Tập đầy đủ", ORANGE, None),
+        ("INT8 — Tập sạch độc lập", ORANGE_LIGHT, "//"),
     ]
 
     for idx, (ax, split, subtitle, note_text, f1_label) in enumerate(panels):
@@ -190,7 +190,7 @@ def plot_roi_clean_vs_full(data: dict[tuple[str, str, str], dict[str, float]], o
     labels = labels[1:] + labels[:1]
 
     fig.suptitle(
-        "ROI Classifier 11 lớp (MobileNetV2 α=0,50, 128×128): Tập đầy đủ vs Tập sạch (Issue #25 B)",
+        "ROI Classifier 11 lớp (MobileNetV2 α=0,50, 128×128): Tập đầy đủ vs Tập sạch độc lập theo cảnh",
         fontsize=12.6,
         fontweight="bold",
         color=NAVY,
@@ -210,7 +210,7 @@ def plot_roi_clean_vs_full(data: dict[tuple[str, str, str], dict[str, float]], o
     fig.text(
         0.5,
         0.014,
-        "Nguồn: 4 tệp CSV dự đoán đóng băng (commit 1817477) kết hợp clean_val/clean_test (PR #29, PR #30); đánh giá trên crop sẵn, giữ argmax thuần.",
+        "Nguồn: Kết quả dự đoán cố định trên tập đầy đủ và tập sạch độc lập theo cảnh (clean_val/clean_test); đánh giá trên crop sẵn, giữ argmax thuần.",
         ha="center",
         fontsize=8.2,
         style="italic",
@@ -231,7 +231,7 @@ def plot_yolo_weather(data: dict[tuple[str, str, str], dict[str, float]], out_pa
     scenarios = [
         ("yolo", "Clean\n(ảnh gốc test v3)"),
         ("yolo_night", "Night\n(ban đêm)"),
-        ("yolo_rain", "Rain*\n(mưa)"),
+        ("yolo_rain", "Rain\n(mưa)"),
         ("yolo_occlusion", "Occlusion\n(che khuất)"),
         ("yolo_motion_blur", "Motion blur\n(mờ chuyển động)"),
     ]
@@ -281,7 +281,7 @@ def plot_yolo_weather(data: dict[tuple[str, str, str], dict[str, float]], out_pa
         edgecolor="white",
         linewidth=0.7,
         zorder=3,
-        label="Test sạch — 6 lớp có mẫu (149 ảnh, PR #29)",
+        label="Test sạch — 6 lớp có mẫu (149 ảnh độc lập)",
     )
 
     annotate_bars(ax, b1, fmt="{:.1f}%", fontsize=8.6)
@@ -289,7 +289,7 @@ def plot_yolo_weather(data: dict[tuple[str, str, str], dict[str, float]], out_pa
     annotate_bars(ax, b3, fmt="{:.1f}%", fontsize=8.6)
 
     ax.set_title(
-        "YOLOv8n VR-TSD (640×640, epoch 17): Test chuẩn vs 4 kịch bản thời tiết tổng hợp (PR #30)",
+        "YOLOv8n VR-TSD (640×640, epoch 17): Test chuẩn vs 4 kịch bản thời tiết tổng hợp",
         fontsize=12.5,
         fontweight="bold",
         color=NAVY,
@@ -312,7 +312,7 @@ def plot_yolo_weather(data: dict[tuple[str, str, str], dict[str, float]], out_pa
     fig.text(
         0.5,
         0.015,
-        "Ngưỡng conf = 0,531 đóng băng từ val; thời tiết tổng hợp in-memory (seed 42). Test sạch chỉ gồm 6/10 lớp nên 83,1% không chứng minh đạt ≥ 75% đủ 10 lớp. *Rain 11/12 chạy trước bản vá BGR→RGB.",
+        "Ngưỡng conf = 0,531 cố định từ tập val; 4 kịch bản thời tiết tạo trực tiếp trong quá trình kiểm thử. Test sạch chỉ gồm 6/10 lớp nên 83,1% không chứng minh đạt ≥ 75% đủ 10 lớp.",
         ha="center",
         fontsize=8.0,
         style="italic",

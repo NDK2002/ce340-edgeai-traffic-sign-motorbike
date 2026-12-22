@@ -1,7 +1,20 @@
 # Kế hoạch công việc còn lại — Vũ Văn Duy (`26410031`)
 
 - **Vai trò:** Phần cứng, firmware `ESP32-S3-CAM N16R8` (`05_firmware_esp32s3/`) và thực nghiệm bo thật / demo.
-- **Cập nhật phần việc còn lại — 17/12/2026 (ưu tiên hơn các mốc đã qua bên dưới):**
+- **Cập nhật phần việc còn lại — tối 21/12/2026 (ĐƯỜNG GĂNG NGÀY 22/12 — ưu tiên cao nhất):**
+  - **Đã xong đến tối 21/12:** Hoàn tất toàn bộ đo bo thật ROI INT8 (`283,7 ms` Invoke / `301,7 ms` pipeline / `3,3 FPS`, Arena `359,7–396,6 KB` PSRAM, soak 30 phút `0` lỗi), playlist 3 vòng `27/27`, đo cùng lượt FP32 vs INT8 (`16,7×`), nâng cấp `ESP-NN 1.6.0` (`5,6 FPS`), `Student KD 64×64` (`19,9 FPS`); đã đối chiếu log gốc chốt chính xác nhiệt độ soak test (**SSD INT8: `38,8–39,8 °C`**, **ROI INT8 chính: `42,8–45,8 °C`**) vào Word & Slide 11; đã có sẵn kịch bản quay chi tiết ở [huong_dan_quay_demo_va_chup_anh_buoc3.md](../05_firmware_esp32s3/huong_dan_quay_demo_va_chup_anh_buoc3.md) và hướng dẫn đo/Q&A dòng điện ở [huong_dan_do_dong_va_van_dap_buoc6.md](../05_firmware_esp32s3/huong_dan_do_dong_va_van_dap_buoc6.md).
+  - **Trước 12:00 trưa ngày 22/12 (Bước 3 — P0 bắt buộc):**
+    1. Quay và gửi **Video Demo dự phòng `Demo_CE340_Nhom007.mp4`** (`2–3 phút`, ngang 1080p, ~30–80 MB, rõ tiếng còi Buzzer): cận cảnh mạch (`0:00–0:25`) → demo ca chuẩn + nền + nút `Mute` + test trước nhánh che tay `CAMERA BI CHE` (`0:25–1:45`) → quay thẳng 1–2 ca lỗi thật (`1:45–2:25`) → quay nhanh Serial log (`2:25–2:45`).
+    2. Chụp và gửi **2–3 ảnh phần cứng thật dạng HD/File** (`anh_mach_toan_canh.jpg`, `anh_oled_led_can_canh.jpg`, `anh_serial_hoac_bantest.jpg`) cho Hôn ghép vào Mục 4.3.2 Báo cáo & Slide 7 trước `18:00`.
+  - **Trước 12:00 trưa ngày 22/12 (Bước 6 — Chốt phương án đo `mA`):**
+    - *Phương án A (nếu mượn được USB tester/multimeter):* đo tách biệt **Idle** (`peripherals_test` OLED tĩnh) và **Active** (`traffic_sign_alert` bật `Mute`, chờ 30–60 s) + chụp 2 ảnh đồng hồ gửi Hôn & Sơn điền Bảng 4.2 trước `18:00`.
+    - *Phương án B (nếu không mượn được):* báo Hôn giữ nguyên `Chưa đo` và ôn kỹ bộ 5 câu Q&A năng lượng từ Datasheet ESP32-S3 v2.2 (`Idle ~60–110 mA`, `Active ~180–280 mA`, `Peak ~210–330 mA`) trong `huong_dan_do_dong_va_van_dap_buoc6.md`.
+  - **Trước 20:00 ngày 22/12 (Mục 1.4.4 & Bước 7):**
+    1. Khóa đồ dự phòng bảo vệ: nguồn/pin dự phòng `5V/2A` sạc đầy, 2 cáp USB dữ liệu tốt, dây jumper dự phòng, **bộ biển in giấy nhám chống lóa**, và binary firmware sạch đã test chạy đạt.
+    2. Đọc trước lời thoại **Slide 6 (`40s`), Slide 7 (`40s`), Slide 8 (`45s`), Slide 11b (`35s`)** trong [kich_ban_thuyet_trinh_10_phut.md](../06_reports_slides/kich_ban_thuyet_trinh_10_phut.md), tự rà thuật ngữ (Mục 5 tài liệu Bước 7) và mở sẵn bộ chứng minh **5 giây** (bo thật cắm sẵn, Serial Monitor `115200 bps`, lệnh `d8_roi_preflight.py`, `main.cpp`, `frame_quality.h`, `platformio.ini`, log soak 30p & đo FP32/INT8/ESP-NN/KD).
+  - **20:00 – 21:00 ngày 22/12 (Bước 7):** Tham gia đủ 2 lượt diễn tập bấm giờ, chạy thử demo bàn `2–3 phút` + chuyển fallback video và tập trả lời Q&A phần cứng/firmware/dòng điện.
+  - **23/12/2026:** Trình bày **Slide 6, 7, 8, 11b**, trực tiếp vận hành demo phần cứng trên bàn cố định tại buổi bảo vệ và trả lời Q&A phần cứng/firmware.
+- **Lịch sử cập nhật 17/12/2026 (giữ tham chiếu):**
   - **Đã xong đến 17/12 (PR #33):** hoàn tất đo bo thật `[D8]-2` ngày 12/12 (`301,7 ms` / `3,3 FPS`, Arena `396,6 KB` PSRAM, soak 30 phút 0 lỗi `178/180` mốc, chưa đo `mA`), demo 63 mẫu & playlist 3 vòng đạt `27/27` (`8c72027`), đối chiếu A/B `S8` vs `s9b` ngày 13/12 (`bench_2026-12-13_ab_s8_s9b/README.md` — chốt giữ `S8`).
   - **Hạn 18/12:** chốt có build/nạp đo lại sau PR #32 và đo `mA` bằng USB tester hay giữ nguyên cấu hình `8c72027` trước PR #32. Nếu đo lại được, gửi log gốc kèm hash firmware/ngày/điều kiện cho Hôn & Sơn; nếu không, xác nhận bằng văn bản giữ nguyên bản `8c72027` (`post_pr32_reverified: false`, `mA: Chưa đo`).
   - **18–20/12 (Ưu tiên cao — hiện 2 thư mục video đang trống):**
@@ -78,5 +91,8 @@ g++ -std=c++17 -O2 -I05_firmware_esp32s3/traffic_sign_alert/src 05_firmware_esp3
 
 - [x] Nạp và đo đủ `mock_inference_test` (Arena `396,6 KB` PSRAM, `301,7 ms`, `3,3 FPS`) và soak 30 phút (`0` lỗi, `178/180` mốc) cho ROI Classifier 11 lớp INT8 ngày 12/12 (pre-PR #32, PR #33).
 - [x] Kiểm tra `traffic_sign_alert` (`8c72027`) với OLED `0x3C`, LED, Buzzer, Mute, chạy 63 mẫu K5.3, playlist 3 vòng `27/27` và đối chiếu A/B `S8` vs `s9b` ngày 13/12 (chốt giữ `S8`).
-- [ ] Chốt xác nhận sau PR #32 + đo `mA` qua USB tester (hoặc xác nhận giữ bản `8c72027` chưa đo `mA`/sau PR #32) trước `18/12`.
-- [ ] Thử nghiệm che tay `CAMERA BI CHE` (`≥ 3 s`), quay **video demo thực tế** nộp vào `03 Sản phẩm/03 Video demo/`, khóa bộ nguồn/cáp/biển in/binary dự phòng trước `20/12` và diễn tập 2 lượt (`21–22/12`).
+- [x] Đã đối chiếu chốt nhiệt độ soak test (`SSD: 38,8–39,8 °C`, `ROI INT8: 42,8–45,8 °C`), đo FP32 vs INT8 cùng lượt (`16,7×`), `ESP-NN 1.6.0` (`5,6 FPS`), `Student KD` (`19,9 FPS`), lọc sạch báo cáo/slide và có sẵn hướng dẫn Bước 3 & Bước 6 (`21/12/2026`).
+- [ ] **Trước 12:00 ngày 22/12 (Bước 3 — P0):** Quay & gửi `Demo_CE340_Nhom007.mp4` (`2–3p`, 1080p, có tiếng Buzzer, test trước `CAMERA BI CHE`) + gửi 2–3 ảnh mạch/OLED thật dạng HD/File cho Hôn.
+- [ ] **Trước 12:00 ngày 22/12 (Bước 6):** Chốt Phương án A (đo tách `Idle/Active mA` + 2 ảnh đồng hồ nếu mượn được USB tester) hoặc Phương án B (giữ `Chưa đo` + ôn 5 câu Q&A Datasheet).
+- [ ] **Trước 20:00 ngày 22/12:** Khóa bộ nguồn/cáp/biển in giấy nhám/binary dự phòng, tự rà thuật ngữ Slide 6–8 & 11b (Mục 1.4.4), mở sẵn Serial + `d8_roi_preflight.py`.
+- [ ] **20:00 ngày 22/12 & 23/12:** Tham gia diễn tập 2 lượt (kèm test demo bàn & chuyển fallback video) và trực tiếp vận hành demo sáng bảo vệ `23/12`.

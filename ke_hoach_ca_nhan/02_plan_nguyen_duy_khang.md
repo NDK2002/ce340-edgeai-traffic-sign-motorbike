@@ -1,7 +1,16 @@
 # Kế hoạch công việc còn lại — Nguyễn Duy Khang (`26410055`)
 
 - **Vai trò:** Dữ liệu (`01_dataset/`) và tăng cường ảnh thời tiết (`02_augmentation/`).
-- **Cập nhật phần việc còn lại — 17/12/2026 (ưu tiên hơn các mốc đã qua bên dưới):**
+- **Cập nhật phần việc còn lại — tối 21/12/2026 (chốt trước bảo vệ 23/12/2026 — ưu tiên cao nhất):**
+  - **Đã xong đến tối 21/12:** Hoàn tất toàn bộ dữ liệu Dataset v3 / ROI v2 (10 lớp biển + 1 lớp nền), PR #24 (`P.104/P.111`), PR #26 (63 mẫu demo bàn), PR #29 (tập sạch SIFT/FLANN), PR #35 (tập ngoài Roboflow), PR #36 (`ghi_chu_van_dap_du_lieu.md`); phần lọc mã nội bộ (`Issue #25`, `jbfbz`, `Data Contract`, `đóng băng`) trên Báo cáo, Slide 9 & 17 và cập nhật `LINK_TAI_DU_LIEU.txt` đã hoàn tất.
+  - **Trước 15:00 ngày 22/12 (Bước 4):** Mở nhanh trên **Chrome ẩn danh** link Roboflow `https://universe.roboflow.com/vietnamese-traffic-signs-detection-jbfbz/vietnamese-traffic-signs-detection/dataset/7` để xác nhận xem/tải công khai bình thường và báo lại cho Hôn.
+  - **Trước 20:00 ngày 22/12 (Mục 1.4.4 & Bước 7):**
+    1. Đọc trước lời thoại **Slide 9 (`55 giây`)** trong [kich_ban_thuyet_trinh_10_phut.md](../06_reports_slides/kich_ban_thuyet_trinh_10_phut.md) và tự rà danh sách thuật ngữ Slide 9 & 17 (Mục 5 của [huong_dan_dien_tap_va_van_dap_buoc7.md](../06_reports_slides/huong_dan_dien_tap_va_van_dap_buoc7.md)).
+    2. Ôn kỹ bộ 4 câu hỏi tủ phần Dữ liệu (Mục 4.2 tài liệu Bước 7: 10/12 lớp, rò rỉ cảnh SIFT/FLANN `7–14 pp`, `P.104/P.111`, quy trình 4 thời tiết `Albumentations`).
+    3. Mở sẵn bộ thư mục/file chứng minh **5 giây** (Mục 3 tài liệu Bước 7): `02_augmentation/preview_samples/_grid_overview.jpg`, `03_models_benchmark/roi_data_audit/`, `01_dataset/classes.yaml`, `dataset_summary.md`, `issue25_tap_val_test_sach.md`, `02_augmentation/augment_weather.py`.
+  - **20:00 – 21:00 ngày 22/12 (Bước 7):** Tham gia đủ 2 lượt diễn tập bấm giờ toàn nhóm & hỏi đáp nhanh 10 câu tủ.
+  - **23/12/2026:** Trình bày **Slide 9**, hỗ trợ giải thích **Slide Phụ lục 17** khi thầy hỏi về dữ liệu ngoài, và trả lời Q&A phần Dữ liệu & Thời tiết.
+- **Lịch sử cập nhật 17/12/2026 (giữ tham chiếu):**
   - **Đã xong đến 17/12:** hoàn tất PR #35 (khảo sát nguồn Dataset v4 & chấm tập ngoài `jbfbz`, đã đưa vào Slide 16) và PR #36 (`06_reports_slides/ghi_chu_van_dap_du_lieu.md` — 184 dòng ghi chú Q&A dữ liệu).
   - **Đến 19/12:** review chéo lần cuối bảng phân bố Dataset v3/ROI v2, tập sạch, `jbfbz` và diễn giải giới hạn trong Báo cáo Word, Slide 9 & Slide 16 (bảo đảm ảnh minh họa lấy từ `roboflow_vn` theo lưu ý giấy phép `vn_dashcam` tại `ghi_chu_van_dap_du_lieu.md`); chốt phản hồi review cho `ghi_chu_van_dap_du_lieu.md`.
   - **18–20/12:** phối hợp Duy xác nhận nguồn/nhãn bộ 63 mẫu demo bàn (PR #26) khi quay video thực tế.
@@ -62,5 +71,7 @@ python 01_dataset/build_roi_classifier_dataset.py --zip 01_dataset/ce340_roi_cls
 - [x] Bảng phân bố `Dataset v3` & `ce340_roi_cls_v2` đã cập nhật cho Hôn (`dataset_summary.md`, `bang_truy_vet_so_lieu.md`, Hình 4.1).
 - [ ] Tập kiểm tra `OV3660` độc lập (nếu chốt làm) có manifest đầy đủ trước `12/12`.
 - [x] Hoàn thiện PR #26 (`[K5]-3`, kiểm chứng `H1–H5`) và gửi danh sách ca lỗi + mẫu demo bàn test cho Duy trước `13/12`. *(11/12: H1, H3 đúng; H4 đúng một nửa; H2 loại được một nguyên nhân; H5 sai. Trên crop biển test, FP32 đúng 62% crop sạch so với 88% crop trùng cảnh; điểm yếu là `toc_do_50` và `P.104` đứng riêng. Bộ mẫu demo gồm 63 crop sạch, có thêm cột dự đoán FP32/INT8.)*
-- [x] Chuẩn bị bộ ghi chú vấn đáp dữ liệu (`PR #36`: `06_reports_slides/ghi_chu_van_dap_du_lieu.md`) và tập kiểm tra ngoài `jbfbz` (`PR #35`, đã đưa vào Slide 16).
-- [ ] Review chéo phần Dữ liệu/Giới hạn trong Word/Slide (`19/12`), chạy lại `pytest 01_dataset/tests 02_augmentation/tests`, tham gia diễn tập (`21–22/12`) & bảo vệ (`23/12`).
+- [x] Chuẩn bị bộ ghi chú vấn đáp dữ liệu (`PR #36`: `06_reports_slides/ghi_chu_van_dap_du_lieu.md`), tập kiểm tra ngoài Roboflow (`PR #35`, Slide 17), lọc sạch thuật ngữ nội bộ & kiểm thử `pytest` (`21/12/2026`).
+- [ ] **Trước 15:00 ngày 22/12:** Mở thử link Roboflow trên Chrome ẩn danh xác nhận công khai bình thường và báo Hôn.
+- [ ] **Trước 20:00 ngày 22/12:** Tự rà thuật ngữ Slide 9 & 17 (Mục 1.4.4), đọc lời thoại Slide 9 (`55s`), ôn 4 câu Q&A tủ và mở sẵn bộ thư mục chứng minh 5 giây.
+- [ ] **20:00 ngày 22/12 & 23/12:** Tham gia đủ 2 lượt diễn tập bấm giờ cùng nhóm và bảo vệ phần Dữ liệu & Thời tiết.

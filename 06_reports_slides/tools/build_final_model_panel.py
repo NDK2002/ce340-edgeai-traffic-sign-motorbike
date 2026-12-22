@@ -38,8 +38,8 @@ ax.text(.01,.325,'ĐỐI CHỨNG TOÀN ẢNH: YOLOv8n VR-TSD · 640×640',fontsi
 ax.text(.01,.255,'Test 327 ảnh / 10 lớp: mAP@0.5 = 73,69% · mAP@0.5:0.95 = 52,03% (Val: 71,13% / 54,50%) · ngưỡng 0,531 chọn trên val.',fontsize=15.2)
 ax.text(.01,.19,'Đánh giá trên máy tính; chưa đo tương thích, RAM hoặc FPS của YOLO trên ESP32-S3.',fontsize=14.5)
 ax.text(.01,.11,'• ROI đo phân loại crop (argmax); chưa đo khả năng tự tìm biển toàn khung.',fontsize=13.5)
-ax.text(.01,.058,'• Tập sạch thiếu lớp; chưa xác minh trùng nguồn pretrain VR-TSD. Không coi là holdout mới.',fontsize=13.5)
-ax.text(.01,.005,'Nguồn: CSV dự đoán đóng băng + summary.csv + before_after_benchmark.csv; Macro-F1/P/R tính trên các lớp có mẫu.',fontsize=11.5,color='#53636c')
+ax.text(.01,.058,'• Tập sạch thiếu lớp; chưa xác minh trùng nguồn tiền huấn luyện VR-TSD. Không coi là tập kiểm thử độc lập mới.',fontsize=13.5)
+ax.text(.01,.005,'Nguồn: Kết quả dự đoán cố định trên tập val/test đầy đủ và tập sạch; Macro-F1/P/R tính trên các lớp có mẫu.',fontsize=11.5,color='#53636c')
 figure=ROOT/'06_reports_slides/figures/fig_final_roi_yolo_comparison.png'
 fig.savefig(figure,dpi=160,facecolor='white')
 panel_pdf=figure.with_suffix('.pdf')
