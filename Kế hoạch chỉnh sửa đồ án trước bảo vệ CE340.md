@@ -19,7 +19,7 @@
 | **P0** | Bước 4 | Rà soát & đồng bộ **Báo cáo Tuần 4–8 + Đề cương + quyền chia sẻ** trên Google Drive & GitHub | 🟡 **Đã xong kiểm tra & sửa cục bộ** *(chờ Hôn tải đè bản chốt cuối lên thư mục Drive nộp lớp, `git push` lượt cuối & Khang check ẩn danh Roboflow)* | **Trần Hoàng Hôn** | Nguyễn Duy Khang (xác nhận link Roboflow trên trình duyệt ẩn danh) | **22/12 (đêm)** |
 | **P1** | Bước 5 | Ghép ảnh mạch/OLED thật vào Word (`Hình 4.7`) & Slide (`Slide 11`), cập nhật mục lục (`F9`), xuất `.pdf` & đồng bộ `Nộp đồ án cuối kỳ/` | ✅ **Đã xong trên máy** *(đã ghép ảnh thật, co gọn trang rớt `Từ khóa:`, cập nhật Mục lục/PDF Word & Slide, đồng bộ SHA-256, dọn 16 cache, test 154 pass; chỉ còn tải đè Drive & `git push` lượt cuối)* | **Trần Hoàng Hôn** | Vũ Văn Duy | **22/12 (xong)** |
 | **P2** | Bước 6 | (Nếu mượn được USB tester) Đo dòng idle vs. inference (`mA`); nếu không thì chốt câu trả lời vấn đáp | 🟡 **Đã chốt quy trình đo & Q&A vấn đáp** *(mặc định khóa Phương án B giữ nguyên khai báo trung thực + Q&A nếu không có USB tester)* | **Vũ Văn Duy** | Hoàng Cao Sơn | **22/12 (đêm)** |
-| **P1** | Bước 7 | **Họp nhóm chạy thử bấm giờ TỔNG 10 phút (`7:20` Slide + `2:18` Video = `9:38`)** & rà câu hỏi tủ 5 vai trò | 🟡 **Đã cập nhật kịch bản tổng 10 phút theo thông báo 19:42 của GVHD** *(bảo vệ **18:45 ngày 23/12**, thứ tự **8/11**; chờ chạy bấm giờ 5 TV)* | **Trần Hoàng Hôn** | **Cả 5 thành viên** | **22/12 (đêm)** |
+| **P1** | Bước 7 | **Họp nhóm chạy thử bấm giờ TỔNG 10 phút (`6:15` Slide + `2:18` Video = `8:33`, trần `≤ 9:30`)** & rà câu hỏi tủ 5 vai trò | 🟡 **Đã cập nhật & rà soát logic kịch bản tổng 10 phút** *(bảo vệ **18:45 ngày 23/12**, thứ tự **8/11**; chờ chạy bấm giờ 5 TV)* | **Trần Hoàng Hôn** | **Cả 5 thành viên** | **22/12 (đêm)** |
 
 ---
 
@@ -132,17 +132,17 @@ Phần này xử lý **4 nhóm lỗi làm bài đọc có mùi "AI viết / nh�
 
 ---
 
-### Bước 7 (P1 — 🟡 Đã cập nhật kịch bản tổng 10 phút theo thông báo 19:42 của GVHD; chờ chạy thử 5 TV): Chạy thử bấm giờ TỔNG 10 phút (Slide + Video) & diễn tập vấn đáp
+### Bước 7 (P1 — 🟡 Đã cập nhật & rà soát logic kịch bản tổng 10 phút; chờ chạy thử 5 TV): Chạy thử bấm giờ TỔNG 10 phút (Slide + Video) & diễn tập vấn đáp
 
-- **Cập nhật quan trọng từ thông báo GVHD lúc 19:42 ngày 22/12/2026:**
+- **Cập nhật quan trọng từ thông báo GVHD lúc 19:42 ngày 22/12/2026 & rà soát logic kịch bản:**
   - **Lịch bảo vệ:** **18:45, Thứ Tư 23/12/2026** (11 nhóm; **Nhóm 007 xếp thứ 8/11**, sau Nhóm 12-2 và trước Nhóm B-Side).
-  - **Quy định thời lượng CỨNG:** **Tổng cộng chỉ 10 phút BAO GỒM CẢ TRÌNH BÀY VÀ DEMO** → đã rút gọn toàn bộ kịch bản xuống **Slide 1–15 trong `7:20` + Video Demo `Demo_CE340_Nhom007.mp4` (`2:18`) = Tổng `9:38`** (dư `22s` biên an toàn; bo mạch thật cắm sẵn chỉ dùng khi thầy hỏi Q&A).
+  - **Quy định thời lượng CỨNG:** **Tổng cộng chỉ 10 phút BAO GỒM CẢ TRÌNH BÀY VÀ DEMO** → đã hiệu chỉnh kịch bản xuống **Slide 1–12 & 14–15 trong `6:15` + Video Demo Slide 13 `Demo_CE340_Nhom007.mp4` (`2:18`) = Tổng `8:33`** (dư `57 giây` trước mốc tiêu chí `9:30` và `1 phút 27 giây` trước trần `10:00`; không tua nhanh video; bo mạch thật cắm sẵn dùng khi thầy hỏi Q&A).
 - **Phần đã hoàn thiện sẵn trên máy (tối 22/12):**
-  1. [x] Cập nhật **Speaker Note Slide 15** trong `Slide Báo cáo Đồ án CE340 Nhóm 007.pptx` khớp lịch `18:45` (thứ tự `8/11`) & khung `7:20` Slide + `2:18` Video, đồng bộ SHA-256 sang `Nộp đồ án cuối kỳ/02 Trình bày/Slide/`.
-  2. [x] Cập nhật sạch & đồng bộ [kich_ban_thuyet_trinh_10_phut.md](./06_reports_slides/kich_ban_thuyet_trinh_10_phut.md) và [Kịch bản thuyết trình 10 phút CE340 Nhóm 007.docx](./06_reports_slides/K%E1%BB%8Bch%20b%E1%BA%A3n%20thuy%E1%BA%BFt%20tr%C3%ACnh%2010%20ph%C3%BAt%20CE340%20Nh%C3%B3m%20007.docx) theo khung **tổng 10 phút (`9:38`)**.
-  3. [x] Cập nhật [huong_dan_dien_tap_va_van_dap_buoc7.md](./06_reports_slides/huong_dan_dien_tap_va_van_dap_buoc7.md) khớp bảng bấm giờ mới (`7:20` Slide + `2:18` Video Demo), bản đồ phím tắt `16–20 + Enter`, checklist bật bằng chứng 5 giây, Q&A 5 vai trò và tin nhắn mẫu gửi nhóm.
+  1. [x] Đồng bộ toàn bộ **Speaker Notes Slide 1–15** và các sửa đổi Slide 2, 3, 4, 5, 11, 12, 18, 19 (kèm PR #47) trong `Slide Báo cáo Đồ án CE340 Nhóm 007.pptx` & `.pdf`, đồng bộ SHA-256 sang `Nộp đồ án cuối kỳ/02 Trình bày/Slide/`.
+  2. [x] Cập nhật sạch & đồng bộ [kich_ban_thuyet_trinh_10_phut.md](./06_reports_slides/kich_ban_thuyet_trinh_10_phut.md) và [Kịch bản thuyết trình 10 phút CE340 Nhóm 007.docx](./06_reports_slides/K%E1%BB%8Bch%20b%E1%BA%A3n%20thuy%E1%BA%BFt%20tr%C3%ACnh%2010%20ph%C3%BAt%20CE340%20Nh%C3%B3m%20007.docx) theo khung **tổng 10 phút (`8:33`)**.
+  3. [x] Cập nhật [huong_dan_dien_tap_va_van_dap_buoc7.md](./06_reports_slides/huong_dan_dien_tap_va_van_dap_buoc7.md) khớp bảng bấm giờ mới (`6:15` Slide + `2:18` Video Demo = `8:33`), quy tắc tiếp quản dự phòng khi thầy yêu cầu, bản đồ phím tắt `16–20 + Enter`, checklist bật bằng chứng 5 giây, Q&A 5 vai trò và tin nhắn mẫu gửi nhóm.
 - **Nội dung chạy trực tiếp (cần đủ 5/5 thành viên trước giờ bảo vệ 18:45 ngày 23/12):**
-  1. [ ] Chạy thử 2 lượt bấm giờ đạt chuẩn **tổng `9:20 – 9:50`** (đã gồm Video `2:18`, tuyệt đối không quá `10:00`) và chốt rà thuật ngữ **Mục 1.4.4**.
+  1. [ ] Chạy thử 2 lượt bấm giờ (kèm 1 lượt giả lập thầy yêu cầu đổi người ở Slide 5, 9, 10, 12) đạt chuẩn **tổng `≤ 9:30`** (đã gồm Video `2:18`, tuyệt đối không quá `10:00`) và chốt rà thuật ngữ **Mục 1.4.4**.
   2. [ ] Test Share Screen toàn màn hình (bỏ `Use Presenter View`) và test âm thanh `Demo_CE340_Nhom007.mp4` (`Include computer sound`).
   3. [ ] Diễn tập hỏi đáp nhanh 10 câu tủ (2 câu/người) và kiểm tra thực tế bật thư mục chứng minh 5 giây + nhảy Slide Phụ lục 16–20.
 

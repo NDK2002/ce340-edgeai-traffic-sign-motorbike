@@ -226,7 +226,7 @@
           }
         }
       ],
-      "notes": "[Người trình bày: Trần Hoàng Hôn | Thời lượng: 20 giây | Mốc: 0:00–0:20]\nKính chào thầy Phan Đình Duy và các bạn. Nhóm 007 xin trình bày đồ án nhận diện biển báo giao thông Việt Nam cho xe máy, ứng dụng Edge AI và TinyML. Nhóm tập trung xây dựng dữ liệu, huấn luyện mô hình và kiểm thử thực tế trên ESP32-S3."
+      "notes": "[Slide 1 — Giới thiệu (0:00–0:15 · 15 giây)]\n\nDạ em chào thầy Phan Đình Duy và các bạn. Em là Trần Hoàng Hôn, đại diện Nhóm 007. Hôm nay em xin trình bày đồ án: \"Hệ thống nhận diện biển báo giao thông đường bộ Việt Nam cho xe máy trong điều kiện thời tiết phức tạp dựa trên Edge AI (/ét-giơ ây-ai/) và TinyML (/tai-ni em-eo/)\"."
     },
     {
       "slide": 2,
@@ -306,7 +306,7 @@
               {
                 "runs": [
                   {
-                    "text": "CƠ SỞ LÝ THUYẾT & TINYML",
+                    "text": "NGHIÊN CỨU LIÊN QUAN & CƠ SỞ TINYML",
                     "bold": true,
                     "size_pt": 22.0,
                     "font": "Arial",
@@ -330,7 +330,7 @@
               {
                 "runs": [
                   {
-                    "text": "KẾT QUẢ THỰC NGHIỆM (AI – TINYML – ESP32-S3)",
+                    "text": "DỮ LIỆU & KẾT QUẢ THỰC NGHIỆM (AI – ESP32-S3)",
                     "bold": true,
                     "size_pt": 22.0,
                     "font": "Arial",
@@ -366,7 +366,7 @@
           }
         }
       ],
-      "notes": "[Người trình bày: Trần Hoàng Hôn | Thời lượng: 15 giây | Mốc: 0:20–0:35]\nBài trình bày gồm bối cảnh và mục tiêu, cơ sở TinyML, thiết kế hệ thống, kết quả thực nghiệm trên mô hình và bo thật, cuối cùng là hạn chế và hướng phát triển."
+      "notes": "[Slide 2 — Mục lục (0:15–0:25 · 10 giây)]\n\nBài trình bày gồm 5 phần: bài toán và nghiên cứu liên quan, kỹ thuật nén mô hình, thiết kế hệ thống, dữ liệu và kết quả kèm video thực tế, cuối cùng là kết luận."
     },
     {
       "slide": 3,
@@ -542,7 +542,7 @@
                     "color": "1E232D"
                   },
                   {
-                    "text": "Xe máy chiếm > 80% lưu lượng đô thị; người lái dễ bỏ sót biển cấm và tốc độ.",
+                    "text": "Xe máy chiếm đa số lưu lượng đô thị; người lái dễ bỏ sót biển cấm và tốc độ.",
                     "bold": false,
                     "size_pt": 13.5,
                     "font": "Arial",
@@ -776,7 +776,7 @@
                     "color": "1E232D"
                   },
                   {
-                    "text": "Độ trễ < 150 ms, ≥ 5–10 FPS, soak test 30 phút, xác nhận 3 khung liên tiếp.",
+                    "text": "Độ trễ < 150 ms, ≥ 5–10 FPS, soak test 30 phút, lọc khung liên tiếp (3→2 khi < 4 FPS).",
                     "bold": false,
                     "size_pt": 13.5,
                     "font": "Arial",
@@ -798,7 +798,7 @@
           }
         }
       ],
-      "notes": "[Người trình bày: Trần Hoàng Hôn | Thời lượng: 45 giây | Mốc: 0:35–1:20]\nKhi di chuyển bằng xe máy tại Việt Nam, người lái rất dễ bỏ sót biển cấm hoặc biển tốc độ do mưa, thiếu sáng, vật che khuất và rung lắc. Các bộ ADAS ô tô có giá từ 3 đến 8 triệu đồng và dùng nguồn 12V nên không phù hợp với xe máy; vì vậy nhóm hướng tới một thiết bị xử lý tại chỗ, chi phí dưới 500 nghìn đồng, không cần mạng.\n\nĐề cương ban đầu dự kiến 12 lớp biển, nhưng hai lớp chưa đủ dữ liệu đánh giá độc lập nên phiên bản hiện tại tập trung 10 lớp QCVN 41:2019 và thêm 1 lớp nền cho bộ phân loại. Nhóm đã kiểm chứng rò rỉ cảnh bằng SIFT/FLANN. Các chỉ tiêu tốc độ dưới 150 ms, 5–10 FPS và giảm tối đa 3 điểm % là mục tiêu thiết kế để đối chiếu ở phần kết quả. Sau đây Sơn sẽ trình bày cơ sở kỹ thuật."
+      "notes": "[Slide 3 — Bài toán và mục tiêu (0:25–0:50 · 25 giây)]\n\nỞ Việt Nam xe máy chiếm đa số lưu lượng, nhưng mưa, thiếu sáng hay che khuất dễ làm sót biển báo. Bộ cho ô tô tốn vài triệu nên nhóm làm bộ độc lập dưới 500 nghìn: chốt 10 loại biển và 1 lớp nền, trên bo chạy MobileNetV2 (/mô-bai-nét vê hai/) phân loại vùng cắt 128×128. Bốn mục tiêu là giảm dung lượng từ 70%, dưới 150 mili-giây, từ 5 khung hình mỗi giây và giảm tối đa 3 điểm chính xác."
     },
     {
       "slide": 4,
@@ -1176,7 +1176,7 @@
                     {
                       "runs": [
                         {
-                          "text": "96,4% (val, GTSRB), ~1,17 ms/ảnh — phần cứng FPGA đắt tiền, khó gắn xe máy",
+                          "text": "Phân loại: 96,4% (val, GTSRB), ~1,17 ms/ảnh — phần cứng FPGA đắt tiền, khó gắn xe máy",
                           "italic": false,
                           "size_pt": 11.5,
                           "font": "Arial",
@@ -1597,7 +1597,7 @@
                     {
                       "runs": [
                         {
-                          "text": "Tập ảnh biển báo VN + YOLOv5 rút gọn trên thiết bị nhúng",
+                          "text": "Tập ảnh biển báo VN + YOLOv5 rút gọn + TensorRT trên Jetson NX 8GB",
                           "italic": false,
                           "size_pt": 11.5,
                           "font": "Arial",
@@ -1632,7 +1632,7 @@
                     {
                       "runs": [
                         {
-                          "text": "Chưa đánh giá nén INT8/Pruning và độ ổn định trên vi điều khiển",
+                          "text": "91,8% mAP@0.5:0.95 (YOLOv5n-MobileNet) — chưa thử INT8 và vi điều khiển",
                           "italic": false,
                           "size_pt": 11.5,
                           "font": "Arial",
@@ -1785,7 +1785,7 @@
                     {
                       "runs": [
                         {
-                          "text": "0,99 MB; 3,3 FPS trên bo; Top-1 77,74% (crop, test) — phân loại vùng cho trước, không so trực tiếp với các detector ở trên",
+                          "text": "0,99 MB; 3,3 FPS trên bo; Top-1 77,74% (crop, test) — khác dữ liệu, bài toán và phần cứng nên không so trực tiếp",
                           "italic": false,
                           "size_pt": 11.5,
                           "font": "Arial",
@@ -1864,7 +1864,7 @@
           }
         }
       ],
-      "notes": "[Người trình bày: Hoàng Cao Sơn | Thời lượng: 35 giây | Mốc: 1:20–1:55]\nCác nghiên cứu liên quan đạt kết quả tốt nhưng chạy trên FPGA, GPU hoặc Jetson, giá vài triệu đồng. Dòng cuối là kết quả bản demo của nhóm: mô hình 0,99 MB chạy trên ESP32-S3 giá khoảng 450 nghìn, đạt 3,3 khung mỗi giây, Top-1 77,74% trên crop test.\n\nLưu ý: bài toán của nhóm là phân loại vùng đã cắt sẵn, còn các bài kia phát hiện trên toàn ảnh, nên con số không so trực tiếp được; bảng này để thấy khoảng cách về phần cứng và chi phí."
+      "notes": "[Slide 4 — Nghiên cứu liên quan (0:50–1:10 · 20 giây)]\n\nCác nghiên cứu trước đạt kết quả rất cao nhưng chạy trên phần cứng đắt tiền như FPGA (/ép-pi-gi-ây/), GPU (/gi-pi-iu/) hay Jetson (/giét-sơn/), tốn vài triệu đồng. Bộ của nhóm trên ESP32-S3 (/i-ét-pi ba hai ét ba/) chỉ dưới 500 nghìn. Do khác dữ liệu, bài toán và phần cứng nên bảng này chỉ so sánh về chi phí ạ."
     },
     {
       "slide": 5,
@@ -2033,7 +2033,7 @@
                     "color": "1E232D"
                   },
                   {
-                    "text": "Trọng số nhỏ ~4× và chạy nhanh hơn; cần đo sai số làm tròn (KPI: giảm ≤ 3 pp).",
+                    "text": "Trọng số nhỏ ~4× (cả tệp −63,9% do lưu tham số per-channel); nhanh hơn nhờ ESP-NN int8; đổi lại có sai số làm tròn nên phải đo lại độ chính xác (KPI: giảm ≤ 3 pp).",
                     "bold": false,
                     "size_pt": 13.0,
                     "font": "Arial",
@@ -2661,7 +2661,7 @@
               {
                 "runs": [
                   {
-                    "text": "Lưu ý triển khai: Cố định batch = 1 (tránh lỗi RESHAPE) và đặt mảng C-array alignas(16) để tối ưu SIMD trên ESP-NN.",
+                    "text": "Nhóm đã thử: che 20–40% kênh trên SSD, chưa fine-tune → mAP về gần 0. SSD gốc vốn đã yếu (mAP test 2,29%) nên chưa đủ để kết luận về cắt tỉa; nhóm không dùng trong bản cuối.",
                     "bold": true,
                     "size_pt": 11.5,
                     "font": "Arial",
@@ -2748,7 +2748,7 @@
           }
         }
       ],
-      "notes": "[Người trình bày: Hoàng Cao Sơn | Thời lượng: 45 giây | Mốc: 1:55–2:40]\nLượng tử hóa sau huấn luyện đổi số thực 32 bit thành số nguyên 8 bit theo công thức r = S nhân (q trừ Z). Trọng số dùng scale riêng cho từng kênh; kích hoạt dùng một scale cho mỗi tensor, đo bằng 150 ảnh hiệu chuẩn lấy từ tập train để tránh rò rỉ.\n\nKỳ vọng là trọng số nhỏ khoảng 4 lần và chạy nhanh hơn vì ESP-NN chỉ tăng tốc phép tính int8; đổi lại có sai số làm tròn nên phải đo lại độ chính xác.\n\nVề cắt tỉa: cắt từng trọng số không giúp gì trên ESP-NN vì không có kernel cho ma trận thưa; cắt nguyên kênh mới có lợi nhưng phải thu hẹp kênh thật và huấn luyện lại. Xin chuyển sang Duy."
+      "notes": "[Slide 5 — Lượng tử hóa INT8 và cắt tỉa (1:10–1:40 · 30 giây)]\n\nĐể chạy trên vi điều khiển, nhóm dùng lượng tử hóa INT8 (/in tám/), đổi cả trọng số lẫn giá trị kích hoạt sang số nguyên 8-bit, hiệu chuẩn bằng 150 ảnh huấn luyện. Trọng số nhẹ gần 4 lần, nhưng cả tệp mô hình chỉ giảm khoảng 64% vì phải lưu thêm tham số lượng tử theo từng kênh — nên chưa chạm mức 70%. Nhờ ESP-NN (/i-ét-pi en-en/), phép tính 8-bit cũng chạy nhanh hơn.\n\nCắt tỉa thì nhóm mới thử trên mô hình phát hiện SSD (/ét-ét-đi/) ở giai đoạn đầu, chưa huấn luyện lại nên không dùng."
     },
     {
       "slide": 6,
@@ -2863,23 +2863,9 @@
               {
                 "runs": [
                   {
-                    "text": "Chốt thiết kế: Phương án A (gắn cố định ghi-đông: góc nhìn ổn định, nguồn 5V/2A an toàn, OLED trong tầm mắt) kết hợp kiến trúc 2 nhánh P1 (YOLO đối chứng GPU; ",
+                    "text": "Chốt thiết kế: Phương án A (gắn cố định ghi-đông: góc nhìn ổn định, nguồn 5V/2A an toàn, OLED trong tầm mắt) kết hợp kiến trúc 2 nhánh P1 (YOLO đối chứng GPU; ESP32-S3 phân loại ROI cố định 11 lớp có kiểm soát — đề xuất vùng màu mới đạt Recall 6,69%).",
                     "bold": true,
-                    "size_pt": 12.0,
-                    "font": "Arial",
-                    "color": "0B3D91"
-                  },
-                  {
-                    "text": "ESP32-S3 thử SSD hoặc phân loại ROI 11 lớp có kiểm soát",
-                    "bold": true,
-                    "size_pt": 12.0,
-                    "font": "Arial",
-                    "color": "0B3D91"
-                  },
-                  {
-                    "text": ").",
-                    "bold": true,
-                    "size_pt": 12.0,
+                    "size_pt": 11.5,
                     "font": "Arial",
                     "color": "0B3D91"
                   }
@@ -2909,7 +2895,7 @@
           "image": "06_reports_slides/figures/fig_system_architecture.png"
         }
       ],
-      "notes": "[Người trình bày: Vũ Văn Duy | Thời lượng: 40 giây | Mốc: 2:40–3:20]\nNhóm thiết kế theo hai nhánh. Nhánh thứ nhất dùng YOLO trên GPU làm đối chứng cho bài toán phát hiện biển trong toàn ảnh. Nhánh thứ hai dùng bộ phân loại vùng quan tâm, gọi tắt là ROI, để triển khai trên ESP32-S3.\n\nHai kết quả này không tương đương: detector phải tìm và phân loại biển trong toàn ảnh, còn classifier nhận đầu vào là vùng đã chọn. Ở bản demo, vùng biển được kiểm soát trên bàn; nhóm chưa chứng minh thiết bị tự tìm biển đáng tin cậy ngoài đường."
+      "notes": "[Slide 6 — Kiến trúc tổng thể (1:40–2:00 · 20 giây)]\n\nVề kiến trúc, nhóm tách rõ 2 nhánh: nhánh đối chứng chạy YOLO (/iô-lô/) trên máy tính để tự tìm biển trên toàn khung hình, còn nhánh chính trên ESP32-S3 chỉ phân loại một vùng cắt sẵn cố định. Hai bài toán khác nhau nên không so trực tiếp. Nhóm cũng nói thẳng: hiện mới chạy trên bàn có kiểm soát, bộ tự tìm biển chưa dùng được ngoài đường."
     },
     {
       "slide": 7,
@@ -4020,7 +4006,7 @@
           "image": "06_reports_slides/figures/fig_wiring_diagram.png"
         }
       ],
-      "notes": "[Người trình bày: Vũ Văn Duy | Thời lượng: 40 giây | Mốc: 3:20–4:00]\nNguyên mẫu sử dụng bo ESP32-S3 có camera OV3660, màn hình OLED 1,3 inch, đèn LED, còi PWM và nút tắt âm. Camera cung cấp hình ảnh; màn hình và còi thông báo kết quả.\n\nKhi thiết kế, nhóm chú ý né chân PSRAM, gắn tụ 470 µF lọc nguồn ổn định và dùng transistor S8050 điều khiển còi. Phương án gắn trên ghi-đông là thiết kế dự kiến, chưa phải bằng chứng thiết bị đã được kiểm thử khi xe lưu thông."
+      "notes": "[Slide 7 — Thiết kế phần cứng & sơ đồ nối dây (2:00–2:15 · 15 giây)]\n\nVề phần cứng, mạch gồm bo ESP32-S3 gắn camera, màn hình OLED hiện biểu tượng biển, đèn đỏ, còi qua transistor đệm, nút tắt tiếng và tụ lọc 470 micro-Fara chống sụt áp; sơ đồ nối dây nằm bên phải slide."
     },
     {
       "slide": 8,
@@ -4181,7 +4167,7 @@
             0.99,
             1.92,
             5.4731,
-            2.6182
+            4.55
           ],
           "kind": "textbox",
           "text_frame": {
@@ -4234,7 +4220,7 @@
                     "color": "1E232D"
                   },
                   {
-                    "text": "Tự động nhận Classifier [1,10]/[1,11] hoặc SSD [1,A,11]+[1,A,4] với bảng tra softmax 256 mức.",
+                    "text": "Tự động nhận Classifier [1,10]/[1,11] hoặc SSD [1,A,11]+[1,A,4] với bảng tra softmax 256 mức (17/17 host test pass).",
                     "size_pt": 12.0,
                     "font": "Arial",
                     "color": "1E232D"
@@ -4253,7 +4239,7 @@
                     "color": "1E232D"
                   },
                   {
-                    "text": "Yêu cầu trùng lớp ≥ 3 khung liên tiếp mới phát còi/LED; 16/16 host unit test pass.",
+                    "text": "Mặc định 3 khung, tự hạ còn 2 khi dưới 4 FPS mới phát còi/LED; 18/18 host unit test pass.",
                     "size_pt": 12.0,
                     "font": "Arial",
                     "color": "1E232D"
@@ -4272,7 +4258,7 @@
                     "color": "1E232D"
                   },
                   {
-                    "text": "Tạo 4 kịch bản (1.316 ảnh từ 329 test v2; test v3 tạo trực tiếp trên 327 ảnh), bảo toàn bbox hợp lệ.",
+                    "text": "Tạo 4 kịch bản (1.316 ảnh từ 329 test v2; 327 ảnh test v3) bảo toàn bbox. Thử trên YOLOv8n: mAP@0.5 giảm 73,7% → 57,1% (đêm), 45,7% (mưa), 43,5% (che khuất), 36,5% (mờ); nhánh ROI chưa đo thời tiết thật.",
                     "size_pt": 12.0,
                     "font": "Arial",
                     "color": "1E232D"
@@ -4346,7 +4332,7 @@
           }
         }
       ],
-      "notes": "[Người trình bày: Vũ Văn Duy | Thời lượng: 45 giây | Mốc: 4:00–4:45]\nỞ nhánh nhúng, Core 1 nhận ảnh và chạy suy luận; Core 0 xử lý giao diện cảnh báo qua hàng đợi FreeRTOS. Chính sách cảnh báo yêu cầu trùng lớp ít nhất 3 khung liên tiếp để hạn chế báo nhầm nhất thời, kèm kiểm tra chất lượng khung hình khi camera bị che hoặc tối.\n\nĐể khảo sát độ bền mô hình, nhóm tạo bốn điều kiện mô phỏng bằng Albumentations: mưa, mờ rung, che khuất và ban đêm. Đây là dữ liệu tổng hợp, không thay thế kiểm thử thực địa."
+      "notes": "[Slide 8 — Phần mềm 2 lõi và thời tiết (2:15–2:45 · 30 giây)]\n\nVề phần mềm, nhóm chia 2 lõi chạy song song: một lõi chụp ảnh và nhận diện, lõi kia lo màn hình, đèn, còi và nút bấm. Để tránh báo nhầm, hệ thống lọc nhiều khung liên tiếp — mặc định 3 khung, nhưng bo chạy dưới 4 khung hình mỗi giây nên thực tế đang dùng 2 khung — kèm kiểm tra camera bị che hoặc quá tối. Nhóm cũng tạo 4 kịch bản thời tiết giả lập là mưa, mờ rung, che khuất và ban đêm để thử nhánh YOLO: mAP (/em-ây-pi/) giảm từ 73,7% xuống khoảng 36–57%. Nhánh trên bo chưa thử thời tiết thật."
     },
     {
       "slide": 9,
@@ -4634,7 +4620,7 @@
           }
         }
       ],
-      "notes": "[Người trình bày: Nguyễn Duy Khang | Thời lượng: 55 giây | Mốc: 4:45–5:40]\nDataset v3 gồm 3.275 ảnh và 4.177 biển từ hai nguồn ảnh Việt Nam, chốt 10 lớp biển; dữ liệu ROI có 11 lớp gồm 10 biển và một lớp nền.\n\nMột phát hiện quan trọng là không trùng ảnh từng pixel chưa đủ bảo đảm cảnh độc lập. Sau khi rà 107 nhóm cảnh bằng SIFT/FLANN, nhóm phát hiện rò rỉ giữa các tập và lập thêm tập sạch: chỉ giữ 32% ảnh val và 46% ảnh test; một số lớp rất ít cảnh độc lập.\n\nVì vậy điểm trên tập đầy đủ có thể lạc quan, còn tập sạch giúp đánh giá bổ sung nhưng chưa đại diện đủ mọi lớp. Xin chuyển sang Trung."
+      "notes": "[Slide 9 — Dữ liệu v3 và phát hiện rò rỉ cảnh (2:45–3:10 · 25 giây)]\n\nBộ dữ liệu của nhóm gồm 3.275 ảnh cho 10 loại biển Việt Nam, cộng lớp nền là 11 lớp khi phân loại vùng. Khi đối sánh đặc trưng và rà bằng mắt, nhóm thấy không trùng ảnh y hệt nhưng vẫn có ảnh cùng đoạn đường nằm ở cả tập huấn luyện và kiểm tra, gây rò rỉ cảnh. Nhóm đã tách riêng tập con sạch không trùng cảnh để ước lượng mức lạc quan này."
     },
     {
       "slide": 10,
@@ -4731,7 +4717,7 @@
           "image": "06_reports_slides/figures/fig_final_roi_yolo_comparison.png"
         }
       ],
-      "notes": "[Người trình bày: Phạm Thành Trung | Thời lượng: 60 giây | Mốc: 5:40–6:40]\nBản demo dùng MobileNetV2 phân loại vùng ảnh cho trước, không tự tìm biển toàn cảnh. Trên test crop đầy đủ 602 mẫu, FP32 đạt Top-1 81,89%, Macro-F1 77,37%; sau INT8 là 77,74% và 72,56%. Trên test sạch 235 crop gồm 7 lớp, Top-1 FP32 còn 71,06%, INT8 là 68,09%.\n\nYOLO VR-TSD là đối chứng toàn ảnh trên máy tính: test 327 ảnh đạt mAP@0.5 73,69% và mAP@0.5:0.95 52,03%, chưa chạy trên bo; nguồn pretrain ngoài chưa kiểm tra giao nhau với dữ liệu nhóm. Không so mAP detector với Top-1 classifier. Tiếp theo là phần nén và đo trên bo.\n\n[Ghi chú Q&A — Macro-P / Macro-R ROI 11 lớp: Val FP32 88,14% / 87,26% → INT8 85,37% / 83,74%; Test FP32 84,44% / 77,05% → INT8 81,56% / 72,47%; Test sạch 7 lớp FP32 92,41% / 64,01% → INT8 77,08% / 61,10%.]"
+      "notes": "[Slide 10 — Kết quả mô hình AI (3:10–3:45 · 35 giây)]\n\nTrên bảng là kết quả đánh giá trên máy tính. Với mô hình phân loại cho bo, bản INT8 đạt Top-1 77,74% trên tập kiểm tra đủ 11 lớp. Trên tập sạch 7 lớp không trùng cảnh còn 68,09%; hai tập khác bộ lớp nên đây chỉ là chỉ báo rằng rò rỉ cảnh làm số liệu lạc quan, không phải mức giảm chính xác.\n\nỞ nhánh đối chứng trên máy tính, YOLO đạt mAP@0.5 (/em-ây-pi tại không phẩy năm/) là 73,69% trên tập kiểm tra; kết quả này chỉ dùng tham khảo khả năng phát hiện toàn khung, không chạy trên vi điều khiển ạ.\n\n*(Ghi chú Q&A — chỉ đọc khi thầy hỏi: Nếu đối chiếu trên cùng 7 lớp có mặt ở tập sạch, Macro-F1 giảm từ 78,03% → 70,55% ở FP32 (−7,48 pp) và từ 73,51% → 66,32% ở INT8 (−7,19 pp). Macro-Precision / Macro-Recall ROI: Val 11 lớp FP32 88,14% / 87,26% → INT8 85,37% / 83,74%; Test 11 lớp FP32 84,44% / 77,05% → INT8 81,56% / 72,47%; Test sạch 7 lớp FP32 92,41% / 64,01% → INT8 77,08% / 61,10% — lưu ý 7 lớp sạch và 11 lớp đầy đủ khác bộ lớp nên không trừ trực tiếp Macro-Recall 7 lớp cho 11 lớp.)*"
     },
     {
       "slide": 11,
@@ -4797,7 +4783,7 @@
               {
                 "runs": [
                   {
-                    "text": "Kết luận: ROI Full INT8 (0,99 MB) chạy ổn định trên ESP32-S3 (Top-1 test 77,74%; 301,7 ms / 3,3 FPS) — chưa đạt KPI < 150 ms.",
+                    "text": "Kết luận: INT8 chạy ổn định trên ESP32-S3 nhưng còn 4 mốc chưa đạt: file −63,9% (cần ≥ 70%); Top-1 test −4,15 điểm (cho phép ≤ 3); 301,7 ms (cần < 150 ms); 3,3 FPS (cần ≥ 5).",
                     "bold": true,
                     "size_pt": 10.5,
                     "font": "Arial",
@@ -4905,7 +4891,7 @@
                     "color": "1E232D"
                   },
                   {
-                    "text": "150 ảnh train, 6/6 op ESP-NN; đạt KPI trên val, hụt test chủ yếu ở biển W.245 (đi chậm).",
+                    "text": "150 ảnh train; 6/6 op chạy được trên TFLite Micro. Nhanh 16,7× là nhờ INT8 chạy với ESP-NN. Hụt test chủ yếu ở W.245 (đi chậm): đúng 44 → 26/51.",
                     "bold": false,
                     "size_pt": 12.0,
                     "font": "Arial",
@@ -4913,7 +4899,7 @@
                   }
                 ],
                 "align": "LEFT",
-                "space_after_pt": 8.5,
+                "space_after_pt": 6.5,
                 "line_spacing": 1.15
               },
               {
@@ -4934,7 +4920,7 @@
                   }
                 ],
                 "align": "LEFT",
-                "space_after_pt": 8.5,
+                "space_after_pt": 6.5,
                 "line_spacing": 1.15
               },
               {
@@ -4955,7 +4941,7 @@
                   }
                 ],
                 "align": "LEFT",
-                "space_after_pt": 8.5,
+                "space_after_pt": 6.5,
                 "line_spacing": 1.15
               },
               {
@@ -4968,7 +4954,7 @@
                     "color": "1E232D"
                   },
                   {
-                    "text": "ROI 301,7 ms (3,3 FPS), soak 30p 0 lỗi (42,8–45,8 °C); chưa đo mA. Pruning làm SSD sụp.",
+                    "text": "Pipeline B 301,7 ms (3,3 FPS; firmware cảnh báo: 295,4 ms xử lý, 3,2 FPS), soak 30p 0 lỗi (42,8–45,8 °C); chưa đo mA. Pruning: mới che kênh SSD, chưa train lại, không dùng.",
                     "bold": false,
                     "size_pt": 12.0,
                     "font": "Arial",
@@ -4976,7 +4962,7 @@
                   }
                 ],
                 "align": "LEFT",
-                "space_after_pt": 8.5,
+                "space_after_pt": 6.5,
                 "line_spacing": 1.15
               }
             ],
@@ -5003,7 +4989,7 @@
               {
                 "runs": [
                   {
-                    "text": "Số liệu trên bo đo cùng lượt (ESP-NN 1.5.0); arena là phần thực dùng, chưa cộng dự phòng.",
+                    "text": "Đo cùng lượt bằng firmware benchmark mock_inference_test (ESP-NN 1.5.0); arena là phần thực dùng (pipeline cấp 396,6 KB).",
                     "bold": false,
                     "size_pt": 10.5,
                     "font": "Arial",
@@ -5106,13 +5092,12 @@
             1.8538
           ],
           "row_heights": [
-            0.4374,
-            0.4374,
-            0.4374,
-            0.4374,
-            0.4374,
-            0.4374,
-            0.4374
+            0.5104,
+            0.5104,
+            0.5104,
+            0.5104,
+            0.5104,
+            0.5104
           ],
           "rows": [
             [
@@ -5369,7 +5354,7 @@
                     {
                       "runs": [
                         {
-                          "text": "−63,9% (trọng số nhỏ 3,85×)",
+                          "text": "−63,9%",
                           "italic": false,
                           "size_pt": 10.5,
                           "font": "Arial",
@@ -5511,7 +5496,7 @@
                     {
                       "runs": [
                         {
-                          "text": "−1,96 / −4,15 pp",
+                          "text": "−1,96 / −4,15 điểm",
                           "italic": false,
                           "size_pt": 10.5,
                           "font": "Arial",
@@ -5548,7 +5533,7 @@
                     {
                       "runs": [
                         {
-                          "text": "Macro-F1 val / test",
+                          "text": "Top-1 test sạch",
                           "italic": false,
                           "size_pt": 10.5,
                           "font": "Arial",
@@ -5583,7 +5568,7 @@
                     {
                       "runs": [
                         {
-                          "text": "87,17 / 77,37%",
+                          "text": "71,06%",
                           "italic": false,
                           "size_pt": 10.5,
                           "font": "Arial",
@@ -5618,7 +5603,7 @@
                     {
                       "runs": [
                         {
-                          "text": "83,46 / 72,56%",
+                          "text": "68,09%",
                           "italic": false,
                           "size_pt": 10.5,
                           "font": "Arial",
@@ -5653,149 +5638,7 @@
                     {
                       "runs": [
                         {
-                          "text": "−3,71 / −4,81 pp",
-                          "italic": false,
-                          "size_pt": 10.5,
-                          "font": "Arial",
-                          "color": "1E232D"
-                        }
-                      ],
-                      "align": "CENTER"
-                    }
-                  ],
-                  "margins": [
-                    0.1,
-                    0.1,
-                    0.05,
-                    0.05
-                  ]
-                },
-                "fill": {
-                  "type": "solid",
-                  "color": "FFFFFF"
-                },
-                "anchor": "MIDDLE",
-                "margins": [
-                  0.1,
-                  0.1,
-                  0.05,
-                  0.05
-                ]
-              }
-            ],
-            [
-              {
-                "text_frame": {
-                  "paragraphs": [
-                    {
-                      "runs": [
-                        {
-                          "text": "Suy luận trên CPU laptop",
-                          "italic": false,
-                          "size_pt": 10.5,
-                          "font": "Arial",
-                          "color": "1E232D"
-                        }
-                      ],
-                      "align": "LEFT"
-                    }
-                  ],
-                  "margins": [
-                    0.1,
-                    0.1,
-                    0.05,
-                    0.05
-                  ]
-                },
-                "fill": {
-                  "type": "solid",
-                  "color": "FFFFFF"
-                },
-                "anchor": "MIDDLE",
-                "margins": [
-                  0.1,
-                  0.1,
-                  0.05,
-                  0.05
-                ]
-              },
-              {
-                "text_frame": {
-                  "paragraphs": [
-                    {
-                      "runs": [
-                        {
-                          "text": "5,55 ms",
-                          "italic": false,
-                          "size_pt": 10.5,
-                          "font": "Arial",
-                          "color": "1E232D"
-                        }
-                      ],
-                      "align": "CENTER"
-                    }
-                  ],
-                  "margins": [
-                    0.1,
-                    0.1,
-                    0.05,
-                    0.05
-                  ]
-                },
-                "fill": {
-                  "type": "solid",
-                  "color": "FFFFFF"
-                },
-                "anchor": "MIDDLE",
-                "margins": [
-                  0.1,
-                  0.1,
-                  0.05,
-                  0.05
-                ]
-              },
-              {
-                "text_frame": {
-                  "paragraphs": [
-                    {
-                      "runs": [
-                        {
-                          "text": "0,52 ms",
-                          "italic": false,
-                          "size_pt": 10.5,
-                          "font": "Arial",
-                          "color": "1E232D"
-                        }
-                      ],
-                      "align": "CENTER"
-                    }
-                  ],
-                  "margins": [
-                    0.1,
-                    0.1,
-                    0.05,
-                    0.05
-                  ]
-                },
-                "fill": {
-                  "type": "solid",
-                  "color": "FFFFFF"
-                },
-                "anchor": "MIDDLE",
-                "margins": [
-                  0.1,
-                  0.1,
-                  0.05,
-                  0.05
-                ]
-              },
-              {
-                "text_frame": {
-                  "paragraphs": [
-                    {
-                      "runs": [
-                        {
-                          "text": "nhanh 10,7×",
+                          "text": "−2,97 điểm",
                           "italic": false,
                           "size_pt": 10.5,
                           "font": "Arial",
@@ -6154,7 +5997,7 @@
           }
         }
       ],
-      "notes": "[Người trình bày: Hoàng Cao Sơn và Vũ Văn Duy | Thời lượng: 70 giây | Mốc: 6:40–7:50]\nSơn: Bảng bên trái so sánh cùng mô hình ROI INT8 chính (128×128) trước và sau lượng tử hóa. File giảm 63,9%, từ 2,75 xuống 0,99 MB; riêng trọng số nhỏ 3,85 lần, phần chênh là tham số lượng tử theo từng kênh. Top-1 trên tập val giảm 1,96 điểm %, đạt chỉ tiêu ≤ 3 điểm %; nhưng trên test giảm 4,15 điểm % (còn 77,74%, và 68,09% trên tập test sạch), chủ yếu do biển đi chậm W.245 bị đoán thành nền (giảm từ 44 xuống 26/51 mẫu); hướng khắc phục là QAT. Về cắt tỉa: che 20–40% kênh trên SSD không fine-tune làm mAP sụp về gần 0 nên nhóm chưa sử dụng pruning.\n\nDuy: Đo trực tiếp trên bo ESP32-S3 cho thấy INT8 chạy Invoke 283,7 ms, nhanh gấp 16,7 lần FP32 và giảm Tensor Arena từ 1.106 xuống 359,7 KB trên PSRAM (tổng pipeline benchmark B đạt 301,7 ms, tương đương 3,3 FPS, Arena cấp 396,6 KB). Với SSD INT8 đối chứng, Invoke mất 719 ms (1,2–1,3 FPS). Cả hai mô hình đều vượt qua soak test 30 phút với 0 lỗi, 0 reset (nhiệt độ chip ổn định 38,8–39,8 °C với SSD INT8 và 42,8–45,8 °C với ROI INT8; ROI ghi 178/180 mốc Serial và nhóm chưa đo dòng điện mA do thiếu USB tester). Tiếp theo Sơn sẽ trình bày hai tối ưu bổ sung trên bo.\n[Kiểm chứng khi thầy hỏi: script roi_int8_evidence.py và log đo ESP-NN 1.5.0.]\n[Q&A dòng mA khi thầy hỏi: Chưa đo do thiếu USB tester; theo Datasheet ESP32-S3 v2.2 Bảng 5-9 (Wi-Fi/BLE tắt, 240 MHz), lõi chip WAITI 32,9–47,6 mA vs vector 128-bit 72,4–107,9 mA → cả mạch 5V ước tính Idle ~60–110 mA (~0,3–0,55 W), Active camera+INT8 ~180–280 mA (~0,9–1,4 W), Peak còi+LED ~210–330 mA (~1,05–1,65 W). INT8 nhanh 16,7× nên năng lượng/khung (E=P×t) giảm ~15–17×.]"
+      "notes": "[Slide 11 — Nén TinyML & đo trên bo ESP32-S3 (3:45–4:35 · 50 giây)]\n\nSo với bản gốc, INT8 giảm dung lượng gần 64%, từ 2,75 xuống 0,99 MB. Top-1 tập thẩm định giảm 1,96 điểm — đạt; tập kiểm tra đủ giảm 4,15 điểm — chưa đạt, chủ yếu do biển \"đi chậm\" bị đoán thành nền.\n\nTrên ESP32-S3, suy luận mất 283,7 mili-giây, nhanh gấp 16,7 lần bản FP32 (/ép-pi ba hai/) nhờ ESP-NN, cả chu trình khoảng 3,3 khung hình mỗi giây, chạy bền 30 phút. Vì vậy 4 chỉ tiêu — nén 70%, sụt tối đa 3 điểm, dưới 150 mili-giây, từ 5 khung hình mỗi giây — đều chưa đạt; dòng điện chưa đo vì thiếu đồng hồ."
     },
     {
       "slide": 12,
@@ -6220,7 +6063,7 @@
               {
                 "runs": [
                   {
-                    "text": "Kết luận: Mô hình học sinh (Student KD) 64×64 đạt đủ 3 KPI (< 150 ms, ≥ 5 FPS, vừa SRAM); demo chính giữ ROI INT8 (128×128) vì ổn định 27/27.",
+                    "text": "Kết luận: Mô hình 64×64 nhanh hơn, vừa SRAM và đúng nhiều hơn trên bàn test 63 mẫu. Demo vẫn dùng bản 128×128 vì đã khóa và đã chạy bền 30 phút; bản 64×64 mới chạy bền 10 phút và còn sót biển “đi chậm”.",
                     "bold": true,
                     "size_pt": 11.5,
                     "font": "Arial",
@@ -6328,7 +6171,7 @@
                     "color": "1E232D"
                   },
                   {
-                    "text": "Giữ nguyên ROI INT8 chính, khớp từng bit 13/13 khung; giảm 295 → 172 ms (5,6 FPS), soak 15p 0 lỗi.",
+                    "text": "Giữ nguyên mô hình, đầu ra khớp từng bit; 295,4 → 172,2 ms (đạt 5,6 FPS nhưng vẫn > 150 ms; mới soak 15p, 0 lỗi). TFLite Micro và thư viện camera cũng lên bản mới theo.",
                     "bold": false,
                     "size_pt": 12.0,
                     "font": "Arial",
@@ -6336,20 +6179,20 @@
                   }
                 ],
                 "align": "LEFT",
-                "space_after_pt": 8.0,
+                "space_after_pt": 6.5,
                 "line_spacing": 1.15
               },
               {
                 "runs": [
                   {
-                    "text": "• Student KD (64²): ",
+                    "text": "• Student KD (64×64): ",
                     "bold": true,
                     "size_pt": 12.0,
                     "font": "Arial",
                     "color": "1E232D"
                   },
                   {
-                    "text": "Thầy α0,5 (128²) dạy trò α0,35 (64²) Full INT8; đạt 40,2 ms (19,9 FPS), gọn trong 182 KB SRAM.",
+                    "text": "MobileNetV2 α0,35, train lại toàn mạng, thêm 838 ảnh cắt từ YouTube, học từ mô hình thầy α0,5.",
                     "bold": false,
                     "size_pt": 12.0,
                     "font": "Arial",
@@ -6357,20 +6200,20 @@
                   }
                 ],
                 "align": "LEFT",
-                "space_after_pt": 8.0,
+                "space_after_pt": 6.5,
                 "line_spacing": 1.15
               },
               {
                 "runs": [
                   {
-                    "text": "• Hiệu quả KD: ",
+                    "text": "• Tăng nhờ đâu: ",
                     "bold": true,
                     "size_pt": 12.0,
                     "font": "Arial",
                     "color": "1E232D"
                   },
                   {
-                    "text": "Bản đối chứng không KD đạt 84,3% test sạch; chưng cất tăng thêm ~4,2 pp (mỗi cấu hình train 1 lần).",
+                    "text": "Train lại với dữ liệu mới: 67,2 → 84,3%; thêm chưng cất: 88,5%. Mỗi cấu hình train 1 lần nên mới là dấu hiệu.",
                     "bold": false,
                     "size_pt": 12.0,
                     "font": "Arial",
@@ -6378,20 +6221,20 @@
                   }
                 ],
                 "align": "LEFT",
-                "space_after_pt": 8.0,
+                "space_after_pt": 6.5,
                 "line_spacing": 1.15
               },
               {
                 "runs": [
                   {
-                    "text": "• Giới hạn demo: ",
+                    "text": "• Giới hạn: ",
                     "bold": true,
                     "size_pt": 12.0,
                     "font": "Arial",
                     "color": "1E232D"
                   },
                   {
-                    "text": "Student KD đạt 24/27 playlist (ROI chính 27/27); clip đường phố tốc độ 1× cả hai đều 0/13.",
+                    "text": "Student sót “đi chậm”, báo nhầm biển 80 ở 3 vòng demo (24/27; mới soak 10p). 27/27 của bản cũ là trên mẫu chọn sẵn. Clip đường phố 1×: cả hai 0/13.",
                     "bold": false,
                     "size_pt": 12.0,
                     "font": "Arial",
@@ -6399,7 +6242,7 @@
                   }
                 ],
                 "align": "LEFT",
-                "space_after_pt": 8.0,
+                "space_after_pt": 6.5,
                 "line_spacing": 1.15
               }
             ],
@@ -6416,9 +6259,9 @@
           "name": "TextBox 1",
           "box": [
             0.8472,
-            4.46,
-            7.5,
-            0.42
+            4.45,
+            7.6,
+            0.5
           ],
           "kind": "textbox",
           "text_frame": {
@@ -6426,9 +6269,9 @@
               {
                 "runs": [
                   {
-                    "text": "Test sạch đo lại cùng quy trình Student KD nên ROI INT8 chính đạt 67,2% (Bảng 4.4: 68,09%).",
+                    "text": "(*) Đo trên firmware cảnh báo đầy đủ (chưa gồm chờ camera: 295,4 ms ↔ 3,2 FPS; 40,2 ms ↔ 19,9 FPS). Test sạch (235 ảnh, 7 lớp, thiếu “đi chậm”): đo chung script nên bản demo là 67,2% (158/235; slide 11: 68,09% = 160/235).",
                     "bold": false,
-                    "size_pt": 10.0,
+                    "size_pt": 9.0,
                     "font": "Arial",
                     "color": "5F6368"
                   }
@@ -6829,7 +6672,7 @@
                     {
                       "runs": [
                         {
-                          "text": "Thời gian xử lý / khung",
+                          "text": "Thời gian xử lý / khung (*)",
                           "italic": false,
                           "size_pt": 10.5,
                           "font": "Arial",
@@ -7397,7 +7240,7 @@
                     {
                       "runs": [
                         {
-                          "text": "13 biển ngoài phố (dừng hình)",
+                          "text": "Bàn test 63 mẫu trên bo",
                           "italic": false,
                           "size_pt": 10.5,
                           "font": "Arial",
@@ -7432,7 +7275,7 @@
                     {
                       "runs": [
                         {
-                          "text": "5/13",
+                          "text": "39,5/63 (TB 2 lượt)",
                           "italic": false,
                           "size_pt": 10.5,
                           "font": "Arial",
@@ -7467,7 +7310,7 @@
                     {
                       "runs": [
                         {
-                          "text": "5/13",
+                          "text": "chưa đo",
                           "italic": false,
                           "size_pt": 10.5,
                           "font": "Arial",
@@ -7502,7 +7345,7 @@
                     {
                       "runs": [
                         {
-                          "text": "10/13",
+                          "text": "43/63",
                           "italic": false,
                           "size_pt": 10.5,
                           "font": "Arial",
@@ -7535,7 +7378,7 @@
           ]
         }
       ],
-      "notes": "[Người trình bày: Hoàng Cao Sơn | Thời lượng: 40 giây | Mốc: 7:50–8:30]\nĐể vượt ngưỡng 5 FPS và dưới 150 ms trên bo thật, nhóm thử tiếp hai tối ưu bổ sung. Thứ nhất, nâng cấp thư viện tăng tốc ESP-NN từ bản 1.5.0 lên 1.6.0 và giữ nguyên mô hình ROI INT8 chính: đầu ra khớp từng bit trên 13/13 khung hình, thời gian xử lý giảm từ 295,4 xuống 172,2 ms, đạt 5,6 FPS và soak 15 phút không lỗi.\n\nThứ hai, dùng chưng cất tri thức từ thầy MobileNetV2 α0,5 (128×128) sang mô hình học sinh (Student KD) α0,35 (64×64) với hàm mất mát 0,3 CE + 0,7 KL (T = 4), chụp camera 160×120 và cắt ROI 80: thời gian chỉ còn 40,2 ms, đạt 19,9 FPS, nằm gọn trong 182 KB SRAM nội, đạt 88,5% test sạch (cao hơn bản không KD 84,3% khoảng 4,2 điểm %) và 10/13 biển dừng hình ngoài phố. Tuy nhiên trên bàn test (43/63) và playlist 3 vòng, mô hình học sinh đạt 24/27 do sót biển đi chậm W.245 và báo nhầm biển 80, đồng thời cả hai đều 0/13 trên clip tốc độ thật 1× và còn nhầm biển 60 nền xanh thành 50. Vì vậy bản demo chính vẫn giữ ROI INT8 (128×128) ổn định 27/27. Xin chuyển sang Hôn tổng kết.\n[Log đối chiếu khi thầy hỏi: espnn160_check_2026-12-18 và mnv2_a035_kd_int8_64_board_2026-12-19.]"
+      "notes": "[Slide 12 — Tối ưu bổ sung trên bo (4:35–5:25 · 50 giây)]\n\nNhóm thử thêm 2 cách tăng tốc trên bo. Một: nâng ESP-NN lên bản 1.6.0, đầu ra khớp từng bit, firmware đầy đủ tăng từ 3,2 lên 5,6 khung hình mỗi giây; độ trễ còn 172 mili-giây, vẫn chưa dưới 150, và mới chạy bền 15 phút. Hai: mô hình nhỏ 64×64 chưng cất tri thức đạt 19,9 khung hình mỗi giây, gọn trong SRAM (/ét-ram/) và chính xác offline cao hơn, nhưng trên playlist 3 vòng ở bàn thử chỉ 24 trên 27 — sót biển \"đi chậm\", báo nhầm biển 80 — và mới bền 10 phút.\n\nVì chưa đủ kiểm chứng 30 phút, bản trình diễn giữ cấu hình đã chạy bền 30 phút với 27 trên 27. Hai hướng này là kết quả tối ưu bổ sung. Mời thầy và các bạn xem video."
     },
     {
       "slide": 13,
@@ -7729,7 +7572,7 @@
                     "color": "142D55"
                   },
                   {
-                    "text": "P.102, P.124a, P.104, P.127 — xác nhận 3 khung liên tiếp, bật LED + còi (3,2 FPS, 296 ms).",
+                    "text": "P.102, P.124a, P.104, P.127 — mặc định 3 khung, tự hạ còn 2 khi dưới 4 FPS (3,2 FPS, 296 ms), bật LED + còi.",
                     "size_pt": 11.0,
                     "font": "Arial",
                     "color": "1E232D"
@@ -7765,7 +7608,7 @@
                     "color": "142D55"
                   },
                   {
-                    "text": "Trình bày ca nhầm biển tốc độ 80→60, 50→40 do chữ số nhỏ ở ảnh 128×128.",
+                    "text": "Trình bày ca nhầm biển tốc độ 80→60, 50→40 (nghi do lệch dữ liệu huấn luyện).",
                     "size_pt": 11.0,
                     "font": "Arial",
                     "color": "1E232D"
@@ -7846,7 +7689,7 @@
           }
         }
       ],
-      "notes": "SLIDE 13 — DEMO THỰC TẾ TRÊN ESP32-S3-CAM (2 phút 18 giây · Hôn bấm Play ngay trên slide · Duy thuyết minh ngắn gọn):\n- Nhớ bật Include computer sound / Share audio khi chia sẻ màn hình.\n- 0:00–0:25: Giới thiệu nhanh 3 khung (ảnh biển đầu vào, cận cảnh OLED + LED đỏ, toàn cảnh mạch breadboard ESP32-S3-CAM).\n- 0:25–1:40: Nhấn mạnh nhận diện P.102, P.124a, P.104, P.127 (3,2 FPS, 296 ms, xác nhận 3 khung), bấm nút Mute tắt còi nhưng giữ OLED/LED.\n- 1:40–2:18: Minh bạch ca nhầm tốc độ (80→60, 50→40) và kiểm thử an toàn che camera báo CAMERA BI CHE.\n- Hết video: Bấm Next chuyển ngay sang Slide 14 (Kết luận & Hướng phát triển)."
+      "notes": "[Slide 13 — Demo thực tế trên ESP32-S3-CAM (5:25–7:43 · 2 phút 18 giây)]\n\n- Thao tác mượt (không cần Alt+Tab): Chuyển sang Slide 13 và bấm trực tiếp vào khung video Demo_CE340_Nhom007.mp4 đã nhúng sẵn (nhớ bật Include computer sound / Share audio khi chia sẻ màn hình; vẫn mở sẵn file rời trên Media Player làm dự phòng).\n- Thuyết minh chỉ 3 câu ngắn đúng mốc (tuyệt đối không nói đè lên tiếng còi):\n  - *0:00–0:25:* *\"Đây là bộ mạch thật nhóm lắp trên bàn thử ạ, gồm bo ESP32-S3 gắn camera, màn hình nhỏ, đèn đỏ, còi báo và nút tắt tiếng.\"*\n  - *0:25–1:40:* *\"Khi đưa từng biển vào khung ROI, màn hình đổi đúng biểu tượng biển báo, đèn sáng và còi kêu theo luật lọc khung liên tiếp ở tầm 3,2 đến 3,3 khung hình mỗi giây; bấm nút tắt tiếng thì còi im nhưng màn hình và đèn vẫn cảnh báo bình thường.\"*\n  - *1:40–2:18:* *\"Cuối video nhóm quay rõ cả mấy trường hợp máy nhầm biển tốc độ để minh bạch hạn chế, và thử lấy tay che ống kính thì sau khoảng 2 giây màn hình báo camera bị che ạ.\"*\n- Kết thúc video: Bấm Next chuyển ngay sang Slide 14 (Kết luận)."
     },
     {
       "slide": 14,
@@ -8214,7 +8057,7 @@
                     "color": "1E232D"
                   },
                   {
-                    "text": "Biển nhỏ xa (< 13 px) khó; rò rỉ cảnh làm điểm đầy đủ cao hơn ~7–14 pp; clip 1× đạt 0/13.",
+                    "text": "Biển nhỏ xa (< 13 px) khó; rò rỉ cảnh làm điểm đầy đủ cao hơn ~7–14 pp; mới phân loại ROI cố định (đề xuất vùng màu Recall 6,69%, clip 1× đạt 0/13); chưa đo mA.",
                     "bold": false,
                     "size_pt": 12.5,
                     "font": "Arial",
@@ -8299,7 +8142,7 @@
           }
         }
       ],
-      "notes": "[Người trình bày: Trần Hoàng Hôn | Thời lượng: 60 giây | Mốc: 8:30–9:30]\nTổng kết lại, nhóm đã hoàn thiện trọn vẹn chuỗi công việc từ chuẩn hóa dữ liệu, mô phỏng 4 điều kiện thời tiết, huấn luyện AI, nén TinyML đến kiểm thử trên phần cứng ESP32-S3-CAM. Bản demo ROI INT8 chính chạy ổn định 30 phút không lỗi và đạt 27/27 trên playlist; các tối ưu bổ sung đã nâng tốc độ lên 5,6 FPS nhờ ESP-NN 1.6.0 và đạt 19,9 FPS, vừa gọn 182 KB SRAM với mô hình học sinh (Student KD) 64×64.\n\nĐiểm quan trọng không kém là nhóm đã thẳng thắn phát hiện rò rỉ cảnh làm kết quả đầy đủ lạc quan hơn 7–14 điểm % Macro-F1, cũng như giới hạn 0/13 ở clip tốc độ thật 1× và chưa đo dòng mA. Hướng phát triển tiếp theo là dựng Dataset v4 gom cụm cảnh toàn cục trước khi chia, bổ sung hai lớp còn thiếu và đưa biển P.124b vào lớp nền, ghép bộ đề xuất vùng HSV/MSER cùng QAT, và hoàn thiện vỏ chống nước IP65. Nhóm xác định đây là nguyên mẫu nghiên cứu, chưa phải thiết bị thương mại sẵn sàng lưu thông."
+      "notes": "[Slide 14 — Kết luận và hướng phát triển (7:43–8:23 · 40 giây)]\n\nQua đồ án này, nhóm đã hoàn thiện từ dữ liệu, nén mô hình đến chạy ổn định 30 phút trên bo ESP32-S3 giá rẻ; hai tối ưu bổ sung cho thấy chip này có thể lên 5,6 và gần 20 khung hình mỗi giây, nhưng chưa đưa vào bản chính.\n\nNhóm nhìn nhận thẳng 3 hạn chế: dữ liệu còn rò rỉ cảnh; hệ thống mới phân loại vùng cắt sẵn, bộ tự tìm biển mới đạt recall (/ri-côn/) 6,69% và chưa nhận được biển nào (0 trên 13) trên clip đường phố tốc độ thật; và chưa đo dòng điện. Hướng tới nhóm sẽ dựng bộ dữ liệu sạch theo cụm cảnh, thêm 2 lớp thiếu, ghép bước tự tìm biển kèm huấn luyện mô phỏng lượng tử và làm vỏ chống nước."
     },
     {
       "slide": 15,
@@ -8399,7 +8242,7 @@
           "image": "06_reports_slides/figures/fig_slide15_qa.png"
         }
       ],
-      "notes": "Lịch bảo vệ: 18:45 Thứ Tư 23/12/2026 (Nhóm 007 thứ 8/11). Tổng thời lượng cứng: 10 phút gồm Trình bày Slide 1–12 & 14–15 (7:15) + Slide 13 Video Demo nhúng sẵn (2:18) = 9:33.\nMở nhanh Phụ lục Q&A (gõ số + Enter): 16 = 10 lớp QCVN & phân công 20%/TV | 17 = Dữ liệu ngoài Roboflow | 18 = Confusion matrix FP32 vs INT8 | 19 = Phân rã 0,99 MB | 20 = 3 baseline & 4 thời tiết.\nTài liệu tham khảo đầy đủ (10 nguồn chuẩn IEEE) nằm tại trang 29–30 của Báo cáo đồ án. Bo mạch thật cắm sẵn trên máy Duy phục vụ Q&A."
+      "notes": "[Slide 15 — Kết thúc / Hỏi & Đáp (8:23–8:33 · 10 giây)]\n\nPhần trình bày của Nhóm 007 đến đây là hết. Em cảm ơn thầy Phan Đình Duy và các bạn đã lắng nghe; cả 5 thành viên sẵn sàng nhận câu hỏi ạ."
     },
     {
       "slide": 16,
@@ -12613,7 +12456,7 @@
               {
                 "runs": [
                   {
-                    "text": "Đánh giá trên ảnh crop bằng argmax thuần (chưa áp dụng luật xác nhận 3 khung).",
+                    "text": "Đánh giá trên ảnh crop bằng argmax thuần (chưa áp dụng luật xác nhận: mặc định 3 khung, tự hạ còn 2 khi dưới 4 FPS).",
                     "bold": false,
                     "size_pt": 9.0,
                     "font": "Arial",
@@ -12749,7 +12592,7 @@
               {
                 "runs": [
                   {
-                    "text": "INT8 giữ tốt biển hình dạng rõ (P.102, P.123a, P.104). Mất nhiều nhất ở W.245 “đi chậm”: FP32 đúng 44/51 → INT8 26/51, 25 crop bị đẩy sang nền. Lỗi 50 → 40 có sẵn từ FP32 (31/43), không do lượng tử.",
+                    "text": "INT8 giữ tốt P.102, P.123a, P.104. Mất nhiều nhất ở W.245 “đi chậm”: đúng 44 → 26/51, 18 ảnh mất thêm đều từ 2 đoạn quay (16/18 có độ tin cậy FP32 ≥ 0,80). Lỗi 50 → 40 có sẵn từ FP32 (31/43), INT8 làm nặng thêm (37/43).",
                     "bold": true,
                     "size_pt": 11.0,
                     "font": "Arial",
@@ -12761,7 +12604,7 @@
               {
                 "runs": [
                   {
-                    "text": "Hướng khắc phục: huấn luyện có mô phỏng lượng tử (QAT) và bổ sung dữ liệu W.245, biển tốc độ.",
+                    "text": "Chưa xác định lớp nào của mạng gây lệch. Hướng tiếp theo: so đầu ra từng lớp FP32/INT8, thử QAT, bổ sung dữ liệu W.245 và biển tốc độ.",
                     "bold": false,
                     "size_pt": 9.0,
                     "font": "Arial",
@@ -12793,7 +12636,7 @@
           "image": "04_tinyml_optimization/figures/roi_confusion_test_fp32_vs_int8_slide.png"
         }
       ],
-      "notes": "[Slide dự phòng Q&A — Thời lượng: 0 giây — mở khi thầy hỏi vì sao độ chính xác giảm sau INT8, hoặc giảm ở lớp nào]\n• Hai ma trận cùng 602 crop test, cùng cách giải mã ảnh như firmware (roi_int8_evidence.py). Hàng là nhãn đúng, cột là dự đoán.\n• Lớp đi chậm W.245 mất nhiều nhất: FP32 44/51 → INT8 26/51 (25 crop bị đẩy sang nền do sai số làm tròn ở các mẫu biên độ tin cậy thấp).\n• Lỗi đọc 50 thành 40 đã có sẵn từ FP32 (31/43), là lỗi mô hình và dữ liệu, không do lượng tử hóa.\n• Hướng khắc phục: QAT và bổ sung dữ liệu W.245, biển tốc độ."
+      "notes": "[Slide dự phòng Q&A — Thời lượng: 0 giây — mở khi thầy hỏi vì sao độ chính xác giảm sau INT8, hoặc giảm ở lớp nào]\n• Hai ma trận cùng 602 crop test, cùng cách giải mã ảnh như firmware (roi_int8_evidence.py). Hàng là nhãn đúng, cột là dự đoán.\n• Lớp đi chậm W.245 mất nhiều nhất: FP32 44/51 → INT8 26/51. Trong 18 ảnh mất thêm, 16 ảnh có độ tin cậy FP32 từ 0,80 trở lên, nên không phải do mẫu nằm sát ranh giới. Cả 18 ảnh thuộc 2 đoạn quay liên tiếp (0531–0534 và 0961–0988). Nhóm chưa xác định được lớp nào của mạng gây lệch.\n• Lỗi đọc 50 thành 40 đã có từ FP32 (31/43) nên gốc là mô hình và dữ liệu; INT8 làm nặng thêm (37/43), số ảnh đúng giảm từ 10 xuống 4.\n• Hướng tiếp theo: so đầu ra từng lớp giữa FP32 và INT8, thử QAT, bổ sung dữ liệu W.245 và biển tốc độ."
     },
     {
       "slide": 19,
@@ -13835,9 +13678,9 @@
           "name": "TextBox 6",
           "box": [
             8.19,
-            1.92,
+            1.9,
             4.17,
-            3.5518
+            3.6
           ],
           "kind": "textbox",
           "text_frame": {
@@ -13852,7 +13695,7 @@
                     "color": "1E232D"
                   },
                   {
-                    "text": "692.501 tham số × 4 B ≈ 2,77 MB ở FP32; INT8 chỉ 0,72 MB (int8 + bias int32) → nhỏ 3,85×.",
+                    "text": "692.501 tham số: FP32 2.770.004 B (2,64 MiB / 2,77 MB) → INT8 720.356 B (0,69 MiB / 0,72 MB, int8 + bias int32), nhỏ 3,85× theo byte.",
                     "bold": false,
                     "size_pt": 11.5,
                     "font": "Arial",
@@ -13971,7 +13814,7 @@
               {
                 "runs": [
                   {
-                    "text": "File .h 6,49 MB chỉ là mảng C dạng chữ; sau khi biên dịch, mô hình chiếm đúng 1.038.768 B trong Flash.",
+                    "text": "File .h 6,19 MB (6.493.105 B) chỉ là mảng C dạng chữ; sau khi biên dịch, mô hình chiếm đúng 1.038.768 B (0,99 MB) trong Flash.",
                     "bold": true,
                     "size_pt": 11.0,
                     "font": "Arial",
@@ -13992,7 +13835,7 @@
           }
         }
       ],
-      "notes": "[Slide dự phòng Q&A — Thời lượng: 0 giây — mở khi thầy hỏi kích thước mô hình lấy ở đâu, hoặc vì sao INT8 không nhỏ đúng 4 lần]\n• Số đọc trực tiếp từ file .tflite bằng script roi_int8_evidence.py, có thể chạy lại ngay tại chỗ.\n• Trọng số int8 + bias int32 nhỏ 3,85× so với FP32 (0,72 MB vs 2,77 MB). File không nhỏ đúng 4× vì mỗi kênh lưu thêm scale float32 + zero-point int64 (218 KB cho 18.632 kênh).\n• File .h 6,49 MB chỉ là mảng C dạng chữ; kích thước thật chiếm trong Flash là đúng 1.038.768 B (0,99 MB).\n[Lệnh kiểm chứng khi thầy hỏi: python 04_tinyml_optimization/roi_int8_evidence.py --tflite traffic_sign_model_int8.tflite]"
+      "notes": "[Slide dự phòng Q&A — Thời lượng: 0 giây — mở khi thầy hỏi kích thước mô hình lấy ở đâu, hoặc vì sao INT8 không nhỏ đúng 4 lần]\n• Số đọc trực tiếp từ file .tflite bằng script roi_int8_evidence.py, có thể chạy lại ngay tại chỗ.\n• Trọng số int8 + bias int32 (720.356 B) nhỏ 3,85× theo byte so với FP32 (2.770.004 B): quy đổi hệ nhị phân 1024² là 0,69 MB vs 2,64 MB (trên Báo cáo ghi hệ thập phân 10⁶ là 0,72 MB vs 2,77 MB). File không nhỏ đúng 4× vì mỗi kênh lưu thêm scale float32 + zero-point int64 (223.584 B = 218 KB cho 18.632 kênh).\n• File .h 6,19 MB hệ nhị phân (6.493.105 B = 6,49 MB hệ 10) chỉ là mảng C dạng chữ; kích thước thật chiếm trong Flash là đúng 1.038.768 B (0,99 MB).\n[Lệnh kiểm chứng khi thầy hỏi: python 04_tinyml_optimization/roi_int8_evidence.py --tflite \"Nộp đồ án cuối kỳ/03 Sản phẩm/02 Mã nguồn/AI_TinyML/04_tinyml_optimization/traffic_sign_model_int8.tflite\"]"
     },
     {
       "slide": 20,
