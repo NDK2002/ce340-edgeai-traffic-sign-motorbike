@@ -1,12 +1,7 @@
 # Kế hoạch công việc còn lại theo từng thành viên (08/12 – 23/12/2026)
 
-- **Cập nhật điều phối cuối: tối 21/12/2026** *(ưu tiên cao nhất — bám sát [Kế hoạch chỉnh sửa đồ án trước bảo vệ CE340.md](../K%E1%BA%BF%20ho%E1%BA%A1ch%20ch%E1%BB%89nh%20s%E1%BB%ADa%20%C4%91%E1%BB%93%20%C3%A1n%20tr%C6%B0%E1%BB%9Bc%20b%E1%BA%A3o%20v%E1%BB%87%20CE340.md)):* Toàn bộ phần xử lý trên máy của **7/7 bước** đã hoàn tất (Báo cáo Word/PDF 38 trang sạch thuật ngữ nội bộ + sơ đồ nối dây `Hình 3.2`, bộ **20 slide** kèm Slide Phụ lục 20 & Speaker Notes đồng bộ, kịch bản 10 phút `.md`/`.docx`, `154 passed` + `d8_roi_preflight.py OK`, đủ 3 tài liệu hướng dẫn Bước 3, 6, 7). **Không** huấn luyện lại mô hình, **không** sửa firmware đang ổn định.
-- **Lịch chốt cuối ngày 22/12 → Bảo vệ 23/12/2026:**
-  - **12:00 (22/12):** **Duy** bàn giao `Demo_CE340_Nhom007.mp4` + 2–3 ảnh mạch/OLED thật (Bước 3) & chốt có/không USB tester đo `mA` (Bước 6).
-  - **15:00 (22/12):** **Hôn** rà thư mục Google Drive nộp lớp CE340 + quyền chia sẻ GVHD; **Khang** kiểm tra ẩn danh link Roboflow (Bước 4).
-  - **18:00 (22/12):** **Hôn** (phối hợp **Sơn** nếu có số `mA`) ghép ảnh thật, `F9` cập nhật Mục lục, xuất PDF bản cuối, chép video vào `03 Sản phẩm/03 Video demo/`, tải đè Drive & `git push` (Bước 5).
-  - **20:00 – 21:00 (22/12):** **Đủ 5/5 thành viên** họp diễn tập 60 phút (test Share Screen/Audio, 2 lượt bấm giờ `9:30–10:00` + `2–3p` demo, chốt rà thuật ngữ Mục 1.4.4, hỏi đáp nhanh 10 câu tủ — Bước 7) và đóng băng hồ sơ.
-  - **23/12/2026:** Bảo vệ đồ án & demo trực tiếp trên bàn cố định (có sẵn video dự phòng).
+- **Cập nhật điều phối cuối: tối 22/12/2026 (sau thông báo 19:42 của GVHD)** *(bám sát [Kế hoạch chỉnh sửa đồ án trước bảo vệ CE340.md](../K%E1%BA%BF%20ho%E1%BA%A1ch%20ch%E1%BB%89nh%20s%E1%BB%ADa%20%C4%91%E1%BB%93%20%C3%A1n%20tr%C6%B0%E1%BB%9Bc%20b%E1%BA%A3o%20v%E1%BB%87%20CE340.md)):* Đã hoàn tất **Bước 1, 2, 3, 5** trên máy (Video Demo `Demo_CE340_Nhom007.mp4` 1080p `2:18`, ghép ảnh mạch & OLED thật vào Báo cáo `Hình 4.7` & `Slide 11`, Báo cáo PDF hết trang rớt, 20 Slide sạch, kịch bản tổng 10 phút mới `7:20 Slide + 2:18 Video = 9:38`, `154 passed` + `d8_roi_preflight.py OK`, sạch cache trong `Nộp đồ án cuối kỳ/`).
+- **Lịch bảo vệ chính thức:** **18:45, Thứ Tư 23/12/2026** — 11 nhóm, **Nhóm 007 xếp thứ 8/11** (sau Nhóm 12-2, trước Nhóm B-Side); **tổng thời lượng CỨNG 10 phút gồm cả Trình bày + Video Demo** (bo thật của Duy cắm sẵn cho phần Q&A). Việc còn lại: Hôn tải đè gói chốt cuối lên Google Drive nộp lớp + `git push` lượt cuối, Khang mở ẩn danh kiểm tra link Roboflow, và cả 5 TV chạy thử bấm giờ tổng ≤ `9:50` + rà thuật ngữ Mục 1.4.4.
 
 ## Việc còn lại theo thành viên — cập nhật tối 21/12/2026
 

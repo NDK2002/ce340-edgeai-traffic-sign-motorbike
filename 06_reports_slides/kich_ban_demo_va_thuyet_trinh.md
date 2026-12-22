@@ -1,7 +1,7 @@
 # Kịch bản Demo 1–2 phút, Phân công Thuyết trình & Q&A Bảo vệ (`[H12]`)
 
 - **Phụ trách soạn:** Trần Hoàng Hôn (`26410046` — Trưởng nhóm) phối hợp Vũ Văn Duy (`[D8]-3`) và cả nhóm 007
-- **Ngày cập nhật:** `21/12/2026` *(đã đồng bộ sang bản chốt 20 slide; chi tiết quay Video Demo Bước 3 xem [`huong_dan_quay_demo_va_chup_anh_buoc3.md`](../05_firmware_esp32s3/huong_dan_quay_demo_va_chup_anh_buoc3.md), đo dòng điện & Q&A Bước 6 xem [`huong_dan_do_dong_va_van_dap_buoc6.md`](../05_firmware_esp32s3/huong_dan_do_dong_va_van_dap_buoc6.md), và giáo án diễn tập bấm giờ & Q&A 5 vai trò Bước 7 xem [`huong_dan_dien_tap_va_van_dap_buoc7.md`](./huong_dan_dien_tap_va_van_dap_buoc7.md))*
+- **Ngày cập nhật:** `22/12/2026` *(đã đồng bộ bản chốt 20 slide + Video Demo `Demo_CE340_Nhom007.mp4` dài `2:18` theo thông báo 19:42 của GVHD: bảo vệ **18:45 Thứ Tư 23/12/2026**, thứ tự **8/11**, **tổng 10 phút gồm cả trình bày + video demo**; xem [`huong_dan_do_dong_va_van_dap_buoc6.md`](../05_firmware_esp32s3/huong_dan_do_dong_va_van_dap_buoc6.md) và [`huong_dan_dien_tap_va_van_dap_buoc7.md`](./huong_dan_dien_tap_va_van_dap_buoc7.md))*
 - **Nguyên tắc trình bày trung thực:** Nói rõ phạm vi demo hiện tại là **phân loại biển báo trên vùng quan tâm (ROI) trong môi trường bàn test có kiểm soát** (hoặc mô phỏng phát video trước camera), **không** đánh đồng thành hệ thống tự định vị toàn khung ngoài đường công cộng khi xe đang chạy.
 
 ---
@@ -46,9 +46,11 @@ Thực hiện đủ 7 bước dưới đây trước khi bấm ghi hình hoặc 
 
 ---
 
-## 3. Phân công thuyết trình trong 10 phút
+## 3. Phân công thuyết trình & Demo trong TỔNG 10 phút
 
-Sử dụng [kịch bản thuyết trình 10 phút](./kich_ban_thuyet_trinh_10_phut.md) và [hướng dẫn diễn tập & vấn đáp Bước 7](./huong_dan_dien_tap_va_van_dap_buoc7.md) làm bản chính thức: có lời thoại, người trình bày, tín hiệu chuyển lời và mốc thời gian cho **Slide 1–15** (`9:30–10:00`). **Slide 16–20** là 5 slide phụ lục Q&A (mở nhanh bằng phím số + `Enter`). Thời gian hỏi đáp và video/demo riêng (2–3 phút) không nằm trong 10 phút; nếu giảng viên yêu cầu demo trong cùng khung giờ, nhóm áp dụng kịch bản cắt nhanh ở Mục 2.2 của tài liệu Bước 7.
+Sử dụng [kịch bản thuyết trình & demo tổng 10 phút](./kich_ban_thuyet_trinh_10_phut.md) và [hướng dẫn diễn tập & vấn đáp Bước 7](./huong_dan_dien_tap_va_van_dap_buoc7.md) làm bản chính thức theo thông báo lúc `19:42` ngày `22/12/2026` của GVHD (**18:45 ngày 23/12/2026**, Nhóm 007 xếp thứ **8/11**):
+- **Khung thời lượng cứng:** Tổng **10 phút (`600s`) bao gồm cả Trình bày Slide và Video Demo** → phân bổ **Slide 1–15 trong `7:20` (`440s`) + chiếu Video Demo `Demo_CE340_Nhom007.mp4` (`2:18` = `138s`) = `9:38`** (dư `22s` biên an toàn chuyển cửa sổ).
+- **Slide 16–20** là 5 slide phụ lục Q&A (mở nhanh bằng phím `16`..`20` + `Enter`). Bo mạch thật cắm sẵn trên máy Duy dùng kiểm chứng thêm trong phần Q&A khi Hội đồng yêu cầu.
 
 ---
 

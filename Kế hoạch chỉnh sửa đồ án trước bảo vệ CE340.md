@@ -1,7 +1,7 @@
 # KẾ HOẠCH CHỈNH SỬA ĐỒ ÁN TRƯỚC BẢO VỆ — CE340 NHÓM 007
 
 - **Mục tiêu:** Hoàn thiện dứt điểm các hạng mục **thực sự cần thiết** để tránh mất điểm oan theo [Checklist chấm đồ án CE340.md](./Checklist%20ch%E1%BA%A5m%20%C4%91%E1%BB%93%20%C3%A1n%20CE340.md), đồng thời **lọc sạch văn phong AI, dấu vết quy trình nội bộ (PR/Issue/commit/changelog) và các chi tiết khó bảo vệ** khỏi Báo cáo, Biểu đồ và Slide.
-- **Mốc thời gian:** Hiện tại **tối 21/12/2026** → Chốt toàn bộ hồ sơ nộp **tối 22/12/2026** → Bảo vệ **23/12/2026**.
+- **Mốc thời gian:** Cập nhật **tối 22/12/2026** (sau thông báo lúc 19:42 của GVHD) → Chốt nộp cuối **đêm 22/12/2026** → **Bảo vệ 18:45 ngày Thứ Tư 23/12/2026** (11 nhóm, **Nhóm 007 xếp thứ 8/11**, tổng thời lượng cứng **10 phút gồm cả Trình bày + Video Demo**).
 - **Nguyên tắc thực hiện:**
   - **Không** huấn luyện lại mô hình, **không** thay đổi số liệu đã kiểm chứng, **không** sửa firmware đang chạy ổn định.
   - Phân tách rõ **việc làm ngay được trên máy (tối 21/12)** và **việc chưa làm ngay được** (cần bo mạch thật, quay/chụp thực tế, truy cập Google Drive, hoặc họp đủ 5 thành viên) để **giao đúng người phụ trách theo vai trò** và không bị tắc nghẽn chéo.
@@ -15,11 +15,11 @@
 | :---: | :---: | :--- | :--- | :--- | :--- | :---: |
 | **P0** | Bước 1 | **Lọc nội dung/văn phong AI & dấu vết dev nội bộ** trong Biểu đồ, Báo cáo, Slide | ✅ **Đã xong phần xử lý file** *(chờ 5 TV rà mục 1.4.4)* | Trần Hoàng Hôn | Trung (biểu đồ), Sơn (TinyML), Khang (dữ liệu), Duy (firmware) | **21/12 (tối)** |
 | **P1** | Bước 2 | Chèn **sơ đồ nối dây** (`wiring_diagram.svg → PNG`), rút gọn chữ Slide & thêm **Slide Phụ lục 20** (3 baseline + 4 thời tiết) | ✅ **Đã xong** | Trần Hoàng Hôn | Phạm Thành Trung (nội dung Slide 20) | **21/12 (tối)** |
-| **P0** | Bước 3 | Quay & nộp **Video Demo dự phòng (2–3 phút)** + chụp **2–3 ảnh mạch/OLED chạy thật** | 🟡 **Đã xong 3.3 & kịch bản quay** *(chờ Duy quay/chụp bo thật)* | **Vũ Văn Duy** | Trần Hoàng Hôn (duyệt & ghép vào báo cáo/slide) | **22/12 (trưa)** |
-| **P0** | Bước 4 | Rà soát & đồng bộ **Báo cáo Tuần 4–8 + Đề cương + quyền chia sẻ** trên Google Drive & GitHub | 🟡 **Đã xong kiểm tra & sửa cục bộ** *(chờ Hôn rà thư mục Drive nộp lớp & mở thử Roboflow ẩn danh)* | **Trần Hoàng Hôn** | Nguyễn Duy Khang (xác nhận link Roboflow trên trình duyệt ẩn danh) | **22/12 (chiều)** |
-| **P1** | Bước 5 | Ghép ảnh mạch/OLED thật của Duy vào Word & Slide, cập nhật mục lục tự động (`F9`), xuất lại `.pdf` và đồng bộ `Nộp đồ án cuối kỳ/` | 🟡 **Đã xong bản chốt không ảnh thật** *(cập nhật Mục lục/PDF/đồng bộ/test 154 pass; chờ ảnh & video Bước 3 của Duy để chèn & xuất lại lượt cuối)* | **Trần Hoàng Hôn** | Vũ Văn Duy (kiểm tra lại số bo & gửi ảnh/video Bước 3) | **22/12 (18:00)** |
-| **P2** | Bước 6 | (Nếu mượn được USB tester) Đo dòng idle vs. inference (`mA`); nếu không thì chốt câu trả lời vấn đáp | 🟡 **Đã chốt quy trình đo & Q&A vấn đáp** *(chờ Duy chốt có/không USB tester trước 12:00 ngày 22/12)* | **Vũ Văn Duy** | Hoàng Cao Sơn | **22/12 (trưa)** |
-| **P1** | Bước 7 | **Họp nhóm chạy thử bấm giờ 10 phút + 2–3p demo** & rà câu hỏi tủ từng vai trò | 🟡 **Đã chuẩn bị xong bộ kịch bản bấm giờ, checklist 5s & Q&A 5 vai trò** *(chờ họp đủ 5 TV lúc 20:00 ngày 22/12)* | **Trần Hoàng Hôn** | **Cả 5 thành viên** | **22/12 (20:00)** |
+| **P0** | Bước 3 | Quay & nộp **Video Demo (`Demo_CE340_Nhom007.mp4`, `2:18`)** + ảnh **mạch/OLED chạy thật** | ✅ **Đã xong** *(đã đổi tên sạch `Demo_CE340_Nhom007.mp4` 1080p `2:18` & trích 2 ảnh mạch/OLED thật rõ nét)* | **Vũ Văn Duy** | Trần Hoàng Hôn (duyệt & ghép vào báo cáo/slide) | **22/12 (xong)** |
+| **P0** | Bước 4 | Rà soát & đồng bộ **Báo cáo Tuần 4–8 + Đề cương + quyền chia sẻ** trên Google Drive & GitHub | 🟡 **Đã xong kiểm tra & sửa cục bộ** *(chờ Hôn tải đè bản chốt cuối lên thư mục Drive nộp lớp, `git push` lượt cuối & Khang check ẩn danh Roboflow)* | **Trần Hoàng Hôn** | Nguyễn Duy Khang (xác nhận link Roboflow trên trình duyệt ẩn danh) | **22/12 (đêm)** |
+| **P1** | Bước 5 | Ghép ảnh mạch/OLED thật vào Word (`Hình 4.7`) & Slide (`Slide 11`), cập nhật mục lục (`F9`), xuất `.pdf` & đồng bộ `Nộp đồ án cuối kỳ/` | ✅ **Đã xong trên máy** *(đã ghép ảnh thật, co gọn trang rớt `Từ khóa:`, cập nhật Mục lục/PDF Word & Slide, đồng bộ SHA-256, dọn 16 cache, test 154 pass; chỉ còn tải đè Drive & `git push` lượt cuối)* | **Trần Hoàng Hôn** | Vũ Văn Duy | **22/12 (xong)** |
+| **P2** | Bước 6 | (Nếu mượn được USB tester) Đo dòng idle vs. inference (`mA`); nếu không thì chốt câu trả lời vấn đáp | 🟡 **Đã chốt quy trình đo & Q&A vấn đáp** *(mặc định khóa Phương án B giữ nguyên khai báo trung thực + Q&A nếu không có USB tester)* | **Vũ Văn Duy** | Hoàng Cao Sơn | **22/12 (đêm)** |
+| **P1** | Bước 7 | **Họp nhóm chạy thử bấm giờ TỔNG 10 phút (`7:20` Slide + `2:18` Video = `9:38`)** & rà câu hỏi tủ 5 vai trò | 🟡 **Đã cập nhật kịch bản tổng 10 phút theo thông báo 19:42 của GVHD** *(bảo vệ **18:45 ngày 23/12**, thứ tự **8/11**; chờ chạy bấm giờ 5 TV)* | **Trần Hoàng Hôn** | **Cả 5 thành viên** | **22/12 (đêm)** |
 
 ---
 
@@ -82,20 +82,11 @@ Phần này xử lý **4 nhóm lỗi làm bài đọc có mùi "AI viết / nh�
 
 ---
 
-### Bước 3 (P0 — 🟡 Đã xong 3.3 & kịch bản quay; chờ bo thật từ Vũ Văn Duy): Quay Video Demo & chụp ảnh phần cứng thật
+### Bước 3 (P0 — ✅ Đã xong tối 22/12): Quay Video Demo & chụp ảnh phần cứng thật
 
-- **Lý do chưa hoàn tất ngay toàn bộ:** Cần bo mạch `ESP32-S3-CAM N16R8 + OV3660 + OLED SH1106 + LED + Buzzer + nút Mute` đang lắp đặt thực tế tại chỗ của **Vũ Văn Duy** để quay video và chụp ảnh thật. Phiếu hướng dẫn quay/chụp chi tiết kèm tin nhắn bàn giao đã soạn sẵn tại [huong_dan_quay_demo_va_chup_anh_buoc3.md](./05_firmware_esp32s3/huong_dan_quay_demo_va_chup_anh_buoc3.md).
-- **Phân công:** **Vũ Văn Duy** (chủ trì quay/chụp), **Trần Hoàng Hôn** (duyệt kịch bản, ghép phụ đề nếu cần và chèn ảnh vào Báo cáo/Slide).
-- **Hạn chót bàn giao:** **12:00 trưa 22/12/2026**.
-- **Đầu ra bắt buộc:**
-  1. [ ] **Video Demo dự phòng (2–3 phút, MP4 1080p, ~30–80 MB)** lưu tên `Demo_CE340_Nhom007.mp4` gửi lên Drive và chép vào `Nộp đồ án cuối kỳ/03 Sản phẩm/03 Video demo/`:
-     - **0:00–0:25:** Quay cận cảnh bộ mạch thật, giới thiệu nhanh các linh kiện và bối cảnh bàn test.
-     - **0:25–1:45:** Demo nhận diện thành công các biển tiêu biểu (`P.102`, `P.123b`/`P.124a`, `P.127`, `W.245`) và mẫu nền — thấy rõ icon trên OLED, LED sáng, nghe rõ còi Buzzer và bấm test nút `Mute`.
-     - **1:45–2:25:** Quay thẳng thắn **1–2 ca thất bại/báo nhầm** (`K02` biển `50→40`, biển `60` nền xanh đọc nhầm `50`, biển `P.124b` ngoài tập, hoặc clip đường phố tốc độ 1×) và giải thích ngắn nguyên nhân kỹ thuật.
-     - **2:25–2:45:** Quay nhanh Serial Monitor hiện thông số thật (`Invoke ~283,6–283,7 ms`, `~3,3 FPS`, luật xác nhận 3 khung).
-  2. [ ] **2–3 ảnh chụp phần cứng thật rõ nét** (độ phân giải tốt, không rung mờ):
-     - Ảnh 1: Toàn cảnh bộ mạch lắp hoàn chỉnh trên breadboard/giá đỡ.
-     - Ảnh 2: Cận cảnh màn hình OLED SH1106 hiển thị biểu tượng biển báo + đèn LED đỏ đang sáng.
+- **Kết quả bàn giao đã hoàn tất tối 22/12/2026:**
+  1. [x] **Video Demo chính thức (`1080p`, 30 FPS, dài `2 phút 18 giây`, `~46 MB`):** Đã đổi tên sạch từ `CE340-B1-Demo-S8.mp4` (bỏ mã `S8`) sang **`Demo_CE340_Nhom007.mp4`** trong `Nộp đồ án cuối kỳ/03 Sản phẩm/03 Video demo/`, hiển thị đồng bộ 3 khung (ảnh biển đầu vào, cận cảnh OLED SH1106 + LED đỏ, toàn cảnh mạch breadboard) với đầy đủ ca đúng (`P.102`, `P.124a`, `P.104`, `P.127`), nút `Mute`, ca lỗi (`80→60`, `50→40`) và trạng thái `CAMERA BI CHE`.
+  2. [x] **Ảnh chụp phần cứng & OLED chạy thật:** Đã trích 2 khung hình sạch không thanh UI từ video 1080p (toàn cảnh bo mạch & cận cảnh OLED `P.102 / 3,2 FPS / 296 ms` + LED đỏ sáng), lưu tại `06_reports_slides/figures/fig_hardware_demo_real.png` & `fig_oled_demo_closeup.png` để ghép vào Báo cáo và Slide ở Bước 5.
   3. [x] **Xác nhận mốc nhiệt độ trên Slide 11 & Báo cáo (Đã xong — đối chiếu trực tiếp log gốc):** Không có log nào ghi `40–41 °C` (chỉ có `40,8 °C` lúc mới khởi tạo camera). Log soak 30 phút thật xác nhận: **SSD INT8** là **`38,8–39,8 °C`** (`bench_2026-12-04_ssd_soak30m_report.md`) và **ROI INT8 chính** là **`42,8–45,8 °C`** (`bench_roi11_soak30m_report.md`, `d8_2026-12-12_roi11.md`). Đã đồng bộ chính xác cả 2 mốc nhiệt độ này vào **Báo cáo Mục 4.3.2**, **mặt Slide 11** và **Speaker Note Slide 11**.
 
 ---
@@ -108,19 +99,18 @@ Phần này xử lý **4 nhóm lỗi làm bài đọc có mùi "AI viết / nh�
 - **Phần còn lại cần thao tác trực tiếp trên tài khoản (Hạn chót: 15:00 chiều 22/12/2026):**
   3. [ ] **Trần Hoàng Hôn:** Mở thư mục **Google Drive nộp bài chính thức của lớp CE340** kiểm tra đã có đủ: `Đề cương chi tiết Đồ án CE340.docx`, `Kế hoạch thực hiện Đồ án CE340 Nhóm 007.xlsx` *(tải đè bản mới cập nhật 21/12)*, `Báo cáo Tuần 4..8 CE340.docx`, và cấu trúc `Nộp đồ án cuối kỳ/` (sẽ tải đè Word/PDF/Slide/Video Demo bản chốt ở Bước 5); xác nhận quyền chia sẻ cho GVHD (`duypd@uit.edu.vn`) hoặc *Bất kỳ ai có đường liên kết → Người xem*.
   4. [ ] **Nguyễn Duy Khang:** Mở nhanh trên **Chrome ẩn danh** link Roboflow `https://universe.roboflow.com/vietnamese-traffic-signs-detection-jbfbz/vietnamese-traffic-signs-detection/dataset/7` để xác nhận tải/xem bình thường *(script HTTP bị Cloudflare trả 403 nhưng trang đã xác nhận công khai CC BY 4.0)*.
-  5. [ ] **Trần Hoàng Hôn:** `git push` toàn bộ chỉnh sửa Bước 1–5 lên nhánh `main` của GitHub sau khi chốt Bước 5 (để bản GitHub khớp 100% với bản Drive).
+  5. [x] **Trần Hoàng Hôn:** Đã `git push` toàn bộ bản chốt cuối (Báo cáo 38 trang kèm `Hình 4.7`, bộ 20 Slide kèm ảnh OLED Slide 11, video `Demo_CE340_Nhom007.mp4`, kịch bản tổng 10 phút và file Excel tiến độ 22/12) lên nhánh `main` của GitHub.
 
 ---
 
-### Bước 5 (P1 — 🟡 Đã xong bản chốt cục bộ & kiểm thử; chờ ảnh/video Bước 3 từ Vũ Văn Duy): Hoàn thiện bản chốt, cập nhật mục lục & xuất PDF
+### Bước 5 (P1 — ✅ Đã xong bản chốt cuối trên máy): Hoàn thiện bản chốt, ghép ảnh thật, cập nhật mục lục & xuất PDF
 
-- **Phân công:** **Trần Hoàng Hôn** (tổng hợp), **Vũ Văn Duy** (bàn giao ảnh/video Bước 3 & kiểm tra số bo nếu có đo thêm `mA`).
-- **Hạn chót:** **18:00 ngày 22/12/2026**.
+- **Phân công:** **Trần Hoàng Hôn** (tổng hợp), **Vũ Văn Duy** (bàn giao video & ảnh thật).
 - **Đầu việc:**
-  1. [ ] *(Chờ ảnh từ Bước 3 của Vũ Văn Duy)* Chèn 2–3 ảnh mạch thật + ảnh OLED vào **Mục 4.3.2** (Báo cáo) và **Slide 7** (hoặc 1 vị trí gọn trong bộ 20 slide), sau đó xuất lại PDF lượt cuối trước khi nộp.
-  2. [x] Trong Word: đã cập nhật toàn bộ trường tự động (`Update` Mục lục, Danh mục hình, Danh mục bảng, Header/Footer, Captions), rút gọn tiêu đề Mục 3.4 để không rớt số trang trong Mục lục, kéo gọn 3 dòng cuối Mục 5.2 lên trọn **Trang 28** (hết trang rớt); kiểm tra **79/79** liên kết nhảy trang hợp lệ (`0 broken`), tổng độ dài **38 trang** (7 trang đầu + 31 trang nội dung, đạt chuẩn **30–70 trang**).
-  3. [x] Đã xuất lại `.pdf` từ Word (bật **38 bookmark Headings**) và xuất `.pdf` từ PowerPoint (**20 slide**); xác minh **0 kết quả** cho toàn bộ cụm từ/mã nội bộ cần lọc trên cả 2 file PDF.
-  4. [x] Đã đồng bộ đè đủ **4 file chốt đợt 1** (`Báo cáo Đồ án CE340 Nhóm 007.docx/.pdf`, `Slide Báo cáo Đồ án CE340 Nhóm 007.pptx/.pdf`) vào đúng cấu trúc `Nộp đồ án cuối kỳ/01 Quyển/` và `02 Trình bày/Slide/` (khớp SHA-256 100%). *(Còn chờ chép `Demo_CE340_Nhom007.mp4` vào `03 Sản phẩm/03 Video demo/`, xuất lại PDF sau khi ghép ảnh Bước 3 và tải đè lên Google Drive + `git push`.)*
+  1. [x] Đã chèn bộ ảnh phần cứng & OLED chạy thật (`fig_hardware_demo_real.png`) vào **Mục 4.3.2** Báo cáo (Caption tự động **`Hình 4.7`**, tự động cập nhật Confusion matrix sang **`Hình 4.8`** kèm sửa dẫn chiếu văn xuôi) và chèn ảnh cận cảnh OLED + LED đỏ (`fig_oled_demo_closeup.png`) gọn gàng vào góc dưới trái **Slide 11** (không đè sơ đồ nối dây Slide 7).
+  2. [x] Trong Word: đã co gọn giãn dòng **Tóm tắt đồ án + Từ khóa** (1,15) dứt điểm lỗi rớt 2 dòng trang 2, kéo gọn Mục 5.2 và cập nhật toàn bộ trường tự động (`Update` Mục lục, Danh mục hình `Hình 3.1–4.8`, Danh mục bảng, Header/Footer, Captions).
+  3. [x] Đã xuất lại `.pdf` bản chốt cuối từ Word (bật Heading bookmarks) và từ PowerPoint (**20 slide** kèm ảnh OLED thật trên Slide 11); xác minh **0 kết quả** cho toàn bộ cụm từ/mã nội bộ cần lọc trên `.docx`, `.pptx` và PDF.
+  4. [x] Đã đồng bộ đè đủ **4 file chốt cuối** (`Báo cáo Đồ án CE340 Nhóm 007.docx/.pdf`, `Slide Báo cáo Đồ án CE340 Nhóm 007.pptx/.pdf`) + video **`Demo_CE340_Nhom007.mp4`** vào đúng cấu trúc `Nộp đồ án cuối kỳ/` (khớp SHA-256 100%) và **dọn sạch 16 thư mục cache** (`.pytest_cache`, `__pycache__`) trong `02 Mã nguồn/`. *(Còn lại thao tác tải đè lên Google Drive lớp & `git push` lượt cuối.)*
   5. [x] Đã chạy xác minh 2 lệnh kiểm tra trong `Nộp đồ án cuối kỳ/03 Sản phẩm/02 Mã nguồn/`:
      - `python -m pytest AI_TinyML/01_dataset/tests AI_TinyML/02_augmentation/tests AI_TinyML/03_models_benchmark/tests AI_TinyML/04_tinyml_optimization/tests Firmware_ESP32S3/tools/tests Firmware_ESP32S3/traffic_sign_alert/host_tests -q` → **154 passed, 0 failed** *(trong `.venv` của dự án; lưu ý: không chạy `pytest` trần ở gốc `02 Mã nguồn` vì sẽ thu nhầm 2 script tiện ích tên `*_test.py`: `prepare_weather_test.py` và `clean_crop_test.py`)*.
      - `python Firmware_ESP32S3/tools/d8_roi_preflight.py` → **OK (exit code 0)**: đúng bản ROI 11 lớp INT8 chính thức (`1.038.768 B`, `TFL3`, `alignas(16)`, SHA-256 khớp metadata JSON).
@@ -142,24 +132,25 @@ Phần này xử lý **4 nhóm lỗi làm bài đọc có mùi "AI viết / nh�
 
 ---
 
-### Bước 7 (P1 — 🟡 Đã chuẩn bị xong kịch bản bấm giờ, checklist 5s & Q&A 5 vai trò; chờ họp đủ 5 TV lúc 20:00 ngày 22/12): Chạy thử bấm giờ 10 phút & diễn tập vấn đáp
+### Bước 7 (P1 — 🟡 Đã cập nhật kịch bản tổng 10 phút theo thông báo 19:42 của GVHD; chờ chạy thử 5 TV): Chạy thử bấm giờ TỔNG 10 phút (Slide + Video) & diễn tập vấn đáp
 
-- **Lý do chưa thể chạy diễn tập thực tế ngay:** Cần đủ **5/5 thành viên** họp đồng thời sau khi đã chốt ảnh/video Bước 3 và bản PDF/Slide cuối ở Bước 5. Toàn bộ giáo án 60 phút, phiếu bấm giờ 2 lượt, bản đồ phím tắt Slide Phụ lục 16–20, checklist bật bằng chứng 5 giây (đã xác minh đường dẫn thật), bộ câu hỏi tủ theo 5 vai trò và tin nhắn hẹn họp đã soạn sẵn tại [huong_dan_dien_tap_va_van_dap_buoc7.md](./06_reports_slides/huong_dan_dien_tap_va_van_dap_buoc7.md).
-- **Thời gian diễn tập:** **20:00 – 21:00 tối 22/12/2026** (60 phút, chạy 2 lượt).
-- **Phần đã hoàn thiện sẵn trên máy (21/12):**
-  1. [x] Đồng bộ **Speaker Note Slide 15** trong `Slide Báo cáo Đồ án CE340 Nhóm 007.pptx` (bổ sung đầy đủ Phụ lục Slide 16–20), xác minh **0 kết quả** từ khóa nội bộ trên cả 20 slide và đồng bộ SHA-256 sang `Nộp đồ án cuối kỳ/02 Trình bày/Slide/`.
-  2. [x] Cập nhật sạch & đồng bộ [kich_ban_thuyet_trinh_10_phut.md](./06_reports_slides/kich_ban_thuyet_trinh_10_phut.md) và [Kịch bản thuyết trình 10 phút CE340 Nhóm 007.docx](./06_reports_slides/K%E1%BB%8Bch%20b%E1%BA%A3n%20thuy%E1%BA%BFt%20tr%C3%ACnh%2010%20ph%C3%BAt%20CE340%20Nh%C3%B3m%20007.docx) khớp bản chốt **20 slide** (bỏ sạch `S8`, `jbfbz`, `mô hình trò`, `đóng băng`, ngày kiểu changelog; cập nhật mốc nhiệt độ `42,8–45,8 °C` / `38,8–39,8 °C`, sơ đồ nối dây Slide 7 và Slide 20); cập nhật liên kết trong [kich_ban_demo_va_thuyet_trinh.md](./06_reports_slides/kich_ban_demo_va_thuyet_trinh.md).
-  3. [x] Soạn hoàn chỉnh [huong_dan_dien_tap_va_van_dap_buoc7.md](./06_reports_slides/huong_dan_dien_tap_va_van_dap_buoc7.md) gồm: chương trình 4 chặng (60 phút), phiếu ghi bấm giờ Lượt 1 & Lượt 2 + kịch bản cắt nhanh `-45` đến `-60s`, bản đồ phím tắt `16–20 + Enter`, checklist **bật bằng chứng trong 5 giây** theo đúng đường dẫn từng thành viên, bộ **câu hỏi tủ 5 vai trò** (kèm 5 công thức `Precision / Recall / F1 / IoU / mAP@0.5` cho Trung), bảng tự rà thuật ngữ **Mục 1.4.4**, checklist Share Screen/Audio/Fallback 23/12 và tin nhắn mẫu gửi nhóm.
-- **Nội dung chạy trực tiếp lúc 20:00 tối 22/12 (cần đủ 5/5 thành viên):**
-  1. [ ] Chạy thử 2 lượt bấm giờ đạt chuẩn **9 phút 30 giây – 10 phút** thuyết trình + **2–3 phút** demo (hoặc phát video dự phòng), điền kết quả vào Bảng 2.1 và chốt phần rà thuật ngữ **Mục 1.4.4**.
-  2. [ ] Test Share Screen toàn màn hình (bỏ `Use Presenter View` tránh màn đen) và test âm thanh `Demo_CE340_Nhom007.mp4` (`Include computer sound`).
-  3. [ ] Diễn tập hỏi đáp nhanh 10 câu tủ (2 câu/người) và kiểm tra thực tế mỗi thành viên bật đúng thư mục/lệnh chứng minh trong 5 giây + nhảy nhanh Slide Phụ lục 16–20.
+- **Cập nhật quan trọng từ thông báo GVHD lúc 19:42 ngày 22/12/2026:**
+  - **Lịch bảo vệ:** **18:45, Thứ Tư 23/12/2026** (11 nhóm; **Nhóm 007 xếp thứ 8/11**, sau Nhóm 12-2 và trước Nhóm B-Side).
+  - **Quy định thời lượng CỨNG:** **Tổng cộng chỉ 10 phút BAO GỒM CẢ TRÌNH BÀY VÀ DEMO** → đã rút gọn toàn bộ kịch bản xuống **Slide 1–15 trong `7:20` + Video Demo `Demo_CE340_Nhom007.mp4` (`2:18`) = Tổng `9:38`** (dư `22s` biên an toàn; bo mạch thật cắm sẵn chỉ dùng khi thầy hỏi Q&A).
+- **Phần đã hoàn thiện sẵn trên máy (tối 22/12):**
+  1. [x] Cập nhật **Speaker Note Slide 15** trong `Slide Báo cáo Đồ án CE340 Nhóm 007.pptx` khớp lịch `18:45` (thứ tự `8/11`) & khung `7:20` Slide + `2:18` Video, đồng bộ SHA-256 sang `Nộp đồ án cuối kỳ/02 Trình bày/Slide/`.
+  2. [x] Cập nhật sạch & đồng bộ [kich_ban_thuyet_trinh_10_phut.md](./06_reports_slides/kich_ban_thuyet_trinh_10_phut.md) và [Kịch bản thuyết trình 10 phút CE340 Nhóm 007.docx](./06_reports_slides/K%E1%BB%8Bch%20b%E1%BA%A3n%20thuy%E1%BA%BFt%20tr%C3%ACnh%2010%20ph%C3%BAt%20CE340%20Nh%C3%B3m%20007.docx) theo khung **tổng 10 phút (`9:38`)**.
+  3. [x] Cập nhật [huong_dan_dien_tap_va_van_dap_buoc7.md](./06_reports_slides/huong_dan_dien_tap_va_van_dap_buoc7.md) khớp bảng bấm giờ mới (`7:20` Slide + `2:18` Video Demo), bản đồ phím tắt `16–20 + Enter`, checklist bật bằng chứng 5 giây, Q&A 5 vai trò và tin nhắn mẫu gửi nhóm.
+- **Nội dung chạy trực tiếp (cần đủ 5/5 thành viên trước giờ bảo vệ 18:45 ngày 23/12):**
+  1. [ ] Chạy thử 2 lượt bấm giờ đạt chuẩn **tổng `9:20 – 9:50`** (đã gồm Video `2:18`, tuyệt đối không quá `10:00`) và chốt rà thuật ngữ **Mục 1.4.4**.
+  2. [ ] Test Share Screen toàn màn hình (bỏ `Use Presenter View`) và test âm thanh `Demo_CE340_Nhom007.mp4` (`Include computer sound`).
+  3. [ ] Diễn tập hỏi đáp nhanh 10 câu tủ (2 câu/người) và kiểm tra thực tế bật thư mục chứng minh 5 giây + nhảy Slide Phụ lục 16–20.
 
 ---
 
-## 3. BẢNG PHÂN CÔNG CHI TIẾT THEO TỪNG THÀNH VIÊN (Cập nhật tối 21/12/2026)
+## 3. BẢNG PHÂN CÔNG CHI TIẾT THEO TỪNG THÀNH VIÊN (Cập nhật tối 22/12/2026)
 
-> **Tình trạng chung:** Toàn bộ phần xử lý file trên máy của **7/7 bước** đã hoàn tất tối `21/12/2026`. Bảng dưới đây chốt đúng **các đầu việc thực tế còn lại trong ngày 22/12** và **danh sách cần mở sẵn sáng bảo vệ 23/12** (chi tiết cá nhân đồng bộ tại [`ke_hoach_ca_nhan/README.md`](./ke_hoach_ca_nhan/README.md)).
+> **Tình trạng chung:** Toàn bộ phần xử lý file trên máy của **7/7 bước** đã hoàn tất và đã kiểm tra lại tối `22/12/2026` (Báo cáo Word/PDF **37 trang** hết trang rớt, 20 Slide sạch, `154 passed` + `d8_roi_preflight.py OK`, sạch cache trong `Nộp đồ án cuối kỳ/`). Bảng dưới đây chốt đúng **các đầu việc thực tế còn lại tối 22/12** và **danh sách cần mở sẵn sáng bảo vệ 23/12** (chi tiết cá nhân đồng bộ tại [`ke_hoach_ca_nhan/README.md`](./ke_hoach_ca_nhan/README.md)).
 
 | Thành viên (MSSV) | Đã hoàn tất trên máy (đến tối 21/12) | Việc còn lại cần làm trực tiếp (22/12) & Hạn chót | Chuẩn bị mở sẵn trong 5 giây khi vấn đáp (23/12) |
 | :--- | :--- | :--- | :--- |

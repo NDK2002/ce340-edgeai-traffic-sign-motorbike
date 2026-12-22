@@ -2,8 +2,9 @@
 
 - **Chủ trì điều phối:** Trần Hoàng Hôn (`26410046` — Trưởng nhóm)
 - **Thành phần bắt buộc:** **Đủ 5/5 thành viên** — Trần Hoàng Hôn (`26410046`), Nguyễn Duy Khang (`26410055`), Phạm Thành Trung (`26410141`), Hoàng Cao Sơn (`25730061`), Vũ Văn Duy (`26410031`)
-- **Lịch diễn tập dự kiến:** **20:00 – 21:00 tối 22/12/2026** *(sau khi đã chốt bộ 20 Slide, Báo cáo PDF bản cuối ở Bước 5 và Video Demo `Demo_CE340_Nhom007.mp4` ở Bước 3)*
-- **Lịch bảo vệ chính thức:** **23/12/2026 (Tuần 9)**
+- **Lịch diễn tập:** **Tối 22/12/2026** *(chạy thử trên bộ 20 Slide bản chốt + Video Demo `Demo_CE340_Nhom007.mp4` dài `2:18`)*
+- **Lịch bảo vệ chính thức (theo thông báo GVHD lúc 19:42 ngày 22/12):** **18:45, Thứ Tư 23/12/2026** (11 nhóm; **Nhóm 007 xếp thứ 8/11**, sau Nhóm 12-2 và trước Nhóm B-Side).
+- **Quy định thời lượng CỨNG:** **Tổng cộng chỉ 10 phút (`600 giây`) BAO GỒM CẢ TRÌNH BÀY VÀ DEMO** → phân bổ **Slide 1–15 trong `7:20` + Video Demo `2:18` = `9:38`** (dư `22s` biên an toàn; bo mạch thật cắm sẵn chỉ dùng khi thầy hỏi Q&A).
 - **Tài liệu mở kèm lúc diễn tập:**
   - Bộ slide bản chốt (20 slide): [`Slide Báo cáo Đồ án CE340 Nhóm 007.pptx`](./Slide%20B%C3%A1o%20c%C3%A1o%20%C4%90%E1%BB%93%20%C3%A1n%20CE340%20Nh%C3%B3m%20007.pptx)
   - Kịch bản lời thoại 10 phút: [`kich_ban_thuyet_trinh_10_phut.md`](./kich_ban_thuyet_trinh_10_phut.md) *(bản in Word: [`Kịch bản thuyết trình 10 phút CE340 Nhóm 007.docx`](./K%E1%BB%8Bch%20b%E1%BA%A3n%20thuy%E1%BA%BFt%20tr%C3%ACnh%2010%20ph%C3%BAt%20CE340%20Nh%C3%B3m%20007.docx))*
@@ -17,36 +18,36 @@
 | Khung giờ | Chặng | Mục tiêu cụ thể | Người điều khiển |
 | :---: | :--- | :--- | :---: |
 | **20:00 – 20:10** *(10p)* | **Chặng 1: Kiểm tra kỹ thuật Share Screen, Audio & Mic** | Kiểm tra trình chiếu toàn màn hình (không dính Presenter View màu đen), kiểm tra phát video `Demo_CE340_Nhom007.mp4` có rõ tiếng còi Buzzer, test mic 5 thành viên và kiểm tra mỗi người đã mở sẵn đúng thư mục chứng minh trên máy. | **Hôn** + Cả 5 TV |
-| **20:10 – 20:25** *(15p)* | **Chặng 2: Chạy thử Lượt 1 (Bấm giờ từng slide + Demo)** | Chạy liền mạch **Slide 1–15** không ngắt lời, sau đó chạy thử **2–3 phút demo** (live bo thật của Duy hoặc phát video dự phòng). Hôn ghi giờ thật từng slide vào **Bảng 2.1**. | Cả 5 TV *(Hôn bấm giờ)* |
-| **20:25 – 20:40** *(15p)* | **Chặng 3: Rà lọc thuật ngữ (Mục 1.4.4) & Cắt lố giờ** | Sửa ngay chỗ chuyển lời bị khựng; nếu tổng > `10:00`, áp dụng kịch bản cắt nhanh ở **Mục 2.2**; **mỗi thành viên tự rà 1 lượt thuật ngữ trong phần mình (Mục 5)** — cụm nào chưa nói trôi chảy bằng lời mình thì đơn giản hóa ngay. | Cả 5 TV |
-| **20:40 – 21:00** *(20p)* | **Chặng 4: Chạy thử Lượt 2 (Chốt giờ) + Hỏi đáp nhanh** | Chạy lại Lượt 2 đạt chuẩn **`9:30 – 10:00`** + **`2–3p` demo**; sau đó Hôn đóng vai GVHD hỏi ngẫu nhiên **10 câu tủ (2 câu/người)** và kiểm tra tốc độ mở **Slide Phụ lục 16–20** + **thư mục bằng chứng trong 5 giây**. | **Hôn** hỏi · 5 TV đáp |
+| **Chặng 2: Chạy thử Lượt 1 (Bấm giờ tổng 10p gồm cả Video)** | Chạy liền mạch **Slide 1–12 (`6:25`) → Video Demo `Demo_CE340_Nhom007.mp4` (`2:18`) → Slide 13–15 (`0:55`)** không ngắt lời. Hôn ghi giờ thật từng chặng vào **Bảng 2.1**. | Cả 5 TV *(Hôn bấm giờ)* |
+| **Chặng 3: Rà lọc thuật ngữ (Mục 1.4.4) & Cắt lố giờ** | Sửa ngay chỗ chuyển lời bị khựng; nếu tổng cả Slide + Video > `9:50`, áp dụng kịch bản cắt nhanh ở **Mục 2.2** (hoặc phát video `1,2×`); **mỗi thành viên tự rà 1 lượt thuật ngữ trong phần mình (Mục 5)**. | Cả 5 TV |
+| **Chặng 4: Chạy thử Lượt 2 (Chốt giờ) + Hỏi đáp nhanh** | Chạy lại Lượt 2 đạt chuẩn **tổng `9:20 – 9:50`** (đã bao gồm Video Demo `2:18`); sau đó Hôn đóng vai GVHD hỏi ngẫu nhiên **10 câu tủ (2 câu/người)** và kiểm tra tốc độ mở **Slide Phụ lục 16–20** + **thư mục bằng chứng trong 5 giây**. | **Hôn** hỏi · 5 TV đáp |
 
 ---
 
 ## 2. Bảng bấm giờ diễn tập & kịch bản cắt nhanh khi lố giờ
 
-### 2.1. Phiếu ghi bấm giờ Lượt 1 & Lượt 2 (Mục tiêu: `9:30 – 10:00` thuyết trình + `2:00 – 3:00` demo)
+### 2.1. Phiếu ghi bấm giờ Lượt 1 & Lượt 2 (Mục tiêu TỔNG `9:20 – 9:50` — gồm `7:20` Slide + `2:18` Video Demo)
 
-> **Quy tắc giữ nhịp:** Chỉ **1 người điều khiển slide** (Trần Hoàng Hôn) xuyên suốt buổi bảo vệ để tránh mất 10–15 giây dừng chia sẻ màn hình giữa chừng. Người nói đọc đúng **tín hiệu chuyển slide / chuyển người** ở cột cuối để Hôn bấm chuyển mượt.
+> **Quy tắc giữ nhịp:** Chỉ **1 người điều khiển màn hình** (Trần Hoàng Hôn) xuyên suốt buổi bảo vệ để chuyển mượt giữa PowerPoint và trình phát `Demo_CE340_Nhom007.mp4` (đã bật `Include computer sound`). Người nói đọc đúng **tín hiệu chuyển slide / chuyển người** ở cột cuối.
 
-| Slide | Nội dung chính | Người nói | Mục tiêu | Mốc đích | Lượt 1 (thực tế) | Lượt 2 (chốt) | Tín hiệu chuyển người / chuyển slide |
+| Slide / Phần | Nội dung chính | Người nói | Mục tiêu | Mốc đích | Lượt 1 (thực tế) | Lượt 2 (chốt) | Tín hiệu chuyển người / chuyển slide |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **1–2** | Giới thiệu + Mục lục | **Hôn** | `35s` | `0:35` | `___s` | `___s` | *"…cuối cùng là hạn chế và hướng phát triển."* → Slide 3 |
-| **3** | Bài toán & Mục tiêu | **Hôn** | `45s` | `1:20` | `___s` | `___s` | **Chuyển người:** *"Sau đây Sơn sẽ trình bày cơ sở kỹ thuật."* |
-| **4** | Nghiên cứu liên quan | **Sơn** | `35s` | `1:55` | `___s` | `___s` | *"…khoảng cách lớn về phần cứng, công suất và chi phí."* → Slide 5 |
-| **5** | TinyML, PTQ INT8 & Pruning | **Sơn** | `45s` | `2:40` | `___s` | `___s` | **Chuyển người:** *"Xin chuyển sang Duy trình bày thiết kế hệ thống."* |
-| **6** | Kiến trúc tổng thể | **Duy** | `40s` | `3:20` | `___s` | `___s` | *"…chưa chứng minh thiết bị tự tìm biển ổn định ngoài đường phố."* → Slide 7 |
-| **7** | Phần cứng & Sơ đồ nối dây | **Duy** | `40s` | `4:00` | `___s` | `___s` | *"…chưa kiểm thử khi xe lưu thông ngoài đường."* → Slide 8 |
-| **8** | Phần mềm 2 lõi & Thời tiết | **Duy** | `45s` | `4:45` | `___s` | `___s` | **Chuyển người:** *"Sau đây Khang sẽ trình bày phần dữ liệu."* |
-| **9** | Dữ liệu v3 & Rò rỉ cảnh | **Khang** | `55s` | `5:40` | `___s` | `___s` | **Chuyển người:** *"Xin chuyển sang Trung trình bày kết quả mô hình AI."* |
-| **10** | Kết quả AI (ROI & YOLO) | **Trung** | `60s` | `6:40` | `___s` | `___s` | **Chuyển người:** *"Tiếp theo Sơn và Duy sẽ trình bày phần tối ưu TinyML và đo trên bo."* |
-| **11a** | Nén INT8 & Pruning | **Sơn** | `35s` | `7:15` | `___s` | `___s` | **Chuyển người (cùng Slide 11):** *"…nên nhóm chưa dùng pruning. Mời Duy trình bày kết quả đo bo."* |
-| **11b** | Đo trên bo ESP32-S3 & Soak | **Duy** | `35s` | `7:50` | `___s` | `___s` | **Chuyển người:** *"Tiếp theo Sơn sẽ trình bày hai tối ưu bổ sung trên bo."* |
-| **12** | Tối ưu bổ sung (ESP-NN 1.6 & KD) | **Sơn** | `40s` | `8:30` | `___s` | `___s` | **Chuyển người:** *"Xin chuyển sang Hôn tổng kết."* |
-| **13** | Kết luận & Hướng phát triển | **Hôn** | `60s` | `9:30` | `___s` | `___s` | *"…chưa phải thiết bị thương mại sẵn sàng lưu thông."* → Slide 14 |
-| **14–15** | TLTK + Kết thúc / Hỏi & Đáp | **Hôn** | `30s` | `10:00` | `___s` | `___s` | *"…nhóm xin chuyển sang phần demo và tiếp nhận câu hỏi."* |
-| **TỔNG** | **Thuyết trình Slide 1–15** | **5 TV** | **`10:00`** | **`10:00`** | `__:__` | `__:__` | **Đạt chuẩn khi nằm trong `9:30 – 10:00`** |
-| **DEMO** | **Live bo thật / Video dự phòng** | **Duy** *(Hôn hỗ trợ)* | **`2:30`** | **`12:30`** | `__:__` | `__:__` | **Gọn trong `2:00 – 3:00` (đủ ca đúng + 1–2 ca lỗi + Serial)** |
+| **1–2** | Giới thiệu + Lướt Mục lục | **Hôn** | `25s` | `0:25` | `___s` | `___s` | *"…cuối cùng là kết luận, hướng phát triển."* → Slide 3 |
+| **3** | Bài toán & Mục tiêu | **Hôn** | `30s` | `0:55` | `___s` | `___s` | **Chuyển người:** *"Sau đây Sơn trình bày cơ sở kỹ thuật."* |
+| **4** | Nghiên cứu liên quan | **Sơn** | `25s` | `1:20` | `___s` | `___s` | *"…khoảng cách về phần cứng và chi phí."* → Slide 5 |
+| **5** | TinyML, PTQ INT8 & Pruning | **Sơn** | `35s` | `1:55` | `___s` | `___s` | **Chuyển người:** *"Xin chuyển sang Duy trình bày thiết kế hệ thống."* |
+| **6** | Kiến trúc tổng thể | **Duy** | `30s` | `2:25` | `___s` | `___s` | *"…chưa chứng minh thiết bị tự tìm biển ổn định ngoài đường phố."* → Slide 7 |
+| **7** | Phần cứng & Sơ đồ nối dây | **Duy** | `30s` | `2:55` | `___s` | `___s` | *"…cách ly dòng còi khỏi chân vi điều khiển."* → Slide 8 |
+| **8** | Phần mềm 2 lõi & Thời tiết | **Duy** | `35s` | `3:30` | `___s` | `___s` | **Chuyển người:** *"Sau đây Khang trình bày phần dữ liệu."* |
+| **9** | Dữ liệu v3 & Rò rỉ cảnh | **Khang** | `45s` | `4:15` | `___s` | `___s` | **Chuyển người:** *"Xin chuyển sang Trung trình bày kết quả AI."* |
+| **10** | Kết quả AI (ROI & YOLO) | **Trung** | `45s` | `5:00` | `___s` | `___s` | **Chuyển người:** *"Tiếp theo Sơn và Duy trình bày phần tối ưu và đo bo thật."* |
+| **11a** | Nén INT8 & Pruning | **Sơn** | `30s` | `5:30` | `___s` | `___s` | **Chuyển người (cùng Slide 11):** *"…nên nhóm không dùng. Mời Duy trình bày đo bo."* |
+| **11b** | Đo trên bo ESP32-S3 & Soak | **Duy** | `25s` | `5:55` | `___s` | `___s` | **Chuyển người:** *"Mời Sơn nêu hai tối ưu bổ sung."* |
+| **12** | Tối ưu bổ sung (ESP-NN 1.6 & KD) | **Sơn** | `30s` | `6:25` | `___s` | `___s` | **Chuyển sang Video:** *"Sau đây mời thầy và các bạn xem video demo thực tế trên bo ESP32-S3."* |
+| **DEMO** | **Video `Demo_CE340_Nhom007.mp4`** | **Hôn mở · Duy thuyết minh ngắn** | **`2:18`** | **`8:43`** | `__:__` | `__:__` | Hết video → Hôn chuyển ngay về **Slide 13** |
+| **13** | Kết luận & Hướng phát triển | **Hôn** | `45s` | `9:28` | `___s` | `___s` | *"…đóng vỏ chống nước IP65."* → Lướt Slide 14–15 |
+| **14–15** | Lướt TLTK + Kết thúc / Hỏi & Đáp | **Hôn** | `10s` | **`9:38`** | `___s` | `___s` | *"…sẵn sàng trả lời câu hỏi của thầy."* |
+| **TỔNG** | **TRÌNH BÀY + VIDEO DEMO** | **5 TV** | **`9:38`** | **`9:38`** | `__:__` | `__:__` | **Đạt chuẩn khi tổng ≤ `9:50` (tuyệt đối không vượt `10:00`)** |
 
 ### 2.2. Kịch bản cắt nhanh `-45` đến `-60 giây` (khi Lượt 1 lố giờ hoặc thầy yêu cầu rút gọn)
 
@@ -236,15 +237,10 @@
 
 ## 7. Tin nhắn mẫu gửi cả nhóm 5 thành viên (copy-paste)
 
-> Cả nhà ơi, anh đã chốt xong bộ tài liệu **Bước 7 (Diễn tập bấm giờ 10 phút & Vấn đáp 5 vai trò)** tại:
-> - Kịch bản lời thoại 20 slide bản mới nhất: `06_reports_slides/kich_ban_thuyet_trinh_10_phut.md` *(và bản Word `Kịch bản thuyết trình 10 phút CE340 Nhóm 007.docx`)*
-> - Hướng dẫn diễn tập, bảng bấm giờ, checklist bật bằng chứng 5 giây & bộ câu hỏi tủ từng bạn: `06_reports_slides/huong_dan_dien_tap_va_van_dap_buoc7.md`
+> Cả nhà ơi, thầy Phan Đình Duy vừa thông báo lịch bảo vệ tối mai (**Thứ Tư 23/12/2026, bắt đầu 18:45**): có 11 nhóm, **Nhóm 007 xếp thứ 8/11** (sau Nhóm 12-2, trước Nhóm B-Side) và **mỗi nhóm chỉ có TỔNG CỘNG 10 PHÚT BAO GỒM CẢ TRÌNH BÀY + DEMO** (chuẩn bị sẵn Slide + Video Demo).
 >
-> **Hẹn cả 5 thành viên họp diễn tập lúc 20:00 tối mai (22/12/2026), kéo dài 60 phút (chạy 2 lượt bấm giờ + tập hỏi đáp 10 câu tủ).**
+> Anh đã cập nhật lại toàn bộ kịch bản tổng 10 phút (**Slide `7:20` + Video Demo `Demo_CE340_Nhom007.mp4` `2:18` = `9:38`**) tại:
+> - Kịch bản lời thoại bản mới (tổng 10p): `06_reports_slides/kich_ban_thuyet_trinh_10_phut.md` *(và bản Word `Kịch bản thuyết trình 10 phút CE340 Nhóm 007.docx`)*
+> - Hướng dẫn diễn tập, bảng bấm giờ, checklist bật bằng chứng 5 giây & bộ câu hỏi tủ 5 vai trò: `06_reports_slides/huong_dan_dien_tap_va_van_dap_buoc7.md`
 >
-> Trước 20:00 tối mai, mỗi bạn chuẩn bị sẵn giúp anh **3 việc** để họp gọn, đúng giờ:
-> 1. **Đọc trước lời thoại đúng slide phần mình** và tự rà lại danh sách thuật ngữ ở **Mục 5** (`huong_dan_dien_tap_va_van_dap_buoc7.md`) — chỗ nào chưa giải thích trôi chảy bằng lời mình thì báo ngay để chỉnh gọn.
-> 2. **Mở sẵn đúng thư mục/file bằng chứng ở Mục 3** trên máy mình để tập bật trong 5 giây khi thầy hỏi.
-> 3. **Ôn kỹ phần câu hỏi tủ của vai trò mình ở Mục 4** (đặc biệt: Trung thuộc lòng 5 công thức `Precision / Recall / F1 / IoU / mAP@0.5`; Khang nắm rò rỉ cảnh SIFT/FLANN & 10/12 lớp; Sơn nắm `r = S(q-Z)`, `218 KB` per-channel & Pruning/KD; Duy nắm toolchain, soak test nhiệt độ `42,8–45,8 °C` & kịch bản `Idle/Active/Peak mA`).
->
-> **Nhắc mốc ban ngày 22/12:** Duy gửi Video Demo + ảnh mạch thật + chốt có/không USB tester trước **12:00**; Khang check ẩn danh link Roboflow & anh check thư mục Drive lớp trước **15:00**; anh ghép ảnh, xuất PDF chốt cuối & `git push` trước **18:00** rồi **20:00** cả nhóm chạy thử luôn bản cuối nhé!
+> **Cả 5 thành viên đọc ngay lời thoại rút gọn phần mình (ngắn hơn ~20–25% so với bản cũ), mở sẵn thư mục chứng minh 5 giây (Mục 3) và ôn kỹ Q&A (Mục 4, đặc biệt Trung thuộc lòng 5 công thức) để chạy thử bấm giờ tổng ≤ `9:50` trước buổi bảo vệ 18:45 tối mai nhé!**
