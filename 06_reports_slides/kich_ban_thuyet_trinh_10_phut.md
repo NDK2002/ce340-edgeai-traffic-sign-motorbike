@@ -3,7 +3,7 @@
 **Nhóm 007 — cập nhật tối 22/12/2026 theo thông báo mới của GVHD ThS. Phan Đình Duy (19:42 ngày 22/12).**
 - **Lịch bảo vệ:** **18:45, Thứ Tư 23/12/2026** (11 nhóm; **Nhóm 007 xếp thứ 8/11**, sau Nhóm 12-2 và trước Nhóm B-Side).
 - **Quy định thời lượng CỨNG:** **Tổng cộng tối đa 10 phút (`600 giây`) BAO GỒM CẢ TRÌNH BÀY SLIDE VÀ VIDEO DEMO.**
-- **Phân bổ mục tiêu:** Thuyết trình **Slide 1–15** trong **`7:20` (`440 giây`)** + chiếu **Video Demo** (`Demo_CE340_Nhom007.mp4`, dài chính xác **`2:18` = `138 giây`**) = **Tổng `9:38` (`578 giây`)**, dư **`22 giây`** biên an toàn chuyển cửa sổ để tuyệt đối không lố `10:00`.
+- **Phân bổ mục tiêu:** Thuyết trình **Slide 1–12 & 14–15** trong **`7:20` (`440 giây`)** + bấm phát **Video Demo nhúng trực tiếp trên Slide 13** (`Demo_CE340_Nhom007.mp4`, dài chính xác **`2:18` = `138 giây`**, không cần `Alt+Tab`) = **Tổng `9:38` (`578 giây`)**, dư **`22 giây`** biên an toàn để tuyệt đối không lố `10:00`. *(Tài liệu tham khảo đầy đủ gồm 10 nguồn chuẩn IEEE nằm ở trang 29–30 Báo cáo để giữ đúng 20 slide kèm Slide 13 Demo.)*
 - **Slide 16–20** là các slide phụ lục Q&A (10 lớp QCVN & phân công `20%`/TV, dữ liệu ngoài, confusion matrix FP32/INT8, phân rã kích thước `0,99 MB`, so sánh 3 baseline & 4 thời tiết) — chỉ mở khi Hội đồng hỏi, không trình bày trong 10 phút. Bo mạch thật của Duy cắm sẵn để kiểm chứng thêm trong phần Q&A nếu thầy yêu cầu.
 
 > **Lưu ý bấm giờ:** Cả nhóm chạy thử 2 lượt bấm giờ theo [Hướng dẫn diễn tập & vấn đáp Bước 7](./huong_dan_dien_tap_va_van_dap_buoc7.md), giữ đúng nhịp chuyển lời. Nếu cần thêm biên an toàn (~25 giây), có thể phát `Demo_CE340_Nhom007.mp4` ở tốc độ `1,2×` (`1:55`).
@@ -22,9 +22,9 @@
 | 10 | Kết quả mô hình AI (ROI & YOLO) | Phạm Thành Trung | 45 giây | 5:00 |
 | 11 | Tối ưu TinyML & đo trên bo ESP32-S3 | Sơn (30s) + Duy (25s) | 55 giây | 5:55 |
 | 12 | Tối ưu bổ sung đo trên bo | Hoàng Cao Sơn | 30 giây | 6:25 |
-| **DEMO** | **Chiếu Video Demo (`Demo_CE340_Nhom007.mp4`)** | **Hôn mở · Duy thuyết minh ngắn** | **2:18 (`138s`)** | **8:43** |
-| 13 | Kết luận và hướng phát triển | Trần Hoàng Hôn | 45 giây | 9:28 |
-| 14–15 | TLTK & Kết thúc (Hỏi & Đáp) *(lướt nhanh)* | Trần Hoàng Hôn | 10 giây | **9:38** |
+| **13** | **Demo thực tế trên ESP32-S3-CAM (Video nhúng sẵn)** | **Hôn bấm Play · Duy thuyết minh ngắn** | **2:18 (`138s`)** | **8:43** |
+| 14 | Kết luận và hướng phát triển | Trần Hoàng Hôn | 45 giây | 9:28 |
+| 15 | Kết thúc (Hỏi & Đáp) | Trần Hoàng Hôn | 10 giây | **9:38** |
 | 16–20 | Phụ lục Q&A (`16`..`20` + `Enter`) | Phụ lục Q&A | 0 giây | Khi thầy hỏi |
 
 ---
@@ -87,24 +87,24 @@ Trên nhánh triển khai bo, bộ phân loại ROI MobileNetV2 đạt Top-1 81,
 
 Nhóm thử thêm hai hướng tối ưu trực tiếp trên bo: nâng cấp ESP-NN từ 1.5.0 lên 1.6.0 giữ đầu ra khớp từng bit và giảm độ trễ xuống 172,2 ms (5,6 FPS); chưng cất tri thức sang mô hình học sinh (Student KD) 64×64 đạt 40,2 ms (19,9 FPS), gọn trong 182 KB SRAM nội và đạt 88,5% trên test sạch. Tuy nhiên trên playlist demo 3 vòng bản học sinh chỉ đạt 24/27 nên bản demo chính vẫn giữ ROI INT8 (128×128) ổn định 27/27. Sau đây mời thầy và các bạn xem video demo thực tế trên bo ESP32-S3.
 
-## DEMO — Chiếu Video Demo `Demo_CE340_Nhom007.mp4` (6:25–8:43 · Hôn mở video, Duy thuyết minh ngắn · 2 phút 18 giây)
+## Slide 13 — Demo thực tế trên ESP32-S3-CAM (6:25–8:43 · Hôn bấm Play ngay trên slide, Duy thuyết minh ngắn · 2 phút 18 giây)
 
-- **Thao tác mượt:** Hôn chuyển ngay sang cửa sổ trình phát media đang tạm dừng sẵn ở `0:00` (nhớ bật **`Include computer sound / Share audio`**) và bấm Play.
+- **Thao tác mượt (không cần `Alt+Tab`):** Hôn chuyển sang **Slide 13** và bấm trực tiếp vào khung video `Demo_CE340_Nhom007.mp4` đã nhúng sẵn (nhớ bật **`Include computer sound / Share audio`** khi chia sẻ màn hình; vẫn mở sẵn file rời trên Media Player làm dự phòng).
 - **Duy thuyết minh ngắn kèm hình ảnh trong video (không nói dài gây át tiếng Buzzer):**
   - *0:00–0:25:* Giới thiệu bộ mạch thật trên bàn test gồm ESP32-S3-CAM, OLED SH1106, LED đỏ, còi Buzzer và nút Mute.
-  - *0:25–1:40:* Nhấn mạnh khi đưa từng biển báo vào khung ROI, màn hình OLED đổi icon đúng loại biển, đèn LED sáng và còi Buzzer phát cảnh báo sau khi xác nhận đủ 3 khung liên tiếp; thao tác nút Mute tắt tiếng còi.
-  - *1:40–2:18:* Chỉ nhanh log Serial Monitor hiển thị độ trễ thực tế và trạng thái hệ thống; lưu ý các ca thử nghiệm khó để minh bạch giới hạn.
-- **Kết thúc video:** Hôn chuyển lại PowerPoint **Slide 13** ngay lập tức.
+  - *0:25–1:40:* Nhấn mạnh khi đưa từng biển báo vào khung ROI, màn hình OLED đổi icon đúng loại biển (`P.102`, `P.124a`, `P.104`, `P.127`), đèn LED sáng và còi Buzzer phát cảnh báo sau khi xác nhận đủ 3 khung liên tiếp (`3,2 FPS`, `296 ms`); thao tác nút Mute tắt tiếng còi nhưng giữ OLED/LED.
+  - *1:40–2:18:* Chỉ nhanh ca nhầm biển tốc độ (`80→60`, `50→40`) để minh bạch giới hạn và kiểm thử che ống kính báo `CAMERA BI CHE`.
+- **Kết thúc video:** Hôn bấm `Next` chuyển ngay sang **Slide 14** (Kết luận).
 
-## Slide 13 — Kết luận và hướng phát triển (8:43–9:28 · Trần Hoàng Hôn · 45 giây)
+## Slide 14 — Kết luận và hướng phát triển (8:43–9:28 · Trần Hoàng Hôn · 45 giây)
 
 Tổng kết lại, nhóm đã hoàn thiện chuỗi xử lý đầu cuối từ dữ liệu, tăng cường thời tiết, huấn luyện AI, nén TinyML đến vận hành ổn định 30 phút và đạt 27/27 trên bo thật ESP32-S3-CAM; các tối ưu bổ sung chứng minh tiềm năng đạt 5,6 FPS (ESP-NN 1.6.0) và 19,9 FPS trong 182 KB SRAM (Student KD).
 
 Nhóm thẳng thắn nhìn nhận các giới hạn hiện tại: rò rỉ cảnh làm tập đầy đủ lạc quan hơn 7–14 điểm % Macro-F1, bản hiện tại mới phân loại vùng ROI kiểm soát (clip đường phố 1× đạt 0/13) và chưa đo trực tiếp dòng điện mA. Hướng phát triển tiếp theo là xây dựng Dataset v4 gom cụm cảnh toàn cục, bổ sung hai lớp còn thiếu, kết hợp bộ đề xuất vùng với QAT và đóng vỏ chống nước IP65.
 
-## Slide 14–15 — Tài liệu tham khảo & Kết thúc (9:28–9:38 · Trần Hoàng Hôn · 10 giây)
+## Slide 15 — Kết thúc / Hỏi & Đáp (9:28–9:38 · Trần Hoàng Hôn · 10 giây)
 
-*(Lướt Slide 14 trong 3 giây → chuyển Slide 15)* Tài liệu tham khảo gồm 10 nguồn theo chuẩn IEEE. Phần trình bày và demo của Nhóm 007 đến đây kết thúc — xin cảm ơn thầy Phan Đình Duy và các bạn đã lắng nghe. Nhóm đã chuẩn bị sẵn các Slide Phụ lục 16–20 cùng bo mạch thật để sẵn sàng trả lời câu hỏi của thầy.
+Phần trình bày và demo của Nhóm 007 đến đây kết thúc — xin cảm ơn thầy Phan Đình Duy và các bạn đã lắng nghe. Tài liệu tham khảo đầy đủ (10 nguồn chuẩn IEEE) được trình bày trong quyển báo cáo; nhóm đã chuẩn bị sẵn các Slide Phụ lục 16–20 cùng bo mạch thật để trả lời câu hỏi của thầy.
 
 ---
 

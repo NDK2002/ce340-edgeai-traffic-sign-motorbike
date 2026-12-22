@@ -44,9 +44,9 @@
 | **11a** | Nén INT8 & Pruning | **Sơn** | `30s` | `5:30` | `___s` | `___s` | **Chuyển người (cùng Slide 11):** *"…nên nhóm không dùng. Mời Duy trình bày đo bo."* |
 | **11b** | Đo trên bo ESP32-S3 & Soak | **Duy** | `25s` | `5:55` | `___s` | `___s` | **Chuyển người:** *"Mời Sơn nêu hai tối ưu bổ sung."* |
 | **12** | Tối ưu bổ sung (ESP-NN 1.6 & KD) | **Sơn** | `30s` | `6:25` | `___s` | `___s` | **Chuyển sang Video:** *"Sau đây mời thầy và các bạn xem video demo thực tế trên bo ESP32-S3."* |
-| **DEMO** | **Video `Demo_CE340_Nhom007.mp4`** | **Hôn mở · Duy thuyết minh ngắn** | **`2:18`** | **`8:43`** | `__:__` | `__:__` | Hết video → Hôn chuyển ngay về **Slide 13** |
-| **13** | Kết luận & Hướng phát triển | **Hôn** | `45s` | `9:28` | `___s` | `___s` | *"…đóng vỏ chống nước IP65."* → Lướt Slide 14–15 |
-| **14–15** | Lướt TLTK + Kết thúc / Hỏi & Đáp | **Hôn** | `10s` | **`9:38`** | `___s` | `___s` | *"…sẵn sàng trả lời câu hỏi của thầy."* |
+| **13** | **Demo thực tế trên ESP32-S3-CAM (Video nhúng sẵn)** | **Hôn bấm Play · Duy thuyết minh ngắn** | **`2:18`** | **`8:43`** | `__:__` | `__:__` | Hết video → Hôn bấm `Next` sang **Slide 14** |
+| **14** | Kết luận & Hướng phát triển | **Hôn** | `45s` | `9:28` | `___s` | `___s` | *"…đóng vỏ chống nước IP65."* → Slide 15 |
+| **15** | Kết thúc / Hỏi & Đáp | **Hôn** | `10s` | **`9:38`** | `___s` | `___s` | *"…sẵn sàng trả lời câu hỏi của thầy."* |
 | **TỔNG** | **TRÌNH BÀY + VIDEO DEMO** | **5 TV** | **`9:38`** | **`9:38`** | `__:__` | `__:__` | **Đạt chuẩn khi tổng ≤ `9:50` (tuyệt đối không vượt `10:00`)** |
 
 ### 2.2. Kịch bản cắt nhanh `-45` đến `-60 giây` (khi Lượt 1 lố giờ hoặc thầy yêu cầu rút gọn)
