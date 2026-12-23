@@ -6063,7 +6063,7 @@
               {
                 "runs": [
                   {
-                    "text": "Kết luận: Mô hình 64×64 nhanh hơn, vừa SRAM và đúng nhiều hơn trên bàn test 63 mẫu. Demo vẫn dùng bản 128×128 vì đã khóa và đã chạy bền 30 phút; bản 64×64 mới chạy bền 10 phút và còn sót biển “đi chậm”.",
+                    "text": "Kết luận: Mô hình 64×64 nhanh hơn, vừa SRAM và đúng nhiều hơn trên bàn test 63 mẫu. Demo vẫn dùng bản 128×128 vì đã khóa (27/27 playlist; mô hình đã soak 30 phút trên firmware đo); bản 64×64 mới soak 10 phút và còn sót biển “đi chậm”.",
                     "bold": true,
                     "size_pt": 11.5,
                     "font": "Arial",
@@ -7378,7 +7378,7 @@
           ]
         }
       ],
-      "notes": "[Slide 12 — Tối ưu bổ sung trên bo (4:35–5:25 · 50 giây)]\n\nNhóm thử thêm 2 cách tăng tốc trên bo. Một: nâng ESP-NN lên bản 1.6.0, đầu ra khớp từng bit, firmware đầy đủ tăng từ 3,2 lên 5,6 khung hình mỗi giây; độ trễ còn 172 mili-giây, vẫn chưa dưới 150, và mới chạy bền 15 phút. Hai: mô hình nhỏ 64×64 chưng cất tri thức đạt 19,9 khung hình mỗi giây, gọn trong SRAM (/ét-ram/) và chính xác offline cao hơn, nhưng trên playlist 3 vòng ở bàn thử chỉ 24 trên 27 — sót biển \"đi chậm\", báo nhầm biển 80 — và mới bền 10 phút.\n\nVì chưa đủ kiểm chứng 30 phút, bản trình diễn giữ cấu hình đã chạy bền 30 phút với 27 trên 27. Hai hướng này là kết quả tối ưu bổ sung. Mời thầy và các bạn xem video."
+      "notes": "[Slide 12 — Tối ưu bổ sung trên bo (4:35–5:25 · 50 giây)]\n\nNhóm thử thêm 2 cách tăng tốc trên bo. Một: nâng ESP-NN lên bản 1.6.0, đầu ra khớp từng bit, firmware đầy đủ tăng từ 3,2 lên 5,6 khung hình mỗi giây; độ trễ còn 172 mili-giây, vẫn chưa dưới 150, và mới chạy bền 15 phút. Hai: mô hình nhỏ 64×64 chưng cất tri thức đạt 19,9 khung hình mỗi giây, gọn trong SRAM (/ét-ram/) và chính xác offline cao hơn, nhưng trên playlist 3 vòng ở bàn thử chỉ 24 trên 27 — sót biển \"đi chậm\", báo nhầm biển 80 — và mới bền 10 phút.\n\nVì chưa đủ kiểm chứng 30 phút, bản trình diễn giữ cấu hình đã khóa đạt 27 trên 27, cùng mô hình đã chạy liên tục 30 phút trên firmware đo. Hai hướng này là kết quả tối ưu bổ sung. Mời thầy và các bạn xem video."
     },
     {
       "slide": 13,
