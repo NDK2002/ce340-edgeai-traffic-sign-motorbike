@@ -11,7 +11,7 @@
 > **3 mốc canh đồng hồ sống còn (đặt điện thoại bấm giờ trước mặt):**
 >
 > 1. **Hết Slide 6 (`~2:00`):** Nếu đã quá `2:20` → rút lời Slide 7–8 trước.
-> 2. **Bắt đầu Slide 13 Video Demo (`~5:25`, trần cứng `6:35`):** Vì sau đó còn `2:18` video + `0:50` Slide 14–15 = `3:08`, bắt buộc bấm Play **trước mốc `6:35`**. **Tuyệt đối không phát video `1,2×`** (để không lệch mốc thuyết minh và không át tiếng còi); nếu thấy trễ từ Slide 9–11 thì lược gọn đoạn *"Hai:"* của Slide 12 (chỉ nêu con số `19,9 FPS`, `24/27` và lý do giữ bản `30 phút`) trước khi bấm video.
+> 2. **Bắt đầu Slide 13 Video Demo (`~5:25`, trần cứng `6:35`):** Vì sau đó còn `2:18` video + `0:50` Slide 14–15 = `3:08`, bắt buộc bấm Play **trước mốc `6:35`**. **Tuyệt đối không phát video `1,2×`** (để không lệch mốc thuyết minh và không át tiếng còi); nếu thấy trễ từ Slide 9–11 thì lược gọn đoạn *"Hai:"* của Slide 12 (chỉ nêu con số `19,9 FPS`, `24/27` và lý do giữ bản `27/27`) trước khi bấm video.
 > 3. **Hết Video Demo (`~7:43`, trần cứng `8:55`):** Bấm `Next` ngay sang Slide 14, chốt gọn Slide 14–15 trong `50 giây` để về đích trước `9:30` (tuyệt đối `< 9:50`).
 >
 > *(Lưu ý ở Slide 13 Video Demo `2:18`: chỉ nói 3 câu thuyết minh ngắn đúng mốc, **tuyệt đối không nói đè lên tiếng còi Buzzer**.)*
@@ -95,7 +95,7 @@ Trên ESP32-S3, suy luận mất 283,7 mili-giây, nhanh gấp 16,7 lần bản 
 
 Nhóm thử thêm 2 cách tăng tốc trên bo. Một: nâng ESP-NN lên bản 1.6.0, đầu ra khớp từng bit, firmware đầy đủ tăng từ 3,2 lên 5,6 khung hình mỗi giây; độ trễ còn 172 mili-giây, vẫn chưa dưới 150, và mới chạy bền 15 phút. Hai: mô hình nhỏ 64×64 chưng cất tri thức đạt 19,9 khung hình mỗi giây, gọn trong SRAM (/ét-ram/) và chính xác offline cao hơn, nhưng trên playlist 3 vòng ở bàn thử chỉ 24 trên 27 — sót biển "đi chậm", báo nhầm biển 80 — và mới bền 10 phút.
 
-Vì chưa đủ kiểm chứng 30 phút, bản trình diễn giữ cấu hình đã chạy bền 30 phút với 27 trên 27. Hai hướng này là kết quả tối ưu bổ sung. Mời thầy và các bạn xem video.
+Bản trình diễn giữ mô hình 128×128 vì đạt 27 trên 27 trên playlist. Hai hướng này là kết quả tối ưu bổ sung. Mời thầy và các bạn xem video.
 
 ## Slide 13 — Demo thực tế trên ESP32-S3-CAM (5:25–7:43 · 2 phút 18 giây)
 
@@ -135,7 +135,7 @@ Phần trình bày của Nhóm 007 đến đây là hết. Em cảm ơn thầy P
   - **Bảng tiếp quản theo slide:** Slide 4 (*Duy bổ sung chi phí `380–480k`*); Slide 5 (*Sơn*); Slide 6 (*Trung bổ sung YOLO & recall `6,69%`*); Slide 7 (*Duy bổ sung lắp mạch, tụ `470 µF`, né `GPIO33–37`*); Slide 8 (*Duy 2 lõi/lọc khung; Khang & Trung thời tiết*); Slide 9 (*Khang*); Slide 10 (*Trung; Khang bổ sung rò rỉ cảnh*); Slide 11 (*Sơn đoạn nén, Duy đoạn đo bo*); Slide 12 (*Duy ESP-NN/đo bo, Sơn bổ sung Student KD*); Slide 13 (*Duy bo thật/video*); Slide 14 (*Khang, Trung, Duy xác nhận từng hạn chế*).
 - **Các câu Q&A dễ bị xoáy sâu cần thống nhất sẵn số liệu:**
   - **Vì sao `3,3 FPS` (Slide 11) khác `3,2 FPS` (Slide 12 & Video)?** *(Duy/Hôn)*: Cùng một mô hình `S8` INT8 và `ESP-NN 1.5.0`, nhưng `3,3 FPS` (`301,7 ms`) là đo benchmark `mock_inference_test` (Pipeline B), còn `3,2 FPS` (`295,4 ms` xử lý + chu trình camera/HMI) là đo trên firmware cảnh báo đầy đủ `traffic_sign_alert` (`-O2`).
-  - **Vì sao không dùng `ESP-NN 1.6.0` cho bản demo chính?** *(Hôn/Duy)*: Tuy đầu ra khớp từng bit `13/13` khung và tăng lên `5,59 FPS`, nhưng thời gian xử lý `172,2 ms` vẫn chưa dưới ngưỡng `150 ms`, mới kiểm chứng chạy bền `15 phút` và kéo theo nâng `esp-tflite-micro` / `esp32-camera`, trong khi repo đã khóa `dependencies.lock` ở `ESP-NN 1.5.0` với bản chạy bền đủ `30 phút`.
+  - **Vì sao không dùng `ESP-NN 1.6.0` cho bản demo chính?** *(Hôn/Duy)*: Tuy đầu ra khớp từng bit `13/13` khung và tăng lên `5,59 FPS`, nhưng thời gian xử lý `172,2 ms` vẫn chưa dưới ngưỡng `150 ms`, mới kiểm chứng chạy bền `15 phút` và kéo theo nâng `esp-tflite-micro` / `esp32-camera`, trong khi repo đã khóa `dependencies.lock` ở `ESP-NN 1.5.0` với bản đạt `27/27` trên playlist (soak `30 phút` đo trên firmware `mock_inference_test`).
   - **Vì sao không chọn `Student KD 64×64` (`19,9 FPS`) cho bản demo chính?** *(Sơn/Duy)*: Offline và kiểm thử tĩnh rất tốt (test sạch `88,5%`, dừng hình ngoài phố `10/13`, bàn test 63 mẫu ở `20 cm` đạt `43/63` so với `39,5/63` của bản `S8`), nhưng trên playlist trình diễn lặp 3 vòng ở `20 cm` chỉ đạt `24/27` (sót biển đi chậm `W.245` cả `3/3` vòng, báo nhầm biển `80` ở nền `3/3` vòng) và mới soak `10 phút`. Nhóm cũng nói minh bạch: `27/27` của bản `S8` là playlist 9 biển × 3 vòng bàn thử của nhóm để kiểm tra độ lặp lại khi demo, không phải độ chính xác tổng quát.
   - **Vì sao đề cương 12 lớp chốt còn 10 lớp?** *(Khang)*: Trong 2 nguồn dữ liệu Việt Nam thu thập được, `R.301a` (hướng đi thẳng) có `0` mẫu phù hợp và `W.209` (giao nhau có đèn tín hiệu) chỉ có `18` khung bao từ đúng 1 cảnh duy nhất nên không tạo được tập val/test độc lập; nhóm loại trung thực sang mẫu âm của lớp nền và đưa vào hướng phát triển.
 - **Phân công trả lời Q&A theo 5 thành viên:**
