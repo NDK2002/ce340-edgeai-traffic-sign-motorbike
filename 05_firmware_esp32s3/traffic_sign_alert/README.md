@@ -49,7 +49,7 @@ Nếu model là YOLO (nhánh ONNX, ảnh `[0, 1]`) thì thêm `-DCE340_REAL_MODE
 
 - **Hai việc chạy song song trên 2 nhân CPU:** nhân 1 lo nhận diện, nhân 0 lo OLED/LED/buzzer - tiếng bíp không làm chậm nhận diện.
 - **Chống báo nhầm** (T9 trong [file tình huống](../../06_reports_slides/tinh_huong_thuc_te_va_tieu_chi_danh_gia.md)):
-  - Cùng một biển phải xuất hiện **3 khung liên tiếp** với điểm ≥ 0,6 mới báo.
+  - Cùng một biển phải xuất hiện **3 khung liên tiếp** với điểm ≥ 0,6 mới báo. Khi tốc độ dưới 4 FPS thì tự hạ còn **2 khung** (bản demo chạy 3,2 FPS nên dùng 2 khung).
   - Biển còn trong khung hình thì **không báo lại**; cùng biển đó không báo lại trong **10 giây**.
   - Lớp có số thứ tự ≥ 10 (lớp nền "không phải biển") → bỏ qua.
 - **Cảnh báo:** biển cấm / đi chậm → LED nháy 3 lần + 3 tiếng bíp dồn dập; biển khác → 1 nhịp. OLED hiện icon + tên biển trong 3 giây.
@@ -104,6 +104,8 @@ Hoặc xem log trực tiếp mà không lưu file bằng `pio device monitor -d 
 Env `esp32s3_qvga` chụp QVGA 320×240 (phương án B) thay cho VGA mặc định (phương án C), để so hai phương án trên cùng model: `./05_firmware_esp32s3/pio.sh traffic_sign_alert run -e esp32s3_qvga -t upload`. Dòng `CSV,cfg` đầu log ghi cấu hình đang chạy.
 
 Bản build/đo trên bo với model giả ngày 28/11 là kết quả lịch sử (xem [kết quả](../mock_inference_test/results/smoke_2026-11-28.md)); chưa dùng để xác nhận thay đổi logger. Firmware logger hiện tại chưa được build lại trên máy này, cần kiểm tra bằng PlatformIO trước khi nạp.
+
+**Phạm vi soak test:** lượt chạy liên tục 30 phút của model chính (ESP-NN 1.5.0) đo bằng firmware `mock_inference_test`, không phải firmware này. Với firmware này, lượt dài nhất có log là khoảng 11,5 phút không khởi động lại (ESP-NN 1.5.0, bàn test ngày 13/12, log có một đoạn mất ghi khoảng 4 phút) và 15 phút (ESP-NN 1.6.0, ngày 18/12).
 
 ## Log để đánh giá demo
 

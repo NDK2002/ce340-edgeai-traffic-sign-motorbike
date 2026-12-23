@@ -32,12 +32,18 @@ rsync -a --delete --include '*/' --include '*.h' --include '*.tflite' --exclude 
 
 # Toàn bộ thư mục firmware (các project dùng chung header của nhau, ví dụ traffic_sign_alert
 # lấy driver từ peripherals_test). Không đụng tới cache build (.pio, managed_components,
-# sdkconfig.<env>, dependencies.lock) ở gương.
+# sdkconfig.<env>) ở gương.
 rsync -a --delete \
   --exclude .pio --exclude managed_components --exclude dependencies.lock \
   --exclude images --exclude tools \
   --include sdkconfig.defaults --exclude 'sdkconfig.*' \
   "$REPO/05_firmware_esp32s3/" "$MIRROR/05_firmware_esp32s3/"
+
+# Dùng đúng phiên bản thư viện đã khoá trong repo. Thiếu file này thì trình quản lý thành phần tự lấy
+# bản mới nhất (vd. esp-nn 1.6.0 thay cho 1.5.0), tốc độ đo ra sẽ khác số trong báo cáo.
+if [ -f "$SRC/dependencies.lock" ]; then
+  cp "$SRC/dependencies.lock" "$MIRROR/05_firmware_esp32s3/$PROJECT/dependencies.lock"
+fi
 
 echo ">> Build tại: $MIRROR/05_firmware_esp32s3/$PROJECT"
 cd "$MIRROR/05_firmware_esp32s3/$PROJECT"

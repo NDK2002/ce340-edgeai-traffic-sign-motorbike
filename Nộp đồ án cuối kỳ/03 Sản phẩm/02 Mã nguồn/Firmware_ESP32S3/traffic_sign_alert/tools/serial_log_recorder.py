@@ -38,7 +38,7 @@ def record_serial(port_name: str, baud_rate: int, output_path: Path) -> int:
         print(
             "Thiếu pyserial. Cài bằng: "
             "python -m pip install -r "
-            ".\\05_firmware_esp32s3\\traffic_sign_alert\\requirements-logger.txt",
+            ".\\Firmware_ESP32S3\\traffic_sign_alert\\requirements-logger.txt",
             file=sys.stderr,
         )
         return 2

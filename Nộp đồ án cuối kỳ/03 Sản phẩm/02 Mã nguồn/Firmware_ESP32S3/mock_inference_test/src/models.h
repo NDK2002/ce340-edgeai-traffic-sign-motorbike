@@ -10,7 +10,7 @@
 // đưa lên đầu danh sách (cả 2 firmware dùng model đầu tiên), không cần sửa code. Bản mô phỏng Wokwi
 // (CE340_SIM, không có PSRAM) luôn dùng model mock.
 // Env "roi_sweep": đo arena và Invoke() của 4 cấu hình ROI Classifier (trọng số ngẫu nhiên, chỉ để đo tốc độ
-// và bộ nhớ, không đo độ chính xác). Sinh header bằng 05_firmware_esp32s3/tools/make_roi_sweep_models.py.
+// và bộ nhớ, không đo độ chính xác). Sinh header bằng Firmware_ESP32S3/tools/make_roi_sweep_models.py.
 #ifndef CE340_ROI_SWEEP
 #define CE340_ROI_SWEEP 0
 #endif

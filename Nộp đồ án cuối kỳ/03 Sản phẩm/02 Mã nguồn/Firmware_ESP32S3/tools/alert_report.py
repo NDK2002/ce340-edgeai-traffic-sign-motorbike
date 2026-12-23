@@ -8,7 +8,7 @@ mỗi dòng `start_ms,end_ms,expect` (expect là class_id 0..9 theo 01_dataset/c
   - nhầm: cảnh báo sai lớp, hoặc cảnh báo trong đoạn `none`
 Mốc thời gian lấy theo cột t_ms của chính firmware (xem trên Serial monitor lúc đưa biển vào/ra).
 
-    python3 05_firmware_esp32s3/tools/alert_report.py alert_demo_log.txt --expect kich_ban.csv -o alert_report.md
+    python3 Firmware_ESP32S3/tools/alert_report.py alert_demo_log.txt --expect kich_ban.csv -o alert_report.md
 """
 
 from __future__ import annotations

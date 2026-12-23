@@ -29,11 +29,11 @@ Firmware tự nhận loại model theo shape đầu ra lúc khởi động và i
 Model thật của Sơn: chỉ cần đặt `04_tinyml_optimization/traffic_sign_model_int8.h` (định dạng của `quantize_real_model.py`). `models.h` tự đưa model đó lên đầu danh sách, cả firmware này lẫn `mock_inference_test` dùng nó, không cần sửa code. **Lần đầu thêm (hoặc xoá) file model phải build sạch một lần**, vì PlatformIO không tự thấy header mới xuất hiện qua `__has_include`:
 
 ```bash
-./05_firmware_esp32s3/pio.sh traffic_sign_alert run -t clean
+./Firmware_ESP32S3/pio.sh traffic_sign_alert run -t clean
 ```
 
 ```bash
-./05_firmware_esp32s3/pio.sh traffic_sign_alert run
+./Firmware_ESP32S3/pio.sh traffic_sign_alert run
 ```
 
 Nếu model là YOLO (nhánh ONNX, ảnh `[0, 1]`) thì thêm `-DCE340_REAL_MODEL_NORM=NORM_0_TO_1` vào `build_flags`.
@@ -48,8 +48,8 @@ Nếu model là YOLO (nhánh ONNX, ảnh `[0, 1]`) thì thêm `-DCE340_REAL_MODE
 ## Hoạt động thế nào
 
 - **Hai việc chạy song song trên 2 nhân CPU:** nhân 1 lo nhận diện, nhân 0 lo OLED/LED/buzzer - tiếng bíp không làm chậm nhận diện.
-- **Chống báo nhầm** (T9 trong [file tình huống](../../06_reports_slides/tinh_huong_thuc_te_va_tieu_chi_danh_gia.md)):
-  - Cùng một biển phải xuất hiện **3 khung liên tiếp** với điểm ≥ 0,6 mới báo.
+- **Chống báo nhầm** (`src/alert_policy.h`):
+  - Cùng một biển phải xuất hiện **3 khung liên tiếp** với điểm ≥ 0,6 mới báo. Khi tốc độ dưới 4 FPS thì tự hạ còn **2 khung** (bản demo chạy 3,2 FPS nên dùng 2 khung).
   - Biển còn trong khung hình thì **không báo lại**; cùng biển đó không báo lại trong **10 giây**.
   - Lớp có số thứ tự ≥ 10 (lớp nền "không phải biển") → bỏ qua.
 - **Cảnh báo:** biển cấm / đi chậm → LED nháy 3 lần + 3 tiếng bíp dồn dập; biển khác → 1 nhịp. OLED hiện icon + tên biển trong 3 giây.
@@ -66,7 +66,7 @@ Các con số trên (3 khung, 0,6, 10 giây, ngưỡng tối/mờ) nằm ở đ�
 1. Từ PowerShell tại thư mục gốc `Đồ án`, build và nạp firmware:
 
    ```powershell
-   pio run -d .\05_firmware_esp32s3\traffic_sign_alert -t upload
+   pio run -d .\Firmware_ESP32S3\traffic_sign_alert -t upload
    ```
 
    Nếu đã build trước khi đổi baud, xóa `sdkconfig.<env>` được sinh cho môi trường PlatformIO rồi build/nạp lại; `-t clean` không tự tạo lại cấu hình này.
@@ -74,36 +74,38 @@ Các con số trên (3 khung, 0,6, 10 giây, ngưỡng tối/mờ) nằm ở đ�
 3. Cài pyserial và chạy trình ghi log:
 
    ```powershell
-   python -m pip install -r .\05_firmware_esp32s3\traffic_sign_alert\requirements-logger.txt
-   python .\05_firmware_esp32s3\traffic_sign_alert\tools\serial_log_recorder.py --port COM3
+   python -m pip install -r .\Firmware_ESP32S3\traffic_sign_alert\requirements-logger.txt
+   python .\Firmware_ESP32S3\traffic_sign_alert\tools\serial_log_recorder.py --port COM3
    ```
 
-   Thay `COM3` bằng cổng của bo. Log hiện đồng thời trên terminal và được ghi tức thời vào `05_firmware_esp32s3/traffic_sign_alert/logs/esp32_<thời gian>.log`. Nhấn `Ctrl+C` để dừng. Không mở Serial Monitor cùng lúc vì cổng COM chỉ cho một chương trình sử dụng.
+   Thay `COM3` bằng cổng của bo. Log hiện đồng thời trên terminal và được ghi tức thời vào `Firmware_ESP32S3/traffic_sign_alert/logs/esp32_<thời gian>.log`. Nhấn `Ctrl+C` để dừng. Không mở Serial Monitor cùng lúc vì cổng COM chỉ cho một chương trình sử dụng.
 
 **macOS / thư mục có dấu cách (`pio.sh`)**:
 
 ```bash
-./05_firmware_esp32s3/pio.sh traffic_sign_alert run -e esp32s3_qvga -t upload
+./Firmware_ESP32S3/pio.sh traffic_sign_alert run -e esp32s3_qvga -t upload
 uv venv --python 3.11 ~/ce340-logger-venv
-uv pip install --python ~/ce340-logger-venv/bin/python -r 05_firmware_esp32s3/traffic_sign_alert/requirements-logger.txt
-~/ce340-logger-venv/bin/python 05_firmware_esp32s3/traffic_sign_alert/tools/serial_log_recorder.py --port /dev/cu.usbmodem<…>
+uv pip install --python ~/ce340-logger-venv/bin/python -r Firmware_ESP32S3/traffic_sign_alert/requirements-logger.txt
+~/ce340-logger-venv/bin/python Firmware_ESP32S3/traffic_sign_alert/tools/serial_log_recorder.py --port /dev/cu.usbmodem<…>
 ```
 
 - Thay `/dev/cu.usbmodem<…>` bằng cổng USB của bo. Trình ghi log lưu dữ liệu theo từng dòng; đóng logger trước khi nạp firmware hoặc mở Serial Monitor.
 
 ```bash
-./05_firmware_esp32s3/pio.sh traffic_sign_alert
+./Firmware_ESP32S3/pio.sh traffic_sign_alert
 ```
 
 ```bash
-./05_firmware_esp32s3/pio.sh traffic_sign_alert run -t upload
+./Firmware_ESP32S3/pio.sh traffic_sign_alert run -t upload
 ```
 
-Hoặc xem log trực tiếp mà không lưu file bằng `pio device monitor -d .\05_firmware_esp32s3\traffic_sign_alert`; đóng monitor này trước khi mở trình ghi log Python.
+Hoặc xem log trực tiếp mà không lưu file bằng `pio device monitor -d .\Firmware_ESP32S3\traffic_sign_alert`; đóng monitor này trước khi mở trình ghi log Python.
 
-Env `esp32s3_qvga` chụp QVGA 320×240 (phương án B) thay cho VGA mặc định (phương án C), để so hai phương án trên cùng model: `./05_firmware_esp32s3/pio.sh traffic_sign_alert run -e esp32s3_qvga -t upload`. Dòng `CSV,cfg` đầu log ghi cấu hình đang chạy.
+Env `esp32s3_qvga` chụp QVGA 320×240 (phương án B) thay cho VGA mặc định (phương án C), để so hai phương án trên cùng model: `./Firmware_ESP32S3/pio.sh traffic_sign_alert run -e esp32s3_qvga -t upload`. Dòng `CSV,cfg` đầu log ghi cấu hình đang chạy.
 
 Bản build/đo trên bo với model giả ngày 28/11 là kết quả lịch sử (xem [kết quả](../mock_inference_test/results/smoke_2026-11-28.md)); chưa dùng để xác nhận thay đổi logger. Firmware logger hiện tại chưa được build lại trên máy này, cần kiểm tra bằng PlatformIO trước khi nạp.
+
+**Phạm vi soak test:** lượt chạy liên tục 30 phút của model chính (ESP-NN 1.5.0) đo bằng firmware `mock_inference_test`, không phải firmware này. Với firmware này, lượt dài nhất có log là khoảng 11,5 phút không khởi động lại (ESP-NN 1.5.0, bàn test ngày 13/12, log có một đoạn mất ghi khoảng 4 phút) và 15 phút (ESP-NN 1.6.0, ngày 18/12).
 
 ## Log để đánh giá demo
 
@@ -154,11 +156,11 @@ Khi phát lại video đường phố trước camera (Mục 7.1 file tình hu�
 
 ```bash
 uv venv --python 3.11 ~/ce340-viewer-venv
-uv pip install --python ~/ce340-viewer-venv/bin/python -r 05_firmware_esp32s3/traffic_sign_alert/requirements-hud.txt
+uv pip install --python ~/ce340-viewer-venv/bin/python -r Firmware_ESP32S3/traffic_sign_alert/requirements-hud.txt
 # lượt 1: tạo GT, không cần bo. Bấm phím 0-9 khi biển lớp đó đi qua góc trên-phải, x để xoá mốc vừa bấm.
-~/ce340-viewer-venv/bin/python 05_firmware_esp32s3/traffic_sign_alert/tools/demo_hud.py --video rec.mov
+~/ce340-viewer-venv/bin/python Firmware_ESP32S3/traffic_sign_alert/tools/demo_hud.py --video rec.mov
 # lượt chấm: có bo + GT
-~/ce340-viewer-venv/bin/python 05_firmware_esp32s3/traffic_sign_alert/tools/demo_hud.py --video rec.mov \
+~/ce340-viewer-venv/bin/python Firmware_ESP32S3/traffic_sign_alert/tools/demo_hud.py --video rec.mov \
   --port /dev/cu.usbmodem<…> --gt logs/hud_<…>/gt_marks.csv
 ```
 
@@ -188,7 +190,7 @@ Camera không mô phỏng được, nên thay bằng **kịch bản** trong [`sr
 **Cách 1 - chạy ngay trên máy tính (không cần cài gì thêm):**
 
 ```bash
-c++ -std=c++17 -I05_firmware_esp32s3/traffic_sign_alert/src -I05_firmware_esp32s3/peripherals_test/src 05_firmware_esp32s3/traffic_sign_alert/host_tests/sim_run.cpp -o /tmp/sim_run && /tmp/sim_run
+c++ -std=c++17 -IFirmware_ESP32S3/traffic_sign_alert/src -IFirmware_ESP32S3/peripherals_test/src Firmware_ESP32S3/traffic_sign_alert/host_tests/sim_run.cpp -o /tmp/sim_run && /tmp/sim_run
 ```
 
 In ra dòng thời gian "lúc nào OLED hiện gì, LED/còi làm gì", cuối cùng tự kiểm tra: phải có đúng 4 lần cảnh báo + 1 lần báo camera bị che. Hiện **đúng như mong đợi**.
@@ -198,9 +200,9 @@ In ra dòng thời gian "lúc nào OLED hiện gì, LED/còi làm gì", cuối c
 1. Cài extension **Wokwi Simulator** trong VS Code, đăng nhập Wokwi và lấy license miễn phí theo hướng dẫn của extension.
 2. Build bản mô phỏng (không dùng camera, không dùng PSRAM):
    ```bash
-   ./05_firmware_esp32s3/pio.sh traffic_sign_alert run -e wokwi
+   ./Firmware_ESP32S3/pio.sh traffic_sign_alert run -e wokwi
    ```
-3. Mở thư mục `~/ce340-build/05_firmware_esp32s3/traffic_sign_alert` trong VS Code (firmware nằm ở thư mục gương do `pio.sh` tạo), mở `diagram.json` → bấm Play. Sơ đồ mạch giống `peripherals_test` của Hôn.
+3. Mở thư mục `~/ce340-build/Firmware_ESP32S3/traffic_sign_alert` trong VS Code (firmware nằm ở thư mục gương do `pio.sh` tạo), mở `diagram.json` → bấm Play. Sơ đồ mạch giống `peripherals_test` của Hôn.
 4. Log Serial có thêm dòng `CSV,sim,...` báo đang ở bước nào của kịch bản để đối chiếu với màn hình.
 
 Build bản Wokwi đã kiểm chứng: **SUCCESS**. **Chưa chạy thử trên Wokwi** (máy chưa cài extension). `pio.sh traffic_sign_alert` / `run -t upload` mặc định vẫn chỉ build và nạp bản cho bo thật.
@@ -208,13 +210,13 @@ Build bản Wokwi đã kiểm chứng: **SUCCESS**. **Chưa chạy thử trên W
 ## Kiểm thử logic trên máy tính (không cần bo)
 
 ```bash
-c++ -std=c++17 -I05_firmware_esp32s3/traffic_sign_alert/src 05_firmware_esp32s3/traffic_sign_alert/host_tests/test_logic.cpp -o /tmp/test_logic && /tmp/test_logic
+c++ -std=c++17 -IFirmware_ESP32S3/traffic_sign_alert/src Firmware_ESP32S3/traffic_sign_alert/host_tests/test_logic.cpp -o /tmp/test_logic && /tmp/test_logic
 ```
 
 18 bài kiểm thử cho quy tắc chống báo nhầm (cần 3 khung, chỉ báo 1 lần, khoảng chờ 10 giây, nhớ biển tốc độ, số khung xác nhận theo FPS…), phát hiện camera bị che, bộ lọc khung nhòe, đếm số lần nhấn nút và ảnh ngắm OLED - hiện **đạt cả 18**.
 
 ```bash
-c++ -std=c++17 -O2 -I05_firmware_esp32s3/traffic_sign_alert/src 05_firmware_esp32s3/traffic_sign_alert/host_tests/test_model_output.cpp -o /tmp/test_model_output && /tmp/test_model_output
+c++ -std=c++17 -O2 -IFirmware_ESP32S3/traffic_sign_alert/src Firmware_ESP32S3/traffic_sign_alert/host_tests/test_model_output.cpp -o /tmp/test_model_output && /tmp/test_model_output
 ```
 
 17 bài kiểm thử cho bộ giải mã đầu ra (`src/model_output.h`), đối chiếu với code Python của dự án qua `host_tests/ssd_fixture.h`:
@@ -225,7 +227,7 @@ c++ -std=c++17 -O2 -I05_firmware_esp32s3/traffic_sign_alert/src 05_firmware_esp3
 - Classifier xử lý cả xác suất lẫn logits INT8.
 - Nhận dạng đúng loại model, kể cả khi thứ tự 2 đầu ra SSD bị đảo, và báo lỗi rõ khi model export batch động hoặc model cũ 12 lớp (`[1, 12]`).
 
-Hiện **đạt cả 17**. Sinh lại dữ liệu đối chiếu (cần `tensorflow` + `tf-keras`): `python 05_firmware_esp32s3/tools/make_ssd_fixture.py`.
+Hiện **đạt cả 17**. Sinh lại dữ liệu đối chiếu (cần `tensorflow` + `tf-keras`): `python Firmware_ESP32S3/tools/make_ssd_fixture.py`.
 
 ## Khi có bo
 

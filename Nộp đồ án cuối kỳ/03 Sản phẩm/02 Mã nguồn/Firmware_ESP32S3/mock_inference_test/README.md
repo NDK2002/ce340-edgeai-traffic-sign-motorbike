@@ -1,4 +1,4 @@
-#  mock_inference_test - Firmware benchmark trên ESP32-S3
+# mock_inference_test - Firmware benchmark trên ESP32-S3
 
 Firmware (ESP-IDF qua PlatformIO) cho bo **ESP32-S3-CAM N16R8**. Chạy một lượt rồi in số liệu cho Chương 4 của báo cáo:
 
@@ -16,7 +16,7 @@ Phương án A/B/C lấy từ Mục 4 của `06_reports_slides/tinh_huong_thuc_t
 | Tên | Frame | Vùng đưa vào model |
 |---|---|---|
 | `A_qvga_full` | QVGA 320×240 | Cả khung, thu nhỏ về input model |
-| `B_qvga_roi160` | QVGA 320×240 | Ô 160×160 góc trên-phải (dùng khi soak, chốt ở ) |
+| `B_qvga_roi160` | QVGA 320×240 | Ô 160×160 góc trên-phải (dùng khi soak, chốt ở lượt đo 04/12) |
 | `C_vga_roi160` | VGA 640×480 | Ô 160×160 góc trên-phải |
 | `C2_vga_roi320` | VGA 640×480 | Ô 320×320 góc trên-phải, thu nhỏ về input model |
 
@@ -25,7 +25,7 @@ Các tham số đo (số lần chạy, thời gian soak, model dùng cho pipelin
 Env mặc định bỏ qua soak để boot và chạy benchmark nhanh (~2 phút). Muốn soak 30 phút thì nạp env `soak` (đặt `CE340_SOAK_SECONDS=1800`):
 
 ```bash
-./05_firmware_esp32s3/pio.sh mock_inference_test run -e soak -t upload
+./Firmware_ESP32S3/pio.sh mock_inference_test run -e soak -t upload
 ```
 
 Kết quả đo trên bo thật nằm trong [`results/`](results/), ví dụ [`results/d6_2026-12-04_ssd.md`](results/d6_2026-12-04_ssd.md).
@@ -35,7 +35,7 @@ Kết quả đo trên bo thật nằm trong [`results/`](results/), ví dụ [`r
 Mọi dòng số liệu bắt đầu bằng `CSV,` (dòng `CSV,#...` là tiêu đề cột). Nếu có thẻ microSD, các dòng này được ghi thêm vào `/sdcard/bench.csv` (ghi nối tiếp qua mỗi lần chạy).
 
 ```bash
-./05_firmware_esp32s3/pio.sh mock_inference_test device monitor | tee bench_log.txt
+./Firmware_ESP32S3/pio.sh mock_inference_test device monitor | tee bench_log.txt
 ```
 
 ```bash
@@ -45,7 +45,7 @@ grep '^CSV,' bench_log.txt > bench.csv
 Đổi thành bảng Markdown + biểu đồ cho báo cáo (đọc được cả `bench.csv` chép từ thẻ nhớ lẫn log Serial; biểu đồ cần `matplotlib`):
 
 ```bash
-python3 05_firmware_esp32s3/tools/bench_report.py bench.csv -o bench_report.md --charts charts/
+python3 Firmware_ESP32S3/tools/bench_report.py bench.csv -o bench_report.md --charts charts/
 ```
 
 ### Lưu ý khi đọc số liệu
@@ -62,13 +62,13 @@ ESP-IDF từ chối build nếu đường dẫn có dấu cách (`Error: Detecte
 
 1. **Giữ repo ở chỗ cũ (khuyên dùng nếu thư mục môn học có dấu cách):** chạy script [`../pio.sh`](../pio.sh) từ thư mục gốc repo. Script chép code sang `~/ce340-build/` (không dấu) rồi build ở đó. Sửa code, commit, push vẫn làm trong repo gốc như bình thường.
    ```bash
-   ./05_firmware_esp32s3/pio.sh
+   ./Firmware_ESP32S3/pio.sh
    ```
    ```bash
-   ./05_firmware_esp32s3/pio.sh mock_inference_test run -t upload
+   ./Firmware_ESP32S3/pio.sh mock_inference_test run -t upload
    ```
    ```bash
-   ./05_firmware_esp32s3/pio.sh mock_inference_test device monitor
+   ./Firmware_ESP32S3/pio.sh mock_inference_test device monitor
    ```
 2. **Hoặc** clone repo vào đường dẫn không dấu (`~/projects/ce340/`, `D:\projects\ce340\`) và dùng thẳng các lệnh `pio` ở mục dưới.
 
@@ -88,7 +88,7 @@ Firmware chiếm ~635 KB trên phân vùng app 6 MB → còn ~5.3 MB cho các mo
 ## Cài đặt (một lần)
 
 1. Cài **VS Code** → tab Extensions → cài **PlatformIO IDE**.
-2. Mở thư mục `05_firmware_esp32s3/mock_inference_test/` trong VS Code (mở đúng thư mục này, không mở cả repo).
+2. Mở thư mục `Firmware_ESP32S3/mock_inference_test/` trong VS Code (mở đúng thư mục này, không mở cả repo).
 3. Lần build đầu PlatformIO tự tải toolchain ESP-IDF (~1 GB) và các component `esp-tflite-micro`, `esp32-camera` - mất 10–20 phút.
 
 Hoặc dùng dòng lệnh:
@@ -132,6 +132,6 @@ pio device monitor
 
 Model đứng đầu `kModels` (`kPipelineModel = 0`) được dùng cho bước `pipeline` và `soak`.
 
-Env `roi_sweep` đo 4 cấu hình ROI Classifier (alpha 0,5/0,35 × ảnh 128/96, trọng số ngẫu nhiên) để biết arena và `Invoke()` trước khi có model thật. Sinh header bằng `python3 05_firmware_esp32s3/tools/make_roi_sweep_models.py`, rồi `./05_firmware_esp32s3/pio.sh mock_inference_test run -e roi_sweep -t upload`. Kết quả trên máy tính: [`results/d8_2026-12-08_roi_precheck.md`](results/d8_2026-12-08_roi_precheck.md).
+Env `roi_sweep` đo 4 cấu hình ROI Classifier (alpha 0,5/0,35 × ảnh 128/96, trọng số ngẫu nhiên) để biết arena và `Invoke()` trước khi có model thật. Sinh header bằng `python3 Firmware_ESP32S3/tools/make_roi_sweep_models.py`, rồi `./Firmware_ESP32S3/pio.sh mock_inference_test run -e roi_sweep -t upload`. Kết quả trên máy tính: [`results/d8_2026-12-08_roi_precheck.md`](results/d8_2026-12-08_roi_precheck.md).
 
-Đo ROI Classifier 11 lớp INT8 thật: Dòng `CSV,arena,<model>,<sram|psram>,<arena_kb>,<largest_free_sram_kb>` cho biết pipeline/soak chạy arena ở đâu.
+Đo ROI Classifier 11 lớp INT8 thật: dòng `CSV,arena,<model>,<sram|psram>,<arena_kb>,<largest_free_sram_kb>` cho biết pipeline/soak chạy arena ở đâu.

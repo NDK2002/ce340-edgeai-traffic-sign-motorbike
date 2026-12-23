@@ -1,6 +1,6 @@
-# `05_firmware_esp32s3/peripherals_test` - Kiểm thử ngoại vi ghi-đông (OLED, Buzzer, LED)
+# `Firmware_ESP32S3/peripherals_test` - Kiểm thử ngoại vi ghi-đông (OLED, Buzzer, LED)
 
-- Phụ trách: Trần Hoàng Hôn (`MSSV: 26410046`, )
+- Phụ trách: Trần Hoàng Hôn (`MSSV: 26410046`)
 - Nền tảng: `ESP32-S3-CAM N16R8` (`PlatformIO` + `ESP-IDF`) hoặc mô phỏng trên `Wokwi`
 - Mục tiêu: kiểm thử độc lập khối cảnh báo trên ghi-đông (màn hình hiển thị icon biển báo, còi PWM, đèn LED đỏ và nút tắt còi) trước khi ghép vào pipeline camera AI.
 
@@ -39,7 +39,7 @@ Khi nhấn nút trên `GPIO 47`, trạng thái còi chuyển qua lại giữa `M
 ## 3. Cấu trúc thư mục mã nguồn
 
 ```text
-05_firmware_esp32s3/peripherals_test/
+Firmware_ESP32S3/peripherals_test/
   CMakeLists.txt           File build gốc ESP-IDF
   platformio.ini           Cấu hình PlatformIO cho ESP32-S3
   sdkconfig.defaults       Cấu hình Flash 16 MB và Octal PSRAM
@@ -60,7 +60,7 @@ Khi nhấn nút trên `GPIO 47`, trạng thái còi chuyển qua lại giữa `M
 
 ### Cách 1: PlatformIO
 
-Mở terminal tại thư mục `05_firmware_esp32s3/peripherals_test/`:
+Mở terminal tại thư mục `Firmware_ESP32S3/peripherals_test/`:
 
 ```powershell
 # 1. Biên dịch

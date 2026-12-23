@@ -1,4 +1,4 @@
-//  Firmware test ngoại vi cảnh báo ghi-đông - CE340
+// Firmware test ngoại vi cảnh báo ghi-đông - CE340
 // Trần Hoàng Hôn (MSSV: 26410046) - Trưởng nhóm / Giao tiếp ngoại vi
 //
 // Ngoại vi kiểm thử:

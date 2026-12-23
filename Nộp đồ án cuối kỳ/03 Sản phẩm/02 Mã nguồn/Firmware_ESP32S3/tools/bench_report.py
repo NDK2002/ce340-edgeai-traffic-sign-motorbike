@@ -2,15 +2,15 @@
 """Đổi số liệu firmware D2 (bench.csv hoặc log Serial) thành bảng Markdown cho Chương 4 báo cáo.
 
 Đầu vào: file /sdcard/bench.csv chép từ thẻ nhớ, hoặc log Serial lưu bằng
-    ./05_firmware_esp32s3/pio.sh mock_inference_test device monitor | tee bench_log.txt
+    ./Firmware_ESP32S3/pio.sh mock_inference_test device monitor | tee bench_log.txt
 Chỉ đọc các dòng bắt đầu bằng "CSV," - dòng log khác được bỏ qua.
 
 bench.csv ghi nối tiếp qua mỗi lần nạp/chạy, nên mỗi lần chạy bắt đầu bằng dòng tiêu đề "CSV,#hw,...".
 Mặc định báo cáo lần chạy cuối; --run N để chọn lần khác, --list để xem danh sách.
 
 Ví dụ:
-    python3 05_firmware_esp32s3/tools/bench_report.py bench.csv -o bench_report.md
-    python3 05_firmware_esp32s3/tools/bench_report.py bench.csv --charts charts/   # cần matplotlib
+    python3 Firmware_ESP32S3/tools/bench_report.py bench.csv -o bench_report.md
+    python3 Firmware_ESP32S3/tools/bench_report.py bench.csv --charts charts/   # cần matplotlib
 
 Chỉ dùng thư viện chuẩn của Python; vẽ biểu đồ là tùy chọn.
 """

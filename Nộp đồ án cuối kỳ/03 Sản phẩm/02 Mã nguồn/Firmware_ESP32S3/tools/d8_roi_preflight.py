@@ -7,8 +7,8 @@ ROI 11 lớp chính thức (Full INT8). Script đọc mảng C trong header, tí
 .tflite bên trong và so với metadata đã commit, để số đo trên bo ghi đúng model.
 
 Dùng (từ gốc repo):
-    python3 05_firmware_esp32s3/tools/d8_roi_preflight.py
-    python3 05_firmware_esp32s3/tools/d8_roi_preflight.py --header path/to/traffic_sign_model_int8.h
+    python3 Firmware_ESP32S3/tools/d8_roi_preflight.py
+    python3 Firmware_ESP32S3/tools/d8_roi_preflight.py --header path/to/traffic_sign_model_int8.h
 
 Mã thoát: 0 = bản chính thức; 1 = bản khác (vẫn in ra là bản nào); 2 = không đọc được header.
 Chỉ dùng thư viện chuẩn của Python.

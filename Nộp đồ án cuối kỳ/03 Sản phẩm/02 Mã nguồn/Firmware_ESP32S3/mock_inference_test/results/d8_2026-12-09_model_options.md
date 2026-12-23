@@ -1,11 +1,11 @@
-#  Đánh giá khả năng chạy trên ESP32-S3: ROI 11 lớp, ESPDet-Pico, YOLOv8n VR-TSD (09/12/2026)
+# Đánh giá khả năng chạy trên ESP32-S3: ROI 11 lớp, ESPDet-Pico, YOLOv8n VR-TSD (09/12/2026)
 
 Trả lời yêu cầu của Trung ngày 09/12: xem khả năng nén INT8, tích hợp và tốc độ/RAM trên bo của 3 gói bàn giao. Bo chưa cắm nên số dưới đây là **phân tích trên máy tính**, chưa phải số đo trên bo.
 
 Cách làm:
 - Đếm phép nhân-cộng (MAC) và tham số trực tiếp từ đồ thị ONNX / TFLite của từng model.
 - Với ROI 11 lớp: lượng tử full INT8 thật từ `mobilenetv2_roi_cls.keras` + 150 ảnh calibration trong gói, chạy bằng TFLite Micro (gói Python `tflite-micro`). Cách đo arena này lệch ~1% so với bo thật (đối chiếu SSD035: 663,5 KB trên máy tính, 657,3 KB trên bo).
-- Ước lượng thời gian bằng tỷ lệ phép tính với SSD035 đã đo thật trên bo ở  (101,7 MMAC → 719 ms, arena trên PSRAM, ~7 ms/MMAC). **Chỉ là ước lượng tuyến tính**: model khác cấu trúc, kernel khác, arena nằm SRAM hay PSRAM đều làm lệch kết quả.
+- Ước lượng thời gian bằng tỷ lệ phép tính với SSD035 đã đo thật trên bo ngày 04/12 (101,7 MMAC → 719 ms, arena trên PSRAM, ~7 ms/MMAC). **Chỉ là ước lượng tuyến tính**: model khác cấu trúc, kernel khác, arena nằm SRAM hay PSRAM đều làm lệch kết quả.
 
 ## Bảng so sánh
 
@@ -19,10 +19,10 @@ Cách làm:
 
 ## ROI 11 lớp: đã sẵn sàng nạp bo
 
-- Bản INT8 Duy tự nén để đo trước (bản chính thức vẫn là ): `.tflite` 995.152 byte, SHA256 `3a2f7580…`. Đầu vào `[1, 128, 128, 3]` int8, scale 1/127,5, zero point -1 (đúng chuẩn hóa [-1, 1] của firmware). Đầu ra `[1, 11]`.
+- Bản INT8 Duy tự nén để đo trước (bản chính thức là bản INT8 của Sơn): `.tflite` 995.152 byte, SHA256 `3a2f7580…`. Đầu vào `[1, 128, 128, 3]` int8, scale 1/127,5, zero point -1 (đúng chuẩn hóa [-1, 1] của firmware). Đầu ra `[1, 11]`.
 - Op: `ADD`, `CONV_2D`, `DEPTHWISE_CONV_2D`, `FULLY_CONNECTED`, `MEAN`, `SOFTMAX`, đều có trong firmware.
 - Arena 343,8 KB, **trùng khớp** lần kiểm tra trước bằng trọng số ngẫu nhiên ([`d8_2026-12-08_roi_precheck.md`](d8_2026-12-08_roi_precheck.md)). Lớn hơn SRAM trống ~279 KB sau khi bật camera nên sẽ chạy trên PSRAM.
-- INT8 và FP32 cho cùng top-1 trên 144/150 ảnh calibration (ảnh lấy từ train, chưa phải validation). Sai lệch trên validation do  đánh giá.
+- INT8 và FP32 cho cùng top-1 trên 144/150 ảnh calibration (ảnh lấy từ train, chưa phải validation). Sai lệch trên validation do Sơn đánh giá.
 - TFLite Micro và TFLite thường cho cùng top-1 trên 16/16 ảnh thử.
 
 > **Cập nhật 12/12 sau kiểm định tập sạch:** con số `81,89%` ở bảng trên là test đầy đủ, có rò rỉ cảnh `vn_dashcam` giữa train/val/test. Trên tập test sạch (`235` crop, `03_models_benchmark/comparison/issue25_clean_weather/roi_clean_metrics.json`): FP32 Top-1 `71,06%` / Macro-F1 `70,55%`, **INT8 `68,09%` / `66,32%`**. Khi trình bày độ chính xác của bản chạy trên bo, dùng số INT8 tập sạch.

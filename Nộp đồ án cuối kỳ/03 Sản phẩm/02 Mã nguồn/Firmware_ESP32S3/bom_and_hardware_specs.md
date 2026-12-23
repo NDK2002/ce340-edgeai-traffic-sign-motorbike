@@ -1,9 +1,9 @@
-#  BOM và thông số phần cứng - ESP32-S3-CAM N16R8
+# BOM và thông số phần cứng - ESP32-S3-CAM N16R8
 
 - Phụ trách phần cứng: Vũ Văn Duy (`26410031`)
 - Rà soát danh mục: Trần Hoàng Hôn (`26410046`, đã chốt ngày 19/11/2026)
 - Trạng thái: Đã chốt danh mục tinh gọn (1 bo, breadboard 830 lỗ, tụ lọc nguồn)
-- Đầu vào cho: / (tích hợp ngoại vi), / (ngân sách bộ nhớ), / (lắp ráp và đo đạc)
+- Đầu vào cho: tích hợp ngoại vi, ngân sách bộ nhớ, lắp ráp và đo đạc
 
 > Giá trong tài liệu là **ước tính tham khảo thực tế** (tháng 11/2026 trên Shopee / Lazada); kiểm tra lại trước khi đặt. Đã tối ưu ngân sách để mỗi thành viên chỉ đóng khoảng **80.000 – 95.000 ₫**.
 
@@ -165,7 +165,7 @@ flowchart LR
 
 *Mọi linh kiện dùng **chung GND** với bo. Không lấy điện ắc-quy xe , chỉ dùng nguồn 5V qua USB.*
 
-## 4. Ngân sách bộ nhớ (gửi Sơn cho /)
+## 4. Ngân sách bộ nhớ
 
 | Tài nguyên | Tổng | Dự kiến dùng | Còn cho model |
 |---|---:|---|---|
@@ -210,7 +210,7 @@ Cách này lặp lại được nhiều lần với cùng một video, nên so s
 
 ## 7. Bổ sung ảnh thực tế (nhóm tự chụp)
 
-Ảnh trên trang shop thuộc bản quyền của shop/nhà cung cấp, nên **không chép vào repo** (repo công khai trên GitHub và ảnh sẽ dùng lại trong báo cáo). Thay vào đó, khi nhận hàng hãy tự chụp và lưu vào `05_firmware_esp32s3/images/photos/`. Ảnh tự chụp còn dùng được thẳng cho báo cáo và slide.
+Ảnh trên trang shop thuộc bản quyền của shop/nhà cung cấp, nên **không chép vào repo** (repo công khai trên GitHub và ảnh sẽ dùng lại trong báo cáo). Thay vào đó, khi nhận hàng hãy tự chụp và lưu vào `Firmware_ESP32S3/images/photos/`. Ảnh tự chụp còn dùng được thẳng cho báo cáo và slide.
 
 | File cần chụp | Nội dung |
 |---|---|

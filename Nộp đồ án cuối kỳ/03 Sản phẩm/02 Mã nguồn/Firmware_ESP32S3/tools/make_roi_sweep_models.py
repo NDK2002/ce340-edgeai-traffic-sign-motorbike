@@ -5,7 +5,7 @@ Kiến trúc giống build_model() trong 03_models_benchmark/train_roi_classifie
 kết quả phân loại vô nghĩa: chỉ dùng cho số đo bộ nhớ và tốc độ (env "roi_sweep" của mock_inference_test).
 
 Chạy từ gốc repo (cần tensorflow):
-    python3 05_firmware_esp32s3/tools/make_roi_sweep_models.py
+    python3 Firmware_ESP32S3/tools/make_roi_sweep_models.py
 """
 
 from __future__ import annotations
@@ -81,7 +81,7 @@ def inspect(blob: bytes) -> dict:
 def write_header(path: Path, symbol: str, blob: bytes) -> None:
     rows = [", ".join(f"0x{b:02x}" for b in blob[i : i + 16]) for i in range(0, len(blob), 16)]
     path.write_text(
-        f"// Sinh bởi 05_firmware_esp32s3/tools/make_roi_sweep_models.py - trọng số ngẫu nhiên, chỉ để đo.\n"
+        f"// Sinh bởi Firmware_ESP32S3/tools/make_roi_sweep_models.py - trọng số ngẫu nhiên, chỉ để đo.\n"
         f"#pragma once\n\n"
         f"alignas(16) static const unsigned char {symbol}[] = {{\n  " + ",\n  ".join(rows) + "\n};\n"
         f"static const unsigned int {symbol}_len = {len(blob)};\n",

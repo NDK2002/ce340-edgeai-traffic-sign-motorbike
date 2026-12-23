@@ -1,6 +1,6 @@
-#  Kiểm tra trước ROI Classifier trên TFLite Micro (08/12/2026)
+# Kiểm tra trước ROI Classifier trên TFLite Micro (08/12/2026)
 
-Mục đích: biết sớm ROI Classifier 11 lớp (10 biển + nền) cần bao nhiêu Tensor Arena, dùng op nào, có vừa SRAM trong không, trước khi có bản INT8 thật từ .
+Mục đích: biết sớm ROI Classifier 11 lớp (10 biển + nền) cần bao nhiêu Tensor Arena, dùng op nào, có vừa SRAM trong không, trước khi có bản INT8 chính thức.
 
 Cách làm:
 - Dựng đúng kiến trúc của `build_model()` trong `03_models_benchmark/train_roi_classifier.py`: MobileNetV2 không top + GlobalAveragePooling + Dropout + Dense softmax 11 lớp, batch cố định 1.
@@ -8,7 +8,7 @@ Cách làm:
 - Lượng tử full INT8 bằng `TFLiteConverter` (TensorFlow 2.20), rồi chạy bằng gói Python `tflite-micro` (TFLite Micro thật, chạy trên máy tính).
 - Script: [`../../tools/make_roi_sweep_models.py`](../../tools/make_roi_sweep_models.py).
 
-Đối chiếu độ tin cậy của cách đo arena trên máy tính: SSD035 đo bằng `tflite-micro` trên máy tính cần 663,5 KB, trên bo  đo được 657,3 KB (lệch ~1%).
+Đối chiếu độ tin cậy của cách đo arena trên máy tính: SSD035 đo bằng `tflite-micro` trên máy tính cần 663,5 KB, trên bo (04/12) đo được 657,3 KB (lệch ~1%).
 
 ## Kết quả trên máy tính
 
@@ -23,7 +23,7 @@ Cách làm:
 - Op của cả 4 cấu hình: `ADD`, `CONV_2D`, `DEPTHWISE_CONV_2D`, `FULLY_CONNECTED`, `MEAN`, `SOFTMAX`. Tất cả đã có trong `resolver()` của `traffic_sign_alert` và `mock_inference_test`, không phải sửa firmware.
 - Đầu ra `[1, 11]` int8, khớp layout classifier mà firmware 10 lớp chờ.
 - TFLite Micro và TFLite thường cho đầu ra giống hệt nhau (lệch 0 bước lượng tử, top-1 trùng 8/8 ảnh).
-- SRAM trong còn trống trên bo (log ): 314 KB lúc khởi động, **279 KB sau khi bật camera**. Firmware cần một khối liền mạch, thực tế còn ít hơn con số tổng.
+- SRAM trong còn trống trên bo (log 04/12): 314 KB lúc khởi động, **279 KB sau khi bật camera**. Firmware cần một khối liền mạch, thực tế còn ít hơn con số tổng.
 
 ## Nhận xét
 
@@ -49,4 +49,4 @@ python3 05_firmware_esp32s3/tools/make_roi_sweep_models.py
 
 Header sinh ra nằm trong `04_tinyml_optimization/roi_sweep/` (đã chặn trong `.gitignore`, mỗi file 3,7 - 5,8 MB).
 
-Trạng thái: **chưa đo trên bo**. Kết quả trên máy tính không thay thế số đo  với model INT8 thật của .
+Trạng thái: **chưa đo trên bo**. Kết quả trên máy tính không thay thế số đo trên bo với model INT8 chính thức.

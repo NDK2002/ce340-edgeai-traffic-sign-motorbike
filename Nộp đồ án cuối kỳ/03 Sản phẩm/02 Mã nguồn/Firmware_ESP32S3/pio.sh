@@ -5,10 +5,10 @@
 # ($HOME/ce340-build), rồi chạy PlatformIO ở đó. Code vẫn sửa & commit trong repo gốc;
 # thư mục gương chỉ để build, có thể xoá bất cứ lúc nào.
 #
-# Dùng (chạy từ thư mục gốc repo):
-#   ./05_firmware_esp32s3/pio.sh                          # build mock_inference_test
-#   ./05_firmware_esp32s3/pio.sh mock_inference_test run -t upload   # nạp vào bo
-#   ./05_firmware_esp32s3/pio.sh mock_inference_test device monitor  # xem log
+# Dùng (chạy từ thư mục `02 Mã nguồn`):
+#   ./Firmware_ESP32S3/pio.sh                          # build mock_inference_test
+#   ./Firmware_ESP32S3/pio.sh mock_inference_test run -t upload   # nạp vào bo
+#   ./Firmware_ESP32S3/pio.sh mock_inference_test device monitor  # xem log
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -34,12 +34,18 @@ rsync -a --delete --include '*/' --include '*.h' --include '*.tflite' --exclude 
 
 # Toàn bộ thư mục firmware (các project dùng chung header của nhau, ví dụ traffic_sign_alert
 # lấy driver từ peripherals_test). Không đụng tới cache build (.pio, managed_components,
-# sdkconfig.<env>, dependencies.lock) ở gương.
+# sdkconfig.<env>) ở gương.
 rsync -a --delete \
   --exclude .pio --exclude managed_components --exclude dependencies.lock \
   --exclude images --exclude tools \
   --include sdkconfig.defaults --exclude 'sdkconfig.*' \
   "$FW_DIR/" "$MIRROR/Firmware_ESP32S3/"
+
+# Dùng đúng phiên bản thư viện đã khoá trong repo. Thiếu file này thì trình quản lý thành phần tự lấy
+# bản mới nhất (vd. esp-nn 1.6.0 thay cho 1.5.0), tốc độ đo ra sẽ khác số trong báo cáo.
+if [ -f "$SRC/dependencies.lock" ]; then
+  cp "$SRC/dependencies.lock" "$MIRROR/Firmware_ESP32S3/$PROJECT/dependencies.lock"
+fi
 
 echo ">> Build tại: $MIRROR/Firmware_ESP32S3/$PROJECT"
 cd "$MIRROR/Firmware_ESP32S3/$PROJECT"
