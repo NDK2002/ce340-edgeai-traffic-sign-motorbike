@@ -1,6 +1,6 @@
-#  Kịch bản kiểm thử bàn và demo `traffic_sign_alert`
+# Kịch bản kiểm thử bàn và demo `traffic_sign_alert`
 
-Dùng cho  (kiểm thử trên bàn),  (log `CSV,alert`, video) và  (diễn tập, firmware dự phòng). Không chạy thử trên đường công cộng.
+Dùng cho kiểm thử trên bàn, ghi log `CSV,alert`, quay video, diễn tập và nạp firmware dự phòng. Không chạy thử trên đường công cộng.
 
 ## 1. Chọn cấu hình (cổng kỹ thuật 12/12)
 
@@ -49,11 +49,11 @@ start_ms,end_ms,expect
 Lưu log và tính đúng/nhầm/sót:
 
 ```bash
-./05_firmware_esp32s3/pio.sh traffic_sign_alert device monitor | tee alert_demo_log.txt
+./Firmware_ESP32S3/pio.sh traffic_sign_alert device monitor | tee alert_demo_log.txt
 ```
 
 ```bash
-python3 05_firmware_esp32s3/tools/alert_report.py alert_demo_log.txt --expect kich_ban.csv -o alert_report.md
+python3 Firmware_ESP32S3/tools/alert_report.py alert_demo_log.txt --expect kich_ban.csv -o alert_report.md
 ```
 
 Sót nhiều thì hạ `min_score` hoặc `confirm_frames` trong `src/alert_policy.h`. Nhầm nhiều thì tăng. Báo che camera sai thì chỉnh `dark_below`, `flat_below` trong `src/frame_quality.h` theo cột `brightness`, `sharpness` của `CSV,status`.
@@ -63,9 +63,9 @@ Sót nhiều thì hạ `min_score` hoặc `confirm_frames` trong `src/alert_poli
 Sau khi chốt cấu hình, lưu 3 file `.bin` của bản đã chạy đạt ra ngoài Git (USB, Drive), lấy từ thư mục build ở gương:
 
 ```
-~/ce340-build/05_firmware_esp32s3/traffic_sign_alert/.pio/build/<env>/bootloader.bin
-~/ce340-build/05_firmware_esp32s3/traffic_sign_alert/.pio/build/<env>/partitions.bin
-~/ce340-build/05_firmware_esp32s3/traffic_sign_alert/.pio/build/<env>/firmware.bin
+~/ce340-build/Firmware_ESP32S3/traffic_sign_alert/.pio/build/<env>/bootloader.bin
+~/ce340-build/Firmware_ESP32S3/traffic_sign_alert/.pio/build/<env>/partitions.bin
+~/ce340-build/Firmware_ESP32S3/traffic_sign_alert/.pio/build/<env>/firmware.bin
 ```
 
 Nạp lại không cần build (máy nào có `esptool` cũng được):

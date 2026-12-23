@@ -9,7 +9,7 @@ soak 30 phút: đủ >= 180 mốc 10 giây, 0 lỗi, không khởi động lại
 Dòng điện (mA) đọc tay trên USB tester nên truyền qua --ma-idle / --ma-run; không truyền thì ghi "chưa đo".
 
 Ví dụ (từ gốc repo):
-    python3 05_firmware_esp32s3/tools/d8_roi_gate.py log_roi_soak.txt --ma-idle 95 --ma-run 240 -o gate.md
+    python3 Firmware_ESP32S3/tools/d8_roi_gate.py log_roi_soak.txt --ma-idle 95 --ma-run 240 -o gate.md
 
 Mã thoát: 0 khi mọi mục bắt buộc đạt, 1 khi có mục không đạt hoặc chưa đo. Chỉ dùng thư viện chuẩn.
 """

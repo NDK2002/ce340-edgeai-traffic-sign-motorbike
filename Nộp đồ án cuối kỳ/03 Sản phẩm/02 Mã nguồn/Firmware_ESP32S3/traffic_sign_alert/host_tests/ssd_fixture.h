@@ -1,4 +1,4 @@
-// Sinh bởi 05_firmware_esp32s3/tools/make_ssd_fixture.py - không sửa tay.
+// Sinh bởi Firmware_ESP32S3/tools/make_ssd_fixture.py - không sửa tay.
 // Anchor từ build_anchors() + shape feature map của model Keras thật; giải mã tham chiếu bằng numpy.
 #pragma once
 #include <cstdint>

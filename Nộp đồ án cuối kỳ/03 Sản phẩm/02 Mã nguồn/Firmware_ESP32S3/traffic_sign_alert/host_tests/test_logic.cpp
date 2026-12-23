@@ -1,6 +1,6 @@
 // Kiểm thử trên máy tính cho alert_policy.h và frame_quality.h (không cần bo ESP32).
-// Chạy:  c++ -std=c++17 -I05_firmware_esp32s3/traffic_sign_alert/src \
-//          05_firmware_esp32s3/traffic_sign_alert/host_tests/test_logic.cpp -o /tmp/test_logic && /tmp/test_logic
+// Chạy:  c++ -std=c++17 -IFirmware_ESP32S3/traffic_sign_alert/src \
+//          Firmware_ESP32S3/traffic_sign_alert/host_tests/test_logic.cpp -o /tmp/test_logic && /tmp/test_logic
 #include <cstdio>
 #include <vector>
 

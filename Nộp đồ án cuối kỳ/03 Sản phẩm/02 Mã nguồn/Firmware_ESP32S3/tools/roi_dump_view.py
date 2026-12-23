@@ -6,7 +6,7 @@ Mỗi dòng `DUMP,t_ms,w,h,roi_x,roi_y,roi_w,roi_h,<base64 RGB565>` thành 2 fil
   roi_<t>.png    riêng vùng ROI, phóng to để dễ nhìn
 Ghép CSV,pred theo t_ms (top-2 và điểm nền), hỗ trợ CSV,probs cũ. Chỉ dùng thư viện chuẩn.
 
-Dùng: python3 05_firmware_esp32s3/tools/roi_dump_view.py <log> -o <thư mục ảnh>
+Dùng: python3 Firmware_ESP32S3/tools/roi_dump_view.py <log> -o <thư mục ảnh>
 """
 from __future__ import annotations
 

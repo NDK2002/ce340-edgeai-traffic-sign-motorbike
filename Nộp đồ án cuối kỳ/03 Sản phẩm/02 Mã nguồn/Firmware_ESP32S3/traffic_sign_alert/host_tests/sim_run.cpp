@@ -6,8 +6,8 @@
 // "màn hình OLED / LED / còi sẽ làm gì", rồi kiểm tra kết quả có đúng như mong đợi không.
 //
 // Build & chạy (từ thư mục gốc repo):
-//   c++ -std=c++17 -I05_firmware_esp32s3/traffic_sign_alert/src -I05_firmware_esp32s3/peripherals_test/src \
-//       05_firmware_esp32s3/traffic_sign_alert/host_tests/sim_run.cpp -o sim_run && ./sim_run
+//   c++ -std=c++17 -IFirmware_ESP32S3/traffic_sign_alert/src -IFirmware_ESP32S3/peripherals_test/src \
+//       Firmware_ESP32S3/traffic_sign_alert/host_tests/sim_run.cpp -o sim_run && ./sim_run
 #include <cstdio>
 #include <cstring>
 #include <vector>

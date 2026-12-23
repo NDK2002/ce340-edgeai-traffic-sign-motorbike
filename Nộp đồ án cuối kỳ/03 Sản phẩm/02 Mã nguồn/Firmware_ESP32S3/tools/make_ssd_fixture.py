@@ -5,7 +5,7 @@ build_anchors() của dự án, tạo đầu ra INT8 giả lập có 1 biển đ
 đúng công thức _decode_predictions(). File C header đầu ra là kết quả tham chiếu cho bản giải mã C++.
 
 Chạy từ gốc repo (cần tensorflow + tf-keras như requirements.txt):
-    python 05_firmware_esp32s3/tools/make_ssd_fixture.py
+    python Firmware_ESP32S3/tools/make_ssd_fixture.py
 """
 
 from __future__ import annotations
@@ -74,7 +74,7 @@ def main() -> None:
 
     # Bản float32 (model FP32): cùng giá trị logits / offsets để kiểm tra nhánh không lượng tử hoá.
     lines = [
-        "// Sinh bởi 05_firmware_esp32s3/tools/make_ssd_fixture.py - không sửa tay.",
+        "// Sinh bởi Firmware_ESP32S3/tools/make_ssd_fixture.py - không sửa tay.",
         "// Anchor từ build_anchors() + shape feature map của model Keras thật; giải mã tham chiếu bằng numpy.",
         "#pragma once",
         "#include <cstdint>",

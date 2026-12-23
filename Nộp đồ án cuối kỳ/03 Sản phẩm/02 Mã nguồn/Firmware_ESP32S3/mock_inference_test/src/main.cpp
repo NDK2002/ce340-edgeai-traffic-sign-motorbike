@@ -1,4 +1,4 @@
-//  Firmware benchmark - CE340 Edge AI Traffic Sign (ESP32-S3-CAM N16R8)
+// Firmware benchmark - CE340 Edge AI Traffic Sign (ESP32-S3-CAM N16R8)
 //
 // Chạy một lượt rồi in số liệu cho Chương 4 của báo cáo:
 //   1. Phần cứng: Flash, PSRAM, RAM trống, nhiệt độ chip, tốc độ ghi thẻ microSD.
@@ -53,7 +53,7 @@ constexpr int kCameraRuns = 20;
 constexpr int kPipelineRuns = 30;
 constexpr size_t kPipelineModel = 0;   // chỉ số trong kModels dùng cho pipeline và soak
 // 0 = bỏ qua soak (mặc định để boot và chạy benchmark nhanh).
-// Bật soak 30 phút bằng env "soak": ./05_firmware_esp32s3/pio.sh mock_inference_test run -e soak -t upload
+// Bật soak 30 phút bằng env "soak": ./Firmware_ESP32S3/pio.sh mock_inference_test run -e soak -t upload
 #ifndef CE340_SOAK_SECONDS
 #define CE340_SOAK_SECONDS 0
 #endif

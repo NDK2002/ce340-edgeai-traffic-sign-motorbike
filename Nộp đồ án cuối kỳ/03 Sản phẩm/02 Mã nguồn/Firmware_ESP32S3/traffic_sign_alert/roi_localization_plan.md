@@ -50,7 +50,7 @@ Luồng mục tiêu: **camera → detector nhỏ định vị biển → cắt v
 Chỉ dùng để đo/so sánh, không tuyên bố đã giải quyết tự tìm biển.
 
 ```sh
-g++ -std=c++11 -O2 -Wall -Wextra 05_firmware_esp32s3/traffic_sign_alert/host_tests/roi_proposals_runner.cpp -o runs/roi_proposals_runner
+g++ -std=c++11 -O2 -Wall -Wextra Firmware_ESP32S3/traffic_sign_alert/host_tests/roi_proposals_runner.cpp -o runs/roi_proposals_runner
 python 03_models_benchmark/roi/evaluate_roi_proposals.py --runner runs/roi_proposals_runner --split val
 ```
 
@@ -59,8 +59,8 @@ Windows có thể dùng đuôi `.exe`; MinGW cũ cần thư mục `bin` trong PA
 Sau khi Sơn cung cấp **classifier 11 lớp (10 lớp biển + nền), INT8, input [-1,1], batch 1** đúng thứ tự `ce340_roi_cls_v2/classes.txt`:
 
 ```sh
-./05_firmware_esp32s3/pio.sh traffic_sign_alert run -e esp32s3_auto_roi -t clean
-./05_firmware_esp32s3/pio.sh traffic_sign_alert run -e esp32s3_auto_roi
+./Firmware_ESP32S3/pio.sh traffic_sign_alert run -e esp32s3_auto_roi -t clean
+./Firmware_ESP32S3/pio.sh traffic_sign_alert run -e esp32s3_auto_roi
 ```
 
 Chế độ này từ chối model SSD/mock và classifier sai số lớp (kể cả bản 13 lớp cũ train trên `ce340_roi_cls_v1`) thay vì âm thầm trở lại crop cố định. Workspace tìm vùng dùng 76.800 byte PSRAM; giữ framebuffer trong lúc xử lý tối đa 3 ứng viên nên phải đo lại độ trễ/camera buffer. Không có ứng viên thì không gọi classifier; frame lỗi/không có biển làm đứt chuỗi xác nhận. Ứng viên nhảy sang vị trí khác cũng làm đứt chuỗi. Dòng `CSV,status` tổng hợp số vùng đề xuất, số lần Invoke và thời gian trung bình/tối đa tìm ROI mỗi giây để tránh in một dòng mỗi frame; điểm đề xuất màu không phải xác suất loại biển.

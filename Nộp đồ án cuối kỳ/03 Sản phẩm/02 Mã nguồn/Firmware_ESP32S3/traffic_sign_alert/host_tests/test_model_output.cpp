@@ -2,7 +2,7 @@
 // Dữ liệu đối chiếu ssd_fixture.h sinh bởi tools/make_ssd_fixture.py từ code Python của dự án.
 //
 // Chạy từ gốc repo (một dòng):
-//   c++ -std=c++17 -O2 -I05_firmware_esp32s3/traffic_sign_alert/src 05_firmware_esp32s3/traffic_sign_alert/host_tests/test_model_output.cpp -o /tmp/test_model_output && /tmp/test_model_output
+//   c++ -std=c++17 -O2 -IFirmware_ESP32S3/traffic_sign_alert/src Firmware_ESP32S3/traffic_sign_alert/host_tests/test_model_output.cpp -o /tmp/test_model_output && /tmp/test_model_output
 
 #include <chrono>
 #include <cmath>
