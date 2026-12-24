@@ -4220,7 +4220,7 @@
                     "color": "1E232D"
                   },
                   {
-                    "text": "Tự động nhận Classifier [1,10]/[1,11] hoặc SSD [1,A,11]+[1,A,4] với bảng tra softmax 256 mức (17/17 host test pass).",
+                    "text": "Tự động nhận Classifier [1,10]/[1,11] hoặc SSD [1,A,11]+[1,A,4] với bảng tra softmax 256 mức (21/21 host check pass).",
                     "size_pt": 12.0,
                     "font": "Arial",
                     "color": "1E232D"
@@ -14168,7 +14168,7 @@
                     "color": "0B3D91"
                   },
                   {
-                    "text": "Trên cùng 6 lớp sạch, mAP giảm 7,0 pp ở ảnh chuẩn (90,1% → 83,1%) và 3,8–8,7 pp khi thời tiết xấu → cần bổ sung ảnh mờ/mưa thật và gom cụm cảnh chặt ở Dataset v4.",
+                    "text": "Trên cùng 6 lớp, mAP giảm 7,06 pp ở ảnh chuẩn (90,13% → 83,07%), 3,8–8,7 pp ở đêm, che khuất, mờ; riêng mưa tăng 4,2 pp → cần bổ sung ảnh mờ/mưa thật và gom cụm cảnh chặt ở Dataset v4.",
                     "bold": false,
                     "size_pt": 11.0,
                     "font": "Arial",
@@ -14254,7 +14254,7 @@
           }
         }
       ],
-      "notes": "[Slide dự phòng Q&A — Người trình bày: Phạm Thành Trung | Thời lượng: 0 giây — mở khi Hội đồng hỏi về so sánh 3 baseline Đợt 1 hoặc độ bền qua 4 kịch bản thời tiết]\n• Hình bên trái (Hình 4.2): Nhóm đã so sánh 3 họ mô hình trên Dataset v2: MobileNetV2-SSD (α=0,35, 160×160), YOLOv8n (160×160) và YOLOv5u-nano (160×160 và fine-tune 320×320). Kết quả cho thấy ở độ phân giải 160×160, biển báo nhỏ trên toàn khung bị mất chi tiết nghiêm trọng nên MobileNetV2-SSD chỉ đạt 11,5% Val và 2,3% Test mAP@0.5. Khi nâng lên 320×320, YOLOv5u-nano tăng lên 49,1% Val / 34,9% Test, và ở Đợt 2 với YOLOv8n 640×640 trên Dataset v3 đạt 73,7% Test mAP@0.5. Đây là cơ sở thực nghiệm để nhóm tách chiến lược 2 nhánh: dùng YOLO 640 làm chuẩn đối chứng trên GPU và dùng ROI Classifier 128×128 chạy mượt trên ESP32-S3.\n• Hình bên phải (Hình 4.4): Trên 4 kịch bản thời tiết tổng hợp tạo trực tiếp bằng Albumentations (ngưỡng conf = 0,531 cố định từ tập val), mAP@0.5 của YOLOv8n giảm từ 73,7% (chuẩn) xuống 57,1% (ban đêm), 45,7% (mưa), 43,5% (che khuất) và giảm nặng nhất là 36,5% (mờ chuyển động) do chuyển động làm nhòe chữ số tốc độ và viền biển.\n• Khi đối chiếu trên cùng 6 lớp có mẫu sạch độc lập (149 ảnh), kết quả tập sạch thấp hơn tập đầy đủ từ 3,8 đến 8,7 điểm % ở hầu hết điều kiện, phản ánh đúng ảnh hưởng rò rỉ cảnh và khẳng định hướng cải thiện của Dataset v4."
+      "notes": "[Slide dự phòng Q&A — Người trình bày: Phạm Thành Trung | Thời lượng: 0 giây — mở khi Hội đồng hỏi về so sánh 3 baseline Đợt 1 hoặc độ bền qua 4 kịch bản thời tiết]\n• Hình bên trái (Hình 4.2): Nhóm đã so sánh 3 họ mô hình trên Dataset v2: MobileNetV2-SSD (α=0,35, 160×160), YOLOv8n (160×160) và YOLOv5u-nano (160×160 và fine-tune 320×320). Kết quả cho thấy ở độ phân giải 160×160, biển báo nhỏ trên toàn khung bị mất chi tiết nghiêm trọng nên MobileNetV2-SSD chỉ đạt 11,5% Val và 2,3% Test mAP@0.5. Khi nâng lên 320×320, YOLOv5u-nano tăng lên 49,1% Val / 34,9% Test, và ở Đợt 2 với YOLOv8n 640×640 trên Dataset v3 đạt 73,7% Test mAP@0.5. Đây là cơ sở thực nghiệm để nhóm tách chiến lược 2 nhánh: dùng YOLO 640 làm chuẩn đối chứng trên GPU và dùng ROI Classifier 128×128 chạy mượt trên ESP32-S3.\n• Hình bên phải (Hình 4.4): Trên 4 kịch bản thời tiết tổng hợp tạo trực tiếp bằng Albumentations (ngưỡng conf = 0,531 cố định từ tập val), mAP@0.5 của YOLOv8n giảm từ 73,7% (chuẩn) xuống 57,1% (ban đêm), 45,7% (mưa), 43,5% (che khuất) và giảm nặng nhất là 36,5% (mờ chuyển động) do chuyển động làm nhòe chữ số tốc độ và viền biển.\n• Khi đối chiếu trên cùng 6 lớp có mẫu sạch độc lập (149 ảnh), kết quả tập sạch thấp hơn tập đầy đủ từ 3,8 đến 8,7 điểm % ở ảnh chuẩn, đêm, che khuất và mờ; riêng mưa tập sạch cao hơn 4,2 điểm %, phản ánh đúng ảnh hưởng rò rỉ cảnh và khẳng định hướng cải thiện của Dataset v4."
     }
   ]
 }
