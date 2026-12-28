@@ -37,7 +37,7 @@ Các thư mục con công khai bên trong:
 
    (b) ce340_week8_s8_roi11_int8_handoff_v2.zip
        Link trực tiếp: https://drive.google.com/file/d/1A60bGugdiQ51Kopm0oV2TXJFv8573CiE/view?usp=sharing
-       Nội dung: Gói triển khai ROI Classifier 11 lớp bản v2 gồm cả FP32 .tflite và Full INT8 .tflite/.h (kiểm tra toàn vẹn theo SHA256SUMS.txt bên trong gói zip; bản .tflite INT8 và mảng C .h đã đính kèm sẵn trong 02 Mã nguồn/AI_TinyML/04_tinyml_optimization/).
+       Nội dung: Gói triển khai ROI Classifier 11 lớp bản v2 gồm cả FP32 .tflite và Full INT8 .tflite/.h (kiểm tra toàn vẹn theo SHA256SUMS.txt bên trong gói zip; bản .tflite INT8 và mảng C .h đã đính kèm sẵn trong 04_tinyml_optimization/).
 
    (c) YOLOv8n_VRTSD_10classes_v3.zip (63,64 MB)
        Link trực tiếp: https://drive.google.com/file/d/1aRcI1h-QOicHsBFApbDbEzNKIZxiM28E/view?usp=sharing
@@ -46,7 +46,7 @@ Các thư mục con công khai bên trong:
 
 4. Tập kiểm tra độc lập bên ngoài (External ROI Test - Roboflow Universe, CC BY 4.0):
 https://universe.roboflow.com/vietnamese-traffic-signs-detection-jbfbz/vietnamese-traffic-signs-detection/dataset/7
-(Xem hướng dẫn ánh xạ và lọc 352 crop sạch augmented==0 trong external_roi/jbfbz/README.md)
+(Xem hướng dẫn ánh xạ và lọc 352 crop sạch augmented==0 trong 03_models_benchmark/comparison/external_jbfbz/README.md)
 
 5. Kho mã nguồn GitHub (công khai):
 https://github.com/mrkiss-it/ce340-edgeai-traffic-sign-motorbike
